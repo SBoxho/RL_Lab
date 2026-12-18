@@ -1,0 +1,241 @@
+"""Central, documented configuration for RL Traffic Lab.
+
+Every tunable number in the project lives here. The configuration is a tree of
+immutable pydantic models so that an experiment is fully described by one JSON
+file (``ExperimentConfig.model_dump_json()``) and can be reproduced exactly.
+
+Units: distances in metres, speeds in m/s, time in simulation seconds.
+One simulation step is one second.
+
+Sections
+--------
+TrafficConfig  - how many vehicles arrive and when (scenario, intensity)
+SimConfig      - road geometry, vehicle dynamics, signal timing, episode length
+RewardConfig   - which reward function the agent optimises, and its weights
+AgentConfig    - Q-learning hyperparameters and the state discretisation
+TrainConfig    - number of episodes, seeds, evaluation schedule
+
+All of these require restarting training when changed. Settings that may be
+changed safely while watching (playback speed, rendering) belong to the UI
+and are *not* part of an experiment.
+"""
+
+from __future__ import annotations
+
+from enum import StrEnum
+from typing import Self
+
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+
+class _Frozen(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+
+# --------------------------------------------------------------------------- #
+# Traffic demand
+# --------------------------------------------------------------------------- #
+class Scenario(StrEnum):
+    BALANCED = "balanced"  # same arrival rate on all four approaches
+    UNEVEN = "uneven"  # North-South road carries much more traffic than East-West
+    RUSH_HOUR = "rush_hour"  # North-South demand peaks in the middle of the episode
+
+
+class TrafficConfig(_Frozen):
+    scenario: Scenario = Scenario.BALANCED
+    intensity: float = Field(
+        0.12,
+        gt=0.0,
+        le=0.5,
+        description="Base arrival rate per approach in vehicles/second "
+        "(0.12 veh/s = 432 veh/h). One lane saturates at about 0.5 veh/s.",
+    )
+    uneven_ratio: float = Field(
+        3.0,
+        ge=1.0,
+        le=10.0,
+        description="UNEVEN only: ratio between North-South and East-West arrival rates. "
+        "Total demand is preserved.",
+    )
+    rush_peak_multiplier: float = Field(
+        2.2,
+        ge=1.0,
+        le=4.0,
+        description="RUSH_HOUR only: North-South rate at the peak, as a multiple of intensity.",
+    )
+    rush_peak_width: float = Field(
+        0.18,
+        gt=0.0,
+        le=1.0,
+        description="RUSH_HOUR only: width (std. dev.) of the Gaussian peak as a fraction "
+        "of the episode duration.",
+    )
+
+
+# --------------------------------------------------------------------------- #
+# Simulation
+# --------------------------------------------------------------------------- #
+class SimConfig(_Frozen):
+    # Episode --------------------------------------------------------------
+    episode_duration: int = Field(600, ge=60, le=7200, description="Seconds per episode.")
+
+    # Signal timing (safety rules enforced by the simulator) --------------
+    min_green: int = Field(10, ge=1, le=120, description="Minimum green time before a switch.")
+    yellow: int = Field(3, ge=1, le=10, description="Yellow (amber) duration in seconds.")
+    all_red: int = Field(
+        2,
+        ge=0,
+        le=10,
+        description="Minimum all-red clearance. Extended until the box is empty.",
+    )
+    decision_interval: int = Field(
+        5,
+        ge=1,
+        le=60,
+        description="Once a switch is allowed, the controller is asked again every N seconds.",
+    )
+
+    # Road geometry ---------------------------------------------------------
+    approach_length: float = Field(150.0, ge=50.0, description="Entry point to stop line (m).")
+    box_length: float = Field(20.0, gt=0.0, description="Width of the conflict area (m).")
+    exit_length: float = Field(80.0, gt=0.0, description="Box exit to removal point (m).")
+
+    # Vehicle dynamics (simple constant-time-gap car following) ---------
+    vehicle_length: float = Field(5.0, gt=0.0)
+    max_speed: float = Field(13.9, gt=0.0, description="13.9 m/s = 50 km/h.")
+    acceleration: float = Field(2.5, gt=0.0, description="Maximum acceleration (m/s²).")
+    comfortable_deceleration: float = Field(3.0, gt=0.0, description="Used to stop at red (m/s²).")
+    max_deceleration: float = Field(
+        4.5, gt=0.0, description="Used for the yellow dilemma-zone decision (m/s²)."
+    )
+    min_gap: float = Field(2.0, ge=0.0, description="Bumper-to-bumper gap at standstill (m).")
+    time_headway: float = Field(1.5, gt=0.0, description="Desired time gap to the leader (s).")
+    entry_speed: float = Field(10.0, ge=0.0, description="Speed of newly spawned vehicles.")
+    spawn_clearance: float = Field(
+        10.0, ge=0.0, description="Free space needed at the lane entry to spawn a vehicle (m)."
+    )
+    halt_speed: float = Field(
+        0.5, gt=0.0, description="Below this speed a vehicle counts as waiting/queued."
+    )
+
+    @property
+    def stop_line(self) -> float:
+        return self.approach_length
+
+    @property
+    def box_end(self) -> float:
+        return self.approach_length + self.box_length
+
+    @property
+    def lane_end(self) -> float:
+        return self.approach_length + self.box_length + self.exit_length
+
+
+# --------------------------------------------------------------------------- #
+# Rewards
+# --------------------------------------------------------------------------- #
+class RewardKind(StrEnum):
+    CONGESTION = "congestion"  # Reward A: penalise queued vehicles
+    THROUGHPUT = "throughput"  # Reward B: reward vehicles entering the intersection
+    BALANCED = "balanced"  # Reward C: throughput - queues - unfairness
+
+
+class RewardConfig(_Frozen):
+    kind: RewardKind = RewardKind.CONGESTION
+    w_queue: float = Field(1.0, ge=0.0, description="Weight of the queue-length penalty.")
+    w_throughput: float = Field(0.5, ge=0.0, description="Weight of the throughput bonus.")
+    w_fairness: float = Field(
+        0.5, ge=0.0, description="Weight of the longest-wait (fairness) penalty."
+    )
+    switch_penalty: float = Field(
+        0.0, ge=0.0, description="Subtracted once each time the signal actually switches."
+    )
+    queue_norm: float = Field(20.0, gt=0.0, description="Queue normaliser Q_N (vehicles).")
+    wait_norm: float = Field(60.0, gt=0.0, description="Waiting-time normaliser W_N (seconds).")
+    departure_norm: float = Field(
+        1.0, gt=0.0, description="Throughput normaliser D_N (vehicles/second, ~2 lanes × 0.5)."
+    )
+
+
+# --------------------------------------------------------------------------- #
+# Agent
+# --------------------------------------------------------------------------- #
+class EpsilonSchedule(StrEnum):
+    LINEAR = "linear"  # linear from start to min over `epsilon_decay_fraction` of the episodes
+    EXPONENTIAL = "exponential"  # epsilon *= epsilon_decay after every episode
+
+
+class AgentConfig(_Frozen):
+    learning_rate: float = Field(0.1, gt=0.0, le=1.0, description="α in the Q-learning update.")
+    discount_factor: float = Field(
+        0.98,
+        gt=0.0,
+        le=1.0,
+        description="γ per simulated second. A 5 s decision interval is discounted by γ⁵ ≈ 0.90.",
+    )
+    epsilon_start: float = Field(1.0, ge=0.0, le=1.0)
+    epsilon_min: float = Field(0.05, ge=0.0, le=1.0)
+    epsilon_schedule: EpsilonSchedule = EpsilonSchedule.LINEAR
+    epsilon_decay_fraction: float = Field(
+        0.6, gt=0.0, le=1.0, description="LINEAR: fraction of episodes over which ε decays."
+    )
+    epsilon_decay: float = Field(
+        0.99, gt=0.0, le=1.0, description="EXPONENTIAL: per-episode multiplicative decay."
+    )
+    q_init: float = Field(0.0, description="Initial Q-value for every state-action pair.")
+    queue_bins: tuple[int, ...] = Field(
+        (0, 1, 3, 6, 10, 15),
+        description="Lower edges of the queue-length bins (vehicles per axis). "
+        "(0,1,3,6,10,15) -> bins 0 | 1-2 | 3-5 | 6-9 | 10-14 | 15+.",
+    )
+    green_age_bins: tuple[int, ...] = Field(
+        (0, 10, 30),
+        description="Lower edges of the 'time since a switch became allowed' bins, in seconds.",
+    )
+
+    @model_validator(mode="after")
+    def _check(self) -> Self:
+        if self.epsilon_min > self.epsilon_start:
+            raise ValueError("epsilon_min must be <= epsilon_start")
+        for name in ("queue_bins", "green_age_bins"):
+            edges = getattr(self, name)
+            if len(edges) < 1 or edges[0] != 0 or list(edges) != sorted(set(edges)):
+                raise ValueError(f"{name} must start at 0 and be strictly increasing")
+        return self
+
+
+# --------------------------------------------------------------------------- #
+# Training / evaluation
+# --------------------------------------------------------------------------- #
+class TrainConfig(_Frozen):
+    num_episodes: int = Field(300, ge=1, le=100_000)
+    seed: int = Field(42, ge=0, description="Master seed: traffic, exploration, evaluation.")
+    eval_every: int = Field(
+        25, ge=0, description="Greedy evaluation every N training episodes (0 disables)."
+    )
+    eval_episodes_during_training: int = Field(3, ge=1, le=100)
+    eval_episodes: int = Field(
+        20, ge=1, le=1000, description="Episodes for the final controller comparison."
+    )
+
+
+class ExperimentConfig(_Frozen):
+    name: str = "experiment"
+    traffic: TrafficConfig = TrafficConfig()
+    sim: SimConfig = SimConfig()
+    reward: RewardConfig = RewardConfig()
+    agent: AgentConfig = AgentConfig()
+    train: TrainConfig = TrainConfig()
+
+    def with_updates(self, **sections: dict) -> ExperimentConfig:
+        """Return a copy with some fields of some sections replaced.
+
+        >>> cfg = ExperimentConfig().with_updates(agent={"learning_rate": 0.5})
+        """
+        data = self.model_dump()
+        for section, values in sections.items():
+            if isinstance(values, dict):
+                data[section].update(values)
+            else:
+                data[section] = values
+        return ExperimentConfig.model_validate(data)

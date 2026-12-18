@@ -1,0 +1,171 @@
+# Architecture
+
+This document records the design of RL Traffic Lab and the reasoning behind it. It was
+written after four parallel research passes: reinforcement learning, simulation, UI and
+architecture/testing. Their conclusions are summarised here.
+
+## Guiding principle
+
+The question is not only *"can the agent improve traffic flow?"* but *"can a user see what
+the agent is learning, why it chooses its actions, and how training conditions change its
+behaviour?"* Every design choice below favours transparency over sophistication.
+
+## Package layout
+
+```
+src/rl_traffic_lab/
+  config.py          every tunable number (pydantic, frozen, JSON round-trip)
+  sim/
+    signal.py        phase state machine: green → yellow → all-red → green (safety rules)
+    arrivals.py      reproducible arrival schedules for the traffic scenarios
+    intersection.py  vehicles, car-following, queues, per-second tick
+    metrics.py       per-vehicle and per-episode traffic metrics
+    env.py           decision-level environment: reset(seed) / step(action)
+  rewards.py         reward functions A (congestion), B (throughput), C (balanced)
+  agents/
+    base.py          Controller protocol, Decision, Transition, DecisionRecord
+    encoders.py      Observation → discrete state index for tabular learning
+    q_learning.py    NumPy tabular Q-learning agent
+    baselines.py     fixed-time and queue-based controllers
+  training.py        iter_training(): one generator shared by the CLI, notebook and UI
+  evaluation.py      matched-seed, greedy evaluation of any controller
+  experiments.py     saving and loading runs (JSON / CSV / NPZ in experiments/)
+  cli.py             headless `rl-traffic train | eval | compare | ui`
+  ui/                NiceGUI dashboard; nothing outside ui/ imports it
+```
+
+The simulator and agent depend only on NumPy and pydantic. Both can be used
+without the UI, from the notebook, the CLI or tests.
+
+## Simulation model (custom, pure Python)
+
+SUMO/TraCI was rejected: there is a socket round-trip per call, the car model is a black box, and the install is heavy. CityFlow was rejected because it has no Windows wheels.
+A purpose-built simulator is small, fully testable, and renders exactly what it computes.
+
+* **Time.** Discrete steps of 1 s.
+* **Geometry.** Four single-lane approaches (N, S, E, W), straight-through only. Each lane has a
+  1-D coordinate `s`:
+  * entry at 0
+  * stop line at 150 m
+  * conflict box 150–170 m
+  * vehicle removed at 250 m
+* **Car following.** A constant-time-gap model, collision-free by construction. Each lane is updated
+  front to back, and each car's speed is bounded by:
+  * its maximum speed
+  * its acceleration limit
+  * the gap to its leader
+  * the stop line, when the light is red or yellow and the car is not committed
+
+  Saturation flow (≈ 1 vehicle per 2 s) and start-up delay emerge from this.
+* **Yellow dilemma zone.** At yellow onset, vehicles that cannot stop at `max_deceleration`
+  are marked *committed* and proceed. All others stop.
+* **All-red clearance.** All-red lasts at least `all_red` seconds and continues until the
+  conflict box is empty. A conflicting green can never start with a vehicle in the box.
+* **Arrivals.** Bernoulli per second and per approach, drawn from a per-episode
+  `numpy.random.Generator`. They are pre-generated for the whole episode, so traffic is identical
+  regardless of the controller. When the lane entry is occupied, vehicles wait in an entry
+  backlog: demand is conserved and their waiting time counts.
+* **Queue.** Halted vehicles (speed < 0.5 m/s) before the stop line, plus the entry backlog.
+
+## Decision process (semi-MDP)
+
+The controller never switches lights directly. It answers **KEEP** or **SWITCH** at
+*decision points*:
+
+* the current phase is green, and
+* at least `min_green` seconds have elapsed, then
+* every `decision_interval` (5 s) after that.
+
+Yellow, all-red and min-green seconds run automatically. This removes meaningless decisions
+(a switch that would be refused) and keeps every decision visible in the UI.
+
+`env.step(action)` advances the simulator to the next decision point (τ seconds) and returns
+the per-second rewards. The Q-learning target uses proper semi-MDP discounting:
+
+```
+G      = Σ_{k<τ} γ^k r_{t+k}
+target = G + γ^τ max_a' Q(s', a')       (no bootstrap only if terminated)
+```
+
+Here γ is per simulated second, default 0.98. Episodes end by **time-limit truncation**, which is
+not a true terminal state, so the last update still bootstraps.
+
+## State representation (216 states)
+
+| Component | Values |
+|---|---|
+| North–South queue (N+S halted + backlog), binned | 0 · 1–2 · 3–5 · 6–9 · 10–14 · 15+ |
+| East–West queue, binned | same 6 bins |
+| Current green axis | NS / EW |
+| Green age beyond `min_green` | 0–9 s · 10–29 s · 30 s+ |
+
+This gives 6 × 6 × 2 × 3 = 216 states × 2 actions = 432 Q-values, few enough that the user can
+watch every one of them.
+
+**Limitations:**
+
+* Bins hide exact counts.
+* Aggregating N+S hides imbalance within an axis.
+* Approaching vehicles and arrival rates are invisible to the agent.
+* Under rush hour the demand changes over time without appearing in the state.
+
+The problem is therefore a POMDP, and tabular Q-learning offers no guarantees here. Those
+failure modes are part of what the lab demonstrates.
+
+## Rewards (per simulated second, summed over a decision)
+
+| Kind | r_t |
+|---|---|
+| A — congestion | −w_q · q_total / Q_N |
+| B — throughput | w_d · departures / D_N |
+| C — balanced | w_d · departures / D_N − w_q · q_total / Q_N − w_f · min(max_wait / W_N, 2) |
+
+An optional `switch_penalty` is subtracted on every actual switch.
+
+Expected reward hacking:
+
+* **B** can hold the busy road green and starve the minor road. A saturated queue discharges
+  steadily, and every switch costs yellow + all-red seconds with zero departures.
+* A large switch penalty produces "never switch".
+
+## Training vs. visualisation
+
+| Mode | Where it runs | What you see |
+|---|---|---|
+| **Learn live** | UI process, one simulated second per animation frame | The visible episode *is* training. Every decision updates the Q-table, and the inspector shows the real TD update. |
+| **Fast train** | Separate worker process (`multiprocessing`, spawn) | Training at full speed. Snapshots (episode metrics, Q-table copies) stream back through a queue. The live view meanwhile plays the latest policy. |
+
+Pure-Python training holds the GIL, so a thread would make the animation stutter. A process
+keeps the UI responsive. All mutable state is created per browser session inside the
+`@ui.page` function. Sessions never share experiment state.
+
+## UI
+
+NiceGUI 4.2 (Quasar + Vue + ECharts) was chosen over Streamlit, Dash, Panel and Gradio.
+Streamlit's rerun model is the wrong fit for continuous animation and a background training process.
+
+* **Intersection.** A custom canvas component. Python sends a compact frame (`t`, lights,
+  cars as `[id, approach, s, v, waiting]`), and the browser tweens car positions between
+  1-second frames with `requestAnimationFrame`. The simulator stays authoritative: the browser
+  only interpolates.
+* **Charts.** `ui.echart` with the canvas renderer. Charts are updated in batches at ≤ 2 Hz.
+
+## Reproducibility
+
+* One master seed.
+* Training episode *i* uses `SeedSequence([seed, 0, i])`.
+* Evaluation episode *j* uses `SeedSequence([seed, 1, j])`, a separate stream, so evaluation
+  never reuses training traffic.
+* Exploration uses its own stream, `SeedSequence([seed, 2])`.
+
+Controllers are compared on identical evaluation seeds. Each saved run stores its config,
+the package versions and the git commit.
+
+## Extensibility
+
+* **Environment.** It follows the Gymnasium `reset`/`step` 5-tuple shape.
+* **Observation.** It carries raw features, with `to_array()` for function approximators.
+* **Controller protocol.** Agents implement `act(obs, explore)`, and learning agents add
+  `learn(transition)`. SARSA, DQN and PPO become new classes behind the same training loop.
+* **Multiple intersections.** These would wrap several `Intersection` objects behind a
+  multi-agent env.

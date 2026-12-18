@@ -1,0 +1,56 @@
+[project]
+name = "rl-traffic-lab"
+version = "0.1.0"
+description = "An interactive laboratory for watching a tabular Q-learning agent learn to control a traffic intersection."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "Sebastien" }]
+keywords = ["reinforcement-learning", "q-learning", "traffic-simulation", "education", "nicegui"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Intended Audience :: Education",
+]
+dependencies = [
+    "numpy>=2.1",
+    "pydantic>=2.9",
+    "pandas>=2.2.3",
+    "nicegui>=4.2",
+]
+
+[project.optional-dependencies]
+notebook = ["jupyterlab>=4.2", "matplotlib>=3.9", "ipykernel>=6.29", "nbconvert>=7.16"]
+gym = ["gymnasium>=1.0"]
+
+[project.scripts]
+rl-traffic = "rl_traffic_lab.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.8",
+]
+
+[build-system]
+requires = ["uv_build>=0.8,<0.20"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "NPY", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]  # allow Greek letters (α, γ, ε) in docs/strings
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -m 'not slow'"
+asyncio_mode = "auto"
+markers = [
+    "slow: long-running tests (benchmarks, full training runs)",
+    "ui: NiceGUI user-fixture tests",
+]
