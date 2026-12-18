@@ -166,12 +166,15 @@ class EpsilonSchedule(StrEnum):
 
 
 class AgentConfig(_Frozen):
-    learning_rate: float = Field(0.1, gt=0.0, le=1.0, description="α in the Q-learning update.")
+    # Defaults chosen by a sweep over α ∈ {0.1, 0.2, 0.3} × γ ∈ {0.95, 0.97, 0.98} on 4 seeds
+    # (see docs/RESULTS.md): γ = 0.95 / α = 0.2 gave the most stable greedy policies.
+    learning_rate: float = Field(0.2, gt=0.0, le=1.0, description="α in the Q-learning update.")
     discount_factor: float = Field(
-        0.98,
+        0.95,
         gt=0.0,
         le=1.0,
-        description="γ per simulated second. A 5 s decision interval is discounted by γ⁵ ≈ 0.90.",
+        description="γ per simulated second. A 5 s decision interval is discounted by "
+        "γ⁵ ≈ 0.77 (effective horizon ≈ 20 s).",
     )
     epsilon_start: float = Field(1.0, ge=0.0, le=1.0)
     epsilon_min: float = Field(0.05, ge=0.0, le=1.0)
