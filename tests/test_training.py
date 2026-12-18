@@ -148,5 +148,5 @@ def test_summarize_statistics(small_cfg):
     waits = np.array([m.mean_wait for m in results])
     assert s["mean_wait"]["mean"] == pytest.approx(waits.mean())
     assert s["mean_wait"]["std"] == pytest.approx(waits.std(ddof=1))
-    assert s["mean_wait"]["ci95"] == pytest.approx(1.96 * waits.std(ddof=1) / 2)
+    assert s["mean_wait"]["ci95"] == pytest.approx(3.182 * waits.std(ddof=1) / 2)  # t, df=3
     assert s["mean_wait"]["n"] == 4

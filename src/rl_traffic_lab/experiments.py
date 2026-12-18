@@ -27,7 +27,7 @@ import pandas as pd
 
 from rl_traffic_lab.agents.q_learning import QLearningAgent
 from rl_traffic_lab.config import ExperimentConfig
-from rl_traffic_lab.evaluation import COMPARISON_METRICS
+from rl_traffic_lab.evaluation import COMPARISON_METRICS, t_critical_95
 
 DEFAULT_ROOT = Path("experiments")
 
@@ -162,7 +162,8 @@ def comparison_summary(comparison: pd.DataFrame) -> pd.DataFrame:
     out = {}
     for key in COMPARISON_METRICS:
         out[key] = grouped[key].mean()
-        out[f"{key}_ci95"] = 1.96 * grouped[key].std(ddof=1).fillna(0.0) / n.pow(0.5)
+        t = n.map(t_critical_95)
+        out[f"{key}_ci95"] = t * grouped[key].std(ddof=1).fillna(0.0) / n.pow(0.5)
     df = pd.DataFrame(out)
     df.insert(0, "episodes", n)
     return df

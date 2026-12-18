@@ -4,7 +4,7 @@
 * Every controller is evaluated on the *same* list of evaluation seeds, drawn
   from a stream (``Stream.EVAL``) that never overlaps the training traffic.
 * Results are reported over several episodes, with the standard deviation and a
-  95 % confidence interval of the mean (normal approximation).
+  95 % confidence interval of the mean (Student-t, since n is small).
 """
 
 from __future__ import annotations
@@ -18,6 +18,27 @@ from rl_traffic_lab.config import ExperimentConfig
 from rl_traffic_lab.sim.arrivals import Stream, make_rng
 from rl_traffic_lab.sim.env import TrafficEnv
 from rl_traffic_lab.sim.metrics import EpisodeMetrics
+
+# Two-sided 95 % Student-t critical values t_{0.975, df} for df = 1..30.
+_T95 = (
+    12.706, 4.303, 3.182, 2.776, 2.571, 2.447, 2.365, 2.306, 2.262, 2.228,
+    2.201, 2.179, 2.160, 2.145, 2.131, 2.120, 2.110, 2.101, 2.093, 2.086,
+    2.080, 2.074, 2.069, 2.064, 2.060, 2.056, 2.052, 2.048, 2.045, 2.042,
+)  # fmt: skip
+
+
+def t_critical_95(n: int) -> float:
+    """Critical value for a 95 % CI of a mean estimated from ``n`` samples."""
+    if n < 2:
+        return 0.0
+    df = n - 1
+    return _T95[df - 1] if df <= len(_T95) else 1.96
+
+
+def ci95(std: float, n: int) -> float:
+    """Half-width of the 95 % confidence interval of a mean (0 when n < 2)."""
+    return t_critical_95(n) * std / math.sqrt(n) if n > 1 else 0.0
+
 
 # Metrics shown in comparisons. "lower" means lower is better.
 COMPARISON_METRICS: dict[str, str] = {
@@ -79,7 +100,7 @@ def summarize(results: list[EpisodeMetrics]) -> dict[str, dict[str, float]]:
         out[key] = {
             "mean": float(values.mean()),
             "std": std,
-            "ci95": 1.96 * std / math.sqrt(n) if n > 1 else 0.0,
+            "ci95": ci95(std, n),
             "min": float(values.min()),
             "max": float(values.max()),
             "n": n,
