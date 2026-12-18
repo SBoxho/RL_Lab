@@ -1,0 +1,195 @@
+"""Saving, loading and comparing experiment runs. Plain files, no database.
+
+Layout of one run::
+
+    experiments/20261218-213000_my-run_s42/
+        config.json       full ExperimentConfig (enough to reproduce the run)
+        meta.json         timestamps, git commit, package versions, notes
+        episodes.csv      one row per training episode
+        evals.csv         periodic greedy evaluations during training
+        comparison.csv    final evaluation of the agent and baselines (per episode)
+        agent.npz         Q-table, visit counts, ε, agent configuration
+"""
+
+from __future__ import annotations
+
+import json
+import platform
+import re
+import subprocess
+import sys
+from dataclasses import dataclass
+from datetime import datetime
+from importlib import metadata
+from pathlib import Path
+
+import pandas as pd
+
+from rl_traffic_lab.agents.q_learning import QLearningAgent
+from rl_traffic_lab.config import ExperimentConfig
+from rl_traffic_lab.evaluation import COMPARISON_METRICS
+
+DEFAULT_ROOT = Path("experiments")
+
+
+def eval_summary_to_row(episode: int, summary: dict) -> dict:
+    """Flatten a summarize() dict into one CSV row: <metric>, <metric>_ci95."""
+    row: dict = {"episode": episode}
+    for key, stats in summary.items():
+        row[key] = stats["mean"]
+        row[f"{key}_ci95"] = stats["ci95"]
+    return row
+
+
+def collect_meta() -> dict:
+    def git(*args: str) -> str | None:
+        try:
+            out = subprocess.run(
+                ["git", *args], capture_output=True, text=True, timeout=5, check=True
+            )
+            return out.stdout.strip()
+        except (OSError, subprocess.SubprocessError):
+            return None
+
+    versions = {}
+    for pkg in ("rl-traffic-lab", "numpy", "pandas", "pydantic", "nicegui"):
+        try:
+            versions[pkg] = metadata.version(pkg)
+        except metadata.PackageNotFoundError:
+            versions[pkg] = None
+    status = git("status", "--porcelain")
+    return {
+        "created": datetime.now().isoformat(timespec="seconds"),
+        "git_commit": git("rev-parse", "HEAD"),
+        "git_dirty": bool(status) if status is not None else None,
+        "python": sys.version.split()[0],
+        "platform": platform.platform(),
+        "versions": versions,
+    }
+
+
+def _slug(text: str) -> str:
+    return re.sub(r"[^a-zA-Z0-9]+", "-", text).strip("-").lower() or "run"
+
+
+def save_run(
+    cfg: ExperimentConfig,
+    agent: QLearningAgent,
+    episode_rows: list[dict],
+    eval_rows: list[dict] | None = None,
+    comparison_rows: list[dict] | None = None,
+    *,
+    root: str | Path = DEFAULT_ROOT,
+    notes: str = "",
+    extra_meta: dict | None = None,
+) -> Path:
+    """Write a run to ``root/<timestamp>_<name>_s<seed>/`` and return the folder."""
+    stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+    base = Path(root) / f"{stamp}_{_slug(cfg.name)}_s{cfg.train.seed}"
+    path, k = base, 1
+    while path.exists():
+        k += 1
+        path = base.with_name(f"{base.name}-{k}")
+    path.mkdir(parents=True)
+    (path / "config.json").write_text(cfg.model_dump_json(indent=2), encoding="utf-8")
+    meta = collect_meta() | {"notes": notes, "episodes_trained": agent.episodes_trained}
+    meta |= extra_meta or {}
+    (path / "meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
+    pd.DataFrame(episode_rows).to_csv(path / "episodes.csv", index=False)
+    if eval_rows:
+        pd.DataFrame(eval_rows).to_csv(path / "evals.csv", index=False)
+    if comparison_rows:
+        pd.DataFrame(comparison_rows).to_csv(path / "comparison.csv", index=False)
+    agent.save(path / "agent.npz")
+    return path
+
+
+@dataclass
+class LoadedRun:
+    path: Path
+    config: ExperimentConfig
+    meta: dict
+    episodes: pd.DataFrame
+    evals: pd.DataFrame
+    comparison: pd.DataFrame
+
+    @property
+    def name(self) -> str:
+        return self.path.name
+
+    def load_agent(self) -> QLearningAgent:
+        return QLearningAgent.load(self.path / "agent.npz")
+
+
+def load_run(path: str | Path) -> LoadedRun:
+    path = Path(path)
+    if not (path / "config.json").exists():
+        raise FileNotFoundError(f"{path} is not an experiment folder (no config.json)")
+
+    def csv(name: str) -> pd.DataFrame:
+        f = path / name
+        return pd.read_csv(f) if f.exists() else pd.DataFrame()
+
+    return LoadedRun(
+        path=path,
+        config=ExperimentConfig.model_validate_json(
+            (path / "config.json").read_text(encoding="utf-8")
+        ),
+        meta=json.loads((path / "meta.json").read_text(encoding="utf-8")),
+        episodes=csv("episodes.csv"),
+        evals=csv("evals.csv"),
+        comparison=csv("comparison.csv"),
+    )
+
+
+def list_runs(root: str | Path = DEFAULT_ROOT) -> list[Path]:
+    root = Path(root)
+    if not root.exists():
+        return []
+    return sorted(
+        (p for p in root.iterdir() if (p / "config.json").exists()),
+        key=lambda p: p.name,
+        reverse=True,
+    )
+
+
+def comparison_summary(comparison: pd.DataFrame) -> pd.DataFrame:
+    """Mean ± 95 % CI per controller for the comparison metrics."""
+    if comparison.empty:
+        return pd.DataFrame()
+    grouped = comparison.groupby("controller", sort=False)
+    n = grouped.size()
+    out = {}
+    for key in COMPARISON_METRICS:
+        out[key] = grouped[key].mean()
+        out[f"{key}_ci95"] = 1.96 * grouped[key].std(ddof=1).fillna(0.0) / n.pow(0.5)
+    df = pd.DataFrame(out)
+    df.insert(0, "episodes", n)
+    return df
+
+
+def run_overview(run: LoadedRun) -> dict:
+    """A one-line summary used by the run list and comparison views."""
+    cfg = run.config
+    row = {
+        "run": run.name,
+        "name": cfg.name,
+        "scenario": str(cfg.traffic.scenario),
+        "intensity": cfg.traffic.intensity,
+        "reward": str(cfg.reward.kind),
+        "alpha": cfg.agent.learning_rate,
+        "gamma": cfg.agent.discount_factor,
+        "eps_min": cfg.agent.epsilon_min,
+        "episodes": len(run.episodes),
+        "seed": cfg.train.seed,
+    }
+    summary = comparison_summary(run.comparison)
+    if not summary.empty and "Q-learning" in summary.index:
+        q = summary.loc["Q-learning"]
+        row |= {
+            "mean_wait": q["mean_wait"],
+            "p95_wait": q["p95_wait"],
+            "throughput": q["throughput"],
+            "starvation": q["starvation"],
+        }
+    return row
