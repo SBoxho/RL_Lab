@@ -242,7 +242,8 @@ def policy_heatmap(
                 )
                 item["value"][2] = -1 if visits == 0 else int(v)
                 item["itemStyle"] = {"opacity": 1.0 if visits == 0 else round(conf, 3)}
-                item["label"] = {"formatter": f"{text}\n{visits} visits"}
+                plural = "visit" if visits == 1 else "visits"
+                item["label"] = {"formatter": f"{text}\n{visits} {plural}"}
             elif view == "visits":
                 item["value"][2] = round(math.log10(1 + visits), 3)
                 item["label"] = {"formatter": str(visits)}

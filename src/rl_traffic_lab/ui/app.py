@@ -101,7 +101,7 @@ def build_page() -> None:
             ui.tab("policy", label="Policy & decisions", icon="grid_view")
             ui.tab("lab", label="Experiment Lab", icon="science")
             ui.tab("compare", label="Compare runs", icon="compare_arrows")
-        with ui.tab_panels(tabs, value="live").classes("w-full").props("animated=false"):
+        with ui.tab_panels(tabs, value="live", animated=False).classes("w-full"):
             with ui.tab_panel("live").classes("p-0"):
                 ctx.live = LivePanel(ctx)
             with ui.tab_panel("training").classes("p-0"):
