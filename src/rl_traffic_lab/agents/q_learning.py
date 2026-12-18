@@ -159,6 +159,7 @@ class QLearningAgent:
             "epsilon": self.epsilon,
             "episodes_trained": self.episodes_trained,
             "updates": self.updates,
+            "rng_state": self.rng.bit_generator.state,
         }
 
     def load_snapshot(self, snap: dict) -> None:
@@ -169,6 +170,8 @@ class QLearningAgent:
         self.epsilon = float(snap["epsilon"])
         self.episodes_trained = int(snap["episodes_trained"])
         self.updates = int(snap.get("updates", 0))
+        if snap.get("rng_state") is not None:
+            self.rng.bit_generator.state = snap["rng_state"]
 
     # ------------------------------------------------------------------ persistence
     def save(self, path: str | Path) -> Path:

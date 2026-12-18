@@ -286,14 +286,24 @@ class Intersection:
 
     # ------------------------------------------------------------------ rendering
     def snapshot(self) -> dict:
-        """Compact, JSON-serialisable frame for the UI (no pixel coordinates)."""
+        """Compact, JSON-serialisable frame for the UI (no pixel coordinates).
+
+        ``cars`` rows are ``[id, approach, s (m), speed (m/s), halted (0/1), wait (s)]``.
+        """
         return {
             "t": self.t,
             "phase": int(self.signal.phase),
             "phase_elapsed": self.signal.elapsed,
             "lights": [str(light) for light in self.signal.lights()],
             "cars": [
-                [veh.id, veh.approach, round(veh.s, 2), round(veh.v, 2), int(veh.halted)]
+                [
+                    veh.id,
+                    veh.approach,
+                    round(veh.s, 2),
+                    round(veh.v, 2),
+                    int(veh.halted),
+                    int(veh.wait),
+                ]
                 for veh in self.vehicles()
             ],
             "queues": list(self.queues()),

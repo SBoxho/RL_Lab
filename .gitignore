@@ -26,3 +26,6 @@ experiments/*
 Thumbs.db
 .vscode/
 .idea/
+
+# Local AI-assistant tooling
+.claude/

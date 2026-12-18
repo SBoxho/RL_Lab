@@ -96,9 +96,11 @@ class SimConfig(_Frozen):
     )
 
     # Road geometry ---------------------------------------------------------
-    approach_length: float = Field(150.0, ge=50.0, description="Entry point to stop line (m).")
+    approach_length: float = Field(
+        100.0, ge=50.0, description="Entry point to stop line (m). Holds ~14 queued cars."
+    )
     box_length: float = Field(20.0, gt=0.0, description="Width of the conflict area (m).")
-    exit_length: float = Field(80.0, gt=0.0, description="Box exit to removal point (m).")
+    exit_length: float = Field(100.0, gt=0.0, description="Box exit to removal point (m).")
 
     # Vehicle dynamics (simple constant-time-gap car following) ---------
     vehicle_length: float = Field(5.0, gt=0.0)

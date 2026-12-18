@@ -44,7 +44,8 @@ src = ["src", "tests"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "SIM", "NPY", "RUF"]
-ignore = ["RUF001", "RUF002", "RUF003"]  # allow Greek letters (α, γ, ε) in docs/strings
+# RUF001-3: allow Greek letters (α, γ, ε); SIM117: nested `with` mirrors the UI layout tree
+ignore = ["RUF001", "RUF002", "RUF003", "SIM117"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
