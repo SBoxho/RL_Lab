@@ -1,0 +1,410 @@
+"""ECharts option builders. Pure functions: data in, options dict out (unit-testable).
+
+Conventions:
+* one y-axis per chart; quantities with different units get separate charts;
+* raw per-episode values are drawn faint, the moving average solid (2 px);
+* greedy evaluations (exploration off) appear as separate markers, so training and
+  evaluation performance are never confused;
+* every chart has an axis-crosshair tooltip and a legend when it has ≥ 2 series.
+"""
+
+from __future__ import annotations
+
+import math
+
+import numpy as np
+
+from rl_traffic_lab.agents.encoders import TabularEncoder
+from rl_traffic_lab.agents.q_learning import QLearningAgent
+from rl_traffic_lab.ui.theme import (
+    AXIS,
+    BLUE_RAMP,
+    CONTROLLER_COLORS,
+    FONT,
+    GRID,
+    INK,
+    INK_2,
+    KEEP_COLOR,
+    NEUTRAL,
+    SERIES,
+    SWITCH_COLOR,
+)
+
+MA_WINDOW = 20
+
+
+def moving_average(values: list[float], window: int = MA_WINDOW) -> list[float | None]:
+    """Trailing moving average; the first points average what is available."""
+    out: list[float | None] = []
+    acc = 0.0
+    finite: list[float] = []
+    for i, v in enumerate(values):
+        finite.append(v)
+        acc += v
+        if i >= window:
+            acc -= finite[i - window]
+        out.append(acc / min(i + 1, window))
+    return out
+
+
+def _base(y_name: str, x_name: str = "Episode") -> dict:
+    return {
+        "backgroundColor": "transparent",
+        "animation": False,
+        "textStyle": {"fontFamily": FONT, "color": INK_2},
+        "grid": {"left": 56, "right": 18, "top": 40, "bottom": 40},
+        "tooltip": {
+            "trigger": "axis",
+            "axisPointer": {"type": "line", "lineStyle": {"color": AXIS}},
+            "backgroundColor": "#222",
+            "borderColor": "#333",
+            "textStyle": {"color": INK},
+        },
+        "legend": {
+            "top": 4,
+            "right": 8,
+            "textStyle": {"color": INK_2},
+            "itemWidth": 14,
+            "itemHeight": 8,
+        },
+        "xAxis": {
+            "type": "value",
+            "name": x_name,
+            "nameLocation": "middle",
+            "nameGap": 26,
+            "minInterval": 1,
+            "axisLine": {"lineStyle": {"color": AXIS}},
+            "axisLabel": {"color": INK_2},
+            "splitLine": {"show": False},
+        },
+        "yAxis": {
+            "type": "value",
+            "name": y_name,
+            "nameTextStyle": {"color": INK_2, "align": "left"},
+            "axisLine": {"show": False},
+            "axisLabel": {"color": INK_2},
+            "splitLine": {"lineStyle": {"color": GRID}},
+            "scale": True,
+        },
+        "series": [],
+    }
+
+
+def _line(
+    name: str, xs, ys, color: str, *, width: float = 2, opacity: float = 1.0, dashed: bool = False
+) -> dict:
+    return {
+        "name": name,
+        "type": "line",
+        "showSymbol": False,
+        "symbol": "circle",
+        "sampling": "lttb",
+        "data": [
+            [x, None if y is None else round(float(y), 4)] for x, y in zip(xs, ys, strict=True)
+        ],
+        "lineStyle": {
+            "width": width,
+            "color": color,
+            "opacity": opacity,
+            "type": "dashed" if dashed else "solid",
+        },
+        "itemStyle": {"color": color, "opacity": opacity},
+        "emphasis": {"disabled": True},
+    }
+
+
+def _points(name: str, xs, ys, color: str) -> dict:
+    return {
+        "name": name,
+        "type": "scatter",
+        "symbolSize": 9,
+        "data": [[x, round(float(y), 4)] for x, y in zip(xs, ys, strict=True)],
+        "itemStyle": {"color": color, "borderColor": "#191919", "borderWidth": 2},
+        "z": 5,
+    }
+
+
+def _xs(history: list[dict]) -> list[int]:
+    return [int(r["episode"]) + 1 for r in history]
+
+
+def metric_chart(
+    history: list[dict],
+    evals: list[dict],
+    y_name: str,
+    metrics: list[tuple[str, str]],
+    *,
+    eval_metric: str | None = None,
+    eval_label: str = "Greedy eval",
+    raw_first: bool = True,
+) -> dict:
+    """Moving averages of ``metrics`` ([(key, label)]) + faint raw values of the first one."""
+    opt = _base(y_name)
+    xs = _xs(history)
+    for i, (key, label) in enumerate(metrics):
+        values = [float(r[key]) for r in history]
+        color = SERIES[i]
+        if i == 0 and raw_first:
+            opt["series"].append(_line(f"{label} (raw)", xs, values, color, width=1, opacity=0.3))
+        opt["series"].append(_line(f"{label} (avg {MA_WINDOW})", xs, moving_average(values), color))
+    if eval_metric and evals:
+        opt["series"].append(
+            _points(
+                eval_label,
+                [int(e["episode"]) for e in evals],
+                [float(e[eval_metric]) for e in evals],
+                SERIES[len(metrics)],
+            )
+        )
+    return opt
+
+
+def exploration_chart(history: list[dict]) -> dict:
+    opt = _base("Fraction")
+    xs = _xs(history)
+    opt["yAxis"] |= {"min": 0, "max": 1, "scale": False}
+    opt["series"] = [
+        _line("ε (exploration rate)", xs, [r["epsilon"] for r in history], SERIES[0]),
+        _line(
+            "Explored decisions",
+            xs,
+            [r["explored"] / max(r["decisions"], 1) for r in history],
+            SERIES[1],
+            width=1.5,
+            opacity=0.8,
+        ),
+    ]
+    return opt
+
+
+# --------------------------------------------------------------------------- policy maps
+POLICY_VIEWS = {
+    "policy": "Greedy action",
+    "advantage": "Q(SWITCH) − Q(KEEP)",
+    "q_keep": "Q(s, KEEP)",
+    "q_switch": "Q(s, SWITCH)",
+    "visits": "Visits",
+}
+
+
+def policy_grid(agent: QLearningAgent, axis: int, age_bin: int, view: str) -> np.ndarray:
+    """Matrix [ns_bin, ew_bin] of the requested quantity (NaN = never visited)."""
+    enc: TabularEncoder = agent.encoder
+    n = enc.n_queue
+    grid = np.full((n, n), np.nan)
+    for ns in range(n):
+        for ew in range(n):
+            s = enc.index(ns, ew, axis, age_bin)
+            visits = int(agent.visits[s].sum())
+            q = agent.q[s]
+            if view == "visits":
+                grid[ns, ew] = visits
+            elif visits == 0:
+                continue
+            elif view == "policy":
+                grid[ns, ew] = float(np.argmax(q))
+            elif view == "advantage":
+                grid[ns, ew] = float(q[1] - q[0])
+            elif view == "q_keep":
+                grid[ns, ew] = float(q[0])
+            elif view == "q_switch":
+                grid[ns, ew] = float(q[1])
+            else:
+                raise ValueError(view)
+    return grid
+
+
+def policy_heatmap(
+    agent: QLearningAgent,
+    axis: int,
+    age_bin: int,
+    view: str = "policy",
+    highlight: tuple[int, int] | None = None,
+    selected: tuple[int, int] | None = None,
+) -> dict:
+    """6×6 heat map: x = East–West queue bin, y = North–South queue bin."""
+    enc = agent.encoder
+    grid = policy_grid(agent, axis, age_bin, view)
+    labels = enc.queue_labels
+    data = []
+    for ns in range(enc.n_queue):
+        for ew in range(enc.n_queue):
+            s = enc.index(ns, ew, axis, age_bin)
+            visits = int(agent.visits[s].sum())
+            v = grid[ns, ew]
+            item: dict = {"value": [ew, ns, None if math.isnan(v) else round(float(v), 3)]}
+            if view == "policy":
+                text = "?" if visits == 0 else ("SWITCH" if v == 1 else "KEEP")
+                conf = (
+                    0.0
+                    if visits == 0
+                    else min(1.0, 0.35 + 0.65 * math.log1p(visits) / math.log1p(40))
+                )
+                item["value"][2] = -1 if visits == 0 else int(v)
+                item["itemStyle"] = {"opacity": 1.0 if visits == 0 else round(conf, 3)}
+                item["label"] = {"formatter": f"{text}\n{visits} visits"}
+            elif view == "visits":
+                item["value"][2] = round(math.log10(1 + visits), 3)
+                item["label"] = {"formatter": str(visits)}
+            else:
+                item["label"] = {"formatter": "?" if math.isnan(v) else f"{v:.2f}"}
+            border = None
+            if selected == (ns, ew):
+                border = {"borderColor": INK_2, "borderWidth": 3}
+            if highlight == (ns, ew):
+                border = {"borderColor": "#ffffff", "borderWidth": 4}
+            if border:
+                item.setdefault("itemStyle", {}).update(border)
+            data.append(item)
+
+    if view == "policy":
+        visual = {
+            "type": "piecewise",
+            "show": False,
+            "dimension": 2,
+            "pieces": [
+                {"value": -1, "label": "never visited", "color": NEUTRAL},
+                {"value": 0, "label": "KEEP", "color": KEEP_COLOR},
+                {"value": 1, "label": "SWITCH", "color": SWITCH_COLOR},
+            ],
+        }
+    elif view == "advantage":
+        m = float(np.nanmax(np.abs(grid))) if np.isfinite(grid).any() else 1.0
+        m = max(m, 1e-6)
+        visual = {
+            "type": "continuous",
+            "min": -m,
+            "max": m,
+            "dimension": 2,
+            "calculable": False,
+            "orient": "horizontal",
+            "left": "center",
+            "bottom": 0,
+            "itemHeight": 160,
+            "text": ["SWITCH better", "KEEP better"],
+            "textStyle": {"color": INK_2},
+            "inRange": {"color": [KEEP_COLOR, NEUTRAL, SWITCH_COLOR]},
+            "outOfRange": {"color": NEUTRAL},
+        }
+    else:
+        finite = grid[np.isfinite(grid)]
+        if view == "visits":
+            lo, hi = 0.0, max(1.0, float(np.log10(1 + np.nanmax(grid))) if finite.size else 1.0)
+            text = ["many visits", "few"]
+        else:
+            lo = float(finite.min()) if finite.size else -1.0
+            hi = float(finite.max()) if finite.size else 0.0
+            if hi - lo < 1e-6:
+                lo -= 1.0
+            text = ["higher Q (better)", "lower Q"]
+        visual = {
+            "type": "continuous",
+            "min": lo,
+            "max": hi,
+            "dimension": 2,
+            "calculable": False,
+            "orient": "horizontal",
+            "left": "center",
+            "bottom": 0,
+            "itemHeight": 160,
+            "text": text,
+            "textStyle": {"color": INK_2},
+            "inRange": {"color": BLUE_RAMP},
+        }
+
+    return {
+        "backgroundColor": "transparent",
+        "animation": False,
+        "textStyle": {"fontFamily": FONT, "color": INK_2},
+        "tooltip": {"show": False},
+        "grid": {"left": 70, "right": 16, "top": 16, "bottom": 70 if view != "policy" else 46},
+        "xAxis": {
+            "type": "category",
+            "data": labels,
+            "name": "East–West queue (vehicles)",
+            "nameLocation": "middle",
+            "nameGap": 28,
+            "axisLabel": {"color": INK_2},
+            "axisLine": {"lineStyle": {"color": AXIS}},
+            "splitArea": {"show": False},
+        },
+        "yAxis": {
+            "type": "category",
+            "data": labels,
+            "name": "North–South queue",
+            "nameLocation": "middle",
+            "nameGap": 46,
+            "axisLabel": {"color": INK_2},
+            "axisLine": {"lineStyle": {"color": AXIS}},
+        },
+        "visualMap": visual,
+        "series": [
+            {
+                "type": "heatmap",
+                "data": data,
+                "label": {"show": True, "color": INK, "fontSize": 11, "lineHeight": 14},
+                "itemStyle": {"borderColor": "#191919", "borderWidth": 2, "borderRadius": 6},
+                "emphasis": {"itemStyle": {"borderColor": "#ffffff", "borderWidth": 2}},
+            }
+        ],
+    }
+
+
+# --------------------------------------------------------------------------- comparisons
+def comparison_bars(
+    summary_rows: dict[str, dict[str, float]], metrics: list[tuple[str, str]], y_name: str
+) -> dict:
+    """Grouped bars: metric groups on x, one bar per controller (same unit only)."""
+    opt = _base(y_name, x_name="")
+    opt["xAxis"] = {
+        "type": "category",
+        "data": [label for _, label in metrics],
+        "axisLabel": {
+            "color": INK_2,
+            "interval": 0,
+            "width": 78,
+            "overflow": "break",
+            "lineHeight": 14,
+        },
+        "axisLine": {"lineStyle": {"color": AXIS}},
+    }
+    opt["yAxis"] |= {"scale": False, "min": 0}
+    opt["tooltip"] = {
+        "trigger": "axis",
+        "axisPointer": {"type": "shadow"},
+        "backgroundColor": "#222",
+        "borderColor": "#333",
+        "textStyle": {"color": INK},
+    }
+    for i, (controller, stats) in enumerate(summary_rows.items()):
+        color = CONTROLLER_COLORS.get(controller, SERIES[i % len(SERIES)])
+        opt["series"].append(
+            {
+                "name": controller,
+                "type": "bar",
+                "barGap": "12%",
+                "barMaxWidth": 34,
+                "data": [round(float(stats[key]), 2) for key, _ in metrics],
+                "itemStyle": {"color": color, "borderRadius": [4, 4, 0, 0]},
+            }
+        )
+    return opt
+
+
+def overlay_chart(
+    curves: dict[str, tuple[list[float], list[float]]],
+    y_name: str,
+    colors: dict[str, str],
+    *,
+    x_name: str = "Episode",
+    markers: bool = False,
+) -> dict:
+    """One line per run, e.g. learning curves of several saved experiments."""
+    opt = _base(y_name, x_name)
+    for name, (xs, ys) in curves.items():
+        series = _line(name, xs, ys, colors[name])
+        if markers:
+            series["showSymbol"] = True
+            series["symbolSize"] = 7
+        opt["series"].append(series)
+    return opt

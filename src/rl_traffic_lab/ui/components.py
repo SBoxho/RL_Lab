@@ -1,0 +1,140 @@
+"""Small reusable UI pieces and text helpers (HTML snippets are built from numbers only)."""
+
+from __future__ import annotations
+
+import html
+
+from nicegui import ui
+
+from rl_traffic_lab.agents.base import DecisionRecord
+from rl_traffic_lab.sim.signal import APPROACHES, Phase
+from rl_traffic_lab.ui.theme import INK_2, KEEP_COLOR, LIGHT_COLORS, NEUTRAL, SWITCH_COLOR
+
+PHASE_TEXT = {
+    Phase.NS_GREEN: "North–South green",
+    Phase.NS_YELLOW: "North–South yellow",
+    Phase.ALL_RED_TO_EW: "All red → East–West",
+    Phase.EW_GREEN: "East–West green",
+    Phase.EW_YELLOW: "East–West yellow",
+    Phase.ALL_RED_TO_NS: "All red → North–South",
+}
+
+
+def card(title: str | None = None, help_text: str | None = None):
+    """A dark card with an optional title and a one-line explanation."""
+    c = ui.card().classes("lab-card w-full p-4 gap-2")
+    with c:
+        if title:
+            ui.label(title).classes("lab-section-title")
+        if help_text:
+            ui.label(help_text).classes("lab-help")
+    return c
+
+
+def kpi(label: str, value: str = "–") -> ui.label:
+    with ui.column().classes("gap-0 min-w-[110px]"):
+        ui.label(label).classes("lab-kpi-label")
+        return ui.label(value).classes("lab-kpi-value")
+
+
+def set_echart(chart: ui.echart, options: dict) -> None:
+    chart.options.clear()
+    chart.options.update(options)
+    chart.update()
+
+
+def q_bars_html(
+    q_values: tuple[float, ...] | None,
+    chosen: int | None,
+    labels: tuple[str, str] = ("KEEP", "SWITCH"),
+) -> str:
+    """Two horizontal bars showing Q(s, KEEP) and Q(s, SWITCH); ★ marks the greedy action."""
+    if not q_values:
+        return (
+            f'<div style="color:{INK_2}">No Q-values: this controller follows a fixed rule.</div>'
+        )
+    mags = [abs(v) for v in q_values]
+    top = max(mags) or 1.0
+    best = max(range(len(q_values)), key=lambda i: q_values[i])
+    unvisited = all(v == 0 for v in q_values)
+    rows = []
+    for i, (name, v) in enumerate(zip(labels, q_values, strict=True)):
+        color = (KEEP_COLOR, SWITCH_COLOR)[i]
+        width = 4 + 96 * (abs(v) / top) if not unvisited else 4
+        star = " ★" if i == best and not unvisited else ""
+        ring = "box-shadow:0 0 0 2px #fff;" if chosen == i else ""
+        rows.append(
+            f'<div style="display:flex;align-items:center;gap:8px;margin:4px 0">'
+            f'<span style="width:62px;font-size:12px;color:{INK_2}">{name}{star}</span>'
+            f'<span style="flex:1;background:#111;border-radius:6px;height:16px;position:relative">'
+            f'<span style="position:absolute;left:0;top:0;bottom:0;width:{width:.1f}%;'
+            f'background:{color};border-radius:6px;{ring}"></span></span>'
+            f'<span class="lab-mono" style="width:64px;text-align:right">{v:+.3f}</span></div>'
+        )
+    note = ""
+    if unvisited:
+        note = (
+            f'<div style="color:{INK_2};font-size:12px">State never updated yet: both '
+            "values are the initial Q, so the agent picks at random.</div>"
+        )
+    else:
+        note = (
+            f'<div style="color:{INK_2};font-size:12px">Bar length = |Q| (expected discounted '
+            "return). Higher (less negative) is better; ★ = greedy choice.</div>"
+        )
+    return "".join(rows) + note
+
+
+def lights_html(lights: list[str]) -> str:
+    chips = []
+    for name, state in zip(APPROACHES, lights, strict=True):
+        color = LIGHT_COLORS.get(state, NEUTRAL)
+        chips.append(
+            f'<span style="display:inline-flex;align-items:center;gap:5px;margin-right:12px">'
+            f'<span style="width:11px;height:11px;border-radius:50%;background:{color};'
+            f'box-shadow:0 0 8px {color}"></span>{name}</span>'
+        )
+    return "".join(chips)
+
+
+def queues_html(queues: list[int] | tuple[int, ...], scale: int = 15) -> str:
+    rows = []
+    for name, q in zip(APPROACHES, queues, strict=True):
+        width = min(100.0, 100.0 * q / scale)
+        rows.append(
+            f'<div style="display:flex;align-items:center;gap:8px;margin:3px 0">'
+            f'<span style="width:16px;color:{INK_2}">{name}</span>'
+            f'<span style="flex:1;background:#111;border-radius:5px;height:10px">'
+            f'<span style="display:block;height:10px;width:{width:.0f}%;border-radius:5px;'
+            f'background:#e76624"></span></span>'
+            f'<span class="lab-mono" style="width:28px;text-align:right">{q}</span></div>'
+        )
+    return "".join(rows)
+
+
+def td_update_text(rec: DecisionRecord) -> str:
+    """The exact Q-learning arithmetic of one update, as monospace text."""
+    a_name = ("KEEP", "SWITCH")[rec.action]
+    how = "exploration (random action)" if rec.explored else "greedy (argmax Q)"
+    gamma_tau = rec.discount_factor**rec.elapsed
+    max_next = max(rec.next_q) if rec.next_q else 0.0
+    lines = [
+        f"State s     : {rec.state_label}",
+        f"Queues      : N {rec.queues[0]}  S {rec.queues[1]}  E {rec.queues[2]}  W {rec.queues[3]}",
+        f"Q(s,·) before: KEEP {rec.q_before[0]:+.3f}   SWITCH {rec.q_before[1]:+.3f}",
+        f"Choice      : {a_name}  via {how}, ε = {rec.epsilon:.3f}",
+        "",
+        f"Outcome over τ = {rec.elapsed} s:  Σ r = {rec.reward_sum:+.3f}",
+        f"G = Σ γ^k·r_k = {rec.discounted_return:+.3f}        (γ = {rec.discount_factor:g} per s)",
+        f"Next state s': {rec.next_state_label}",
+        f"Bootstrap   = γ^τ · max Q(s',·) = {gamma_tau:.3f} · {max_next:+.3f} = "
+        f"{rec.bootstrap:+.3f}" + ("   (terminal: 0)" if rec.terminated else ""),
+        f"TD target   = G + bootstrap = {rec.td_target:+.3f}",
+        f"TD error δ  = target − Q(s,a) = {rec.td_target:+.3f} − ({rec.q_before[rec.action]:+.3f})"
+        f" = {rec.td_error:+.3f}",
+        f"Q(s,{a_name}) ← {rec.q_before[rec.action]:+.3f} + α·δ = {rec.q_before[rec.action]:+.3f}"
+        f" + {rec.learning_rate:g}·({rec.td_error:+.3f}) = {rec.q_after[rec.action]:+.3f}",
+    ]
+    if rec.truncated:
+        lines.append("Episode ended by time limit (truncation): still bootstrapped.")
+    return html.escape("\n".join(lines))

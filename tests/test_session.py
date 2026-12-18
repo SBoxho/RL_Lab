@@ -1,0 +1,167 @@
+"""Dashboard session logic (no browser needed)."""
+
+from __future__ import annotations
+
+import time
+
+import numpy as np
+import pytest
+
+from rl_traffic_lab.config import ExperimentConfig
+from rl_traffic_lab.training import EpisodeEvent, iter_training, make_agent, train
+from rl_traffic_lab.ui.session import LabSession, Mode
+
+
+@pytest.fixture
+def cfg() -> ExperimentConfig:
+    return ExperimentConfig().with_updates(
+        sim={"episode_duration": 200},
+        train={
+            "num_episodes": 6,
+            "eval_every": 3,
+            "eval_episodes_during_training": 1,
+            "eval_episodes": 2,
+        },
+    )
+
+
+def play_episode(session: LabSession) -> int:
+    ticks = 0
+    while session.live.tick() is not None:
+        ticks += 1
+    return ticks
+
+
+def test_live_tick_advances_one_second(cfg, tmp_path):
+    s = LabSession(cfg, root=tmp_path, job_backend="thread")
+    for t in range(1, 12):
+        s.live.tick()
+        assert s.live.time == t
+    assert s.live.current_decision is not None
+    assert play_episode(s) == cfg.sim.episode_duration - 11
+    assert s.live.episode_done and s.live.tick() is None
+
+
+def test_learn_live_equals_fast_training(cfg, tmp_path):
+    """Watching episodes in LEARN mode must update the agent exactly like iter_training."""
+    s = LabSession(cfg, root=tmp_path, job_backend="thread")
+    for _ in range(2):
+        play_episode(s)
+        s.live.reset_episode()
+    assert s.agent.episodes_trained == 2
+    assert [r["source"] for r in s.history] == ["live", "live"]
+    # Reference: the same configuration trained headlessly, stopped after two episodes.
+    agent = make_agent(cfg)
+    reference = []
+    for event in iter_training(cfg, agent):
+        if isinstance(event, EpisodeEvent):
+            reference.append(event.summary)
+            if len(reference) == 2:
+                break
+    assert np.array_equal(s.agent.q, agent.q)
+    assert [r["mean_wait"] for r in s.history] == [e.metrics.mean_wait for e in reference]
+    assert [r["policy_changes"] for r in s.history] == [e.policy_changes for e in reference]
+
+
+def test_decision_records_match_agent_updates(cfg, tmp_path):
+    s = LabSession(cfg, root=tmp_path, job_backend="thread")
+    s.live.run_until_decision()
+    d = s.live.current_decision
+    assert d is not None and d.record is not None
+    rec = d.record
+    assert s.agent.q[rec.state, rec.action] == pytest.approx(rec.q_after[rec.action])
+    assert rec.q_after[rec.action] - rec.q_before[rec.action] == pytest.approx(
+        rec.learning_rate * rec.td_error
+    )
+    assert d.reward_sum == pytest.approx(rec.reward_sum)
+    assert d.as_table_row()["td_error"] == round(rec.td_error, 3)
+
+
+def test_watch_modes_do_not_learn(cfg, tmp_path):
+    s = LabSession(cfg, root=tmp_path, job_backend="thread")
+    for mode in (Mode.GREEDY, Mode.FIXED, Mode.QUEUE, Mode.RANDOM):
+        s.live.set_mode(mode)
+        q = s.agent.q.copy()
+        play_episode(s)
+        assert np.array_equal(q, s.agent.q)
+        assert s.agent.episodes_trained == 0
+    assert s.history == []
+
+
+def test_watch_mode_replays_evaluation_traffic(cfg, tmp_path):
+    s = LabSession(cfg, root=tmp_path, job_backend="thread")
+    s.live.set_mode(Mode.FIXED)
+    play_episode(s)
+    first = s.live.env.episode_metrics()
+    s.live.reset_episode()
+    play_episode(s)
+    assert s.live.env.episode_metrics() == first
+    s.live.reset_episode(next_traffic=True)
+    assert s.live.watch_seed_index == 1
+
+
+def test_fast_training_job_thread_backend(cfg, tmp_path):
+    s = LabSession(cfg, root=tmp_path, job_backend="thread")
+    s.start_training()
+    assert s.live.mode is Mode.GREEDY
+    deadline = time.time() + 30
+    while s.training and time.time() < deadline:
+        s.poll_training()
+        time.sleep(0.02)
+    s.poll_training()
+    assert not s.training
+    assert s.agent.episodes_trained == 6
+    assert [r["episode"] for r in s.history] == list(range(6))
+    assert [e["episode"] for e in s.evals] == [3, 6]
+    reference = train(cfg)
+    assert np.array_equal(s.agent.q, reference.agent.q)
+    with pytest.raises(RuntimeError):
+        s.start_training()  # all configured episodes are done
+
+
+def test_pause_and_stop_training(cfg, tmp_path):
+    s = LabSession(
+        cfg.with_updates(train={"num_episodes": 500}), root=tmp_path, job_backend="thread"
+    )
+    s.start_training()
+    s.pause_training()
+    time.sleep(0.2)
+    s.poll_training()
+    n = len(s.history)
+    time.sleep(0.3)
+    s.poll_training()
+    assert len(s.history) <= n + 1  # at most the episode in flight finishes
+    s.resume_training()
+    time.sleep(0.2)
+    s.stop_training()
+    assert s.job is None and not s.training
+    assert s.agent.episodes_trained == len(s.history) < 500
+
+
+def test_apply_config_resets_everything(cfg, tmp_path):
+    s = LabSession(cfg, root=tmp_path, job_backend="thread")
+    play_episode(s)
+    assert s.history
+    s.apply_config(cfg.with_updates(agent={"learning_rate": 0.5}))
+    assert s.history == [] and s.agent.episodes_trained == 0
+    assert s.agent.cfg.learning_rate == 0.5
+    assert np.all(s.agent.q == 0)
+
+
+def test_sessions_are_isolated(cfg, tmp_path):
+    a = LabSession(cfg, root=tmp_path, job_backend="thread")
+    b = LabSession(cfg, root=tmp_path, job_backend="thread")
+    play_episode(a)
+    assert b.agent.episodes_trained == 0 and b.history == []
+    assert a.agent is not b.agent and a.decisions is not b.decisions
+
+
+def test_comparison_and_save(cfg, tmp_path):
+    s = LabSession(cfg, root=tmp_path, job_backend="thread")
+    play_episode(s)
+    q = s.agent.q.copy()
+    rows = s.run_comparison(2)
+    assert {r["controller"] for r in rows} == {"Q-learning", "Fixed-time", "Queue-based"}
+    assert np.array_equal(q, s.agent.q)
+    path = s.save("ui run", notes="hello")
+    assert (path / "comparison.csv").exists() and (path / "agent.npz").exists()

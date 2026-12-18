@@ -1,0 +1,101 @@
+"""Chart builders: pure functions from real data to ECharts options (no browser needed)."""
+
+from __future__ import annotations
+
+import numpy as np
+import pytest
+
+from rl_traffic_lab.agents.q_learning import QLearningAgent
+from rl_traffic_lab.config import AgentConfig
+from rl_traffic_lab.ui.charts import (
+    POLICY_VIEWS,
+    comparison_bars,
+    exploration_chart,
+    metric_chart,
+    moving_average,
+    overlay_chart,
+    policy_grid,
+    policy_heatmap,
+)
+from rl_traffic_lab.ui.components import q_bars_html
+
+
+def test_moving_average_is_trailing_and_partial_at_start():
+    assert moving_average([2.0, 4.0, 6.0, 8.0], window=2) == [2.0, 3.0, 5.0, 7.0]
+    assert moving_average([], window=5) == []
+
+
+def make_agent() -> QLearningAgent:
+    return QLearningAgent(AgentConfig(), np.random.default_rng(0), num_episodes=10)
+
+
+@pytest.mark.parametrize("view", list(POLICY_VIEWS))
+def test_policy_grid_shape_and_unvisited_cells(view):
+    agent = make_agent()
+    grid = policy_grid(agent, axis=0, age_bin=1, view=view)
+    n = agent.encoder.n_queue
+    assert grid.shape == (n, n)
+    if view == "visits":
+        assert np.all(grid == 0)
+    else:
+        # nothing has been learnt yet, so every cell must read as "never visited"
+        assert np.all(np.isnan(grid))
+
+
+def test_policy_heatmap_reflects_the_q_table():
+    agent = make_agent()
+    enc = agent.encoder
+    ns_bin, ew_bin, axis, age_bin = 3, 0, 0, 1
+    state = enc.index(ns_bin, ew_bin, axis, age_bin)
+    agent.q[state] = [-5.0, -1.0]  # SWITCH is better
+    agent.visits[state] = [2, 3]
+
+    opt = policy_heatmap(agent, axis, age_bin, view="policy")
+    cells = {(d["value"][0], d["value"][1]): d for d in opt["series"][0]["data"]}
+    assert len(cells) == enc.n_queue**2
+    assert cells[(ew_bin, ns_bin)]["value"][2] == 1  # argmax = SWITCH
+
+    adv = policy_heatmap(agent, axis, age_bin, view="advantage")
+    cells = {(d["value"][0], d["value"][1]): d for d in adv["series"][0]["data"]}
+    assert cells[(ew_bin, ns_bin)]["value"][2] == pytest.approx(4.0)
+
+
+def test_metric_and_exploration_charts_use_given_history():
+    history = [
+        {
+            "episode": i,
+            "total_reward": -float(i),
+            "epsilon": 1 - i / 10,
+            "explored": i,
+            "decisions": 10,
+            "mean_wait": 5.0,
+        }
+        for i in range(1, 6)
+    ]
+    evals = [{"episode": 5, "mean_wait": 4.0}]
+    opt = metric_chart(
+        history, evals, "Reward", [("total_reward", "Reward")], eval_metric="mean_wait"
+    )
+    names = [s["name"] for s in opt["series"]]
+    assert names[0].endswith("(raw)") and "avg" in names[1] and names[2] == "Greedy eval"
+    assert len(opt["series"][0]["data"]) == len(history)
+    exp = exploration_chart(history)
+    assert exp["series"]
+
+
+def test_comparison_bars_and_overlay_keep_entity_colours():
+    rows = {"Q-learning": {"mean_wait": 5.0}, "Fixed-time": {"mean_wait": 9.0}}
+    opt = comparison_bars(rows, [("mean_wait", "Mean wait")], "Seconds")
+    assert [s["name"] for s in opt["series"]] == ["Q-learning", "Fixed-time"]
+    assert opt["series"][0]["data"] == [5.0]
+    assert opt["series"][0]["itemStyle"]["color"] != opt["series"][1]["itemStyle"]["color"]
+
+    curves = {"a": ([1, 2], [0.0, 1.0]), "b": ([1, 2], [1.0, 2.0])}
+    ov = overlay_chart(curves, "Reward", {"a": "#338ced", "b": "#e76624"})
+    assert len(ov["series"]) == 2
+
+
+def test_q_bars_mark_the_chosen_action():
+    html = q_bars_html((-3.5, -3.2), 1)
+    assert "KEEP" in html and "SWITCH" in html
+    assert "-3.200" in html or "-3.2" in html
