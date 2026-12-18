@@ -1,0 +1,253 @@
+"""Reproduce the experiments reported in docs/RESULTS.md.
+
+Every number in docs/RESULTS.md comes from this script. It trains Q-learning agents on
+several training seeds, evaluates each greedily (no exploration, no learning) on the same
+held-out traffic as the fixed-time and queue-based baselines, and writes:
+
+    docs/results/<experiment>.csv      one row per (variant, training seed, eval episode)
+    docs/results/summary.md            the aggregated tables
+
+Usage (about 5 minutes on a laptop, all cores):
+
+    uv run python scripts/run_experiments.py
+    uv run python scripts/run_experiments.py --seeds 2 --episodes 5   # quick check
+"""
+
+from __future__ import annotations
+
+import argparse
+import math
+import time
+from concurrent.futures import ProcessPoolExecutor
+from dataclasses import dataclass
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from rl_traffic_lab.agents.baselines import FixedTimeController, QueueBasedController
+from rl_traffic_lab.config import ExperimentConfig
+from rl_traffic_lab.evaluation import ci95, evaluate
+from rl_traffic_lab.training import train
+
+OUT = Path(__file__).resolve().parents[1] / "docs" / "results"
+EVAL_SEED = 2026  # held-out traffic, shared by every controller and every training seed
+
+METRICS = [
+    "mean_wait",
+    "p95_wait",
+    "max_wait",
+    "starvation",
+    "throughput",
+    "mean_queue",
+    "mean_queue_ns",
+    "mean_queue_ew",
+    "switches_per_hour",
+]
+
+
+@dataclass(frozen=True)
+class Variant:
+    experiment: str
+    label: str
+    updates: dict
+
+
+def variants() -> list[Variant]:
+    v: list[Variant] = []
+    # 1. Default setting: balanced traffic, congestion reward.
+    v.append(Variant("balanced", "Q-learning (congestion reward)", {}))
+    # 2. Reward design under uneven traffic (NS gets 3x the EW demand).
+    for kind in ("congestion", "throughput", "balanced"):
+        v.append(
+            Variant(
+                "uneven_rewards",
+                f"Q-learning ({kind} reward)",
+                {"traffic": {"scenario": "uneven"}, "reward": {"kind": kind}},
+            )
+        )
+    # 3. Non-stationary demand.
+    v.append(
+        Variant(
+            "rush_hour", "Q-learning (congestion reward)", {"traffic": {"scenario": "rush_hour"}}
+        )
+    )
+    # 4. Exploration schedules on balanced traffic.
+    v.append(Variant("exploration", "linear decay over 60 % (default)", {}))
+    v.append(
+        Variant("exploration", "fast decay over 10 %", {"agent": {"epsilon_decay_fraction": 0.1}})
+    )
+    v.append(
+        Variant(
+            "exploration",
+            "constant eps = 0.3",
+            {"agent": {"epsilon_start": 0.3, "epsilon_min": 0.3}},
+        )
+    )
+    v.append(
+        Variant(
+            "exploration",
+            "no exploration (eps = 0)",
+            {"agent": {"epsilon_start": 0.0, "epsilon_min": 0.0}},
+        )
+    )
+    v.append(
+        Variant(
+            "exploration",
+            "no exploration, pessimistic q_init = -50",
+            {"agent": {"epsilon_start": 0.0, "epsilon_min": 0.0, "q_init": -50.0}},
+        )
+    )
+    return v
+
+
+BASELINE_SCENARIOS = {
+    "balanced": {},
+    "uneven_rewards": {"traffic": {"scenario": "uneven"}},
+    "rush_hour": {"traffic": {"scenario": "rush_hour"}},
+    "exploration": {},
+}
+
+
+def _rows(experiment, label, seed, metrics_list, extra=None) -> list[dict]:
+    rows = []
+    for j, m in enumerate(metrics_list):
+        d = m.as_dict()
+        row = {"experiment": experiment, "variant": label, "train_seed": seed, "eval_episode": j}
+        row |= {k: d[k] for k in METRICS}
+        row |= extra or {}
+        rows.append(row)
+    return rows
+
+
+def run_q(job: tuple[Variant, int, int, int]) -> list[dict]:
+    variant, seed, num_episodes, eval_episodes = job
+    cfg = ExperimentConfig().with_updates(
+        **variant.updates, train={"seed": seed, "num_episodes": num_episodes}
+    )
+    agent = train(cfg).agent
+    extra = {"states_visited": int(np.sum(agent.visits.sum(axis=1) > 0))}
+    metrics = evaluate(agent, cfg, eval_episodes, seed=EVAL_SEED)
+    return _rows(variant.experiment, variant.label, seed, metrics, extra)
+
+
+def run_baselines(experiment: str, eval_episodes: int) -> list[dict]:
+    cfg = ExperimentConfig().with_updates(**BASELINE_SCENARIOS[experiment])
+    rows = []
+    for label, ctrl in (
+        ("Fixed-time (30 s)", FixedTimeController()),
+        ("Queue-based", QueueBasedController()),
+    ):
+        rows += _rows(experiment, label, -1, evaluate(ctrl, cfg, eval_episodes, seed=EVAL_SEED))
+    return rows
+
+
+def summarise(df: pd.DataFrame) -> pd.DataFrame:
+    """Mean over eval episodes per training seed, then mean +/- 95 % CI across seeds.
+
+    For the deterministic baselines (one 'seed') the CI is across evaluation episodes.
+    """
+    out = []
+    for (exp, variant), g in df.groupby(["experiment", "variant"], sort=False):
+        per_seed = g.groupby("train_seed")[METRICS].mean()
+        unit = per_seed if len(per_seed) > 1 else g[METRICS]
+        n = len(unit)
+        row = {"experiment": exp, "variant": variant, "n": n}
+        for k in METRICS:
+            mean = unit[k].mean()
+            ci = ci95(float(unit[k].std(ddof=1)), n)
+            row[k] = mean
+            row[f"{k}_ci95"] = ci
+        if "states_visited" in g and g["states_visited"].notna().any():
+            row["states_visited"] = g.groupby("train_seed")["states_visited"].first().mean()
+        out.append(row)
+    return pd.DataFrame(out)
+
+
+def to_markdown(summary: pd.DataFrame, experiment: str, cols: list[str]) -> str:
+    s = summary[summary["experiment"] == experiment]
+    head = "| Controller | " + " | ".join(cols) + " |"
+    sep = "|---|" + "---:|" * len(cols)
+    lines = [head, sep]
+    for _, r in s.iterrows():
+        cells = [f"{r[c]:.1f} ± {r[f'{c}_ci95']:.1f}" for c in cols]
+        lines.append(f"| {r['variant']} | " + " | ".join(cells) + " |")
+    return "\n".join(lines)
+
+
+def main() -> None:
+    p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    p.add_argument("--seeds", type=int, default=5, help="training seeds per variant")
+    p.add_argument("--train-episodes", type=int, default=300)
+    p.add_argument("--episodes", type=int, default=20, help="evaluation episodes")
+    p.add_argument("--workers", type=int, default=None)
+    args = p.parse_args()
+
+    OUT.mkdir(parents=True, exist_ok=True)
+    jobs = [
+        (v, s, args.train_episodes, args.episodes) for v in variants() for s in range(args.seeds)
+    ]
+    t0 = time.perf_counter()
+    rows: list[dict] = []
+    with ProcessPoolExecutor(max_workers=args.workers) as pool:
+        for i, result in enumerate(pool.map(run_q, jobs), 1):
+            rows += result
+            print(
+                f"[{i}/{len(jobs)}] {result[0]['experiment']}: {result[0]['variant']}", flush=True
+            )
+    for exp in BASELINE_SCENARIOS:
+        rows += run_baselines(exp, args.episodes)
+    print(f"done in {time.perf_counter() - t0:.0f}s")
+
+    df = pd.DataFrame(rows)
+    for exp, g in df.groupby("experiment"):
+        g.to_csv(OUT / f"{exp}.csv", index=False, float_format="%.3f")
+    summary = summarise(df)
+
+    cols_main = [
+        "mean_wait",
+        "p95_wait",
+        "max_wait",
+        "starvation",
+        "throughput",
+        "switches_per_hour",
+    ]
+    cols_uneven = [
+        "mean_wait",
+        "max_wait",
+        "starvation",
+        "throughput",
+        "mean_queue_ns",
+        "mean_queue_ew",
+    ]
+    sections = [
+        ("Balanced traffic", "balanced", cols_main),
+        ("Uneven traffic: reward design", "uneven_rewards", cols_uneven),
+        ("Rush hour", "rush_hour", cols_main),
+        ("Exploration schedules (balanced traffic)", "exploration", cols_main),
+    ]
+    md = [
+        "# Generated results",
+        "",
+        f"Generated by `scripts/run_experiments.py` ({args.seeds} training seeds x "
+        f"{args.train_episodes} episodes; {args.episodes} greedy evaluation episodes on "
+        f"held-out traffic seed {EVAL_SEED}). Q-learning rows: mean ± 95 % CI across training "
+        "seeds. Baseline rows: mean ± 95 % CI across evaluation episodes. CIs use Student-t."
+        " Metric names are defined in docs/RESULTS.md.",
+    ]
+    for title, exp, cols in sections:
+        md += ["", f"## {title}", "", to_markdown(summary, exp, cols)]
+    expl = summary[summary["experiment"] == "exploration"]
+    if "states_visited" in expl:
+        md += ["", "States visited during training (of 216):", ""]
+        md += [
+            f"- {r['variant']}: {r['states_visited']:.0f}"
+            for _, r in expl.iterrows()
+            if not math.isnan(r.get("states_visited", math.nan))
+        ]
+    (OUT / "summary.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    print((OUT / "summary.md").read_text(encoding="utf-8").encode("ascii", "replace").decode())
+
+
+if __name__ == "__main__":
+    main()

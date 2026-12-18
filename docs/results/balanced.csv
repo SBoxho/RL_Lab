@@ -1,0 +1,141 @@
+experiment,variant,train_seed,eval_episode,mean_wait,p95_wait,max_wait,starvation,throughput,mean_queue,mean_queue_ns,mean_queue_ew,switches_per_hour,states_visited
+balanced,Q-learning (congestion reward),0,0,5.196,16.300,20.000,18,268,2.382,1.242,1.140,234.000,64.000
+balanced,Q-learning (congestion reward),0,1,6.013,18.000,30.000,20,282,3.017,1.638,1.378,234.000,64.000
+balanced,Q-learning (congestion reward),0,2,4.757,16.000,25.000,18,272,2.220,1.228,0.992,228.000,64.000
+balanced,Q-learning (congestion reward),0,3,4.537,15.000,20.000,18,262,2.042,0.947,1.095,234.000,64.000
+balanced,Q-learning (congestion reward),0,4,4.703,16.000,19.000,18,265,2.163,0.852,1.312,228.000,64.000
+balanced,Q-learning (congestion reward),0,5,4.670,16.000,27.000,18,259,2.055,1.295,0.760,228.000,64.000
+balanced,Q-learning (congestion reward),0,6,5.943,18.000,28.000,20,281,2.932,1.412,1.520,234.000,64.000
+balanced,Q-learning (congestion reward),0,7,5.597,16.800,24.000,18,283,2.733,1.573,1.160,234.000,64.000
+balanced,Q-learning (congestion reward),0,8,4.778,15.000,23.000,23,258,2.150,1.078,1.072,228.000,64.000
+balanced,Q-learning (congestion reward),0,9,5.774,18.000,26.000,18,285,2.897,1.715,1.182,234.000,64.000
+balanced,Q-learning (congestion reward),0,10,4.838,16.000,19.000,18,256,2.145,1.080,1.065,228.000,64.000
+balanced,Q-learning (congestion reward),0,11,5.700,17.000,28.000,18,262,2.593,1.407,1.187,234.000,64.000
+balanced,Q-learning (congestion reward),0,12,4.928,16.000,21.000,18,283,2.407,1.048,1.358,228.000,64.000
+balanced,Q-learning (congestion reward),0,13,6.911,22.000,32.000,20,306,3.767,2.572,1.195,234.000,64.000
+balanced,Q-learning (congestion reward),0,14,4.359,16.000,20.000,18,263,1.962,0.788,1.173,228.000,64.000
+balanced,Q-learning (congestion reward),0,15,4.449,16.000,19.000,18,265,2.032,0.997,1.035,228.000,64.000
+balanced,Q-learning (congestion reward),0,16,6.176,18.000,27.000,18,293,3.047,1.703,1.343,234.000,64.000
+balanced,Q-learning (congestion reward),0,17,5.179,16.000,25.000,18,298,2.607,1.495,1.112,228.000,64.000
+balanced,Q-learning (congestion reward),0,18,6.297,18.000,26.000,19,293,3.107,1.883,1.223,228.000,64.000
+balanced,Q-learning (congestion reward),0,19,4.922,16.000,19.000,19,287,2.428,1.343,1.085,228.000,64.000
+balanced,Q-learning (congestion reward),1,0,5.135,18.000,24.000,24,270,2.353,0.977,1.377,204.000,58.000
+balanced,Q-learning (congestion reward),1,1,6.502,18.000,30.000,28,283,3.262,1.473,1.788,216.000,58.000
+balanced,Q-learning (congestion reward),1,2,5.175,18.000,25.000,23,272,2.415,1.130,1.285,204.000,58.000
+balanced,Q-learning (congestion reward),1,3,4.493,16.000,21.000,21,262,2.022,0.662,1.360,204.000,58.000
+balanced,Q-learning (congestion reward),1,4,5.576,17.250,24.000,20,264,2.565,0.925,1.640,216.000,58.000
+balanced,Q-learning (congestion reward),1,5,4.606,17.000,23.000,23,259,2.027,0.913,1.113,204.000,58.000
+balanced,Q-learning (congestion reward),1,6,6.047,18.000,30.000,22,280,2.983,1.137,1.847,210.000,58.000
+balanced,Q-learning (congestion reward),1,7,5.345,18.000,25.000,25,286,2.610,1.120,1.490,216.000,58.000
+balanced,Q-learning (congestion reward),1,8,5.193,18.000,26.000,23,257,2.337,0.932,1.405,210.000,58.000
+balanced,Q-learning (congestion reward),1,9,4.907,17.000,28.000,28,288,2.462,1.072,1.390,204.000,58.000
+balanced,Q-learning (congestion reward),1,10,5.000,17.750,25.000,25,255,2.217,0.913,1.303,210.000,58.000
+balanced,Q-learning (congestion reward),1,11,5.780,18.000,29.000,25,264,2.630,1.188,1.442,222.000,58.000
+balanced,Q-learning (congestion reward),1,12,5.003,17.000,26.000,25,282,2.443,0.797,1.647,216.000,58.000
+balanced,Q-learning (congestion reward),1,13,5.440,18.000,26.000,25,308,2.965,1.152,1.813,204.000,58.000
+balanced,Q-learning (congestion reward),1,14,5.315,17.550,26.000,26,263,2.392,0.815,1.577,210.000,58.000
+balanced,Q-learning (congestion reward),1,15,4.880,18.000,28.000,28,265,2.228,0.795,1.433,216.000,58.000
+balanced,Q-learning (congestion reward),1,16,6.284,18.000,28.000,22,291,3.100,1.427,1.673,216.000,58.000
+balanced,Q-learning (congestion reward),1,17,5.536,18.000,26.000,26,297,2.787,1.242,1.545,204.000,58.000
+balanced,Q-learning (congestion reward),1,18,5.743,18.250,30.000,28,291,2.833,1.273,1.560,204.000,58.000
+balanced,Q-learning (congestion reward),1,19,5.331,18.000,23.000,23,286,2.630,1.105,1.525,210.000,58.000
+balanced,Q-learning (congestion reward),2,0,5.491,18.000,24.000,24,270,2.517,1.040,1.477,204.000,60.000
+balanced,Q-learning (congestion reward),2,1,6.502,18.000,30.000,28,283,3.262,1.473,1.788,216.000,60.000
+balanced,Q-learning (congestion reward),2,2,5.104,18.000,25.000,23,272,2.382,1.097,1.285,204.000,60.000
+balanced,Q-learning (congestion reward),2,3,4.519,17.100,25.000,25,260,2.033,0.610,1.423,210.000,60.000
+balanced,Q-learning (congestion reward),2,4,5.746,18.000,26.000,26,264,2.643,0.952,1.692,216.000,60.000
+balanced,Q-learning (congestion reward),2,5,4.568,17.000,23.000,23,259,2.010,0.897,1.113,204.000,60.000
+balanced,Q-learning (congestion reward),2,6,5.209,17.000,30.000,27,280,2.570,1.018,1.552,210.000,60.000
+balanced,Q-learning (congestion reward),2,7,5.693,18.000,26.000,25,286,2.780,1.240,1.540,216.000,60.000
+balanced,Q-learning (congestion reward),2,8,5.644,18.000,26.000,25,258,2.540,0.920,1.620,222.000,60.000
+balanced,Q-learning (congestion reward),2,9,4.711,17.000,28.000,28,287,2.363,1.035,1.328,216.000,60.000
+balanced,Q-learning (congestion reward),2,10,5.135,18.000,25.000,25,255,2.277,0.940,1.337,210.000,60.000
+balanced,Q-learning (congestion reward),2,11,5.780,18.000,29.000,25,264,2.630,1.188,1.442,222.000,60.000
+balanced,Q-learning (congestion reward),2,12,5.113,17.000,26.000,23,279,2.497,0.818,1.678,222.000,60.000
+balanced,Q-learning (congestion reward),2,13,5.440,18.000,26.000,25,308,2.965,1.152,1.813,204.000,60.000
+balanced,Q-learning (congestion reward),2,14,5.185,16.000,26.000,26,263,2.333,0.802,1.532,216.000,60.000
+balanced,Q-learning (congestion reward),2,15,5.215,16.350,24.000,24,264,2.382,0.953,1.428,210.000,60.000
+balanced,Q-learning (congestion reward),2,16,6.284,18.000,28.000,22,291,3.100,1.427,1.673,216.000,60.000
+balanced,Q-learning (congestion reward),2,17,5.636,18.000,28.000,28,298,2.837,1.310,1.527,204.000,60.000
+balanced,Q-learning (congestion reward),2,18,5.865,18.250,30.000,28,291,2.893,1.303,1.590,204.000,60.000
+balanced,Q-learning (congestion reward),2,19,5.280,18.000,28.000,28,286,2.605,1.035,1.570,210.000,60.000
+balanced,Q-learning (congestion reward),3,0,6.567,23.000,30.000,28,266,3.010,2.257,0.753,186.000,57.000
+balanced,Q-learning (congestion reward),3,1,7.116,24.000,40.000,28,287,3.570,2.323,1.247,192.000,57.000
+balanced,Q-learning (congestion reward),3,2,7.504,24.000,29.000,29,272,3.502,2.703,0.798,198.000,57.000
+balanced,Q-learning (congestion reward),3,3,6.111,24.000,32.000,31,263,2.750,1.938,0.812,180.000,57.000
+balanced,Q-learning (congestion reward),3,4,5.826,23.000,28.000,28,264,2.680,1.935,0.745,180.000,57.000
+balanced,Q-learning (congestion reward),3,5,7.008,22.000,33.000,28,258,3.083,2.323,0.760,192.000,57.000
+balanced,Q-learning (congestion reward),3,6,6.868,24.000,40.000,28,281,3.388,2.645,0.743,192.000,57.000
+balanced,Q-learning (congestion reward),3,7,6.498,24.400,35.000,28,279,3.173,2.450,0.723,180.000,57.000
+balanced,Q-learning (congestion reward),3,8,6.278,23.550,28.000,28,256,2.825,2.093,0.732,186.000,57.000
+balanced,Q-learning (congestion reward),3,9,7.169,21.000,38.000,28,288,3.597,2.630,0.967,204.000,57.000
+balanced,Q-learning (congestion reward),3,10,7.124,24.000,35.000,28,254,3.158,2.330,0.828,186.000,57.000
+balanced,Q-learning (congestion reward),3,11,7.344,24.000,40.000,28,264,3.342,2.537,0.805,192.000,57.000
+balanced,Q-learning (congestion reward),3,12,5.396,20.400,29.000,28,283,2.635,1.905,0.730,180.000,57.000
+balanced,Q-learning (congestion reward),3,13,7.257,23.000,31.000,28,307,3.955,2.730,1.225,192.000,57.000
+balanced,Q-learning (congestion reward),3,14,5.670,22.550,28.000,28,262,2.552,1.803,0.748,186.000,57.000
+balanced,Q-learning (congestion reward),3,15,5.274,21.700,33.000,33,257,2.408,1.810,0.598,168.000,57.000
+balanced,Q-learning (congestion reward),3,16,8.132,24.000,36.000,28,288,4.012,3.010,1.002,198.000,57.000
+balanced,Q-learning (congestion reward),3,17,6.719,22.000,34.000,28,295,3.382,2.497,0.885,198.000,57.000
+balanced,Q-learning (congestion reward),3,18,7.149,23.000,36.000,28,290,3.527,2.665,0.862,198.000,57.000
+balanced,Q-learning (congestion reward),3,19,6.838,24.000,30.000,28,287,3.373,2.558,0.815,186.000,57.000
+balanced,Q-learning (congestion reward),4,0,4.960,17.000,19.000,19,269,2.273,1.172,1.102,234.000,63.000
+balanced,Q-learning (congestion reward),4,1,6.924,19.000,29.000,22,282,3.473,1.847,1.627,234.000,63.000
+balanced,Q-learning (congestion reward),4,2,5.854,18.000,27.000,18,272,2.732,1.342,1.390,240.000,63.000
+balanced,Q-learning (congestion reward),4,3,4.622,15.000,19.000,18,262,2.080,0.835,1.245,234.000,63.000
+balanced,Q-learning (congestion reward),4,4,4.656,16.000,20.000,20,262,2.142,0.867,1.275,240.000,63.000
+balanced,Q-learning (congestion reward),4,5,4.917,16.000,20.000,18,259,2.163,1.317,0.847,240.000,63.000
+balanced,Q-learning (congestion reward),4,6,5.497,17.250,25.000,18,281,2.712,1.338,1.373,240.000,63.000
+balanced,Q-learning (congestion reward),4,7,4.860,16.000,24.000,19,280,2.373,1.270,1.103,240.000,63.000
+balanced,Q-learning (congestion reward),4,8,4.404,16.000,21.000,18,258,1.982,0.955,1.027,234.000,63.000
+balanced,Q-learning (congestion reward),4,9,5.575,18.000,28.000,18,287,2.797,1.673,1.123,240.000,63.000
+balanced,Q-learning (congestion reward),4,10,5.071,16.000,22.000,22,255,2.248,1.203,1.045,234.000,63.000
+balanced,Q-learning (congestion reward),4,11,5.601,17.400,23.000,23,262,2.548,1.177,1.372,234.000,63.000
+balanced,Q-learning (congestion reward),4,12,5.471,17.000,27.000,18,283,2.672,1.048,1.623,240.000,63.000
+balanced,Q-learning (congestion reward),4,13,6.899,19.000,26.000,23,307,3.760,2.058,1.702,234.000,63.000
+balanced,Q-learning (congestion reward),4,14,4.467,16.000,20.000,18,264,2.010,0.852,1.158,234.000,63.000
+balanced,Q-learning (congestion reward),4,15,4.876,16.000,19.000,18,260,2.227,1.183,1.043,240.000,63.000
+balanced,Q-learning (congestion reward),4,16,6.449,18.000,26.000,18,287,3.182,1.960,1.222,240.000,63.000
+balanced,Q-learning (congestion reward),4,17,5.642,18.000,29.000,18,299,2.840,1.652,1.188,240.000,63.000
+balanced,Q-learning (congestion reward),4,18,5.946,18.000,25.000,18,293,2.933,1.807,1.127,240.000,63.000
+balanced,Q-learning (congestion reward),4,19,5.098,16.250,20.000,19,288,2.515,1.207,1.308,240.000,63.000
+balanced,Fixed-time (30 s),-1,0,8.825,32.300,36.000,38,269,4.045,2.245,1.800,102.000,
+balanced,Fixed-time (30 s),-1,1,8.571,34.000,45.000,38,281,4.300,2.370,1.930,102.000,
+balanced,Fixed-time (30 s),-1,2,7.539,31.000,36.000,36,273,3.518,1.775,1.743,102.000,
+balanced,Fixed-time (30 s),-1,3,8.433,30.000,37.000,36,260,3.795,1.948,1.847,102.000,
+balanced,Fixed-time (30 s),-1,4,8.420,31.000,36.000,36,262,3.873,1.680,2.193,102.000,
+balanced,Fixed-time (30 s),-1,5,8.913,31.850,37.000,36,258,3.922,2.175,1.747,102.000,
+balanced,Fixed-time (30 s),-1,6,9.571,32.250,37.000,36,280,4.722,2.412,2.310,102.000,
+balanced,Fixed-time (30 s),-1,7,8.908,33.000,37.000,36,282,4.350,2.362,1.988,102.000,
+balanced,Fixed-time (30 s),-1,8,7.967,30.550,37.000,39,256,3.585,1.612,1.973,102.000,
+balanced,Fixed-time (30 s),-1,9,8.528,32.000,39.000,38,287,4.278,2.245,2.033,102.000,
+balanced,Fixed-time (30 s),-1,10,8.350,32.000,36.000,36,253,3.702,1.852,1.850,102.000,
+balanced,Fixed-time (30 s),-1,11,8.678,34.000,39.000,37,263,3.948,2.240,1.708,102.000,
+balanced,Fixed-time (30 s),-1,12,7.700,30.400,37.000,36,282,3.760,2.217,1.543,102.000,
+balanced,Fixed-time (30 s),-1,13,9.067,31.000,39.000,38,306,4.942,2.740,2.202,102.000,
+balanced,Fixed-time (30 s),-1,14,9.107,31.000,39.000,37,263,4.098,2.050,2.048,102.000,
+balanced,Fixed-time (30 s),-1,15,8.409,33.000,37.000,37,261,3.840,2.057,1.783,102.000,
+balanced,Fixed-time (30 s),-1,16,9.105,33.000,39.000,38,288,4.492,2.297,2.195,102.000,
+balanced,Fixed-time (30 s),-1,17,7.811,30.950,36.000,36,295,3.932,1.828,2.103,102.000,
+balanced,Fixed-time (30 s),-1,18,8.747,32.000,36.000,39,290,4.315,2.520,1.795,102.000,
+balanced,Fixed-time (30 s),-1,19,9.311,33.250,36.000,37,286,4.593,2.512,2.082,102.000,
+balanced,Queue-based,-1,0,5.196,16.300,20.000,18,268,2.382,1.242,1.140,234.000,
+balanced,Queue-based,-1,1,6.229,18.000,30.000,25,283,3.125,1.773,1.352,228.000,
+balanced,Queue-based,-1,2,4.971,16.000,25.000,18,272,2.320,1.325,0.995,228.000,
+balanced,Queue-based,-1,3,5.144,16.000,22.000,18,261,2.315,1.030,1.285,234.000,
+balanced,Queue-based,-1,4,5.315,17.000,24.000,20,264,2.445,1.088,1.357,222.000,
+balanced,Queue-based,-1,5,4.295,16.000,20.000,18,259,1.890,1.142,0.748,228.000,
+balanced,Queue-based,-1,6,5.666,17.000,24.000,23,280,2.795,1.303,1.492,234.000,
+balanced,Queue-based,-1,7,5.440,17.400,24.000,20,284,2.657,1.467,1.190,234.000,
+balanced,Queue-based,-1,8,4.570,15.550,22.000,22,258,2.057,0.957,1.100,222.000,
+balanced,Queue-based,-1,9,5.365,17.000,23.000,19,285,2.692,1.438,1.253,234.000,
+balanced,Queue-based,-1,10,4.545,15.750,20.000,18,255,2.015,1.127,0.888,222.000,
+balanced,Queue-based,-1,11,5.700,17.000,28.000,18,262,2.593,1.407,1.187,234.000,
+balanced,Queue-based,-1,12,5.058,17.000,21.000,20,283,2.470,1.015,1.455,228.000,
+balanced,Queue-based,-1,13,6.235,18.000,29.000,19,304,3.398,2.155,1.243,228.000,
+balanced,Queue-based,-1,14,4.359,16.000,20.000,18,263,1.962,0.788,1.173,228.000,
+balanced,Queue-based,-1,15,4.449,16.000,19.000,18,265,2.032,0.997,1.035,228.000,
+balanced,Queue-based,-1,16,6.176,18.000,27.000,18,293,3.047,1.703,1.343,234.000,
+balanced,Queue-based,-1,17,5.179,16.000,25.000,18,298,2.607,1.495,1.112,228.000,
+balanced,Queue-based,-1,18,6.277,18.000,25.000,19,293,3.097,1.825,1.272,228.000,
+balanced,Queue-based,-1,19,4.544,16.250,24.000,23,288,2.242,1.277,0.965,228.000,
