@@ -46,9 +46,9 @@ A purpose-built simulator is small, fully testable, and renders exactly what it 
 * **Geometry.** Four single-lane approaches (N, S, E, W), straight-through only. Each lane has a
   1-D coordinate `s`:
   * entry at 0
-  * stop line at 150 m
-  * conflict box 150–170 m
-  * vehicle removed at 250 m
+  * stop line at 100 m (room for about 14 queued cars)
+  * conflict box 100–120 m
+  * vehicle removed at 220 m
 * **Car following.** A constant-time-gap model, collision-free by construction. Each lane is updated
   front to back, and each car's speed is bounded by:
   * its maximum speed
@@ -87,8 +87,9 @@ G      = Σ_{k<τ} γ^k r_{t+k}
 target = G + γ^τ max_a' Q(s', a')       (no bootstrap only if terminated)
 ```
 
-Here γ is per simulated second, default 0.98. Episodes end by **time-limit truncation**, which is
-not a true terminal state, so the last update still bootstraps.
+Here γ is per simulated second, default 0.95 (see *Default hyperparameters* below). Episodes end
+by **time-limit truncation**, which is not a true terminal state, so the last update still
+bootstraps.
 
 ## State representation (216 states)
 
@@ -128,6 +129,31 @@ Expected reward hacking:
   steadily, and every switch costs yellow + all-red seconds with zero departures.
 * A large switch penalty produces "never switch".
 
+## Tie-breaking and evaluation
+
+With `q_init = 0`, every unvisited state has tied Q-values. A deterministic `argmax` would
+always pick KEEP in such states, so an untrained greedy agent would never switch and would
+starve one road for the whole episode. Ties are therefore broken at random:
+
+* while training, with the agent's exploration generator;
+* during greedy evaluation, with a generator re-seeded for each evaluation episode, so
+  evaluations stay reproducible and an untrained agent behaves like a random controller
+  rather than a degenerate one.
+
+Note that with mostly negative rewards (congestion, balanced), `q_init = 0` is *optimistic*.
+Untried actions look better than tried ones, which drives some exploration even with ε = 0.
+`docs/RESULTS.md` shows the effect.
+
+## Default hyperparameters
+
+| Parameter | Default | Why |
+|---|---|---|
+| Learning rate α | 0.2 | A small sweep over α and γ (4 training seeds, balanced traffic) found α = 0.2 with γ = 0.95 the most stable: none of its greedy evaluations collapsed. |
+| Discount γ (per second) | 0.95 | With 0.98, rarely visited "keep green" self-loop states stayed under-estimated for longer, and greedy evaluations occasionally collapsed into never switching. |
+| ε schedule | linear 1.0 → 0.05 over 60 % of training | Exploration early, then mostly greedy behaviour so the learning curve reflects the policy. |
+| Episodes | 300 × 600 s | About 6 s of CPU time. On balanced traffic, the greedy evaluation typically plateaus within about 100 episodes (see the notebook). |
+| Decision interval | 5 s after a 10 s minimum green | Short enough to react, long enough for each decision to matter. |
+
 ## Training vs. visualisation
 
 | Mode | Where it runs | What you see |
@@ -145,7 +171,7 @@ NiceGUI 4.2 (Quasar + Vue + ECharts) was chosen over Streamlit, Dash, Panel and 
 Streamlit's rerun model is the wrong fit for continuous animation and a background training process.
 
 * **Intersection.** A custom canvas component. Python sends a compact frame (`t`, lights,
-  cars as `[id, approach, s, v, waiting]`), and the browser tweens car positions between
+  cars as `[id, approach, s, v, halted, wait]`), and the browser tweens car positions between
   1-second frames with `requestAnimationFrame`. The simulator stays authoritative: the browser
   only interpolates.
 * **Charts.** `ui.echart` with the canvas renderer. Charts are updated in batches at ≤ 2 Hz.
@@ -159,13 +185,33 @@ Streamlit's rerun model is the wrong fit for continuous animation and a backgrou
 * Exploration uses its own stream, `SeedSequence([seed, 2])`.
 
 Controllers are compared on identical evaluation seeds. Each saved run stores its config,
-the package versions and the git commit.
+the package versions and the git commit. Confidence intervals are 95 % Student-t intervals
+of the mean, because the number of episodes or seeds is small.
 
 ## Extensibility
 
 * **Environment.** It follows the Gymnasium `reset`/`step` 5-tuple shape.
 * **Observation.** It carries raw features, with `to_array()` for function approximators.
 * **Controller protocol.** Agents implement `act(obs, explore)`, and learning agents add
-  `learn(transition)`. SARSA, DQN and PPO become new classes behind the same training loop.
+  `learn(obs, decision, result)`, which returns a `DecisionRecord`. SARSA, DQN and PPO become new classes behind the same training loop.
 * **Multiple intersections.** These would wrap several `Intersection` objects behind a
   multi-agent env.
+
+## Testing
+
+* **Simulator** (`tests/test_signal.py`, `test_intersection.py`, `test_env.py`):
+  * the phase sequence and the safety rules, with no conflicting greens ever;
+  * minimum green and all-red clearance;
+  * car following never produces overlaps;
+  * saturation headway is about 2 s;
+  * demand is conserved and runs are reproducible from seeds.
+* **RL** (`test_agents.py`, `test_training.py`): the Q-update arithmetic, semi-MDP
+  discounting, truncation vs. termination, ε schedules, save/load, and a learning test
+  (a trained agent beats an untrained one and the fixed-time plan).
+* **Evaluation and persistence** (`test_training.py`, `test_experiments.py`): matched seeds,
+  statistics, and the save → load round trip.
+* **UI** (`test_session.py`, `test_charts.py`, `test_ui.py`):
+  * session logic without a browser, including a check that learning live produces exactly
+    the same Q-table as headless training;
+  * chart builders;
+  * the page driven by NiceGUI's simulated user.
