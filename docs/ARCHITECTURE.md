@@ -103,16 +103,20 @@ bootstraps.
 This gives 6 × 6 × 2 × 3 = 216 states × 2 actions = 432 Q-values, few enough that the user can
 watch every one of them.
 
+**What the agent can see** is a setting (`AgentConfig.sees`). `halted`, the default, counts the
+cars in the table above. `all_cars` also counts the cars still driving towards the stop line,
+with the same bins and the same number of states. `docs/RESULTS.md` compares them. Every
+controller declares its `sees`, and the Live Lab uses that to fade the cars it cannot count.
+
 **Limitations:**
 
 * Bins hide exact counts.
 * Aggregating N+S hides imbalance within an axis.
-* Approaching vehicles and arrival rates are invisible to the agent.
+* Approaching vehicles are invisible by default, and arrival rates always are.
 * Under rush hour the demand changes over time without appearing in the state.
 
 The problem is therefore a POMDP, and tabular Q-learning offers no guarantees here. Those
-failure modes are part of what the lab demonstrates. The max-pressure baseline does see
-approaching cars (`Observation.on_road`), which shows what the missing information costs.
+failure modes are part of what the lab demonstrates.
 
 ## Rewards (per simulated second, summed over a decision)
 
@@ -150,6 +154,7 @@ Untried actions look better than tried ones, which drives some exploration even 
 | Parameter | Default | Why |
 |---|---|---|
 | Learning rate α | 0.2 | A small sweep over α and γ (4 training seeds, balanced traffic) found α = 0.2 with γ = 0.95 the most stable: none of its greedy evaluations collapsed. |
+| Learning-rate schedule | constant | The alternative, `visits`, shrinks α as 1 / n^ω per state-action pair (ω = 0.8, floor 0.01). It gives steadier results, best with α = 0.5 at the start. |
 | Discount γ (per second) | 0.95 | With 0.98, rarely visited "keep green" self-loop states stayed under-estimated for longer, and greedy evaluations occasionally collapsed into never switching. |
 | ε schedule | linear 1.0 → 0.05 over 60 % of training | Exploration early, then mostly greedy behaviour so the learning curve reflects the policy. |
 | Episodes | 300 × 600 s | About 6 s of CPU time. On balanced traffic, the greedy evaluation typically plateaus within about 100 episodes (see the notebook). |

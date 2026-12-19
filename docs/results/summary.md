@@ -54,6 +54,45 @@ Green times of the Webster plan (NS / EW, s), from the true average demand:
 | Fixed-time (Webster) | 5.5 ± 0.2 | 19.8 ± 0.2 | 23.4 ± 0.9 | 22.0 ± 0.3 | 277.1 ± 6.9 | 180.0 ± 0.0 |
 | Max-pressure | 4.5 ± 0.2 | 17.7 ± 0.5 | 32.1 ± 1.8 | 31.8 ± 1.8 | 276.9 ± 7.1 | 198.9 ± 5.3 |
 
+## What the agent sees (balanced)
+
+| Controller | mean_wait | p95_wait | max_wait | starvation | throughput | switches_per_hour |
+|---|---:|---:|---:|---:|---:|---:|
+| halted cars, constant alpha (default) | 5.4 ± 0.1 | 17.8 ± 0.6 | 26.1 ± 1.1 | 23.7 ± 1.5 | 275.8 ± 0.1 | 213.8 ± 7.6 |
+| halted cars, shrinking alpha | 5.2 ± 0.0 | 16.7 ± 0.1 | 23.5 ± 0.3 | 19.4 ± 0.3 | 275.9 ± 0.1 | 229.4 ± 0.3 |
+| all cars, constant alpha | 4.6 ± 0.1 | 17.1 ± 0.2 | 26.7 ± 0.8 | 25.9 ± 0.8 | 276.6 ± 0.2 | 217.1 ± 3.6 |
+| all cars, shrinking alpha | 4.4 ± 0.0 | 17.2 ± 0.1 | 27.8 ± 0.7 | 27.4 ± 0.7 | 277.0 ± 0.1 | 209.9 ± 1.5 |
+| Fixed-time | 8.6 ± 0.3 | 31.9 ± 0.6 | 37.5 ± 1.0 | 37.0 ± 0.5 | 274.8 ± 7.0 | 102.0 ± 0.0 |
+| Queue-based | 5.2 ± 0.3 | 16.7 ± 0.4 | 23.6 ± 1.5 | 19.5 ± 1.0 | 275.9 ± 7.0 | 229.2 ± 2.0 |
+| Fixed-time (Webster) | 5.5 ± 0.2 | 19.8 ± 0.2 | 23.4 ± 0.9 | 22.0 ± 0.3 | 277.1 ± 6.9 | 180.0 ± 0.0 |
+| Max-pressure | 4.5 ± 0.2 | 17.7 ± 0.5 | 32.1 ± 1.8 | 31.8 ± 1.8 | 276.9 ± 7.1 | 198.9 ± 5.3 |
+
+## What the agent sees (uneven)
+
+| Controller | mean_wait | p95_wait | max_wait | starvation | throughput | switches_per_hour |
+|---|---:|---:|---:|---:|---:|---:|
+| halted cars, constant alpha (default) | 4.7 ± 0.1 | 18.7 ± 0.5 | 34.3 ± 2.7 | 34.2 ± 2.8 | 280.1 ± 0.3 | 166.1 ± 6.3 |
+| halted cars, shrinking alpha | 4.6 ± 0.0 | 17.5 ± 0.4 | 30.0 ± 0.6 | 29.8 ± 0.6 | 279.9 ± 0.1 | 176.6 ± 1.6 |
+| all cars, constant alpha | 4.2 ± 0.1 | 17.5 ± 0.3 | 35.0 ± 1.9 | 34.9 ± 1.9 | 280.6 ± 0.2 | 182.6 ± 3.9 |
+| all cars, shrinking alpha | 4.1 ± 0.0 | 17.4 ± 0.1 | 33.6 ± 0.7 | 33.5 ± 0.7 | 280.6 ± 0.1 | 178.7 ± 2.1 |
+| Fixed-time | 11.4 ± 1.4 | 36.1 ± 3.5 | 50.5 ± 6.3 | 38.9 ± 0.5 | 275.5 ± 7.3 | 102.0 ± 0.0 |
+| Queue-based | 6.6 ± 0.4 | 18.9 ± 0.9 | 29.1 ± 1.9 | 25.6 ± 2.8 | 277.3 ± 8.2 | 207.0 ± 4.7 |
+| Fixed-time (Webster) | 4.8 ± 0.3 | 18.6 ± 0.6 | 27.2 ± 0.6 | 26.8 ± 0.5 | 280.4 ± 7.7 | 180.0 ± 0.0 |
+| Max-pressure | 4.1 ± 0.2 | 20.3 ± 1.2 | 53.5 ± 6.0 | 53.5 ± 5.9 | 281.1 ± 8.6 | 144.0 ± 7.4 |
+
+## What the agent sees (rush_hour)
+
+| Controller | mean_wait | p95_wait | max_wait | starvation | throughput | switches_per_hour |
+|---|---:|---:|---:|---:|---:|---:|
+| halted cars, constant alpha (default) | 9.7 ± 0.5 | 31.1 ± 3.1 | 52.4 ± 4.0 | 45.2 ± 3.8 | 351.7 ± 1.2 | 187.3 ± 4.6 |
+| halted cars, shrinking alpha | 9.0 ± 0.1 | 26.8 ± 0.8 | 47.2 ± 1.2 | 40.8 ± 1.3 | 352.8 ± 0.3 | 199.6 ± 2.8 |
+| all cars, constant alpha | 8.5 ± 0.9 | 29.7 ± 3.7 | 52.6 ± 4.7 | 46.1 ± 4.8 | 353.3 ± 1.6 | 192.2 ± 3.7 |
+| all cars, shrinking alpha | 7.5 ± 0.3 | 26.4 ± 2.1 | 50.6 ± 2.5 | 43.1 ± 2.6 | 354.5 ± 0.7 | 193.4 ± 2.3 |
+| Fixed-time | 17.4 ± 2.3 | 57.8 ± 9.9 | 87.2 ± 12.1 | 40.0 ± 0.0 | 349.2 ± 6.2 | 102.0 ± 0.0 |
+| Queue-based | 10.4 ± 1.0 | 29.2 ± 3.1 | 48.5 ± 5.0 | 40.9 ± 3.7 | 350.6 ± 6.7 | 212.7 ± 4.0 |
+| Fixed-time (Webster) | 8.5 ± 0.9 | 29.0 ± 3.0 | 41.9 ± 4.7 | 32.3 ± 0.5 | 355.6 ± 7.8 | 144.0 ± 0.0 |
+| Max-pressure | 7.6 ± 0.9 | 25.1 ± 2.3 | 47.1 ± 4.0 | 41.4 ± 2.9 | 354.4 ± 7.3 | 190.8 ± 5.3 |
+
 States visited during training (of 216):
 
 - linear decay over 60 % (default): 60

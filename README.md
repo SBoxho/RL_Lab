@@ -22,10 +22,10 @@ agent learns, why it acts as it does, and how training choices change its behavi
 
 | Tab | What it shows |
 |---|---|
-| **Live Lab** | Animated intersection with play, pause, single-second and single-decision steps, restart, and ½× to 64× speed. Choose the controller: *learn live* (the episode you watch **is** training), the greedy Q-agent, or one of five rule-based controllers. Side cards show the current state, both Q-values, explore vs. greedy, and the last TD update written out number by number. |
+| **Live Lab** | Animated intersection with play, pause, single-second and single-decision steps, restart, and ½× to 64× speed. Choose the controller: *learn live* (the episode you watch **is** training), the greedy Q-agent, or one of five rule-based controllers. *Show what the controller sees* fades the cars it cannot count. Side cards show the current state, both Q-values, explore vs. greedy, and the last TD update written out number by number. |
 | **Training** | Fast training in a separate process, with pause, resume and stop. Live learning curve with moving average, greedy evaluations on held-out traffic, ε, explored decisions, TD error, policy changes and states visited. |
 | **Policy & decisions** | Heat maps of the greedy action, Q(SWITCH) − Q(KEEP), each Q-value, and visit counts, for every queue combination, green axis and green age. A state inspector, and a decision inspector listing every decision with the arithmetic of its update. |
-| **Experiment Lab** | Edit the hyperparameters, the reward function and its weights (its formula is displayed), the traffic scenario and the signal timing, or load a preset. Evaluate the agent against the baselines on matched seeds, and save the run. |
+| **Experiment Lab** | Choose which cars the agent can see. Edit the hyperparameters, the reward function and its weights (its formula is displayed), the traffic scenario and the signal timing, or load a preset. Evaluate the agent against the baselines on matched seeds, and save the run. |
 | **Compare runs** | Overlay the learning curves and the evaluation results of saved runs. |
 
 ![Training tab: learning curve with greedy evaluations](docs/images/training.jpg)
@@ -53,6 +53,7 @@ your network; there is no login, so only do that on a network you trust.
 ```bash
 uv run python train.py                       # edit the CONFIGURATION block at the top first
 uv run rl-traffic train --scenario uneven --reward balanced --episodes 300
+uv run rl-traffic train --sees all_cars --lr 0.5 --lr-schedule visits   # the strongest agent
 uv run rl-traffic list                       # saved runs in experiments/
 uv run rl-traffic eval  experiments/<run>    # re-evaluate a saved agent vs. the baselines
 uv run rl-traffic compare experiments/<run-a> experiments/<run-b>
@@ -70,7 +71,7 @@ Each run is saved to `experiments/<timestamp>_<name>_s<seed>/`. It contains:
 ```bash
 uv sync --extra notebook
 uv run jupyter lab notebooks/walkthrough.ipynb
-uv run python scripts/run_experiments.py       # reproduces docs/RESULTS.md (~2 min)
+uv run python scripts/run_experiments.py       # reproduces docs/RESULTS.md (~5 min)
 ```
 
 The notebook imports the same package as the dashboard. It walks through the simulator, the
@@ -90,7 +91,8 @@ comparison and a reward-design experiment.
   impossible by construction.
 * **Agent:** NumPy tabular Q-learning with ε-greedy exploration (linear or exponential decay)
   and semi-MDP discounting, because one decision spans several seconds. The state is the
-  North–South queue × East–West queue × green axis × green age, giving 216 states.
+  North–South queue × East–West queue × green axis × green age, giving 216 states. A setting
+  lets the agent count moving cars as well as halted ones.
 * **Rewards**, per simulated second (the dashboard shows the formula):
 
   | Reward | Formula |
@@ -115,27 +117,31 @@ same 20 held-out 600 s episodes.
 
 | Controller | Balanced | Uneven | Rush hour |
 |---|---:|---:|---:|
-| Q-learning | 5.4 ± 0.1 | 4.7 ± 0.1 | 9.7 ± 0.5 |
+| Q-learning, sees halted cars (default) | 5.4 ± 0.1 | 4.7 ± 0.1 | 9.7 ± 0.5 |
+| Q-learning, sees all cars, shrinking learning rate | **4.4 ± 0.0** | **4.1 ± 0.0** | **7.5 ± 0.3** |
 | Fixed-time, 30 s greens (untuned) | 8.6 ± 0.3 | 11.4 ± 1.4 | 17.4 ± 2.3 |
 | Queue-based (counts halted cars) | 5.2 ± 0.3 | 6.6 ± 0.4 | 10.4 ± 1.0 |
 | Fixed-time, Webster's formula (knows the average demand) | 5.5 ± 0.2 | 4.8 ± 0.3 | 8.5 ± 0.9 |
-| Max-pressure (also counts moving cars) | **4.5 ± 0.2** | **4.1 ± 0.2** | **7.6 ± 0.9** |
+| Max-pressure (a simple rule that sees all cars) | **4.5 ± 0.2** | **4.1 ± 0.2** | **7.6 ± 0.9** |
 
 **What this shows:**
 
-* From delayed rewards alone, the agent learns a policy about as good as sensible simple
-  rules. It does not beat the best of them.
-* Its waits are 37 % lower than with the 30 s plan on balanced traffic, but that plan is a
-  weak opponent: a textbook formula closes the gap without any learning.
-* Max-pressure wins on mean wait because it also sees moving cars, which are missing from the
-  agent's state. What an agent can see limits what it can learn. The price is fairness: the
-  longest waits are 32–54 s.
+* **What an agent can see limits what it can learn.** The default agent only counts halted
+  cars. Counting the moving ones too cuts its mean wait by 11–16 %, with the same algorithm
+  and the same 216 states. Adding a learning rate that shrinks with experience makes it
+  14–22 %.
+* From delayed rewards alone, the better-sighted agent draws level with the best simple rule.
+  It does not clearly beat it on mean wait, but on uneven traffic its longest waits are much
+  shorter (34 s against 53 s).
+* The default agent's waits are 37 % lower than with the 30 s plan on balanced traffic, but
+  that plan is a weak opponent: a textbook formula closes the gap without any learning.
 
 [docs/RESULTS.md](docs/RESULTS.md) has the full study:
 
 * uneven and rush-hour traffic;
 * how the reward choice changes worst-case waits (reward hacking);
-* what happens without exploration.
+* what happens without exploration;
+* what changes when the agent can also see moving cars.
 
 ## Project layout
 
@@ -159,7 +165,7 @@ tests/             simulator, RL, evaluation, persistence and UI tests
 ## Development
 
 ```bash
-uv run pytest            # about 10 s; add -m slow to also execute the notebook
+uv run pytest            # about 20 s; add -m slow to also execute the notebook
 uv run ruff check .
 uv run ruff format --check .
 ```
@@ -185,7 +191,5 @@ Neither is implemented here, by design.
   model. The numbers illustrate the method and do not predict any real junction.
 * **Coarse state.** The tabular state is binned and partially observable, so rarely visited
   states can hold odd actions. The policy view fades cells by visit count for that reason.
-* **Halted cars only.** The agent does not see cars that are still moving, which costs it
-  about a second of mean wait compared with max-pressure.
 
 See [docs/RESULTS.md](docs/RESULTS.md#limitations) for details.

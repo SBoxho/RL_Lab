@@ -1,0 +1,1681 @@
+experiment,variant,train_seed,eval_episode,mean_wait,p95_wait,max_wait,starvation,throughput,mean_queue,mean_queue_ns,mean_queue_ew,switches_per_hour,states_visited
+sight_uneven,"halted cars, constant alpha (default)",0,0,4.745,18.550,44.000,44,283,2.293,1.225,1.068,174.000,73.000
+sight_uneven,"halted cars, constant alpha (default)",0,1,5.902,24.000,46.000,46,295,3.000,1.332,1.668,156.000,73.000
+sight_uneven,"halted cars, constant alpha (default)",0,2,4.737,20.000,45.000,45,292,2.345,1.275,1.070,168.000,73.000
+sight_uneven,"halted cars, constant alpha (default)",0,3,4.483,18.000,45.000,45,252,1.935,0.750,1.185,180.000,73.000
+sight_uneven,"halted cars, constant alpha (default)",0,4,4.513,16.200,25.000,25,267,2.083,1.297,0.787,186.000,73.000
+sight_uneven,"halted cars, constant alpha (default)",0,5,4.332,17.650,36.000,36,263,1.935,1.172,0.763,168.000,73.000
+sight_uneven,"halted cars, constant alpha (default)",0,6,6.628,21.000,48.000,48,287,3.237,1.798,1.438,168.000,73.000
+sight_uneven,"halted cars, constant alpha (default)",0,7,5.526,18.400,44.000,44,285,2.698,1.537,1.162,168.000,73.000
+sight_uneven,"halted cars, constant alpha (default)",0,8,5.202,19.950,45.000,45,252,2.272,0.943,1.328,174.000,73.000
+sight_uneven,"halted cars, constant alpha (default)",0,9,5.044,24.000,48.000,48,307,2.690,1.073,1.617,150.000,73.000
+sight_uneven,"halted cars, constant alpha (default)",0,10,5.364,23.000,43.000,43,272,2.530,0.993,1.537,162.000,73.000
+sight_uneven,"halted cars, constant alpha (default)",0,11,5.388,18.350,39.000,39,283,2.640,1.577,1.063,180.000,73.000
+sight_uneven,"halted cars, constant alpha (default)",0,12,5.500,27.000,46.000,46,263,2.530,0.917,1.613,150.000,73.000
+sight_uneven,"halted cars, constant alpha (default)",0,13,6.146,23.950,40.000,40,303,3.298,1.792,1.507,156.000,73.000
+sight_uneven,"halted cars, constant alpha (default)",0,14,5.135,19.750,38.000,38,255,2.277,1.080,1.197,168.000,73.000
+sight_uneven,"halted cars, constant alpha (default)",0,15,4.747,18.000,44.000,44,278,2.287,1.223,1.063,174.000,73.000
+sight_uneven,"halted cars, constant alpha (default)",0,16,5.562,21.000,42.000,42,276,2.605,1.362,1.243,156.000,73.000
+sight_uneven,"halted cars, constant alpha (default)",0,17,5.464,20.100,40.000,40,314,2.905,1.567,1.338,168.000,73.000
+sight_uneven,"halted cars, constant alpha (default)",0,18,4.926,20.000,43.000,43,290,2.447,1.285,1.162,150.000,73.000
+sight_uneven,"halted cars, constant alpha (default)",0,19,5.073,18.000,49.000,49,277,2.418,1.368,1.050,162.000,73.000
+sight_uneven,"halted cars, constant alpha (default)",1,0,4.300,18.550,26.000,26,285,2.078,1.197,0.882,174.000,70.000
+sight_uneven,"halted cars, constant alpha (default)",1,1,5.390,20.000,33.000,33,287,2.740,1.273,1.467,180.000,70.000
+sight_uneven,"halted cars, constant alpha (default)",1,2,4.919,19.000,26.000,26,292,2.435,1.365,1.070,168.000,70.000
+sight_uneven,"halted cars, constant alpha (default)",1,3,3.988,18.100,28.000,28,246,1.722,0.792,0.930,174.000,70.000
+sight_uneven,"halted cars, constant alpha (default)",1,4,4.105,19.000,38.000,38,270,1.895,0.948,0.947,168.000,70.000
+sight_uneven,"halted cars, constant alpha (default)",1,5,3.709,16.000,28.000,28,263,1.657,0.863,0.793,162.000,70.000
+sight_uneven,"halted cars, constant alpha (default)",1,6,5.150,19.400,28.000,28,285,2.515,1.258,1.257,174.000,70.000
+sight_uneven,"halted cars, constant alpha (default)",1,7,4.867,18.000,27.000,27,284,2.377,1.332,1.045,174.000,70.000
+sight_uneven,"halted cars, constant alpha (default)",1,8,4.943,19.950,28.000,28,253,2.158,1.182,0.977,180.000,70.000
+sight_uneven,"halted cars, constant alpha (default)",1,9,4.678,19.000,31.000,31,308,2.495,1.362,1.133,174.000,70.000
+sight_uneven,"halted cars, constant alpha (default)",1,10,4.555,16.900,26.000,26,271,2.148,1.220,0.928,180.000,70.000
+sight_uneven,"halted cars, constant alpha (default)",1,11,4.707,20.350,28.000,28,285,2.307,1.183,1.123,168.000,70.000
+sight_uneven,"halted cars, constant alpha (default)",1,12,4.935,19.000,29.000,28,268,2.270,1.247,1.023,168.000,70.000
+sight_uneven,"halted cars, constant alpha (default)",1,13,5.109,19.000,46.000,45,303,2.742,1.653,1.088,168.000,70.000
+sight_uneven,"halted cars, constant alpha (default)",1,14,4.387,17.750,30.000,28,255,1.945,1.090,0.855,180.000,70.000
+sight_uneven,"halted cars, constant alpha (default)",1,15,4.135,17.000,24.000,24,279,1.992,1.163,0.828,174.000,70.000
+sight_uneven,"halted cars, constant alpha (default)",1,16,4.929,18.000,30.000,30,278,2.308,1.418,0.890,174.000,70.000
+sight_uneven,"halted cars, constant alpha (default)",1,17,4.357,18.000,28.000,28,311,2.317,1.432,0.885,174.000,70.000
+sight_uneven,"halted cars, constant alpha (default)",1,18,4.678,18.000,26.000,26,295,2.323,1.308,1.015,168.000,70.000
+sight_uneven,"halted cars, constant alpha (default)",1,19,5.000,19.000,26.000,26,276,2.383,1.313,1.070,174.000,70.000
+sight_uneven,"halted cars, constant alpha (default)",2,0,4.455,18.550,29.000,28,284,2.153,1.217,0.937,174.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",2,1,5.390,20.000,33.000,33,287,2.740,1.273,1.467,180.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",2,2,4.919,19.000,26.000,26,292,2.435,1.365,1.070,168.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",2,3,3.988,18.100,28.000,28,246,1.722,0.792,0.930,174.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",2,4,4.401,16.000,31.000,30,268,2.032,1.057,0.975,174.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",2,5,3.709,16.000,28.000,28,263,1.657,0.863,0.793,162.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",2,6,5.150,19.400,28.000,28,285,2.515,1.258,1.257,174.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",2,7,4.867,18.000,27.000,27,284,2.377,1.332,1.045,174.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",2,8,4.943,19.950,28.000,28,253,2.158,1.182,0.977,180.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",2,9,4.678,19.000,31.000,31,308,2.495,1.362,1.133,174.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",2,10,4.555,16.900,26.000,26,271,2.148,1.220,0.928,180.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",2,11,4.707,20.350,28.000,28,285,2.307,1.183,1.123,168.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",2,12,4.935,19.000,29.000,28,268,2.270,1.247,1.023,168.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",2,13,5.109,19.000,46.000,45,303,2.742,1.653,1.088,168.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",2,14,4.387,17.750,30.000,28,255,1.945,1.090,0.855,180.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",2,15,4.135,17.000,24.000,24,279,1.992,1.163,0.828,174.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",2,16,4.929,18.000,30.000,30,278,2.308,1.418,0.890,174.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",2,17,4.357,18.000,28.000,28,311,2.317,1.432,0.885,174.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",2,18,4.678,18.000,26.000,26,295,2.323,1.308,1.015,168.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",2,19,5.000,19.000,26.000,26,276,2.383,1.313,1.070,174.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",3,0,4.555,23.000,44.000,44,286,2.202,0.835,1.367,150.000,78.000
+sight_uneven,"halted cars, constant alpha (default)",3,1,4.892,21.000,29.000,30,298,2.487,1.043,1.443,156.000,78.000
+sight_uneven,"halted cars, constant alpha (default)",3,2,4.687,20.200,46.000,46,292,2.320,1.052,1.268,144.000,78.000
+sight_uneven,"halted cars, constant alpha (default)",3,3,5.085,21.000,35.000,35,249,2.195,0.922,1.273,156.000,78.000
+sight_uneven,"halted cars, constant alpha (default)",3,4,4.906,20.200,34.000,34,270,2.265,0.980,1.285,156.000,78.000
+sight_uneven,"halted cars, constant alpha (default)",3,5,3.832,19.650,39.000,39,261,1.712,0.735,0.977,132.000,78.000
+sight_uneven,"halted cars, constant alpha (default)",3,6,4.734,21.400,39.000,39,287,2.312,1.103,1.208,144.000,78.000
+sight_uneven,"halted cars, constant alpha (default)",3,7,4.829,19.400,41.000,41,286,2.358,1.065,1.293,144.000,78.000
+sight_uneven,"halted cars, constant alpha (default)",3,8,3.916,17.950,38.000,38,254,1.710,0.652,1.058,144.000,78.000
+sight_uneven,"halted cars, constant alpha (default)",3,9,5.031,20.050,39.000,39,311,2.683,1.338,1.345,156.000,78.000
+sight_uneven,"halted cars, constant alpha (default)",3,10,4.728,20.000,33.000,33,272,2.230,1.028,1.202,150.000,78.000
+sight_uneven,"halted cars, constant alpha (default)",3,11,5.483,25.000,45.000,45,284,2.687,1.113,1.573,144.000,78.000
+sight_uneven,"halted cars, constant alpha (default)",3,12,4.862,20.250,48.000,48,269,2.237,1.013,1.223,144.000,78.000
+sight_uneven,"halted cars, constant alpha (default)",3,13,5.388,20.000,46.000,45,303,2.892,1.585,1.307,144.000,78.000
+sight_uneven,"halted cars, constant alpha (default)",3,14,4.541,21.500,35.000,35,261,2.013,0.822,1.192,150.000,78.000
+sight_uneven,"halted cars, constant alpha (default)",3,15,4.087,18.000,37.000,37,281,1.968,0.863,1.105,144.000,78.000
+sight_uneven,"halted cars, constant alpha (default)",3,16,4.374,19.000,41.000,41,271,2.048,1.038,1.010,144.000,78.000
+sight_uneven,"halted cars, constant alpha (default)",3,17,4.818,21.100,43.000,43,313,2.562,1.058,1.503,144.000,78.000
+sight_uneven,"halted cars, constant alpha (default)",3,18,4.329,19.000,40.000,40,293,2.150,1.040,1.110,144.000,78.000
+sight_uneven,"halted cars, constant alpha (default)",3,19,4.490,18.000,39.000,39,280,2.140,1.063,1.077,144.000,78.000
+sight_uneven,"halted cars, constant alpha (default)",4,0,4.555,23.000,44.000,44,286,2.202,0.835,1.367,150.000,78.000
+sight_uneven,"halted cars, constant alpha (default)",4,1,4.892,21.000,29.000,30,298,2.487,1.043,1.443,156.000,78.000
+sight_uneven,"halted cars, constant alpha (default)",4,2,4.687,20.200,46.000,46,292,2.320,1.052,1.268,144.000,78.000
+sight_uneven,"halted cars, constant alpha (default)",4,3,5.085,21.000,35.000,35,249,2.195,0.922,1.273,156.000,78.000
+sight_uneven,"halted cars, constant alpha (default)",4,4,4.906,20.200,34.000,34,270,2.265,0.980,1.285,156.000,78.000
+sight_uneven,"halted cars, constant alpha (default)",4,5,3.832,19.650,39.000,39,261,1.712,0.735,0.977,132.000,78.000
+sight_uneven,"halted cars, constant alpha (default)",4,6,4.734,21.400,39.000,39,287,2.312,1.103,1.208,144.000,78.000
+sight_uneven,"halted cars, constant alpha (default)",4,7,4.730,19.000,39.000,39,286,2.310,1.042,1.268,144.000,78.000
+sight_uneven,"halted cars, constant alpha (default)",4,8,3.916,17.950,38.000,38,254,1.710,0.652,1.058,144.000,78.000
+sight_uneven,"halted cars, constant alpha (default)",4,9,5.031,20.050,39.000,39,311,2.683,1.338,1.345,156.000,78.000
+sight_uneven,"halted cars, constant alpha (default)",4,10,4.728,20.000,33.000,33,272,2.230,1.028,1.202,150.000,78.000
+sight_uneven,"halted cars, constant alpha (default)",4,11,5.333,24.350,45.000,45,284,2.613,1.148,1.465,144.000,78.000
+sight_uneven,"halted cars, constant alpha (default)",4,12,4.862,20.250,48.000,48,269,2.237,1.013,1.223,144.000,78.000
+sight_uneven,"halted cars, constant alpha (default)",4,13,5.388,20.000,46.000,45,303,2.892,1.585,1.307,144.000,78.000
+sight_uneven,"halted cars, constant alpha (default)",4,14,4.541,21.500,35.000,35,261,2.013,0.822,1.192,150.000,78.000
+sight_uneven,"halted cars, constant alpha (default)",4,15,4.087,18.000,37.000,37,281,1.968,0.863,1.105,144.000,78.000
+sight_uneven,"halted cars, constant alpha (default)",4,16,4.374,19.000,41.000,41,271,2.048,1.038,1.010,144.000,78.000
+sight_uneven,"halted cars, constant alpha (default)",4,17,4.818,21.100,43.000,43,313,2.562,1.058,1.503,144.000,78.000
+sight_uneven,"halted cars, constant alpha (default)",4,18,4.329,19.000,40.000,40,293,2.150,1.040,1.110,144.000,78.000
+sight_uneven,"halted cars, constant alpha (default)",4,19,4.490,18.000,39.000,39,280,2.140,1.063,1.077,144.000,78.000
+sight_uneven,"halted cars, constant alpha (default)",5,0,4.641,18.000,44.000,44,284,2.243,1.077,1.167,156.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",5,1,5.062,19.800,36.000,36,289,2.573,1.477,1.097,168.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",5,2,4.572,20.000,46.000,46,292,2.263,1.062,1.202,144.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",5,3,4.772,20.100,35.000,35,250,2.060,0.865,1.195,168.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",5,4,4.863,18.400,46.000,45,269,2.245,0.945,1.300,156.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",5,5,3.821,18.650,39.000,39,263,1.707,0.833,0.873,138.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",5,6,4.276,18.000,44.000,44,288,2.088,1.112,0.977,144.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",5,7,4.788,19.400,41.000,41,286,2.338,1.052,1.287,144.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",5,8,3.882,17.000,38.000,38,254,1.695,0.665,1.030,144.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",5,9,5.631,18.100,39.000,39,306,3.003,1.717,1.287,168.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",5,10,4.618,19.000,33.000,33,270,2.178,1.075,1.103,156.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",5,11,4.167,18.000,64.000,64,284,2.042,0.937,1.105,144.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",5,12,4.862,18.250,48.000,48,269,2.237,0.997,1.240,144.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",5,13,5.248,19.000,35.000,35,303,2.817,1.602,1.215,168.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",5,14,4.718,18.000,46.000,46,261,2.092,1.023,1.068,162.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",5,15,4.080,16.000,42.000,42,280,1.965,0.987,0.978,144.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",5,16,4.434,18.000,41.000,41,271,2.077,1.090,0.987,144.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",5,17,4.539,18.000,43.000,43,314,2.413,1.412,1.002,156.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",5,18,4.332,17.150,40.000,40,295,2.152,1.173,0.978,144.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",5,19,4.892,18.000,42.000,42,279,2.332,1.278,1.053,150.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",6,0,4.714,17.000,26.000,26,284,2.278,1.397,0.882,180.000,76.000
+sight_uneven,"halted cars, constant alpha (default)",6,1,5.580,19.000,29.000,30,294,2.837,1.653,1.183,186.000,76.000
+sight_uneven,"halted cars, constant alpha (default)",6,2,4.906,16.000,27.000,26,292,2.428,1.525,0.903,180.000,76.000
+sight_uneven,"halted cars, constant alpha (default)",6,3,4.212,16.000,25.000,25,252,1.818,0.937,0.882,192.000,76.000
+sight_uneven,"halted cars, constant alpha (default)",6,4,4.513,16.200,25.000,25,267,2.083,1.297,0.787,186.000,76.000
+sight_uneven,"halted cars, constant alpha (default)",6,5,3.713,15.000,26.000,26,263,1.658,1.053,0.605,168.000,76.000
+sight_uneven,"halted cars, constant alpha (default)",6,6,4.891,17.400,29.000,29,282,2.388,1.415,0.973,180.000,76.000
+sight_uneven,"halted cars, constant alpha (default)",6,7,4.703,17.000,29.000,29,285,2.297,1.400,0.897,180.000,76.000
+sight_uneven,"halted cars, constant alpha (default)",6,8,4.511,17.000,28.000,28,254,1.970,1.033,0.937,180.000,76.000
+sight_uneven,"halted cars, constant alpha (default)",6,9,4.062,17.000,28.000,28,306,2.167,1.235,0.932,180.000,76.000
+sight_uneven,"halted cars, constant alpha (default)",6,10,4.375,17.000,26.000,26,274,2.063,1.223,0.840,180.000,76.000
+sight_uneven,"halted cars, constant alpha (default)",6,11,4.963,17.000,39.000,39,283,2.432,1.553,0.878,180.000,76.000
+sight_uneven,"halted cars, constant alpha (default)",6,12,4.844,18.000,31.000,31,269,2.228,1.240,0.988,174.000,76.000
+sight_uneven,"halted cars, constant alpha (default)",6,13,5.096,17.000,46.000,45,301,2.735,1.882,0.853,180.000,76.000
+sight_uneven,"halted cars, constant alpha (default)",6,14,4.308,16.000,28.000,26,255,1.910,1.165,0.745,180.000,76.000
+sight_uneven,"halted cars, constant alpha (default)",6,15,4.024,16.600,24.000,24,279,1.938,1.168,0.770,174.000,76.000
+sight_uneven,"halted cars, constant alpha (default)",6,16,5.302,18.000,34.000,34,278,2.483,1.577,0.907,174.000,76.000
+sight_uneven,"halted cars, constant alpha (default)",6,17,5.100,19.000,32.000,31,311,2.712,1.817,0.895,174.000,76.000
+sight_uneven,"halted cars, constant alpha (default)",6,18,4.510,17.150,27.000,27,290,2.240,1.455,0.785,174.000,76.000
+sight_uneven,"halted cars, constant alpha (default)",6,19,4.409,17.000,25.000,25,277,2.102,1.350,0.752,174.000,76.000
+sight_uneven,"halted cars, constant alpha (default)",7,0,4.300,18.550,26.000,26,285,2.078,1.197,0.882,174.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",7,1,5.331,22.000,38.000,38,293,2.710,1.093,1.617,174.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",7,2,5.074,20.000,28.000,28,292,2.512,1.385,1.127,168.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",7,3,3.988,18.100,28.000,28,246,1.722,0.792,0.930,174.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",7,4,4.339,19.200,38.000,38,270,2.003,1.010,0.993,168.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",7,5,3.709,16.000,28.000,28,263,1.657,0.863,0.793,162.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",7,6,5.290,22.000,28.000,28,283,2.583,1.188,1.395,174.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",7,7,4.659,19.000,34.000,34,286,2.275,1.158,1.117,174.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",7,8,4.943,19.950,28.000,28,253,2.158,1.182,0.977,180.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",7,9,4.559,19.000,31.000,31,308,2.432,1.272,1.160,174.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",7,10,4.689,17.000,30.000,30,272,2.212,1.247,0.965,174.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",7,11,4.707,20.350,28.000,28,285,2.307,1.183,1.123,168.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",7,12,4.638,19.250,31.000,31,269,2.133,1.102,1.032,162.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",7,13,5.109,19.000,46.000,45,303,2.742,1.653,1.088,168.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",7,14,4.613,18.000,30.000,30,255,2.045,1.092,0.953,180.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",7,15,4.135,17.000,24.000,24,279,1.992,1.163,0.828,174.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",7,16,4.448,18.000,31.000,31,273,2.083,1.340,0.743,168.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",7,17,4.357,18.000,28.000,28,311,2.317,1.432,0.885,174.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",7,18,4.839,18.150,29.000,29,295,2.403,1.355,1.048,168.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",7,19,4.640,20.750,30.000,30,282,2.212,1.120,1.092,168.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",8,0,4.714,17.000,26.000,26,284,2.278,1.397,0.882,180.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",8,1,5.580,19.000,29.000,30,294,2.837,1.653,1.183,186.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",8,2,4.906,16.000,27.000,26,292,2.428,1.525,0.903,180.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",8,3,4.212,16.000,25.000,25,252,1.818,0.937,0.882,192.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",8,4,4.513,16.200,25.000,25,267,2.083,1.297,0.787,186.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",8,5,3.713,15.000,26.000,26,263,1.658,1.053,0.605,168.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",8,6,4.891,17.400,29.000,29,282,2.388,1.415,0.973,180.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",8,7,4.703,17.000,29.000,29,285,2.297,1.400,0.897,180.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",8,8,4.511,17.000,28.000,28,254,1.970,1.033,0.937,180.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",8,9,4.062,17.000,28.000,28,306,2.167,1.235,0.932,180.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",8,10,4.375,17.000,26.000,26,274,2.063,1.223,0.840,180.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",8,11,4.963,17.000,39.000,39,283,2.432,1.553,0.878,180.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",8,12,4.844,18.000,31.000,31,269,2.228,1.240,0.988,174.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",8,13,5.096,17.000,46.000,45,301,2.735,1.882,0.853,180.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",8,14,4.308,16.000,28.000,26,255,1.910,1.165,0.745,180.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",8,15,4.024,16.600,24.000,24,279,1.938,1.168,0.770,174.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",8,16,5.302,18.000,34.000,34,278,2.483,1.577,0.907,174.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",8,17,5.100,19.000,32.000,31,311,2.712,1.817,0.895,174.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",8,18,4.510,17.150,27.000,27,290,2.240,1.455,0.785,174.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",8,19,4.409,17.000,25.000,25,277,2.102,1.350,0.752,174.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",9,0,4.641,18.000,44.000,44,284,2.243,1.077,1.167,156.000,68.000
+sight_uneven,"halted cars, constant alpha (default)",9,1,5.062,19.800,36.000,36,289,2.573,1.477,1.097,168.000,68.000
+sight_uneven,"halted cars, constant alpha (default)",9,2,4.572,20.000,46.000,46,292,2.263,1.062,1.202,144.000,68.000
+sight_uneven,"halted cars, constant alpha (default)",9,3,4.772,20.100,35.000,35,250,2.060,0.865,1.195,168.000,68.000
+sight_uneven,"halted cars, constant alpha (default)",9,4,4.834,18.400,46.000,45,269,2.232,0.932,1.300,156.000,68.000
+sight_uneven,"halted cars, constant alpha (default)",9,5,3.821,18.650,39.000,39,263,1.707,0.833,0.873,138.000,68.000
+sight_uneven,"halted cars, constant alpha (default)",9,6,4.276,18.000,44.000,44,288,2.088,1.112,0.977,144.000,68.000
+sight_uneven,"halted cars, constant alpha (default)",9,7,4.689,19.000,39.000,39,286,2.290,1.028,1.262,144.000,68.000
+sight_uneven,"halted cars, constant alpha (default)",9,8,3.836,17.000,38.000,38,254,1.675,0.645,1.030,144.000,68.000
+sight_uneven,"halted cars, constant alpha (default)",9,9,5.631,18.100,39.000,39,306,3.003,1.717,1.287,168.000,68.000
+sight_uneven,"halted cars, constant alpha (default)",9,10,4.618,19.000,33.000,33,270,2.178,1.075,1.103,156.000,68.000
+sight_uneven,"halted cars, constant alpha (default)",9,11,4.167,18.000,64.000,64,284,2.042,0.937,1.105,144.000,68.000
+sight_uneven,"halted cars, constant alpha (default)",9,12,4.837,18.250,48.000,48,269,2.225,0.985,1.240,144.000,68.000
+sight_uneven,"halted cars, constant alpha (default)",9,13,5.248,19.000,35.000,35,303,2.817,1.602,1.215,168.000,68.000
+sight_uneven,"halted cars, constant alpha (default)",9,14,4.718,18.000,46.000,46,261,2.092,1.023,1.068,162.000,68.000
+sight_uneven,"halted cars, constant alpha (default)",9,15,4.080,16.000,42.000,42,280,1.965,0.987,0.978,144.000,68.000
+sight_uneven,"halted cars, constant alpha (default)",9,16,4.434,18.000,41.000,41,271,2.077,1.090,0.987,144.000,68.000
+sight_uneven,"halted cars, constant alpha (default)",9,17,4.539,18.000,43.000,43,314,2.413,1.412,1.002,156.000,68.000
+sight_uneven,"halted cars, constant alpha (default)",9,18,4.332,17.150,40.000,40,295,2.152,1.173,0.978,144.000,68.000
+sight_uneven,"halted cars, constant alpha (default)",9,19,4.892,18.000,42.000,42,279,2.332,1.278,1.053,150.000,68.000
+sight_uneven,"halted cars, constant alpha (default)",10,0,4.455,18.550,29.000,28,284,2.153,1.217,0.937,174.000,68.000
+sight_uneven,"halted cars, constant alpha (default)",10,1,5.331,22.000,38.000,38,293,2.710,1.093,1.617,174.000,68.000
+sight_uneven,"halted cars, constant alpha (default)",10,2,5.074,20.000,28.000,28,292,2.512,1.385,1.127,168.000,68.000
+sight_uneven,"halted cars, constant alpha (default)",10,3,3.988,18.100,28.000,28,246,1.722,0.792,0.930,174.000,68.000
+sight_uneven,"halted cars, constant alpha (default)",10,4,4.401,16.000,31.000,30,268,2.032,1.057,0.975,174.000,68.000
+sight_uneven,"halted cars, constant alpha (default)",10,5,4.007,16.650,28.000,28,263,1.790,0.952,0.838,162.000,68.000
+sight_uneven,"halted cars, constant alpha (default)",10,6,5.150,19.400,28.000,28,285,2.515,1.258,1.257,174.000,68.000
+sight_uneven,"halted cars, constant alpha (default)",10,7,4.659,19.000,34.000,34,286,2.275,1.158,1.117,174.000,68.000
+sight_uneven,"halted cars, constant alpha (default)",10,8,4.943,19.950,28.000,28,253,2.158,1.182,0.977,180.000,68.000
+sight_uneven,"halted cars, constant alpha (default)",10,9,4.559,19.000,31.000,31,308,2.432,1.272,1.160,174.000,68.000
+sight_uneven,"halted cars, constant alpha (default)",10,10,4.689,17.000,30.000,30,272,2.212,1.247,0.965,174.000,68.000
+sight_uneven,"halted cars, constant alpha (default)",10,11,4.707,20.350,28.000,28,285,2.307,1.183,1.123,168.000,68.000
+sight_uneven,"halted cars, constant alpha (default)",10,12,4.471,19.000,26.000,26,267,2.057,1.082,0.975,168.000,68.000
+sight_uneven,"halted cars, constant alpha (default)",10,13,5.109,19.000,46.000,45,303,2.742,1.653,1.088,168.000,68.000
+sight_uneven,"halted cars, constant alpha (default)",10,14,4.613,18.000,30.000,30,255,2.045,1.092,0.953,180.000,68.000
+sight_uneven,"halted cars, constant alpha (default)",10,15,4.135,17.000,24.000,24,279,1.992,1.163,0.828,174.000,68.000
+sight_uneven,"halted cars, constant alpha (default)",10,16,4.448,18.000,31.000,31,273,2.083,1.340,0.743,168.000,68.000
+sight_uneven,"halted cars, constant alpha (default)",10,17,4.357,18.000,28.000,28,311,2.317,1.432,0.885,174.000,68.000
+sight_uneven,"halted cars, constant alpha (default)",10,18,4.839,18.150,29.000,29,295,2.403,1.355,1.048,168.000,68.000
+sight_uneven,"halted cars, constant alpha (default)",10,19,4.640,20.750,30.000,30,282,2.212,1.120,1.092,168.000,68.000
+sight_uneven,"halted cars, constant alpha (default)",11,0,4.903,18.000,26.000,26,284,2.370,1.523,0.847,192.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",11,1,5.662,22.800,29.000,28,297,2.878,1.510,1.368,186.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",11,2,6.259,20.000,26.000,26,292,3.098,2.280,0.818,204.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",11,3,5.151,19.000,28.000,28,248,2.223,1.223,1.000,198.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",11,4,5.148,19.000,26.000,26,270,2.377,1.527,0.850,192.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",11,5,4.817,19.000,26.000,26,262,2.152,1.220,0.932,192.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",11,6,5.908,20.000,28.000,28,283,2.885,1.903,0.982,198.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",11,7,4.741,18.400,25.000,25,282,2.315,1.362,0.953,192.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",11,8,4.271,18.000,25.000,25,249,1.865,1.158,0.707,204.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",11,9,6.394,21.050,29.000,25,306,3.410,2.432,0.978,192.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",11,10,4.449,18.000,26.000,26,273,2.098,1.233,0.865,192.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",11,11,5.779,20.000,28.000,28,285,2.832,1.735,1.097,192.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",11,12,4.862,19.000,26.000,26,268,2.237,1.292,0.945,192.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",11,13,6.689,21.950,28.000,26,303,3.590,2.652,0.938,186.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",11,14,5.173,21.000,28.000,28,258,2.293,1.097,1.197,186.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",11,15,5.820,18.000,28.000,28,273,2.803,2.117,0.687,204.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",11,16,6.071,20.000,30.000,27,272,2.843,2.070,0.773,198.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",11,17,5.025,18.000,28.000,28,305,2.672,1.512,1.160,192.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",11,18,4.785,18.000,26.000,26,286,2.377,1.568,0.808,192.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",11,19,4.699,18.000,27.000,26,276,2.240,1.285,0.955,186.000,71.000
+sight_uneven,"halted cars, constant alpha (default)",12,0,4.300,18.550,26.000,26,285,2.078,1.197,0.882,174.000,73.000
+sight_uneven,"halted cars, constant alpha (default)",12,1,5.331,22.000,38.000,38,293,2.710,1.093,1.617,174.000,73.000
+sight_uneven,"halted cars, constant alpha (default)",12,2,5.074,20.000,28.000,28,292,2.512,1.385,1.127,168.000,73.000
+sight_uneven,"halted cars, constant alpha (default)",12,3,3.988,18.100,28.000,28,246,1.722,0.792,0.930,174.000,73.000
+sight_uneven,"halted cars, constant alpha (default)",12,4,4.105,19.000,38.000,38,270,1.895,0.948,0.947,168.000,73.000
+sight_uneven,"halted cars, constant alpha (default)",12,5,3.709,16.000,28.000,28,263,1.657,0.863,0.793,162.000,73.000
+sight_uneven,"halted cars, constant alpha (default)",12,6,5.150,19.400,28.000,28,285,2.515,1.258,1.257,174.000,73.000
+sight_uneven,"halted cars, constant alpha (default)",12,7,4.659,19.000,34.000,34,286,2.275,1.158,1.117,174.000,73.000
+sight_uneven,"halted cars, constant alpha (default)",12,8,4.943,19.950,28.000,28,253,2.158,1.182,0.977,180.000,73.000
+sight_uneven,"halted cars, constant alpha (default)",12,9,4.559,19.000,31.000,31,308,2.432,1.272,1.160,174.000,73.000
+sight_uneven,"halted cars, constant alpha (default)",12,10,4.689,17.000,30.000,30,272,2.212,1.247,0.965,174.000,73.000
+sight_uneven,"halted cars, constant alpha (default)",12,11,4.707,20.350,28.000,28,285,2.307,1.183,1.123,168.000,73.000
+sight_uneven,"halted cars, constant alpha (default)",12,12,4.638,19.250,31.000,31,269,2.133,1.102,1.032,162.000,73.000
+sight_uneven,"halted cars, constant alpha (default)",12,13,5.109,19.000,46.000,45,303,2.742,1.653,1.088,168.000,73.000
+sight_uneven,"halted cars, constant alpha (default)",12,14,4.613,18.000,30.000,30,255,2.045,1.092,0.953,180.000,73.000
+sight_uneven,"halted cars, constant alpha (default)",12,15,4.135,17.000,24.000,24,279,1.992,1.163,0.828,174.000,73.000
+sight_uneven,"halted cars, constant alpha (default)",12,16,4.448,18.000,31.000,31,273,2.083,1.340,0.743,168.000,73.000
+sight_uneven,"halted cars, constant alpha (default)",12,17,4.357,18.000,28.000,28,311,2.317,1.432,0.885,174.000,73.000
+sight_uneven,"halted cars, constant alpha (default)",12,18,4.839,18.150,29.000,29,295,2.403,1.355,1.048,168.000,73.000
+sight_uneven,"halted cars, constant alpha (default)",12,19,4.640,20.750,30.000,30,282,2.212,1.120,1.092,168.000,73.000
+sight_uneven,"halted cars, constant alpha (default)",13,0,4.300,18.550,26.000,26,285,2.078,1.197,0.882,174.000,69.000
+sight_uneven,"halted cars, constant alpha (default)",13,1,5.541,21.800,48.000,48,297,2.817,1.122,1.695,174.000,69.000
+sight_uneven,"halted cars, constant alpha (default)",13,2,5.074,20.000,28.000,28,292,2.512,1.385,1.127,168.000,69.000
+sight_uneven,"halted cars, constant alpha (default)",13,3,3.988,18.100,28.000,28,246,1.722,0.792,0.930,174.000,69.000
+sight_uneven,"halted cars, constant alpha (default)",13,4,4.339,19.200,38.000,38,270,2.003,1.010,0.993,168.000,69.000
+sight_uneven,"halted cars, constant alpha (default)",13,5,4.007,16.650,28.000,28,263,1.790,0.952,0.838,162.000,69.000
+sight_uneven,"halted cars, constant alpha (default)",13,6,5.150,19.400,28.000,28,285,2.515,1.258,1.257,174.000,69.000
+sight_uneven,"halted cars, constant alpha (default)",13,7,4.659,19.000,34.000,34,286,2.275,1.158,1.117,174.000,69.000
+sight_uneven,"halted cars, constant alpha (default)",13,8,4.943,19.950,28.000,28,253,2.158,1.182,0.977,180.000,69.000
+sight_uneven,"halted cars, constant alpha (default)",13,9,4.559,19.000,31.000,31,308,2.432,1.272,1.160,174.000,69.000
+sight_uneven,"halted cars, constant alpha (default)",13,10,4.689,17.000,30.000,30,272,2.212,1.247,0.965,174.000,69.000
+sight_uneven,"halted cars, constant alpha (default)",13,11,4.707,20.350,28.000,28,285,2.307,1.183,1.123,168.000,69.000
+sight_uneven,"halted cars, constant alpha (default)",13,12,4.471,19.000,26.000,26,267,2.057,1.082,0.975,168.000,69.000
+sight_uneven,"halted cars, constant alpha (default)",13,13,5.109,19.000,46.000,45,303,2.742,1.653,1.088,168.000,69.000
+sight_uneven,"halted cars, constant alpha (default)",13,14,4.613,18.000,30.000,30,255,2.045,1.092,0.953,180.000,69.000
+sight_uneven,"halted cars, constant alpha (default)",13,15,4.135,17.000,24.000,24,279,1.992,1.163,0.828,174.000,69.000
+sight_uneven,"halted cars, constant alpha (default)",13,16,4.448,18.000,31.000,31,273,2.083,1.340,0.743,168.000,69.000
+sight_uneven,"halted cars, constant alpha (default)",13,17,4.357,18.000,28.000,28,311,2.317,1.432,0.885,174.000,69.000
+sight_uneven,"halted cars, constant alpha (default)",13,18,4.839,18.150,29.000,29,295,2.403,1.355,1.048,168.000,69.000
+sight_uneven,"halted cars, constant alpha (default)",13,19,4.640,20.750,30.000,30,282,2.212,1.120,1.092,168.000,69.000
+sight_uneven,"halted cars, constant alpha (default)",14,0,4.300,18.550,26.000,26,285,2.078,1.197,0.882,174.000,67.000
+sight_uneven,"halted cars, constant alpha (default)",14,1,5.541,21.800,48.000,48,297,2.817,1.122,1.695,174.000,67.000
+sight_uneven,"halted cars, constant alpha (default)",14,2,5.074,20.000,28.000,28,292,2.512,1.385,1.127,168.000,67.000
+sight_uneven,"halted cars, constant alpha (default)",14,3,3.988,18.100,28.000,28,246,1.722,0.792,0.930,174.000,67.000
+sight_uneven,"halted cars, constant alpha (default)",14,4,4.339,19.200,38.000,38,270,2.003,1.010,0.993,168.000,67.000
+sight_uneven,"halted cars, constant alpha (default)",14,5,3.709,16.000,28.000,28,263,1.657,0.863,0.793,162.000,67.000
+sight_uneven,"halted cars, constant alpha (default)",14,6,5.150,19.400,28.000,28,285,2.515,1.258,1.257,174.000,67.000
+sight_uneven,"halted cars, constant alpha (default)",14,7,4.659,19.000,34.000,34,286,2.275,1.158,1.117,174.000,67.000
+sight_uneven,"halted cars, constant alpha (default)",14,8,4.943,19.950,28.000,28,253,2.158,1.182,0.977,180.000,67.000
+sight_uneven,"halted cars, constant alpha (default)",14,9,4.559,19.000,31.000,31,308,2.432,1.272,1.160,174.000,67.000
+sight_uneven,"halted cars, constant alpha (default)",14,10,4.689,17.000,30.000,30,272,2.212,1.247,0.965,174.000,67.000
+sight_uneven,"halted cars, constant alpha (default)",14,11,4.707,20.350,28.000,28,285,2.307,1.183,1.123,168.000,67.000
+sight_uneven,"halted cars, constant alpha (default)",14,12,4.638,19.250,31.000,31,269,2.133,1.102,1.032,162.000,67.000
+sight_uneven,"halted cars, constant alpha (default)",14,13,5.109,19.000,46.000,45,303,2.742,1.653,1.088,168.000,67.000
+sight_uneven,"halted cars, constant alpha (default)",14,14,4.613,18.000,30.000,30,255,2.045,1.092,0.953,180.000,67.000
+sight_uneven,"halted cars, constant alpha (default)",14,15,4.135,17.000,24.000,24,279,1.992,1.163,0.828,174.000,67.000
+sight_uneven,"halted cars, constant alpha (default)",14,16,4.448,18.000,31.000,31,273,2.083,1.340,0.743,168.000,67.000
+sight_uneven,"halted cars, constant alpha (default)",14,17,4.357,18.000,28.000,28,311,2.317,1.432,0.885,174.000,67.000
+sight_uneven,"halted cars, constant alpha (default)",14,18,4.839,18.150,29.000,29,295,2.403,1.355,1.048,168.000,67.000
+sight_uneven,"halted cars, constant alpha (default)",14,19,4.640,20.750,30.000,30,282,2.212,1.120,1.092,168.000,67.000
+sight_uneven,"halted cars, constant alpha (default)",15,0,4.714,17.000,26.000,26,284,2.278,1.397,0.882,180.000,77.000
+sight_uneven,"halted cars, constant alpha (default)",15,1,5.580,19.000,29.000,30,294,2.837,1.653,1.183,186.000,77.000
+sight_uneven,"halted cars, constant alpha (default)",15,2,4.906,16.000,27.000,26,292,2.428,1.525,0.903,180.000,77.000
+sight_uneven,"halted cars, constant alpha (default)",15,3,4.212,16.000,25.000,25,252,1.818,0.937,0.882,192.000,77.000
+sight_uneven,"halted cars, constant alpha (default)",15,4,4.357,18.000,29.000,29,270,2.012,1.165,0.847,180.000,77.000
+sight_uneven,"halted cars, constant alpha (default)",15,5,4.011,16.000,25.000,25,263,1.792,1.142,0.650,168.000,77.000
+sight_uneven,"halted cars, constant alpha (default)",15,6,4.891,17.400,29.000,29,282,2.388,1.415,0.973,180.000,77.000
+sight_uneven,"halted cars, constant alpha (default)",15,7,4.703,17.000,29.000,29,285,2.297,1.400,0.897,180.000,77.000
+sight_uneven,"halted cars, constant alpha (default)",15,8,4.511,17.000,28.000,28,254,1.970,1.033,0.937,180.000,77.000
+sight_uneven,"halted cars, constant alpha (default)",15,9,4.062,17.000,28.000,28,306,2.167,1.235,0.932,180.000,77.000
+sight_uneven,"halted cars, constant alpha (default)",15,10,4.375,17.000,26.000,26,274,2.063,1.223,0.840,180.000,77.000
+sight_uneven,"halted cars, constant alpha (default)",15,11,4.963,17.000,39.000,39,283,2.432,1.553,0.878,180.000,77.000
+sight_uneven,"halted cars, constant alpha (default)",15,12,4.844,18.000,31.000,31,269,2.228,1.240,0.988,174.000,77.000
+sight_uneven,"halted cars, constant alpha (default)",15,13,5.096,17.000,46.000,45,301,2.735,1.882,0.853,180.000,77.000
+sight_uneven,"halted cars, constant alpha (default)",15,14,4.308,16.000,28.000,26,255,1.910,1.165,0.745,180.000,77.000
+sight_uneven,"halted cars, constant alpha (default)",15,15,4.024,16.600,24.000,24,279,1.938,1.168,0.770,174.000,77.000
+sight_uneven,"halted cars, constant alpha (default)",15,16,5.302,18.000,34.000,34,278,2.483,1.577,0.907,174.000,77.000
+sight_uneven,"halted cars, constant alpha (default)",15,17,5.100,19.000,32.000,31,311,2.712,1.817,0.895,174.000,77.000
+sight_uneven,"halted cars, constant alpha (default)",15,18,4.510,17.150,27.000,27,290,2.240,1.455,0.785,174.000,77.000
+sight_uneven,"halted cars, constant alpha (default)",15,19,4.409,17.000,25.000,25,277,2.102,1.350,0.752,174.000,77.000
+sight_uneven,"halted cars, constant alpha (default)",16,0,4.641,18.000,44.000,44,284,2.243,1.077,1.167,156.000,67.000
+sight_uneven,"halted cars, constant alpha (default)",16,1,5.062,19.800,36.000,36,289,2.573,1.477,1.097,168.000,67.000
+sight_uneven,"halted cars, constant alpha (default)",16,2,4.572,20.000,46.000,46,292,2.263,1.062,1.202,144.000,67.000
+sight_uneven,"halted cars, constant alpha (default)",16,3,4.772,20.100,35.000,35,250,2.060,0.865,1.195,168.000,67.000
+sight_uneven,"halted cars, constant alpha (default)",16,4,4.834,18.400,46.000,45,269,2.232,0.932,1.300,156.000,67.000
+sight_uneven,"halted cars, constant alpha (default)",16,5,3.821,18.650,39.000,39,263,1.707,0.833,0.873,138.000,67.000
+sight_uneven,"halted cars, constant alpha (default)",16,6,4.276,18.000,44.000,44,288,2.088,1.112,0.977,144.000,67.000
+sight_uneven,"halted cars, constant alpha (default)",16,7,4.689,19.000,39.000,39,286,2.290,1.028,1.262,144.000,67.000
+sight_uneven,"halted cars, constant alpha (default)",16,8,3.836,17.000,38.000,38,254,1.675,0.645,1.030,144.000,67.000
+sight_uneven,"halted cars, constant alpha (default)",16,9,5.631,18.100,39.000,39,306,3.003,1.717,1.287,168.000,67.000
+sight_uneven,"halted cars, constant alpha (default)",16,10,4.618,19.000,33.000,33,270,2.178,1.075,1.103,156.000,67.000
+sight_uneven,"halted cars, constant alpha (default)",16,11,4.167,18.000,64.000,64,284,2.042,0.937,1.105,144.000,67.000
+sight_uneven,"halted cars, constant alpha (default)",16,12,4.837,18.250,48.000,48,269,2.225,0.985,1.240,144.000,67.000
+sight_uneven,"halted cars, constant alpha (default)",16,13,5.248,19.000,35.000,35,303,2.817,1.602,1.215,168.000,67.000
+sight_uneven,"halted cars, constant alpha (default)",16,14,4.718,18.000,46.000,46,261,2.092,1.023,1.068,162.000,67.000
+sight_uneven,"halted cars, constant alpha (default)",16,15,4.080,16.000,42.000,42,280,1.965,0.987,0.978,144.000,67.000
+sight_uneven,"halted cars, constant alpha (default)",16,16,4.434,18.000,41.000,41,271,2.077,1.090,0.987,144.000,67.000
+sight_uneven,"halted cars, constant alpha (default)",16,17,4.053,17.000,43.000,43,314,2.155,1.127,1.028,156.000,67.000
+sight_uneven,"halted cars, constant alpha (default)",16,18,4.332,17.150,40.000,40,295,2.152,1.173,0.978,144.000,67.000
+sight_uneven,"halted cars, constant alpha (default)",16,19,4.892,18.000,42.000,42,279,2.332,1.278,1.053,150.000,67.000
+sight_uneven,"halted cars, constant alpha (default)",17,0,4.455,18.550,29.000,28,284,2.153,1.217,0.937,174.000,77.000
+sight_uneven,"halted cars, constant alpha (default)",17,1,5.390,20.000,33.000,33,287,2.740,1.273,1.467,180.000,77.000
+sight_uneven,"halted cars, constant alpha (default)",17,2,4.919,19.000,26.000,26,291,2.435,1.365,1.070,174.000,77.000
+sight_uneven,"halted cars, constant alpha (default)",17,3,3.988,18.100,28.000,28,246,1.722,0.792,0.930,174.000,77.000
+sight_uneven,"halted cars, constant alpha (default)",17,4,4.401,16.000,31.000,30,268,2.032,1.057,0.975,174.000,77.000
+sight_uneven,"halted cars, constant alpha (default)",17,5,4.007,16.650,28.000,28,263,1.790,0.952,0.838,162.000,77.000
+sight_uneven,"halted cars, constant alpha (default)",17,6,5.150,19.400,28.000,28,285,2.515,1.258,1.257,174.000,77.000
+sight_uneven,"halted cars, constant alpha (default)",17,7,4.867,18.000,27.000,27,284,2.377,1.332,1.045,174.000,77.000
+sight_uneven,"halted cars, constant alpha (default)",17,8,4.943,19.950,28.000,28,253,2.158,1.182,0.977,180.000,77.000
+sight_uneven,"halted cars, constant alpha (default)",17,9,4.678,19.000,31.000,31,308,2.495,1.362,1.133,174.000,77.000
+sight_uneven,"halted cars, constant alpha (default)",17,10,4.555,16.900,26.000,26,271,2.148,1.220,0.928,180.000,77.000
+sight_uneven,"halted cars, constant alpha (default)",17,11,4.707,20.350,28.000,28,285,2.307,1.183,1.123,168.000,77.000
+sight_uneven,"halted cars, constant alpha (default)",17,12,4.471,19.000,26.000,26,267,2.057,1.082,0.975,168.000,77.000
+sight_uneven,"halted cars, constant alpha (default)",17,13,5.255,19.000,56.000,55,302,2.820,1.723,1.097,168.000,77.000
+sight_uneven,"halted cars, constant alpha (default)",17,14,4.387,17.750,30.000,28,255,1.945,1.090,0.855,180.000,77.000
+sight_uneven,"halted cars, constant alpha (default)",17,15,4.135,17.000,24.000,24,279,1.992,1.163,0.828,174.000,77.000
+sight_uneven,"halted cars, constant alpha (default)",17,16,4.929,18.000,30.000,30,278,2.308,1.418,0.890,174.000,77.000
+sight_uneven,"halted cars, constant alpha (default)",17,17,4.357,18.000,28.000,28,311,2.317,1.432,0.885,174.000,77.000
+sight_uneven,"halted cars, constant alpha (default)",17,18,4.678,18.000,26.000,26,295,2.323,1.308,1.015,168.000,77.000
+sight_uneven,"halted cars, constant alpha (default)",17,19,5.000,19.000,26.000,26,276,2.383,1.313,1.070,174.000,77.000
+sight_uneven,"halted cars, constant alpha (default)",18,0,4.555,23.000,44.000,44,286,2.202,0.835,1.367,150.000,74.000
+sight_uneven,"halted cars, constant alpha (default)",18,1,4.915,21.000,29.000,28,298,2.498,1.128,1.370,156.000,74.000
+sight_uneven,"halted cars, constant alpha (default)",18,2,5.330,22.000,46.000,46,292,2.638,1.328,1.310,156.000,74.000
+sight_uneven,"halted cars, constant alpha (default)",18,3,5.124,20.100,35.000,35,248,2.212,0.862,1.350,162.000,74.000
+sight_uneven,"halted cars, constant alpha (default)",18,4,4.195,20.200,38.000,38,270,1.937,0.747,1.190,144.000,74.000
+sight_uneven,"halted cars, constant alpha (default)",18,5,3.832,19.650,39.000,39,261,1.712,0.735,0.977,132.000,74.000
+sight_uneven,"halted cars, constant alpha (default)",18,6,4.922,21.000,44.000,44,287,2.403,1.098,1.305,144.000,74.000
+sight_uneven,"halted cars, constant alpha (default)",18,7,4.747,19.000,41.000,41,286,2.318,1.050,1.268,144.000,74.000
+sight_uneven,"halted cars, constant alpha (default)",18,8,3.916,17.950,38.000,38,254,1.710,0.652,1.058,144.000,74.000
+sight_uneven,"halted cars, constant alpha (default)",18,9,4.638,18.000,42.000,42,310,2.473,1.288,1.185,144.000,74.000
+sight_uneven,"halted cars, constant alpha (default)",18,10,4.647,20.000,33.000,33,272,2.192,1.022,1.170,150.000,74.000
+sight_uneven,"halted cars, constant alpha (default)",18,11,4.595,20.000,64.000,64,282,2.252,0.892,1.360,138.000,74.000
+sight_uneven,"halted cars, constant alpha (default)",18,12,4.928,18.000,44.000,44,269,2.267,1.053,1.213,144.000,74.000
+sight_uneven,"halted cars, constant alpha (default)",18,13,6.180,23.950,30.000,30,303,3.317,1.917,1.400,156.000,74.000
+sight_uneven,"halted cars, constant alpha (default)",18,14,4.489,20.750,35.000,35,261,1.990,0.783,1.207,150.000,74.000
+sight_uneven,"halted cars, constant alpha (default)",18,15,4.087,18.000,37.000,37,281,1.968,0.863,1.105,144.000,74.000
+sight_uneven,"halted cars, constant alpha (default)",18,16,4.434,19.000,44.000,44,271,2.077,1.047,1.030,144.000,74.000
+sight_uneven,"halted cars, constant alpha (default)",18,17,4.740,20.000,48.000,48,314,2.520,1.080,1.440,144.000,74.000
+sight_uneven,"halted cars, constant alpha (default)",18,18,4.872,20.000,46.000,46,295,2.420,1.300,1.120,144.000,74.000
+sight_uneven,"halted cars, constant alpha (default)",18,19,4.490,18.000,39.000,39,280,2.140,1.063,1.077,144.000,74.000
+sight_uneven,"halted cars, constant alpha (default)",19,0,4.641,18.000,44.000,44,284,2.243,1.077,1.167,156.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",19,1,5.062,19.800,36.000,36,289,2.573,1.477,1.097,168.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",19,2,4.572,20.000,46.000,46,292,2.263,1.062,1.202,144.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",19,3,4.633,20.000,35.000,35,250,2.000,0.815,1.185,168.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",19,4,4.834,18.400,46.000,45,269,2.232,0.932,1.300,156.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",19,5,3.821,18.650,39.000,39,263,1.707,0.833,0.873,138.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",19,6,4.372,18.400,40.000,40,288,2.135,1.232,0.903,144.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",19,7,4.788,19.400,41.000,41,286,2.338,1.052,1.287,144.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",19,8,3.836,17.000,38.000,38,254,1.675,0.645,1.030,144.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",19,9,5.631,18.100,39.000,39,306,3.003,1.717,1.287,168.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",19,10,4.693,20.900,36.000,36,270,2.213,1.080,1.133,156.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",19,11,4.864,19.350,44.000,44,285,2.383,1.325,1.058,156.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",19,12,4.837,18.250,48.000,48,269,2.225,0.985,1.240,144.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",19,13,5.248,19.000,35.000,35,303,2.817,1.602,1.215,168.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",19,14,4.425,17.750,36.000,36,256,1.962,0.963,0.998,162.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",19,15,4.080,16.000,42.000,42,280,1.965,0.987,0.978,144.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",19,16,4.434,18.000,41.000,41,271,2.077,1.090,0.987,144.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",19,17,4.053,17.000,43.000,43,314,2.155,1.127,1.028,156.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",19,18,4.332,17.150,40.000,40,295,2.152,1.173,0.978,144.000,72.000
+sight_uneven,"halted cars, constant alpha (default)",19,19,4.892,18.000,42.000,42,279,2.332,1.278,1.053,150.000,72.000
+sight_uneven,"halted cars, shrinking alpha",0,0,4.455,18.550,29.000,28,284,2.153,1.217,0.937,174.000,73.000
+sight_uneven,"halted cars, shrinking alpha",0,1,5.331,22.000,38.000,38,293,2.710,1.093,1.617,174.000,73.000
+sight_uneven,"halted cars, shrinking alpha",0,2,5.074,20.000,28.000,28,292,2.512,1.385,1.127,168.000,73.000
+sight_uneven,"halted cars, shrinking alpha",0,3,3.988,18.100,28.000,28,246,1.722,0.792,0.930,174.000,73.000
+sight_uneven,"halted cars, shrinking alpha",0,4,4.401,16.000,31.000,30,268,2.032,1.057,0.975,174.000,73.000
+sight_uneven,"halted cars, shrinking alpha",0,5,3.709,16.000,28.000,28,263,1.657,0.863,0.793,162.000,73.000
+sight_uneven,"halted cars, shrinking alpha",0,6,5.150,19.400,28.000,28,285,2.515,1.258,1.257,174.000,73.000
+sight_uneven,"halted cars, shrinking alpha",0,7,4.659,19.000,34.000,34,286,2.275,1.158,1.117,174.000,73.000
+sight_uneven,"halted cars, shrinking alpha",0,8,4.943,19.950,28.000,28,253,2.158,1.182,0.977,180.000,73.000
+sight_uneven,"halted cars, shrinking alpha",0,9,4.559,19.000,31.000,31,308,2.432,1.272,1.160,174.000,73.000
+sight_uneven,"halted cars, shrinking alpha",0,10,4.689,17.000,30.000,30,272,2.212,1.247,0.965,174.000,73.000
+sight_uneven,"halted cars, shrinking alpha",0,11,4.707,20.350,28.000,28,285,2.307,1.183,1.123,168.000,73.000
+sight_uneven,"halted cars, shrinking alpha",0,12,4.638,19.250,31.000,31,269,2.133,1.102,1.032,162.000,73.000
+sight_uneven,"halted cars, shrinking alpha",0,13,5.109,19.000,46.000,45,303,2.742,1.653,1.088,168.000,73.000
+sight_uneven,"halted cars, shrinking alpha",0,14,4.613,18.000,30.000,30,255,2.045,1.092,0.953,180.000,73.000
+sight_uneven,"halted cars, shrinking alpha",0,15,4.135,17.000,24.000,24,279,1.992,1.163,0.828,174.000,73.000
+sight_uneven,"halted cars, shrinking alpha",0,16,4.448,18.000,31.000,31,273,2.083,1.340,0.743,168.000,73.000
+sight_uneven,"halted cars, shrinking alpha",0,17,4.357,18.000,28.000,28,311,2.317,1.432,0.885,174.000,73.000
+sight_uneven,"halted cars, shrinking alpha",0,18,4.839,18.150,29.000,29,295,2.403,1.355,1.048,168.000,73.000
+sight_uneven,"halted cars, shrinking alpha",0,19,4.640,20.750,30.000,30,282,2.212,1.120,1.092,168.000,73.000
+sight_uneven,"halted cars, shrinking alpha",1,0,4.300,18.550,26.000,26,285,2.078,1.197,0.882,174.000,72.000
+sight_uneven,"halted cars, shrinking alpha",1,1,5.331,22.000,38.000,38,293,2.710,1.093,1.617,174.000,72.000
+sight_uneven,"halted cars, shrinking alpha",1,2,5.074,20.000,28.000,28,292,2.512,1.385,1.127,168.000,72.000
+sight_uneven,"halted cars, shrinking alpha",1,3,3.988,18.100,28.000,28,246,1.722,0.792,0.930,174.000,72.000
+sight_uneven,"halted cars, shrinking alpha",1,4,4.339,19.200,38.000,38,270,2.003,1.010,0.993,168.000,72.000
+sight_uneven,"halted cars, shrinking alpha",1,5,3.612,16.000,28.000,28,263,1.613,0.803,0.810,150.000,72.000
+sight_uneven,"halted cars, shrinking alpha",1,6,5.150,19.400,28.000,28,285,2.515,1.258,1.257,174.000,72.000
+sight_uneven,"halted cars, shrinking alpha",1,7,4.659,19.000,34.000,34,286,2.275,1.158,1.117,174.000,72.000
+sight_uneven,"halted cars, shrinking alpha",1,8,4.943,19.950,28.000,28,253,2.158,1.182,0.977,180.000,72.000
+sight_uneven,"halted cars, shrinking alpha",1,9,4.559,19.000,31.000,31,308,2.432,1.272,1.160,174.000,72.000
+sight_uneven,"halted cars, shrinking alpha",1,10,4.689,17.000,30.000,30,272,2.212,1.247,0.965,174.000,72.000
+sight_uneven,"halted cars, shrinking alpha",1,11,4.707,20.350,28.000,28,285,2.307,1.183,1.123,168.000,72.000
+sight_uneven,"halted cars, shrinking alpha",1,12,4.681,20.000,34.000,34,267,2.153,1.097,1.057,156.000,72.000
+sight_uneven,"halted cars, shrinking alpha",1,13,5.255,19.000,56.000,55,302,2.820,1.723,1.097,168.000,72.000
+sight_uneven,"halted cars, shrinking alpha",1,14,4.613,18.000,30.000,30,255,2.045,1.092,0.953,180.000,72.000
+sight_uneven,"halted cars, shrinking alpha",1,15,4.135,17.000,24.000,24,279,1.992,1.163,0.828,174.000,72.000
+sight_uneven,"halted cars, shrinking alpha",1,16,4.438,18.000,47.000,47,273,2.078,1.270,0.808,156.000,72.000
+sight_uneven,"halted cars, shrinking alpha",1,17,4.357,18.000,28.000,28,311,2.317,1.432,0.885,174.000,72.000
+sight_uneven,"halted cars, shrinking alpha",1,18,4.839,18.150,29.000,29,295,2.403,1.355,1.048,168.000,72.000
+sight_uneven,"halted cars, shrinking alpha",1,19,4.640,20.750,30.000,30,282,2.212,1.120,1.092,168.000,72.000
+sight_uneven,"halted cars, shrinking alpha",2,0,4.714,17.000,26.000,26,284,2.278,1.397,0.882,180.000,75.000
+sight_uneven,"halted cars, shrinking alpha",2,1,5.643,19.000,29.000,30,294,2.868,1.663,1.205,186.000,75.000
+sight_uneven,"halted cars, shrinking alpha",2,2,4.906,16.000,27.000,26,292,2.428,1.525,0.903,180.000,75.000
+sight_uneven,"halted cars, shrinking alpha",2,3,4.212,16.000,25.000,25,252,1.818,0.937,0.882,192.000,75.000
+sight_uneven,"halted cars, shrinking alpha",2,4,4.513,16.200,25.000,25,267,2.083,1.297,0.787,186.000,75.000
+sight_uneven,"halted cars, shrinking alpha",2,5,3.616,15.000,25.000,25,263,1.615,0.993,0.622,156.000,75.000
+sight_uneven,"halted cars, shrinking alpha",2,6,4.891,17.400,29.000,29,282,2.388,1.415,0.973,180.000,75.000
+sight_uneven,"halted cars, shrinking alpha",2,7,4.703,17.000,29.000,29,285,2.297,1.400,0.897,180.000,75.000
+sight_uneven,"halted cars, shrinking alpha",2,8,4.511,17.000,28.000,28,254,1.970,1.033,0.937,180.000,75.000
+sight_uneven,"halted cars, shrinking alpha",2,9,4.062,17.000,28.000,28,306,2.167,1.235,0.932,180.000,75.000
+sight_uneven,"halted cars, shrinking alpha",2,10,4.375,17.000,26.000,26,274,2.063,1.223,0.840,180.000,75.000
+sight_uneven,"halted cars, shrinking alpha",2,11,4.963,17.000,39.000,39,283,2.432,1.553,0.878,180.000,75.000
+sight_uneven,"halted cars, shrinking alpha",2,12,4.844,18.000,31.000,31,269,2.228,1.240,0.988,174.000,75.000
+sight_uneven,"halted cars, shrinking alpha",2,13,5.370,17.000,56.000,55,301,2.882,1.882,1.000,180.000,75.000
+sight_uneven,"halted cars, shrinking alpha",2,14,4.308,16.000,28.000,26,255,1.910,1.165,0.745,180.000,75.000
+sight_uneven,"halted cars, shrinking alpha",2,15,4.024,16.600,24.000,24,279,1.938,1.168,0.770,174.000,75.000
+sight_uneven,"halted cars, shrinking alpha",2,16,5.302,18.000,34.000,34,278,2.483,1.577,0.907,174.000,75.000
+sight_uneven,"halted cars, shrinking alpha",2,17,5.100,19.000,32.000,31,311,2.712,1.817,0.895,174.000,75.000
+sight_uneven,"halted cars, shrinking alpha",2,18,4.510,17.150,27.000,27,290,2.240,1.455,0.785,174.000,75.000
+sight_uneven,"halted cars, shrinking alpha",2,19,4.409,17.000,25.000,25,277,2.102,1.350,0.752,174.000,75.000
+sight_uneven,"halted cars, shrinking alpha",3,0,4.300,18.550,26.000,26,285,2.078,1.197,0.882,174.000,76.000
+sight_uneven,"halted cars, shrinking alpha",3,1,7.603,25.800,108.000,108,283,3.865,1.068,2.797,156.000,76.000
+sight_uneven,"halted cars, shrinking alpha",3,2,5.074,20.000,28.000,28,292,2.512,1.385,1.127,168.000,76.000
+sight_uneven,"halted cars, shrinking alpha",3,3,3.988,18.100,28.000,28,246,1.722,0.792,0.930,174.000,76.000
+sight_uneven,"halted cars, shrinking alpha",3,4,4.339,19.200,38.000,38,270,2.003,1.010,0.993,168.000,76.000
+sight_uneven,"halted cars, shrinking alpha",3,5,3.709,16.000,28.000,28,263,1.657,0.863,0.793,162.000,76.000
+sight_uneven,"halted cars, shrinking alpha",3,6,5.150,19.400,28.000,28,285,2.515,1.258,1.257,174.000,76.000
+sight_uneven,"halted cars, shrinking alpha",3,7,4.659,19.000,34.000,34,286,2.275,1.158,1.117,174.000,76.000
+sight_uneven,"halted cars, shrinking alpha",3,8,4.943,19.950,28.000,28,253,2.158,1.182,0.977,180.000,76.000
+sight_uneven,"halted cars, shrinking alpha",3,9,4.559,19.000,31.000,31,308,2.432,1.272,1.160,174.000,76.000
+sight_uneven,"halted cars, shrinking alpha",3,10,4.689,17.000,30.000,30,272,2.212,1.247,0.965,174.000,76.000
+sight_uneven,"halted cars, shrinking alpha",3,11,4.707,20.350,28.000,28,285,2.307,1.183,1.123,168.000,76.000
+sight_uneven,"halted cars, shrinking alpha",3,12,4.638,19.250,31.000,31,269,2.133,1.102,1.032,162.000,76.000
+sight_uneven,"halted cars, shrinking alpha",3,13,5.109,19.000,46.000,45,303,2.742,1.653,1.088,168.000,76.000
+sight_uneven,"halted cars, shrinking alpha",3,14,4.613,18.000,30.000,30,255,2.045,1.092,0.953,180.000,76.000
+sight_uneven,"halted cars, shrinking alpha",3,15,4.135,17.000,24.000,24,279,1.992,1.163,0.828,174.000,76.000
+sight_uneven,"halted cars, shrinking alpha",3,16,4.448,18.000,31.000,31,273,2.083,1.340,0.743,168.000,76.000
+sight_uneven,"halted cars, shrinking alpha",3,17,4.357,18.000,28.000,28,311,2.317,1.432,0.885,174.000,76.000
+sight_uneven,"halted cars, shrinking alpha",3,18,4.839,18.150,29.000,29,295,2.403,1.355,1.048,168.000,76.000
+sight_uneven,"halted cars, shrinking alpha",3,19,4.640,20.750,30.000,30,282,2.212,1.120,1.092,168.000,76.000
+sight_uneven,"halted cars, shrinking alpha",4,0,4.714,17.000,26.000,26,284,2.278,1.397,0.882,180.000,76.000
+sight_uneven,"halted cars, shrinking alpha",4,1,5.580,19.000,29.000,30,294,2.837,1.653,1.183,186.000,76.000
+sight_uneven,"halted cars, shrinking alpha",4,2,4.906,16.000,27.000,26,292,2.428,1.525,0.903,180.000,76.000
+sight_uneven,"halted cars, shrinking alpha",4,3,4.212,16.000,25.000,25,252,1.818,0.937,0.882,192.000,76.000
+sight_uneven,"halted cars, shrinking alpha",4,4,4.722,17.200,31.000,30,270,2.180,1.250,0.930,180.000,76.000
+sight_uneven,"halted cars, shrinking alpha",4,5,3.713,15.000,26.000,26,263,1.658,1.053,0.605,168.000,76.000
+sight_uneven,"halted cars, shrinking alpha",4,6,4.891,17.400,29.000,29,282,2.388,1.415,0.973,180.000,76.000
+sight_uneven,"halted cars, shrinking alpha",4,7,4.703,17.000,29.000,29,285,2.297,1.400,0.897,180.000,76.000
+sight_uneven,"halted cars, shrinking alpha",4,8,4.511,17.000,28.000,28,254,1.970,1.033,0.937,180.000,76.000
+sight_uneven,"halted cars, shrinking alpha",4,9,4.062,17.000,28.000,28,306,2.167,1.235,0.932,180.000,76.000
+sight_uneven,"halted cars, shrinking alpha",4,10,4.375,17.000,26.000,26,274,2.063,1.223,0.840,180.000,76.000
+sight_uneven,"halted cars, shrinking alpha",4,11,4.963,17.000,39.000,39,283,2.432,1.553,0.878,180.000,76.000
+sight_uneven,"halted cars, shrinking alpha",4,12,4.844,18.000,31.000,31,269,2.228,1.240,0.988,174.000,76.000
+sight_uneven,"halted cars, shrinking alpha",4,13,5.096,17.000,46.000,45,301,2.735,1.882,0.853,180.000,76.000
+sight_uneven,"halted cars, shrinking alpha",4,14,4.308,16.000,28.000,26,255,1.910,1.165,0.745,180.000,76.000
+sight_uneven,"halted cars, shrinking alpha",4,15,4.024,16.600,24.000,24,279,1.938,1.168,0.770,174.000,76.000
+sight_uneven,"halted cars, shrinking alpha",4,16,5.302,18.000,34.000,34,278,2.483,1.577,0.907,174.000,76.000
+sight_uneven,"halted cars, shrinking alpha",4,17,5.100,19.000,32.000,31,311,2.712,1.817,0.895,174.000,76.000
+sight_uneven,"halted cars, shrinking alpha",4,18,4.510,17.150,27.000,27,290,2.240,1.455,0.785,174.000,76.000
+sight_uneven,"halted cars, shrinking alpha",4,19,4.409,17.000,25.000,25,277,2.102,1.350,0.752,174.000,76.000
+sight_uneven,"halted cars, shrinking alpha",5,0,4.714,17.000,26.000,26,284,2.278,1.397,0.882,180.000,71.000
+sight_uneven,"halted cars, shrinking alpha",5,1,5.580,19.000,29.000,30,294,2.837,1.653,1.183,186.000,71.000
+sight_uneven,"halted cars, shrinking alpha",5,2,4.906,16.000,27.000,26,292,2.428,1.525,0.903,180.000,71.000
+sight_uneven,"halted cars, shrinking alpha",5,3,4.212,16.000,25.000,25,252,1.818,0.937,0.882,192.000,71.000
+sight_uneven,"halted cars, shrinking alpha",5,4,4.357,18.000,29.000,29,270,2.012,1.165,0.847,180.000,71.000
+sight_uneven,"halted cars, shrinking alpha",5,5,3.713,15.000,26.000,26,263,1.658,1.053,0.605,168.000,71.000
+sight_uneven,"halted cars, shrinking alpha",5,6,4.891,17.400,29.000,29,282,2.388,1.415,0.973,180.000,71.000
+sight_uneven,"halted cars, shrinking alpha",5,7,4.703,17.000,29.000,29,285,2.297,1.400,0.897,180.000,71.000
+sight_uneven,"halted cars, shrinking alpha",5,8,4.511,17.000,28.000,28,254,1.970,1.033,0.937,180.000,71.000
+sight_uneven,"halted cars, shrinking alpha",5,9,4.062,17.000,28.000,28,306,2.167,1.235,0.932,180.000,71.000
+sight_uneven,"halted cars, shrinking alpha",5,10,4.375,17.000,26.000,26,274,2.063,1.223,0.840,180.000,71.000
+sight_uneven,"halted cars, shrinking alpha",5,11,4.963,17.000,39.000,39,283,2.432,1.553,0.878,180.000,71.000
+sight_uneven,"halted cars, shrinking alpha",5,12,4.844,18.000,31.000,31,269,2.228,1.240,0.988,174.000,71.000
+sight_uneven,"halted cars, shrinking alpha",5,13,5.096,17.000,46.000,45,301,2.735,1.882,0.853,180.000,71.000
+sight_uneven,"halted cars, shrinking alpha",5,14,4.308,16.000,28.000,26,255,1.910,1.165,0.745,180.000,71.000
+sight_uneven,"halted cars, shrinking alpha",5,15,4.024,16.600,24.000,24,279,1.938,1.168,0.770,174.000,71.000
+sight_uneven,"halted cars, shrinking alpha",5,16,5.302,18.000,34.000,34,278,2.483,1.577,0.907,174.000,71.000
+sight_uneven,"halted cars, shrinking alpha",5,17,5.100,19.000,32.000,31,311,2.712,1.817,0.895,174.000,71.000
+sight_uneven,"halted cars, shrinking alpha",5,18,4.510,17.150,27.000,27,290,2.240,1.455,0.785,174.000,71.000
+sight_uneven,"halted cars, shrinking alpha",5,19,4.409,17.000,25.000,25,277,2.102,1.350,0.752,174.000,71.000
+sight_uneven,"halted cars, shrinking alpha",6,0,4.300,18.550,26.000,26,285,2.078,1.197,0.882,174.000,77.000
+sight_uneven,"halted cars, shrinking alpha",6,1,5.331,22.000,38.000,38,293,2.710,1.093,1.617,174.000,77.000
+sight_uneven,"halted cars, shrinking alpha",6,2,5.074,20.000,28.000,28,292,2.512,1.385,1.127,168.000,77.000
+sight_uneven,"halted cars, shrinking alpha",6,3,3.988,18.100,28.000,28,246,1.722,0.792,0.930,174.000,77.000
+sight_uneven,"halted cars, shrinking alpha",6,4,4.105,19.000,38.000,38,270,1.895,0.948,0.947,168.000,77.000
+sight_uneven,"halted cars, shrinking alpha",6,5,3.709,16.000,28.000,28,263,1.657,0.863,0.793,162.000,77.000
+sight_uneven,"halted cars, shrinking alpha",6,6,5.150,19.400,28.000,28,285,2.515,1.258,1.257,174.000,77.000
+sight_uneven,"halted cars, shrinking alpha",6,7,4.659,19.000,34.000,34,286,2.275,1.158,1.117,174.000,77.000
+sight_uneven,"halted cars, shrinking alpha",6,8,4.943,19.950,28.000,28,253,2.158,1.182,0.977,180.000,77.000
+sight_uneven,"halted cars, shrinking alpha",6,9,4.559,19.000,31.000,31,308,2.432,1.272,1.160,174.000,77.000
+sight_uneven,"halted cars, shrinking alpha",6,10,4.689,17.000,30.000,30,272,2.212,1.247,0.965,174.000,77.000
+sight_uneven,"halted cars, shrinking alpha",6,11,4.707,20.350,28.000,28,285,2.307,1.183,1.123,168.000,77.000
+sight_uneven,"halted cars, shrinking alpha",6,12,4.638,19.250,31.000,31,269,2.133,1.102,1.032,162.000,77.000
+sight_uneven,"halted cars, shrinking alpha",6,13,5.109,19.000,46.000,45,303,2.742,1.653,1.088,168.000,77.000
+sight_uneven,"halted cars, shrinking alpha",6,14,4.613,18.000,30.000,30,255,2.045,1.092,0.953,180.000,77.000
+sight_uneven,"halted cars, shrinking alpha",6,15,4.135,17.000,24.000,24,279,1.992,1.163,0.828,174.000,77.000
+sight_uneven,"halted cars, shrinking alpha",6,16,4.448,18.000,31.000,31,273,2.083,1.340,0.743,168.000,77.000
+sight_uneven,"halted cars, shrinking alpha",6,17,4.357,18.000,28.000,28,311,2.317,1.432,0.885,174.000,77.000
+sight_uneven,"halted cars, shrinking alpha",6,18,4.839,18.150,29.000,29,295,2.403,1.355,1.048,168.000,77.000
+sight_uneven,"halted cars, shrinking alpha",6,19,4.640,20.750,30.000,30,282,2.212,1.120,1.092,168.000,77.000
+sight_uneven,"halted cars, shrinking alpha",7,0,4.714,17.000,26.000,26,284,2.278,1.397,0.882,180.000,73.000
+sight_uneven,"halted cars, shrinking alpha",7,1,5.643,19.000,29.000,30,294,2.868,1.663,1.205,186.000,73.000
+sight_uneven,"halted cars, shrinking alpha",7,2,4.906,16.000,27.000,26,292,2.428,1.525,0.903,180.000,73.000
+sight_uneven,"halted cars, shrinking alpha",7,3,4.212,16.000,25.000,25,252,1.818,0.937,0.882,192.000,73.000
+sight_uneven,"halted cars, shrinking alpha",7,4,4.357,18.000,29.000,29,270,2.012,1.165,0.847,180.000,73.000
+sight_uneven,"halted cars, shrinking alpha",7,5,3.616,15.000,25.000,25,263,1.615,0.993,0.622,156.000,73.000
+sight_uneven,"halted cars, shrinking alpha",7,6,4.891,17.400,29.000,29,282,2.388,1.415,0.973,180.000,73.000
+sight_uneven,"halted cars, shrinking alpha",7,7,4.703,17.000,29.000,29,285,2.297,1.400,0.897,180.000,73.000
+sight_uneven,"halted cars, shrinking alpha",7,8,4.511,17.000,28.000,28,254,1.970,1.033,0.937,180.000,73.000
+sight_uneven,"halted cars, shrinking alpha",7,9,4.062,17.000,28.000,28,306,2.167,1.235,0.932,180.000,73.000
+sight_uneven,"halted cars, shrinking alpha",7,10,4.375,17.000,26.000,26,274,2.063,1.223,0.840,180.000,73.000
+sight_uneven,"halted cars, shrinking alpha",7,11,4.963,17.000,39.000,39,283,2.432,1.553,0.878,180.000,73.000
+sight_uneven,"halted cars, shrinking alpha",7,12,4.844,18.000,31.000,31,269,2.228,1.240,0.988,174.000,73.000
+sight_uneven,"halted cars, shrinking alpha",7,13,5.370,17.000,56.000,55,301,2.882,1.882,1.000,180.000,73.000
+sight_uneven,"halted cars, shrinking alpha",7,14,4.308,16.000,28.000,26,255,1.910,1.165,0.745,180.000,73.000
+sight_uneven,"halted cars, shrinking alpha",7,15,4.024,16.600,24.000,24,279,1.938,1.168,0.770,174.000,73.000
+sight_uneven,"halted cars, shrinking alpha",7,16,5.302,18.000,34.000,34,278,2.483,1.577,0.907,174.000,73.000
+sight_uneven,"halted cars, shrinking alpha",7,17,5.100,19.000,32.000,31,311,2.712,1.817,0.895,174.000,73.000
+sight_uneven,"halted cars, shrinking alpha",7,18,4.510,17.150,27.000,27,290,2.240,1.455,0.785,174.000,73.000
+sight_uneven,"halted cars, shrinking alpha",7,19,4.409,17.000,25.000,25,277,2.102,1.350,0.752,174.000,73.000
+sight_uneven,"halted cars, shrinking alpha",8,0,4.455,18.550,29.000,28,284,2.153,1.217,0.937,174.000,72.000
+sight_uneven,"halted cars, shrinking alpha",8,1,5.541,21.800,48.000,48,297,2.817,1.122,1.695,174.000,72.000
+sight_uneven,"halted cars, shrinking alpha",8,2,5.074,20.000,28.000,28,292,2.512,1.385,1.127,168.000,72.000
+sight_uneven,"halted cars, shrinking alpha",8,3,3.988,18.100,28.000,28,246,1.722,0.792,0.930,174.000,72.000
+sight_uneven,"halted cars, shrinking alpha",8,4,4.401,16.000,31.000,30,268,2.032,1.057,0.975,174.000,72.000
+sight_uneven,"halted cars, shrinking alpha",8,5,3.709,16.000,28.000,28,263,1.657,0.863,0.793,162.000,72.000
+sight_uneven,"halted cars, shrinking alpha",8,6,5.290,22.000,28.000,28,283,2.583,1.188,1.395,174.000,72.000
+sight_uneven,"halted cars, shrinking alpha",8,7,4.659,19.000,34.000,34,286,2.275,1.158,1.117,174.000,72.000
+sight_uneven,"halted cars, shrinking alpha",8,8,4.943,19.950,28.000,28,253,2.158,1.182,0.977,180.000,72.000
+sight_uneven,"halted cars, shrinking alpha",8,9,4.559,19.000,31.000,31,308,2.432,1.272,1.160,174.000,72.000
+sight_uneven,"halted cars, shrinking alpha",8,10,4.689,17.000,30.000,30,272,2.212,1.247,0.965,174.000,72.000
+sight_uneven,"halted cars, shrinking alpha",8,11,4.707,20.350,28.000,28,285,2.307,1.183,1.123,168.000,72.000
+sight_uneven,"halted cars, shrinking alpha",8,12,4.638,19.250,31.000,31,269,2.133,1.102,1.032,162.000,72.000
+sight_uneven,"halted cars, shrinking alpha",8,13,5.109,19.000,46.000,45,303,2.742,1.653,1.088,168.000,72.000
+sight_uneven,"halted cars, shrinking alpha",8,14,4.613,18.000,30.000,30,255,2.045,1.092,0.953,180.000,72.000
+sight_uneven,"halted cars, shrinking alpha",8,15,4.135,17.000,24.000,24,279,1.992,1.163,0.828,174.000,72.000
+sight_uneven,"halted cars, shrinking alpha",8,16,4.448,18.000,31.000,31,273,2.083,1.340,0.743,168.000,72.000
+sight_uneven,"halted cars, shrinking alpha",8,17,4.357,18.000,28.000,28,311,2.317,1.432,0.885,174.000,72.000
+sight_uneven,"halted cars, shrinking alpha",8,18,4.839,18.150,29.000,29,295,2.403,1.355,1.048,168.000,72.000
+sight_uneven,"halted cars, shrinking alpha",8,19,4.640,20.750,30.000,30,282,2.212,1.120,1.092,168.000,72.000
+sight_uneven,"halted cars, shrinking alpha",9,0,4.679,17.000,26.000,26,284,2.262,1.375,0.887,180.000,66.000
+sight_uneven,"halted cars, shrinking alpha",9,1,5.538,18.000,27.000,26,294,2.815,1.660,1.155,186.000,66.000
+sight_uneven,"halted cars, shrinking alpha",9,2,4.906,16.000,27.000,26,292,2.428,1.525,0.903,180.000,66.000
+sight_uneven,"halted cars, shrinking alpha",9,3,4.212,16.000,25.000,25,252,1.818,0.937,0.882,192.000,66.000
+sight_uneven,"halted cars, shrinking alpha",9,4,4.357,18.000,29.000,29,270,2.012,1.165,0.847,180.000,66.000
+sight_uneven,"halted cars, shrinking alpha",9,5,3.616,15.000,25.000,25,263,1.615,0.993,0.622,156.000,66.000
+sight_uneven,"halted cars, shrinking alpha",9,6,4.891,17.400,29.000,29,282,2.388,1.415,0.973,180.000,66.000
+sight_uneven,"halted cars, shrinking alpha",9,7,4.703,17.000,29.000,29,285,2.297,1.400,0.897,180.000,66.000
+sight_uneven,"halted cars, shrinking alpha",9,8,4.511,17.000,28.000,28,254,1.970,1.033,0.937,180.000,66.000
+sight_uneven,"halted cars, shrinking alpha",9,9,4.062,17.000,28.000,28,306,2.167,1.235,0.932,180.000,66.000
+sight_uneven,"halted cars, shrinking alpha",9,10,4.375,17.000,26.000,26,274,2.063,1.223,0.840,180.000,66.000
+sight_uneven,"halted cars, shrinking alpha",9,11,4.963,17.000,39.000,39,283,2.432,1.553,0.878,180.000,66.000
+sight_uneven,"halted cars, shrinking alpha",9,12,4.996,18.000,29.000,28,269,2.298,1.362,0.937,180.000,66.000
+sight_uneven,"halted cars, shrinking alpha",9,13,5.171,17.000,51.000,50,301,2.775,1.872,0.903,180.000,66.000
+sight_uneven,"halted cars, shrinking alpha",9,14,4.308,16.000,28.000,26,255,1.910,1.165,0.745,180.000,66.000
+sight_uneven,"halted cars, shrinking alpha",9,15,4.024,16.600,24.000,24,279,1.938,1.168,0.770,174.000,66.000
+sight_uneven,"halted cars, shrinking alpha",9,16,5.427,18.000,30.000,30,273,2.542,1.820,0.722,180.000,66.000
+sight_uneven,"halted cars, shrinking alpha",9,17,5.163,19.000,32.000,31,311,2.745,1.883,0.862,174.000,66.000
+sight_uneven,"halted cars, shrinking alpha",9,18,4.550,17.000,27.000,27,290,2.260,1.482,0.778,174.000,66.000
+sight_uneven,"halted cars, shrinking alpha",9,19,4.409,17.000,25.000,25,277,2.102,1.350,0.752,174.000,66.000
+sight_uneven,"halted cars, shrinking alpha",10,0,4.714,17.000,26.000,26,284,2.278,1.397,0.882,180.000,70.000
+sight_uneven,"halted cars, shrinking alpha",10,1,5.580,19.000,29.000,30,294,2.837,1.653,1.183,186.000,70.000
+sight_uneven,"halted cars, shrinking alpha",10,2,4.906,16.000,27.000,26,292,2.428,1.525,0.903,180.000,70.000
+sight_uneven,"halted cars, shrinking alpha",10,3,4.212,16.000,25.000,25,252,1.818,0.937,0.882,192.000,70.000
+sight_uneven,"halted cars, shrinking alpha",10,4,4.513,16.200,25.000,25,267,2.083,1.297,0.787,186.000,70.000
+sight_uneven,"halted cars, shrinking alpha",10,5,3.713,15.000,26.000,26,263,1.658,1.053,0.605,168.000,70.000
+sight_uneven,"halted cars, shrinking alpha",10,6,4.891,17.400,29.000,29,282,2.388,1.415,0.973,180.000,70.000
+sight_uneven,"halted cars, shrinking alpha",10,7,4.703,17.000,29.000,29,285,2.297,1.400,0.897,180.000,70.000
+sight_uneven,"halted cars, shrinking alpha",10,8,4.511,17.000,28.000,28,254,1.970,1.033,0.937,180.000,70.000
+sight_uneven,"halted cars, shrinking alpha",10,9,4.062,17.000,28.000,28,306,2.167,1.235,0.932,180.000,70.000
+sight_uneven,"halted cars, shrinking alpha",10,10,4.375,17.000,26.000,26,274,2.063,1.223,0.840,180.000,70.000
+sight_uneven,"halted cars, shrinking alpha",10,11,4.963,17.000,39.000,39,283,2.432,1.553,0.878,180.000,70.000
+sight_uneven,"halted cars, shrinking alpha",10,12,4.844,18.000,31.000,31,269,2.228,1.240,0.988,174.000,70.000
+sight_uneven,"halted cars, shrinking alpha",10,13,5.096,17.000,46.000,45,301,2.735,1.882,0.853,180.000,70.000
+sight_uneven,"halted cars, shrinking alpha",10,14,4.308,16.000,28.000,26,255,1.910,1.165,0.745,180.000,70.000
+sight_uneven,"halted cars, shrinking alpha",10,15,4.024,16.600,24.000,24,279,1.938,1.168,0.770,174.000,70.000
+sight_uneven,"halted cars, shrinking alpha",10,16,5.302,18.000,34.000,34,278,2.483,1.577,0.907,174.000,70.000
+sight_uneven,"halted cars, shrinking alpha",10,17,5.100,19.000,32.000,31,311,2.712,1.817,0.895,174.000,70.000
+sight_uneven,"halted cars, shrinking alpha",10,18,4.510,17.150,27.000,27,290,2.240,1.455,0.785,174.000,70.000
+sight_uneven,"halted cars, shrinking alpha",10,19,4.409,17.000,25.000,25,277,2.102,1.350,0.752,174.000,70.000
+sight_uneven,"halted cars, shrinking alpha",11,0,4.714,17.000,26.000,26,284,2.278,1.397,0.882,180.000,71.000
+sight_uneven,"halted cars, shrinking alpha",11,1,5.580,19.000,29.000,30,294,2.837,1.653,1.183,186.000,71.000
+sight_uneven,"halted cars, shrinking alpha",11,2,4.906,16.000,27.000,26,292,2.428,1.525,0.903,180.000,71.000
+sight_uneven,"halted cars, shrinking alpha",11,3,4.212,16.000,25.000,25,252,1.818,0.937,0.882,192.000,71.000
+sight_uneven,"halted cars, shrinking alpha",11,4,4.357,18.000,29.000,29,270,2.012,1.165,0.847,180.000,71.000
+sight_uneven,"halted cars, shrinking alpha",11,5,3.713,15.000,26.000,26,263,1.658,1.053,0.605,168.000,71.000
+sight_uneven,"halted cars, shrinking alpha",11,6,4.891,17.400,29.000,29,282,2.388,1.415,0.973,180.000,71.000
+sight_uneven,"halted cars, shrinking alpha",11,7,4.703,17.000,29.000,29,285,2.297,1.400,0.897,180.000,71.000
+sight_uneven,"halted cars, shrinking alpha",11,8,4.511,17.000,28.000,28,254,1.970,1.033,0.937,180.000,71.000
+sight_uneven,"halted cars, shrinking alpha",11,9,4.062,17.000,28.000,28,306,2.167,1.235,0.932,180.000,71.000
+sight_uneven,"halted cars, shrinking alpha",11,10,4.375,17.000,26.000,26,274,2.063,1.223,0.840,180.000,71.000
+sight_uneven,"halted cars, shrinking alpha",11,11,4.963,17.000,39.000,39,283,2.432,1.553,0.878,180.000,71.000
+sight_uneven,"halted cars, shrinking alpha",11,12,4.844,18.000,31.000,31,269,2.228,1.240,0.988,174.000,71.000
+sight_uneven,"halted cars, shrinking alpha",11,13,5.096,17.000,46.000,45,301,2.735,1.882,0.853,180.000,71.000
+sight_uneven,"halted cars, shrinking alpha",11,14,4.308,16.000,28.000,26,255,1.910,1.165,0.745,180.000,71.000
+sight_uneven,"halted cars, shrinking alpha",11,15,4.024,16.600,24.000,24,279,1.938,1.168,0.770,174.000,71.000
+sight_uneven,"halted cars, shrinking alpha",11,16,5.302,18.000,34.000,34,278,2.483,1.577,0.907,174.000,71.000
+sight_uneven,"halted cars, shrinking alpha",11,17,5.100,19.000,32.000,31,311,2.712,1.817,0.895,174.000,71.000
+sight_uneven,"halted cars, shrinking alpha",11,18,4.510,17.150,27.000,27,290,2.240,1.455,0.785,174.000,71.000
+sight_uneven,"halted cars, shrinking alpha",11,19,4.409,17.000,25.000,25,277,2.102,1.350,0.752,174.000,71.000
+sight_uneven,"halted cars, shrinking alpha",12,0,4.714,17.000,26.000,26,284,2.278,1.397,0.882,180.000,69.000
+sight_uneven,"halted cars, shrinking alpha",12,1,5.580,19.000,29.000,30,294,2.837,1.653,1.183,186.000,69.000
+sight_uneven,"halted cars, shrinking alpha",12,2,4.906,16.000,27.000,26,292,2.428,1.525,0.903,180.000,69.000
+sight_uneven,"halted cars, shrinking alpha",12,3,4.212,16.000,25.000,25,252,1.818,0.937,0.882,192.000,69.000
+sight_uneven,"halted cars, shrinking alpha",12,4,4.513,16.200,25.000,25,267,2.083,1.297,0.787,186.000,69.000
+sight_uneven,"halted cars, shrinking alpha",12,5,3.713,15.000,26.000,26,263,1.658,1.053,0.605,168.000,69.000
+sight_uneven,"halted cars, shrinking alpha",12,6,4.891,17.400,29.000,29,282,2.388,1.415,0.973,180.000,69.000
+sight_uneven,"halted cars, shrinking alpha",12,7,4.703,17.000,29.000,29,285,2.297,1.400,0.897,180.000,69.000
+sight_uneven,"halted cars, shrinking alpha",12,8,4.511,17.000,28.000,28,254,1.970,1.033,0.937,180.000,69.000
+sight_uneven,"halted cars, shrinking alpha",12,9,4.062,17.000,28.000,28,306,2.167,1.235,0.932,180.000,69.000
+sight_uneven,"halted cars, shrinking alpha",12,10,4.375,17.000,26.000,26,274,2.063,1.223,0.840,180.000,69.000
+sight_uneven,"halted cars, shrinking alpha",12,11,4.963,17.000,39.000,39,283,2.432,1.553,0.878,180.000,69.000
+sight_uneven,"halted cars, shrinking alpha",12,12,4.844,18.000,31.000,31,269,2.228,1.240,0.988,174.000,69.000
+sight_uneven,"halted cars, shrinking alpha",12,13,5.096,17.000,46.000,45,301,2.735,1.882,0.853,180.000,69.000
+sight_uneven,"halted cars, shrinking alpha",12,14,4.308,16.000,28.000,26,255,1.910,1.165,0.745,180.000,69.000
+sight_uneven,"halted cars, shrinking alpha",12,15,4.024,16.600,24.000,24,279,1.938,1.168,0.770,174.000,69.000
+sight_uneven,"halted cars, shrinking alpha",12,16,5.302,18.000,34.000,34,278,2.483,1.577,0.907,174.000,69.000
+sight_uneven,"halted cars, shrinking alpha",12,17,5.100,19.000,32.000,31,311,2.712,1.817,0.895,174.000,69.000
+sight_uneven,"halted cars, shrinking alpha",12,18,4.510,17.150,27.000,27,290,2.240,1.455,0.785,174.000,69.000
+sight_uneven,"halted cars, shrinking alpha",12,19,4.409,17.000,25.000,25,277,2.102,1.350,0.752,174.000,69.000
+sight_uneven,"halted cars, shrinking alpha",13,0,4.679,17.000,26.000,26,284,2.262,1.375,0.887,180.000,69.000
+sight_uneven,"halted cars, shrinking alpha",13,1,5.475,18.000,27.000,26,294,2.783,1.650,1.133,186.000,69.000
+sight_uneven,"halted cars, shrinking alpha",13,2,4.906,16.000,27.000,26,292,2.428,1.525,0.903,180.000,69.000
+sight_uneven,"halted cars, shrinking alpha",13,3,4.212,16.000,25.000,25,252,1.818,0.937,0.882,192.000,69.000
+sight_uneven,"halted cars, shrinking alpha",13,4,4.357,18.000,29.000,29,270,2.012,1.165,0.847,180.000,69.000
+sight_uneven,"halted cars, shrinking alpha",13,5,3.713,15.000,26.000,26,263,1.658,1.053,0.605,168.000,69.000
+sight_uneven,"halted cars, shrinking alpha",13,6,4.891,17.400,29.000,29,282,2.388,1.415,0.973,180.000,69.000
+sight_uneven,"halted cars, shrinking alpha",13,7,4.703,17.000,29.000,29,285,2.297,1.400,0.897,180.000,69.000
+sight_uneven,"halted cars, shrinking alpha",13,8,4.511,17.000,28.000,28,254,1.970,1.033,0.937,180.000,69.000
+sight_uneven,"halted cars, shrinking alpha",13,9,4.062,17.000,28.000,28,306,2.167,1.235,0.932,180.000,69.000
+sight_uneven,"halted cars, shrinking alpha",13,10,4.375,17.000,26.000,26,274,2.063,1.223,0.840,180.000,69.000
+sight_uneven,"halted cars, shrinking alpha",13,11,4.963,17.000,39.000,39,283,2.432,1.553,0.878,180.000,69.000
+sight_uneven,"halted cars, shrinking alpha",13,12,4.996,18.000,29.000,28,269,2.298,1.362,0.937,180.000,69.000
+sight_uneven,"halted cars, shrinking alpha",13,13,5.096,17.000,46.000,45,301,2.735,1.882,0.853,180.000,69.000
+sight_uneven,"halted cars, shrinking alpha",13,14,4.308,16.000,28.000,26,255,1.910,1.165,0.745,180.000,69.000
+sight_uneven,"halted cars, shrinking alpha",13,15,4.024,16.600,24.000,24,279,1.938,1.168,0.770,174.000,69.000
+sight_uneven,"halted cars, shrinking alpha",13,16,5.427,18.000,30.000,30,273,2.542,1.820,0.722,180.000,69.000
+sight_uneven,"halted cars, shrinking alpha",13,17,5.163,19.000,32.000,31,311,2.745,1.883,0.862,174.000,69.000
+sight_uneven,"halted cars, shrinking alpha",13,18,4.550,17.000,27.000,27,290,2.260,1.482,0.778,174.000,69.000
+sight_uneven,"halted cars, shrinking alpha",13,19,4.409,17.000,25.000,25,277,2.102,1.350,0.752,174.000,69.000
+sight_uneven,"halted cars, shrinking alpha",14,0,4.714,17.000,26.000,26,284,2.278,1.397,0.882,180.000,70.000
+sight_uneven,"halted cars, shrinking alpha",14,1,5.580,19.000,29.000,30,294,2.837,1.653,1.183,186.000,70.000
+sight_uneven,"halted cars, shrinking alpha",14,2,4.906,16.000,27.000,26,292,2.428,1.525,0.903,180.000,70.000
+sight_uneven,"halted cars, shrinking alpha",14,3,4.212,16.000,25.000,25,252,1.818,0.937,0.882,192.000,70.000
+sight_uneven,"halted cars, shrinking alpha",14,4,4.513,16.200,25.000,25,267,2.083,1.297,0.787,186.000,70.000
+sight_uneven,"halted cars, shrinking alpha",14,5,3.713,15.000,26.000,26,263,1.658,1.053,0.605,168.000,70.000
+sight_uneven,"halted cars, shrinking alpha",14,6,4.891,17.400,29.000,29,282,2.388,1.415,0.973,180.000,70.000
+sight_uneven,"halted cars, shrinking alpha",14,7,4.703,17.000,29.000,29,285,2.297,1.400,0.897,180.000,70.000
+sight_uneven,"halted cars, shrinking alpha",14,8,4.511,17.000,28.000,28,254,1.970,1.033,0.937,180.000,70.000
+sight_uneven,"halted cars, shrinking alpha",14,9,4.062,17.000,28.000,28,306,2.167,1.235,0.932,180.000,70.000
+sight_uneven,"halted cars, shrinking alpha",14,10,4.375,17.000,26.000,26,274,2.063,1.223,0.840,180.000,70.000
+sight_uneven,"halted cars, shrinking alpha",14,11,4.963,17.000,39.000,39,283,2.432,1.553,0.878,180.000,70.000
+sight_uneven,"halted cars, shrinking alpha",14,12,4.844,18.000,31.000,31,269,2.228,1.240,0.988,174.000,70.000
+sight_uneven,"halted cars, shrinking alpha",14,13,5.096,17.000,46.000,45,301,2.735,1.882,0.853,180.000,70.000
+sight_uneven,"halted cars, shrinking alpha",14,14,4.308,16.000,28.000,26,255,1.910,1.165,0.745,180.000,70.000
+sight_uneven,"halted cars, shrinking alpha",14,15,4.024,16.600,24.000,24,279,1.938,1.168,0.770,174.000,70.000
+sight_uneven,"halted cars, shrinking alpha",14,16,5.302,18.000,34.000,34,278,2.483,1.577,0.907,174.000,70.000
+sight_uneven,"halted cars, shrinking alpha",14,17,5.100,19.000,32.000,31,311,2.712,1.817,0.895,174.000,70.000
+sight_uneven,"halted cars, shrinking alpha",14,18,4.510,17.150,27.000,27,290,2.240,1.455,0.785,174.000,70.000
+sight_uneven,"halted cars, shrinking alpha",14,19,4.409,17.000,25.000,25,277,2.102,1.350,0.752,174.000,70.000
+sight_uneven,"halted cars, shrinking alpha",15,0,4.679,17.000,26.000,26,284,2.262,1.375,0.887,180.000,73.000
+sight_uneven,"halted cars, shrinking alpha",15,1,5.475,18.000,27.000,26,294,2.783,1.650,1.133,186.000,73.000
+sight_uneven,"halted cars, shrinking alpha",15,2,4.906,16.000,27.000,26,292,2.428,1.525,0.903,180.000,73.000
+sight_uneven,"halted cars, shrinking alpha",15,3,4.212,16.000,25.000,25,252,1.818,0.937,0.882,192.000,73.000
+sight_uneven,"halted cars, shrinking alpha",15,4,4.357,18.000,29.000,29,270,2.012,1.165,0.847,180.000,73.000
+sight_uneven,"halted cars, shrinking alpha",15,5,3.713,15.000,26.000,26,263,1.658,1.053,0.605,168.000,73.000
+sight_uneven,"halted cars, shrinking alpha",15,6,4.891,17.400,29.000,29,282,2.388,1.415,0.973,180.000,73.000
+sight_uneven,"halted cars, shrinking alpha",15,7,4.703,17.000,29.000,29,285,2.297,1.400,0.897,180.000,73.000
+sight_uneven,"halted cars, shrinking alpha",15,8,4.511,17.000,28.000,28,254,1.970,1.033,0.937,180.000,73.000
+sight_uneven,"halted cars, shrinking alpha",15,9,4.062,17.000,28.000,28,306,2.167,1.235,0.932,180.000,73.000
+sight_uneven,"halted cars, shrinking alpha",15,10,4.375,17.000,26.000,26,274,2.063,1.223,0.840,180.000,73.000
+sight_uneven,"halted cars, shrinking alpha",15,11,4.963,17.000,39.000,39,283,2.432,1.553,0.878,180.000,73.000
+sight_uneven,"halted cars, shrinking alpha",15,12,4.996,18.000,29.000,28,269,2.298,1.362,0.937,180.000,73.000
+sight_uneven,"halted cars, shrinking alpha",15,13,5.096,17.000,46.000,45,301,2.735,1.882,0.853,180.000,73.000
+sight_uneven,"halted cars, shrinking alpha",15,14,4.308,16.000,28.000,26,255,1.910,1.165,0.745,180.000,73.000
+sight_uneven,"halted cars, shrinking alpha",15,15,4.024,16.600,24.000,24,279,1.938,1.168,0.770,174.000,73.000
+sight_uneven,"halted cars, shrinking alpha",15,16,5.427,18.000,30.000,30,273,2.542,1.820,0.722,180.000,73.000
+sight_uneven,"halted cars, shrinking alpha",15,17,5.163,19.000,32.000,31,311,2.745,1.883,0.862,174.000,73.000
+sight_uneven,"halted cars, shrinking alpha",15,18,4.550,17.000,27.000,27,290,2.260,1.482,0.778,174.000,73.000
+sight_uneven,"halted cars, shrinking alpha",15,19,4.409,17.000,25.000,25,277,2.102,1.350,0.752,174.000,73.000
+sight_uneven,"halted cars, shrinking alpha",16,0,4.714,17.000,26.000,26,284,2.278,1.397,0.882,180.000,69.000
+sight_uneven,"halted cars, shrinking alpha",16,1,5.643,19.000,29.000,30,294,2.868,1.663,1.205,186.000,69.000
+sight_uneven,"halted cars, shrinking alpha",16,2,4.906,16.000,27.000,26,292,2.428,1.525,0.903,180.000,69.000
+sight_uneven,"halted cars, shrinking alpha",16,3,4.212,16.000,25.000,25,252,1.818,0.937,0.882,192.000,69.000
+sight_uneven,"halted cars, shrinking alpha",16,4,4.357,18.000,29.000,29,270,2.012,1.165,0.847,180.000,69.000
+sight_uneven,"halted cars, shrinking alpha",16,5,3.616,15.000,25.000,25,263,1.615,0.993,0.622,156.000,69.000
+sight_uneven,"halted cars, shrinking alpha",16,6,4.891,17.400,29.000,29,282,2.388,1.415,0.973,180.000,69.000
+sight_uneven,"halted cars, shrinking alpha",16,7,4.703,17.000,29.000,29,285,2.297,1.400,0.897,180.000,69.000
+sight_uneven,"halted cars, shrinking alpha",16,8,4.511,17.000,28.000,28,254,1.970,1.033,0.937,180.000,69.000
+sight_uneven,"halted cars, shrinking alpha",16,9,4.062,17.000,28.000,28,306,2.167,1.235,0.932,180.000,69.000
+sight_uneven,"halted cars, shrinking alpha",16,10,4.375,17.000,26.000,26,274,2.063,1.223,0.840,180.000,69.000
+sight_uneven,"halted cars, shrinking alpha",16,11,4.963,17.000,39.000,39,283,2.432,1.553,0.878,180.000,69.000
+sight_uneven,"halted cars, shrinking alpha",16,12,4.844,18.000,31.000,31,269,2.228,1.240,0.988,174.000,69.000
+sight_uneven,"halted cars, shrinking alpha",16,13,5.370,17.000,56.000,55,301,2.882,1.882,1.000,180.000,69.000
+sight_uneven,"halted cars, shrinking alpha",16,14,4.308,16.000,28.000,26,255,1.910,1.165,0.745,180.000,69.000
+sight_uneven,"halted cars, shrinking alpha",16,15,4.024,16.600,24.000,24,279,1.938,1.168,0.770,174.000,69.000
+sight_uneven,"halted cars, shrinking alpha",16,16,5.302,18.000,34.000,34,278,2.483,1.577,0.907,174.000,69.000
+sight_uneven,"halted cars, shrinking alpha",16,17,5.100,19.000,32.000,31,311,2.712,1.817,0.895,174.000,69.000
+sight_uneven,"halted cars, shrinking alpha",16,18,4.510,17.150,27.000,27,290,2.240,1.455,0.785,174.000,69.000
+sight_uneven,"halted cars, shrinking alpha",16,19,4.409,17.000,25.000,25,277,2.102,1.350,0.752,174.000,69.000
+sight_uneven,"halted cars, shrinking alpha",17,0,4.714,17.000,26.000,26,284,2.278,1.397,0.882,180.000,72.000
+sight_uneven,"halted cars, shrinking alpha",17,1,5.643,19.000,29.000,30,294,2.868,1.663,1.205,186.000,72.000
+sight_uneven,"halted cars, shrinking alpha",17,2,4.906,16.000,27.000,26,292,2.428,1.525,0.903,180.000,72.000
+sight_uneven,"halted cars, shrinking alpha",17,3,4.212,16.000,25.000,25,252,1.818,0.937,0.882,192.000,72.000
+sight_uneven,"halted cars, shrinking alpha",17,4,4.513,16.200,25.000,25,267,2.083,1.297,0.787,186.000,72.000
+sight_uneven,"halted cars, shrinking alpha",17,5,3.616,15.000,25.000,25,263,1.615,0.993,0.622,156.000,72.000
+sight_uneven,"halted cars, shrinking alpha",17,6,4.891,17.400,29.000,29,282,2.388,1.415,0.973,180.000,72.000
+sight_uneven,"halted cars, shrinking alpha",17,7,4.703,17.000,29.000,29,285,2.297,1.400,0.897,180.000,72.000
+sight_uneven,"halted cars, shrinking alpha",17,8,4.511,17.000,28.000,28,254,1.970,1.033,0.937,180.000,72.000
+sight_uneven,"halted cars, shrinking alpha",17,9,4.062,17.000,28.000,28,306,2.167,1.235,0.932,180.000,72.000
+sight_uneven,"halted cars, shrinking alpha",17,10,4.375,17.000,26.000,26,274,2.063,1.223,0.840,180.000,72.000
+sight_uneven,"halted cars, shrinking alpha",17,11,4.963,17.000,39.000,39,283,2.432,1.553,0.878,180.000,72.000
+sight_uneven,"halted cars, shrinking alpha",17,12,4.844,18.000,31.000,31,269,2.228,1.240,0.988,174.000,72.000
+sight_uneven,"halted cars, shrinking alpha",17,13,5.171,17.000,51.000,50,301,2.775,1.872,0.903,180.000,72.000
+sight_uneven,"halted cars, shrinking alpha",17,14,4.308,16.000,28.000,26,255,1.910,1.165,0.745,180.000,72.000
+sight_uneven,"halted cars, shrinking alpha",17,15,4.024,16.600,24.000,24,279,1.938,1.168,0.770,174.000,72.000
+sight_uneven,"halted cars, shrinking alpha",17,16,5.302,18.000,34.000,34,278,2.483,1.577,0.907,174.000,72.000
+sight_uneven,"halted cars, shrinking alpha",17,17,5.100,19.000,32.000,31,311,2.712,1.817,0.895,174.000,72.000
+sight_uneven,"halted cars, shrinking alpha",17,18,4.510,17.150,27.000,27,290,2.240,1.455,0.785,174.000,72.000
+sight_uneven,"halted cars, shrinking alpha",17,19,4.409,17.000,25.000,25,277,2.102,1.350,0.752,174.000,72.000
+sight_uneven,"halted cars, shrinking alpha",18,0,4.714,17.000,26.000,26,284,2.278,1.397,0.882,180.000,78.000
+sight_uneven,"halted cars, shrinking alpha",18,1,5.643,19.000,29.000,30,294,2.868,1.663,1.205,186.000,78.000
+sight_uneven,"halted cars, shrinking alpha",18,2,4.906,16.000,27.000,26,292,2.428,1.525,0.903,180.000,78.000
+sight_uneven,"halted cars, shrinking alpha",18,3,4.212,16.000,25.000,25,252,1.818,0.937,0.882,192.000,78.000
+sight_uneven,"halted cars, shrinking alpha",18,4,4.357,18.000,29.000,29,270,2.012,1.165,0.847,180.000,78.000
+sight_uneven,"halted cars, shrinking alpha",18,5,3.616,15.000,25.000,25,263,1.615,0.993,0.622,156.000,78.000
+sight_uneven,"halted cars, shrinking alpha",18,6,4.891,17.400,29.000,29,282,2.388,1.415,0.973,180.000,78.000
+sight_uneven,"halted cars, shrinking alpha",18,7,4.703,17.000,29.000,29,285,2.297,1.400,0.897,180.000,78.000
+sight_uneven,"halted cars, shrinking alpha",18,8,4.511,17.000,28.000,28,254,1.970,1.033,0.937,180.000,78.000
+sight_uneven,"halted cars, shrinking alpha",18,9,4.062,17.000,28.000,28,306,2.167,1.235,0.932,180.000,78.000
+sight_uneven,"halted cars, shrinking alpha",18,10,4.375,17.000,26.000,26,274,2.063,1.223,0.840,180.000,78.000
+sight_uneven,"halted cars, shrinking alpha",18,11,4.963,17.000,39.000,39,283,2.432,1.553,0.878,180.000,78.000
+sight_uneven,"halted cars, shrinking alpha",18,12,4.844,18.000,31.000,31,269,2.228,1.240,0.988,174.000,78.000
+sight_uneven,"halted cars, shrinking alpha",18,13,5.370,17.000,56.000,55,301,2.882,1.882,1.000,180.000,78.000
+sight_uneven,"halted cars, shrinking alpha",18,14,4.308,16.000,28.000,26,255,1.910,1.165,0.745,180.000,78.000
+sight_uneven,"halted cars, shrinking alpha",18,15,4.024,16.600,24.000,24,279,1.938,1.168,0.770,174.000,78.000
+sight_uneven,"halted cars, shrinking alpha",18,16,5.302,18.000,34.000,34,278,2.483,1.577,0.907,174.000,78.000
+sight_uneven,"halted cars, shrinking alpha",18,17,5.100,19.000,32.000,31,311,2.712,1.817,0.895,174.000,78.000
+sight_uneven,"halted cars, shrinking alpha",18,18,4.510,17.150,27.000,27,290,2.240,1.455,0.785,174.000,78.000
+sight_uneven,"halted cars, shrinking alpha",18,19,4.409,17.000,25.000,25,277,2.102,1.350,0.752,174.000,78.000
+sight_uneven,"halted cars, shrinking alpha",19,0,4.714,17.000,26.000,26,284,2.278,1.397,0.882,180.000,73.000
+sight_uneven,"halted cars, shrinking alpha",19,1,5.643,19.000,29.000,30,294,2.868,1.663,1.205,186.000,73.000
+sight_uneven,"halted cars, shrinking alpha",19,2,4.906,16.000,27.000,26,292,2.428,1.525,0.903,180.000,73.000
+sight_uneven,"halted cars, shrinking alpha",19,3,4.212,16.000,25.000,25,252,1.818,0.937,0.882,192.000,73.000
+sight_uneven,"halted cars, shrinking alpha",19,4,4.513,16.200,25.000,25,267,2.083,1.297,0.787,186.000,73.000
+sight_uneven,"halted cars, shrinking alpha",19,5,3.616,15.000,25.000,25,263,1.615,0.993,0.622,156.000,73.000
+sight_uneven,"halted cars, shrinking alpha",19,6,4.891,17.400,29.000,29,282,2.388,1.415,0.973,180.000,73.000
+sight_uneven,"halted cars, shrinking alpha",19,7,4.703,17.000,29.000,29,285,2.297,1.400,0.897,180.000,73.000
+sight_uneven,"halted cars, shrinking alpha",19,8,4.511,17.000,28.000,28,254,1.970,1.033,0.937,180.000,73.000
+sight_uneven,"halted cars, shrinking alpha",19,9,4.062,17.000,28.000,28,306,2.167,1.235,0.932,180.000,73.000
+sight_uneven,"halted cars, shrinking alpha",19,10,4.375,17.000,26.000,26,274,2.063,1.223,0.840,180.000,73.000
+sight_uneven,"halted cars, shrinking alpha",19,11,4.963,17.000,39.000,39,283,2.432,1.553,0.878,180.000,73.000
+sight_uneven,"halted cars, shrinking alpha",19,12,4.844,18.000,31.000,31,269,2.228,1.240,0.988,174.000,73.000
+sight_uneven,"halted cars, shrinking alpha",19,13,5.370,17.000,56.000,55,301,2.882,1.882,1.000,180.000,73.000
+sight_uneven,"halted cars, shrinking alpha",19,14,4.308,16.000,28.000,26,255,1.910,1.165,0.745,180.000,73.000
+sight_uneven,"halted cars, shrinking alpha",19,15,4.024,16.600,24.000,24,279,1.938,1.168,0.770,174.000,73.000
+sight_uneven,"halted cars, shrinking alpha",19,16,5.302,18.000,34.000,34,278,2.483,1.577,0.907,174.000,73.000
+sight_uneven,"halted cars, shrinking alpha",19,17,5.100,19.000,32.000,31,311,2.712,1.817,0.895,174.000,73.000
+sight_uneven,"halted cars, shrinking alpha",19,18,4.510,17.150,27.000,27,290,2.240,1.455,0.785,174.000,73.000
+sight_uneven,"halted cars, shrinking alpha",19,19,4.409,17.000,25.000,25,277,2.102,1.350,0.752,174.000,73.000
+sight_uneven,"all cars, constant alpha",0,0,4.193,18.000,25.000,25,283,2.027,1.158,0.868,192.000,109.000
+sight_uneven,"all cars, constant alpha",0,1,4.452,18.000,36.000,36,295,2.263,1.247,1.017,180.000,109.000
+sight_uneven,"all cars, constant alpha",0,2,4.229,18.000,26.000,26,292,2.093,1.250,0.843,180.000,109.000
+sight_uneven,"all cars, constant alpha",0,3,3.560,16.000,25.000,25,252,1.537,0.903,0.633,204.000,109.000
+sight_uneven,"all cars, constant alpha",0,4,3.989,18.000,25.000,25,268,1.842,1.047,0.795,198.000,109.000
+sight_uneven,"all cars, constant alpha",0,5,3.560,16.000,26.000,26,263,1.590,0.978,0.612,186.000,109.000
+sight_uneven,"all cars, constant alpha",0,6,4.734,18.000,29.000,29,285,2.312,1.297,1.015,186.000,109.000
+sight_uneven,"all cars, constant alpha",0,7,4.205,18.000,31.000,31,286,2.053,1.113,0.940,180.000,109.000
+sight_uneven,"all cars, constant alpha",0,8,3.302,15.000,25.000,25,249,1.442,0.945,0.497,192.000,109.000
+sight_uneven,"all cars, constant alpha",0,9,3.947,19.050,30.000,30,306,2.105,1.027,1.078,180.000,109.000
+sight_uneven,"all cars, constant alpha",0,10,4.095,18.000,28.000,28,273,1.932,1.070,0.862,180.000,109.000
+sight_uneven,"all cars, constant alpha",0,11,4.636,18.000,26.000,26,283,2.272,1.292,0.980,192.000,109.000
+sight_uneven,"all cars, constant alpha",0,12,3.743,15.000,27.000,26,269,1.722,1.072,0.650,192.000,109.000
+sight_uneven,"all cars, constant alpha",0,13,4.845,19.950,34.000,34,307,2.600,1.512,1.088,174.000,109.000
+sight_uneven,"all cars, constant alpha",0,14,3.992,18.000,28.000,28,256,1.770,0.823,0.947,186.000,109.000
+sight_uneven,"all cars, constant alpha",0,15,3.865,16.000,30.000,30,279,1.862,1.130,0.732,192.000,109.000
+sight_uneven,"all cars, constant alpha",0,16,4.854,20.000,36.000,36,278,2.273,1.282,0.992,174.000,109.000
+sight_uneven,"all cars, constant alpha",0,17,4.715,18.100,33.000,33,314,2.507,1.133,1.373,180.000,109.000
+sight_uneven,"all cars, constant alpha",0,18,4.315,17.150,28.000,28,288,2.143,1.282,0.862,186.000,109.000
+sight_uneven,"all cars, constant alpha",0,19,4.587,18.000,30.000,30,276,2.187,1.233,0.953,186.000,109.000
+sight_uneven,"all cars, constant alpha",1,0,3.952,18.000,26.000,26,285,1.910,1.033,0.877,186.000,107.000
+sight_uneven,"all cars, constant alpha",1,1,4.623,18.000,48.000,48,294,2.350,1.072,1.278,186.000,107.000
+sight_uneven,"all cars, constant alpha",1,2,3.997,18.000,34.000,34,290,1.978,1.120,0.858,174.000,107.000
+sight_uneven,"all cars, constant alpha",1,3,3.907,16.000,25.000,25,252,1.687,0.933,0.753,204.000,107.000
+sight_uneven,"all cars, constant alpha",1,4,3.780,17.000,27.000,27,271,1.745,0.983,0.762,186.000,107.000
+sight_uneven,"all cars, constant alpha",1,5,3.694,16.000,34.000,34,263,1.650,0.972,0.678,186.000,107.000
+sight_uneven,"all cars, constant alpha",1,6,4.212,17.000,33.000,33,285,2.057,1.128,0.928,174.000,107.000
+sight_uneven,"all cars, constant alpha",1,7,4.065,18.000,26.000,26,284,1.985,1.068,0.917,186.000,107.000
+sight_uneven,"all cars, constant alpha",1,8,4.344,16.000,24.000,24,249,1.897,1.075,0.822,204.000,107.000
+sight_uneven,"all cars, constant alpha",1,9,4.306,18.050,40.000,40,308,2.297,1.208,1.088,180.000,107.000
+sight_uneven,"all cars, constant alpha",1,10,4.155,16.900,26.000,26,271,1.960,1.123,0.837,192.000,107.000
+sight_uneven,"all cars, constant alpha",1,11,3.990,17.000,32.000,32,285,1.955,1.175,0.780,180.000,107.000
+sight_uneven,"all cars, constant alpha",1,12,3.739,16.000,31.000,31,269,1.720,0.975,0.745,174.000,107.000
+sight_uneven,"all cars, constant alpha",1,13,4.761,19.000,37.000,37,302,2.555,1.392,1.163,168.000,107.000
+sight_uneven,"all cars, constant alpha",1,14,4.090,17.750,28.000,28,261,1.813,0.925,0.888,192.000,107.000
+sight_uneven,"all cars, constant alpha",1,15,3.654,16.000,37.000,37,278,1.760,1.005,0.755,180.000,107.000
+sight_uneven,"all cars, constant alpha",1,16,4.406,18.000,47.000,47,276,2.063,1.150,0.913,174.000,107.000
+sight_uneven,"all cars, constant alpha",1,17,4.235,18.000,32.000,31,309,2.252,1.298,0.953,192.000,107.000
+sight_uneven,"all cars, constant alpha",1,18,3.748,16.000,32.000,32,294,1.862,1.100,0.762,168.000,107.000
+sight_uneven,"all cars, constant alpha",1,19,4.594,18.000,33.000,33,279,2.190,1.230,0.960,186.000,107.000
+sight_uneven,"all cars, constant alpha",2,0,3.952,18.000,30.000,30,286,1.910,1.037,0.873,186.000,105.000
+sight_uneven,"all cars, constant alpha",2,1,3.921,16.000,36.000,36,293,1.993,1.232,0.762,192.000,105.000
+sight_uneven,"all cars, constant alpha",2,2,3.953,18.000,34.000,34,290,1.957,1.098,0.858,174.000,105.000
+sight_uneven,"all cars, constant alpha",2,3,3.560,16.000,25.000,25,252,1.537,0.903,0.633,204.000,105.000
+sight_uneven,"all cars, constant alpha",2,4,3.884,18.000,25.000,25,271,1.793,0.998,0.795,198.000,105.000
+sight_uneven,"all cars, constant alpha",2,5,3.407,16.000,42.000,42,263,1.522,0.842,0.680,174.000,105.000
+sight_uneven,"all cars, constant alpha",2,6,4.355,17.000,29.000,29,285,2.127,1.207,0.920,186.000,105.000
+sight_uneven,"all cars, constant alpha",2,7,4.205,18.000,31.000,31,286,2.053,1.113,0.940,180.000,105.000
+sight_uneven,"all cars, constant alpha",2,8,3.737,16.000,28.000,28,254,1.632,0.943,0.688,180.000,105.000
+sight_uneven,"all cars, constant alpha",2,9,4.181,19.000,33.000,33,306,2.230,1.202,1.028,180.000,105.000
+sight_uneven,"all cars, constant alpha",2,10,4.088,16.900,36.000,36,271,1.928,1.028,0.900,180.000,105.000
+sight_uneven,"all cars, constant alpha",2,11,4.289,18.000,64.000,64,285,2.102,1.225,0.877,168.000,105.000
+sight_uneven,"all cars, constant alpha",2,12,3.500,15.000,27.000,26,267,1.610,0.952,0.658,180.000,105.000
+sight_uneven,"all cars, constant alpha",2,13,4.714,19.000,37.000,37,303,2.530,1.428,1.102,168.000,105.000
+sight_uneven,"all cars, constant alpha",2,14,3.929,18.000,28.000,28,261,1.742,0.778,0.963,186.000,105.000
+sight_uneven,"all cars, constant alpha",2,15,3.668,16.000,37.000,37,278,1.767,0.993,0.773,180.000,105.000
+sight_uneven,"all cars, constant alpha",2,16,4.064,20.000,36.000,36,276,1.903,1.035,0.868,174.000,105.000
+sight_uneven,"all cars, constant alpha",2,17,4.179,19.000,33.000,33,309,2.222,1.270,0.952,180.000,105.000
+sight_uneven,"all cars, constant alpha",2,18,3.527,15.150,32.000,32,294,1.752,1.150,0.602,168.000,105.000
+sight_uneven,"all cars, constant alpha",2,19,4.035,17.000,35.000,35,282,1.923,1.085,0.838,180.000,105.000
+sight_uneven,"all cars, constant alpha",3,0,4.341,18.000,30.000,30,286,2.098,1.343,0.755,198.000,106.000
+sight_uneven,"all cars, constant alpha",3,1,5.177,18.000,33.000,33,299,2.632,1.802,0.830,204.000,106.000
+sight_uneven,"all cars, constant alpha",3,2,4.636,18.000,30.000,30,290,2.295,1.702,0.593,198.000,106.000
+sight_uneven,"all cars, constant alpha",3,3,4.278,16.000,23.000,23,250,1.847,1.147,0.700,228.000,106.000
+sight_uneven,"all cars, constant alpha",3,4,4.397,17.200,24.000,24,271,2.030,1.307,0.723,210.000,106.000
+sight_uneven,"all cars, constant alpha",3,5,3.981,16.000,47.000,47,262,1.778,1.127,0.652,192.000,106.000
+sight_uneven,"all cars, constant alpha",3,6,4.065,16.800,30.000,30,288,1.985,1.348,0.637,192.000,106.000
+sight_uneven,"all cars, constant alpha",3,7,4.352,17.000,26.000,26,282,2.125,1.362,0.763,198.000,106.000
+sight_uneven,"all cars, constant alpha",3,8,3.844,16.000,20.000,19,252,1.678,1.205,0.473,210.000,106.000
+sight_uneven,"all cars, constant alpha",3,9,4.175,16.000,21.000,21,308,2.227,1.577,0.650,204.000,106.000
+sight_uneven,"all cars, constant alpha",3,10,4.325,16.900,46.000,46,272,2.040,1.188,0.852,198.000,106.000
+sight_uneven,"all cars, constant alpha",3,11,4.272,18.000,50.000,50,282,2.093,1.385,0.708,198.000,106.000
+sight_uneven,"all cars, constant alpha",3,12,4.457,18.000,38.000,38,266,2.050,1.337,0.713,204.000,106.000
+sight_uneven,"all cars, constant alpha",3,13,5.301,18.000,37.000,37,304,2.845,1.867,0.978,180.000,106.000
+sight_uneven,"all cars, constant alpha",3,14,4.252,16.000,30.000,30,261,1.885,1.095,0.790,210.000,106.000
+sight_uneven,"all cars, constant alpha",3,15,3.702,16.000,27.000,27,278,1.783,1.153,0.630,198.000,106.000
+sight_uneven,"all cars, constant alpha",3,16,4.722,18.000,47.000,47,278,2.212,1.365,0.847,186.000,106.000
+sight_uneven,"all cars, constant alpha",3,17,4.508,17.100,38.000,38,314,2.397,1.443,0.953,192.000,106.000
+sight_uneven,"all cars, constant alpha",3,18,4.379,18.000,41.000,41,294,2.175,1.493,0.682,180.000,106.000
+sight_uneven,"all cars, constant alpha",3,19,4.874,18.000,33.000,33,279,2.323,1.585,0.738,198.000,106.000
+sight_uneven,"all cars, constant alpha",4,0,4.583,18.000,30.000,30,285,2.215,1.345,0.870,198.000,105.000
+sight_uneven,"all cars, constant alpha",4,1,4.390,18.000,48.000,48,294,2.232,1.050,1.182,186.000,105.000
+sight_uneven,"all cars, constant alpha",4,2,3.589,16.000,44.000,44,290,1.777,1.067,0.710,186.000,105.000
+sight_uneven,"all cars, constant alpha",4,3,3.853,16.000,25.000,25,252,1.663,1.022,0.642,216.000,105.000
+sight_uneven,"all cars, constant alpha",4,4,3.859,18.000,26.000,26,271,1.782,0.987,0.795,198.000,105.000
+sight_uneven,"all cars, constant alpha",4,5,3.530,16.000,34.000,34,263,1.577,0.907,0.670,186.000,105.000
+sight_uneven,"all cars, constant alpha",4,6,4.365,18.000,33.000,33,285,2.132,1.257,0.875,186.000,105.000
+sight_uneven,"all cars, constant alpha",4,7,4.154,18.000,26.000,26,284,2.028,1.123,0.905,186.000,105.000
+sight_uneven,"all cars, constant alpha",4,8,3.878,15.000,22.000,22,249,1.693,1.090,0.603,204.000,105.000
+sight_uneven,"all cars, constant alpha",4,9,4.784,18.050,30.000,30,306,2.552,1.470,1.082,192.000,105.000
+sight_uneven,"all cars, constant alpha",4,10,4.060,16.000,26.000,26,271,1.915,1.095,0.820,192.000,105.000
+sight_uneven,"all cars, constant alpha",4,11,3.922,17.000,32.000,32,285,1.922,1.192,0.730,192.000,105.000
+sight_uneven,"all cars, constant alpha",4,12,3.685,16.000,31.000,31,269,1.695,1.012,0.683,186.000,105.000
+sight_uneven,"all cars, constant alpha",4,13,4.823,19.950,34.000,34,305,2.588,1.403,1.185,168.000,105.000
+sight_uneven,"all cars, constant alpha",4,14,4.278,17.750,28.000,28,261,1.897,0.945,0.952,198.000,105.000
+sight_uneven,"all cars, constant alpha",4,15,3.619,16.000,34.000,34,278,1.743,0.940,0.803,192.000,105.000
+sight_uneven,"all cars, constant alpha",4,16,4.335,21.000,36.000,36,276,2.030,1.075,0.955,174.000,105.000
+sight_uneven,"all cars, constant alpha",4,17,4.235,18.000,32.000,31,309,2.252,1.298,0.953,192.000,105.000
+sight_uneven,"all cars, constant alpha",4,18,3.812,16.150,32.000,32,294,1.893,1.220,0.673,168.000,105.000
+sight_uneven,"all cars, constant alpha",4,19,4.056,17.000,35.000,35,279,1.933,1.067,0.867,186.000,105.000
+sight_uneven,"all cars, constant alpha",5,0,4.293,18.000,45.000,45,284,2.075,1.112,0.963,180.000,110.000
+sight_uneven,"all cars, constant alpha",5,1,4.597,18.000,48.000,48,294,2.337,1.090,1.247,186.000,110.000
+sight_uneven,"all cars, constant alpha",5,2,3.727,16.000,44.000,44,292,1.845,1.082,0.763,180.000,110.000
+sight_uneven,"all cars, constant alpha",5,3,3.931,16.000,25.000,25,252,1.697,0.952,0.745,216.000,110.000
+sight_uneven,"all cars, constant alpha",5,4,3.881,17.000,26.000,26,271,1.792,0.973,0.818,198.000,110.000
+sight_uneven,"all cars, constant alpha",5,5,3.877,16.000,42.000,42,263,1.732,0.945,0.787,162.000,110.000
+sight_uneven,"all cars, constant alpha",5,6,4.160,17.000,33.000,33,285,2.032,1.123,0.908,174.000,110.000
+sight_uneven,"all cars, constant alpha",5,7,4.263,18.000,36.000,36,286,2.082,1.150,0.932,180.000,110.000
+sight_uneven,"all cars, constant alpha",5,8,3.969,15.000,25.000,25,249,1.733,1.092,0.642,204.000,110.000
+sight_uneven,"all cars, constant alpha",5,9,4.366,19.050,40.000,40,308,2.328,1.167,1.162,180.000,110.000
+sight_uneven,"all cars, constant alpha",5,10,4.106,17.900,25.000,25,271,1.937,1.082,0.855,192.000,110.000
+sight_uneven,"all cars, constant alpha",5,11,3.912,18.000,37.000,37,285,1.917,1.098,0.818,180.000,110.000
+sight_uneven,"all cars, constant alpha",5,12,4.036,16.000,47.000,46,267,1.857,0.965,0.892,180.000,110.000
+sight_uneven,"all cars, constant alpha",5,13,4.693,19.000,37.000,37,302,2.518,1.355,1.163,168.000,110.000
+sight_uneven,"all cars, constant alpha",5,14,4.406,18.000,28.000,28,261,1.953,0.965,0.988,198.000,110.000
+sight_uneven,"all cars, constant alpha",5,15,3.896,17.000,29.000,29,281,1.877,0.952,0.925,180.000,110.000
+sight_uneven,"all cars, constant alpha",5,16,3.836,18.000,36.000,36,276,1.797,1.068,0.728,168.000,110.000
+sight_uneven,"all cars, constant alpha",5,17,4.608,18.200,46.000,46,314,2.450,1.232,1.218,180.000,110.000
+sight_uneven,"all cars, constant alpha",5,18,4.023,19.300,49.000,48,295,1.998,1.007,0.992,156.000,110.000
+sight_uneven,"all cars, constant alpha",5,19,4.605,18.000,33.000,33,281,2.195,1.145,1.050,174.000,110.000
+sight_uneven,"all cars, constant alpha",6,0,4.310,18.000,55.000,55,282,2.083,1.265,0.818,186.000,108.000
+sight_uneven,"all cars, constant alpha",6,1,4.957,18.000,36.000,36,297,2.520,1.623,0.897,198.000,108.000
+sight_uneven,"all cars, constant alpha",6,2,4.684,18.000,30.000,30,292,2.318,1.675,0.643,180.000,108.000
+sight_uneven,"all cars, constant alpha",6,3,4.224,16.000,31.000,30,252,1.823,1.187,0.637,204.000,108.000
+sight_uneven,"all cars, constant alpha",6,4,4.195,18.000,42.000,42,271,1.937,1.245,0.692,186.000,108.000
+sight_uneven,"all cars, constant alpha",6,5,4.075,16.000,42.000,42,263,1.820,1.107,0.713,168.000,108.000
+sight_uneven,"all cars, constant alpha",6,6,5.157,18.000,33.000,33,288,2.518,1.630,0.888,192.000,108.000
+sight_uneven,"all cars, constant alpha",6,7,4.184,16.000,36.000,36,286,2.043,1.312,0.732,192.000,108.000
+sight_uneven,"all cars, constant alpha",6,8,4.153,16.000,28.000,28,249,1.813,1.380,0.433,192.000,108.000
+sight_uneven,"all cars, constant alpha",6,9,5.497,18.000,35.000,35,306,2.932,1.857,1.075,204.000,108.000
+sight_uneven,"all cars, constant alpha",6,10,4.392,18.000,36.000,36,267,2.072,1.303,0.768,192.000,108.000
+sight_uneven,"all cars, constant alpha",6,11,4.476,16.000,45.000,45,283,2.193,1.268,0.925,174.000,108.000
+sight_uneven,"all cars, constant alpha",6,12,4.670,16.000,63.000,63,266,2.148,1.320,0.828,192.000,108.000
+sight_uneven,"all cars, constant alpha",6,13,4.559,18.000,30.000,30,304,2.447,1.467,0.980,168.000,108.000
+sight_uneven,"all cars, constant alpha",6,14,3.613,17.000,25.000,25,261,1.602,1.042,0.560,180.000,108.000
+sight_uneven,"all cars, constant alpha",6,15,3.875,16.600,35.000,35,277,1.867,1.155,0.712,162.000,108.000
+sight_uneven,"all cars, constant alpha",6,16,4.206,18.000,41.000,41,276,1.970,1.285,0.685,156.000,108.000
+sight_uneven,"all cars, constant alpha",6,17,4.768,18.000,46.000,46,314,2.535,1.583,0.952,180.000,108.000
+sight_uneven,"all cars, constant alpha",6,18,4.235,18.000,60.000,60,293,2.103,1.170,0.933,156.000,108.000
+sight_uneven,"all cars, constant alpha",6,19,4.028,16.000,35.000,35,281,1.920,1.272,0.648,174.000,108.000
+sight_uneven,"all cars, constant alpha",7,0,4.031,17.550,26.000,26,285,1.948,1.093,0.855,186.000,111.000
+sight_uneven,"all cars, constant alpha",7,1,4.334,17.800,33.000,33,295,2.203,1.193,1.010,180.000,111.000
+sight_uneven,"all cars, constant alpha",7,2,4.232,18.000,31.000,31,290,2.095,1.243,0.852,174.000,111.000
+sight_uneven,"all cars, constant alpha",7,3,4.004,16.000,25.000,25,252,1.728,1.008,0.720,192.000,111.000
+sight_uneven,"all cars, constant alpha",7,4,3.729,17.000,27.000,27,271,1.722,0.962,0.760,186.000,111.000
+sight_uneven,"all cars, constant alpha",7,5,3.474,16.000,42.000,42,261,1.552,0.900,0.652,168.000,111.000
+sight_uneven,"all cars, constant alpha",7,6,4.143,17.000,27.000,27,285,2.023,1.260,0.763,180.000,111.000
+sight_uneven,"all cars, constant alpha",7,7,4.201,18.000,26.000,26,286,2.052,1.165,0.887,180.000,111.000
+sight_uneven,"all cars, constant alpha",7,8,3.969,16.000,28.000,28,252,1.733,0.927,0.807,186.000,111.000
+sight_uneven,"all cars, constant alpha",7,9,4.056,18.000,26.000,26,306,2.163,1.265,0.898,180.000,111.000
+sight_uneven,"all cars, constant alpha",7,10,4.113,16.000,36.000,36,271,1.940,1.070,0.870,180.000,111.000
+sight_uneven,"all cars, constant alpha",7,11,4.197,17.000,39.000,39,285,2.057,1.302,0.755,180.000,111.000
+sight_uneven,"all cars, constant alpha",7,12,3.851,16.000,26.000,26,267,1.772,1.002,0.770,168.000,111.000
+sight_uneven,"all cars, constant alpha",7,13,5.047,18.000,36.000,35,304,2.708,1.712,0.997,168.000,111.000
+sight_uneven,"all cars, constant alpha",7,14,4.271,18.000,28.000,28,261,1.893,0.883,1.010,186.000,111.000
+sight_uneven,"all cars, constant alpha",7,15,3.948,16.000,27.000,27,278,1.902,1.145,0.757,180.000,111.000
+sight_uneven,"all cars, constant alpha",7,16,4.555,18.000,36.000,36,276,2.133,1.343,0.790,174.000,111.000
+sight_uneven,"all cars, constant alpha",7,17,4.630,20.000,33.000,33,313,2.462,1.262,1.200,180.000,111.000
+sight_uneven,"all cars, constant alpha",7,18,3.638,16.000,32.000,32,294,1.807,1.152,0.655,168.000,111.000
+sight_uneven,"all cars, constant alpha",7,19,4.371,17.000,27.000,26,282,2.083,1.192,0.892,180.000,111.000
+sight_uneven,"all cars, constant alpha",8,0,3.983,17.000,37.000,37,282,1.925,1.070,0.855,186.000,105.000
+sight_uneven,"all cars, constant alpha",8,1,5.446,19.000,32.000,31,296,2.768,1.658,1.110,192.000,105.000
+sight_uneven,"all cars, constant alpha",8,2,4.013,21.000,45.000,45,290,1.987,0.937,1.050,162.000,105.000
+sight_uneven,"all cars, constant alpha",8,3,4.062,16.100,35.000,35,245,1.753,1.022,0.732,204.000,105.000
+sight_uneven,"all cars, constant alpha",8,4,4.166,18.000,34.000,34,270,1.923,1.195,0.728,204.000,105.000
+sight_uneven,"all cars, constant alpha",8,5,3.746,16.000,42.000,42,261,1.673,1.057,0.617,186.000,105.000
+sight_uneven,"all cars, constant alpha",8,6,4.560,18.000,43.000,43,282,2.227,1.377,0.850,186.000,105.000
+sight_uneven,"all cars, constant alpha",8,7,3.962,16.000,39.000,39,285,1.935,1.100,0.835,192.000,105.000
+sight_uneven,"all cars, constant alpha",8,8,4.065,18.000,29.000,29,249,1.775,1.133,0.642,192.000,105.000
+sight_uneven,"all cars, constant alpha",8,9,4.209,16.050,38.000,38,311,2.245,1.195,1.050,180.000,105.000
+sight_uneven,"all cars, constant alpha",8,10,4.230,17.000,43.000,43,274,1.995,1.002,0.993,180.000,105.000
+sight_uneven,"all cars, constant alpha",8,11,3.898,16.000,49.000,49,281,1.910,1.045,0.865,180.000,105.000
+sight_uneven,"all cars, constant alpha",8,12,3.859,17.000,39.000,39,264,1.775,1.145,0.630,186.000,105.000
+sight_uneven,"all cars, constant alpha",8,13,4.224,18.000,40.000,40,308,2.267,1.293,0.973,162.000,105.000
+sight_uneven,"all cars, constant alpha",8,14,4.150,18.750,38.000,38,261,1.840,0.873,0.967,186.000,105.000
+sight_uneven,"all cars, constant alpha",8,15,4.280,17.000,46.000,46,281,2.062,1.215,0.847,180.000,105.000
+sight_uneven,"all cars, constant alpha",8,16,4.178,19.000,41.000,41,276,1.957,1.158,0.798,174.000,105.000
+sight_uneven,"all cars, constant alpha",8,17,4.448,18.100,41.000,41,314,2.365,1.182,1.183,168.000,105.000
+sight_uneven,"all cars, constant alpha",8,18,4.027,18.150,44.000,44,293,2.000,1.025,0.975,168.000,105.000
+sight_uneven,"all cars, constant alpha",8,19,4.196,18.000,36.000,36,282,2.000,1.218,0.782,180.000,105.000
+sight_uneven,"all cars, constant alpha",9,0,3.990,18.000,55.000,55,286,1.928,1.057,0.872,174.000,112.000
+sight_uneven,"all cars, constant alpha",9,1,4.138,16.800,36.000,36,297,2.103,1.222,0.882,186.000,112.000
+sight_uneven,"all cars, constant alpha",9,2,3.488,16.000,32.000,32,292,1.727,1.057,0.670,156.000,112.000
+sight_uneven,"all cars, constant alpha",9,3,4.332,16.000,28.000,27,252,1.870,1.165,0.705,204.000,112.000
+sight_uneven,"all cars, constant alpha",9,4,4.224,17.200,32.000,32,268,1.950,0.990,0.960,186.000,112.000
+sight_uneven,"all cars, constant alpha",9,5,4.041,16.650,61.000,61,263,1.805,0.862,0.943,150.000,112.000
+sight_uneven,"all cars, constant alpha",9,6,3.949,17.400,33.000,33,285,1.928,1.012,0.917,162.000,112.000
+sight_uneven,"all cars, constant alpha",9,7,4.270,19.400,36.000,36,284,2.085,1.085,1.000,174.000,112.000
+sight_uneven,"all cars, constant alpha",9,8,3.920,16.000,28.000,28,254,1.712,0.993,0.718,168.000,112.000
+sight_uneven,"all cars, constant alpha",9,9,4.050,19.000,33.000,33,308,2.160,1.213,0.947,174.000,112.000
+sight_uneven,"all cars, constant alpha",9,10,4.367,19.000,34.000,34,272,2.060,1.077,0.983,174.000,112.000
+sight_uneven,"all cars, constant alpha",9,11,4.207,17.350,49.000,49,285,2.062,1.173,0.888,168.000,112.000
+sight_uneven,"all cars, constant alpha",9,12,4.181,16.000,72.000,71,269,1.923,1.057,0.867,168.000,112.000
+sight_uneven,"all cars, constant alpha",9,13,4.839,19.000,37.000,37,303,2.597,1.488,1.108,168.000,112.000
+sight_uneven,"all cars, constant alpha",9,14,4.000,18.000,44.000,44,260,1.773,0.837,0.937,168.000,112.000
+sight_uneven,"all cars, constant alpha",9,15,3.747,16.600,37.000,37,277,1.805,0.947,0.858,162.000,112.000
+sight_uneven,"all cars, constant alpha",9,16,4.367,20.000,47.000,47,276,2.045,1.142,0.903,168.000,112.000
+sight_uneven,"all cars, constant alpha",9,17,4.248,18.100,44.000,44,314,2.258,1.140,1.118,156.000,112.000
+sight_uneven,"all cars, constant alpha",9,18,4.339,18.000,60.000,60,293,2.155,1.177,0.978,144.000,112.000
+sight_uneven,"all cars, constant alpha",9,19,4.535,20.000,33.000,33,282,2.162,1.247,0.915,156.000,112.000
+sight_uneven,"all cars, constant alpha",10,0,3.907,17.000,25.000,25,283,1.888,1.093,0.795,192.000,106.000
+sight_uneven,"all cars, constant alpha",10,1,4.380,17.000,29.000,25,297,2.227,1.268,0.958,186.000,106.000
+sight_uneven,"all cars, constant alpha",10,2,4.094,16.000,26.000,26,290,2.027,1.272,0.755,186.000,106.000
+sight_uneven,"all cars, constant alpha",10,3,3.726,17.000,25.000,25,252,1.608,0.860,0.748,192.000,106.000
+sight_uneven,"all cars, constant alpha",10,4,3.841,17.000,25.000,25,268,1.773,0.995,0.778,186.000,106.000
+sight_uneven,"all cars, constant alpha",10,5,3.847,16.650,54.000,54,263,1.718,0.915,0.803,162.000,106.000
+sight_uneven,"all cars, constant alpha",10,6,4.440,19.000,33.000,33,287,2.168,1.327,0.842,180.000,106.000
+sight_uneven,"all cars, constant alpha",10,7,4.116,18.400,31.000,31,286,2.010,1.058,0.952,180.000,106.000
+sight_uneven,"all cars, constant alpha",10,8,3.760,16.000,24.000,24,252,1.642,0.988,0.653,186.000,106.000
+sight_uneven,"all cars, constant alpha",10,9,3.931,17.050,29.000,29,308,2.097,1.267,0.830,180.000,106.000
+sight_uneven,"all cars, constant alpha",10,10,3.982,16.000,27.000,27,273,1.878,1.065,0.813,180.000,106.000
+sight_uneven,"all cars, constant alpha",10,11,4.531,16.700,25.000,25,283,2.220,1.335,0.885,192.000,106.000
+sight_uneven,"all cars, constant alpha",10,12,4.703,18.000,28.000,28,269,2.163,1.282,0.882,180.000,106.000
+sight_uneven,"all cars, constant alpha",10,13,4.553,18.000,34.000,34,308,2.443,1.598,0.845,174.000,106.000
+sight_uneven,"all cars, constant alpha",10,14,3.782,17.750,28.000,28,256,1.677,0.860,0.817,186.000,106.000
+sight_uneven,"all cars, constant alpha",10,15,3.920,16.600,26.000,26,280,1.888,1.110,0.778,168.000,106.000
+sight_uneven,"all cars, constant alpha",10,16,4.868,18.000,32.000,32,274,2.280,1.458,0.822,174.000,106.000
+sight_uneven,"all cars, constant alpha",10,17,4.524,18.000,33.000,33,314,2.405,1.312,1.093,180.000,106.000
+sight_uneven,"all cars, constant alpha",10,18,4.104,18.000,26.000,26,288,2.038,1.235,0.803,174.000,106.000
+sight_uneven,"all cars, constant alpha",10,19,4.503,17.000,27.000,26,281,2.147,1.245,0.902,186.000,106.000
+sight_uneven,"all cars, constant alpha",11,0,4.283,19.550,45.000,45,285,2.070,1.013,1.057,180.000,109.000
+sight_uneven,"all cars, constant alpha",11,1,4.216,18.000,45.000,45,299,2.143,1.097,1.047,180.000,109.000
+sight_uneven,"all cars, constant alpha",11,2,3.953,18.000,34.000,34,290,1.957,1.098,0.858,174.000,109.000
+sight_uneven,"all cars, constant alpha",11,3,3.560,16.000,25.000,25,252,1.537,0.903,0.633,204.000,109.000
+sight_uneven,"all cars, constant alpha",11,4,3.758,18.000,30.000,30,271,1.735,0.898,0.837,186.000,109.000
+sight_uneven,"all cars, constant alpha",11,5,3.407,16.000,42.000,42,263,1.522,0.842,0.680,174.000,109.000
+sight_uneven,"all cars, constant alpha",11,6,4.372,17.400,34.000,34,287,2.135,1.142,0.993,186.000,109.000
+sight_uneven,"all cars, constant alpha",11,7,4.205,18.000,31.000,31,286,2.053,1.113,0.940,180.000,109.000
+sight_uneven,"all cars, constant alpha",11,8,3.737,16.000,28.000,28,254,1.632,0.943,0.688,180.000,109.000
+sight_uneven,"all cars, constant alpha",11,9,4.172,19.050,45.000,45,306,2.225,1.055,1.170,180.000,109.000
+sight_uneven,"all cars, constant alpha",11,10,4.060,17.900,36.000,36,271,1.915,0.987,0.928,180.000,109.000
+sight_uneven,"all cars, constant alpha",11,11,4.289,18.000,64.000,64,285,2.102,1.225,0.877,168.000,109.000
+sight_uneven,"all cars, constant alpha",11,12,3.500,15.000,27.000,26,267,1.610,0.952,0.658,180.000,109.000
+sight_uneven,"all cars, constant alpha",11,13,9.637,49.850,146.000,146,302,5.172,1.183,3.988,132.000,109.000
+sight_uneven,"all cars, constant alpha",11,14,4.346,19.750,33.000,33,261,1.927,0.770,1.157,186.000,109.000
+sight_uneven,"all cars, constant alpha",11,15,3.668,16.000,37.000,37,278,1.767,0.993,0.773,180.000,109.000
+sight_uneven,"all cars, constant alpha",11,16,4.566,18.000,47.000,47,276,2.138,1.140,0.998,168.000,109.000
+sight_uneven,"all cars, constant alpha",11,17,4.508,21.000,38.000,38,315,2.397,1.050,1.347,168.000,109.000
+sight_uneven,"all cars, constant alpha",11,18,4.396,18.150,41.000,41,294,2.183,1.182,1.002,156.000,109.000
+sight_uneven,"all cars, constant alpha",11,19,3.664,16.000,35.000,35,282,1.747,0.967,0.780,168.000,109.000
+sight_uneven,"all cars, constant alpha",12,0,4.310,18.000,40.000,40,285,2.083,1.233,0.850,192.000,103.000
+sight_uneven,"all cars, constant alpha",12,1,4.597,18.000,48.000,48,294,2.337,1.090,1.247,186.000,103.000
+sight_uneven,"all cars, constant alpha",12,2,4.253,20.000,49.000,49,292,2.105,1.025,1.080,168.000,103.000
+sight_uneven,"all cars, constant alpha",12,3,3.931,16.000,25.000,25,252,1.697,0.952,0.745,216.000,103.000
+sight_uneven,"all cars, constant alpha",12,4,3.964,16.200,26.000,26,268,1.830,0.995,0.835,198.000,103.000
+sight_uneven,"all cars, constant alpha",12,5,3.806,16.000,39.000,39,263,1.700,0.957,0.743,162.000,103.000
+sight_uneven,"all cars, constant alpha",12,6,4.160,17.000,33.000,33,285,2.032,1.123,0.908,174.000,103.000
+sight_uneven,"all cars, constant alpha",12,7,4.427,19.400,46.000,46,284,2.162,1.143,1.018,174.000,103.000
+sight_uneven,"all cars, constant alpha",12,8,3.611,16.000,28.000,28,253,1.577,0.927,0.650,192.000,103.000
+sight_uneven,"all cars, constant alpha",12,9,4.366,19.050,40.000,40,308,2.328,1.167,1.162,180.000,103.000
+sight_uneven,"all cars, constant alpha",12,10,4.106,17.900,25.000,25,271,1.937,1.082,0.855,192.000,103.000
+sight_uneven,"all cars, constant alpha",12,11,3.912,17.000,37.000,37,285,1.917,1.178,0.738,192.000,103.000
+sight_uneven,"all cars, constant alpha",12,12,3.725,15.250,47.000,46,267,1.713,0.907,0.807,180.000,103.000
+sight_uneven,"all cars, constant alpha",12,13,4.606,19.000,40.000,40,308,2.472,1.310,1.162,162.000,103.000
+sight_uneven,"all cars, constant alpha",12,14,4.406,18.000,28.000,28,261,1.953,0.965,0.988,198.000,103.000
+sight_uneven,"all cars, constant alpha",12,15,3.796,16.000,29.000,29,280,1.828,0.970,0.858,180.000,103.000
+sight_uneven,"all cars, constant alpha",12,16,4.199,20.000,36.000,36,276,1.967,1.120,0.847,168.000,103.000
+sight_uneven,"all cars, constant alpha",12,17,4.245,18.000,32.000,31,314,2.257,1.203,1.053,180.000,103.000
+sight_uneven,"all cars, constant alpha",12,18,3.762,17.150,30.000,30,293,1.868,1.107,0.762,168.000,103.000
+sight_uneven,"all cars, constant alpha",12,19,4.605,18.000,33.000,33,281,2.195,1.145,1.050,174.000,103.000
+sight_uneven,"all cars, constant alpha",13,0,4.431,18.000,30.000,30,285,2.142,1.237,0.905,198.000,107.000
+sight_uneven,"all cars, constant alpha",13,1,4.564,18.000,48.000,48,294,2.320,1.090,1.230,186.000,107.000
+sight_uneven,"all cars, constant alpha",13,2,3.673,16.000,44.000,44,288,1.818,1.108,0.710,192.000,107.000
+sight_uneven,"all cars, constant alpha",13,3,3.853,16.000,25.000,25,252,1.663,1.022,0.642,216.000,107.000
+sight_uneven,"all cars, constant alpha",13,4,3.859,18.000,26.000,26,271,1.782,0.987,0.795,198.000,107.000
+sight_uneven,"all cars, constant alpha",13,5,3.530,16.000,34.000,34,263,1.577,0.907,0.670,186.000,107.000
+sight_uneven,"all cars, constant alpha",13,6,4.126,17.000,29.000,29,285,2.015,1.252,0.763,186.000,107.000
+sight_uneven,"all cars, constant alpha",13,7,4.154,18.000,26.000,26,284,2.028,1.123,0.905,186.000,107.000
+sight_uneven,"all cars, constant alpha",13,8,3.969,15.000,25.000,25,249,1.733,1.092,0.642,204.000,107.000
+sight_uneven,"all cars, constant alpha",13,9,4.316,19.050,40.000,40,308,2.302,1.157,1.145,180.000,107.000
+sight_uneven,"all cars, constant alpha",13,10,4.007,16.000,26.000,26,271,1.890,1.048,0.842,192.000,107.000
+sight_uneven,"all cars, constant alpha",13,11,3.922,17.000,32.000,32,285,1.922,1.192,0.730,192.000,107.000
+sight_uneven,"all cars, constant alpha",13,12,3.565,15.250,27.000,26,267,1.640,1.002,0.638,192.000,107.000
+sight_uneven,"all cars, constant alpha",13,13,4.693,19.000,37.000,37,302,2.518,1.355,1.163,168.000,107.000
+sight_uneven,"all cars, constant alpha",13,14,4.406,18.000,28.000,28,261,1.953,0.965,0.988,198.000,107.000
+sight_uneven,"all cars, constant alpha",13,15,3.619,16.000,34.000,34,278,1.743,0.940,0.803,192.000,107.000
+sight_uneven,"all cars, constant alpha",13,16,4.107,21.000,36.000,36,276,1.923,1.068,0.855,174.000,107.000
+sight_uneven,"all cars, constant alpha",13,17,4.235,18.000,32.000,31,309,2.252,1.298,0.953,192.000,107.000
+sight_uneven,"all cars, constant alpha",13,18,3.651,16.000,32.000,32,294,1.813,1.132,0.682,168.000,107.000
+sight_uneven,"all cars, constant alpha",13,19,4.056,17.000,35.000,35,279,1.933,1.067,0.867,186.000,107.000
+sight_uneven,"all cars, constant alpha",14,0,3.938,17.000,37.000,37,282,1.903,0.998,0.905,186.000,111.000
+sight_uneven,"all cars, constant alpha",14,1,4.016,21.000,41.000,41,299,2.042,0.982,1.060,156.000,111.000
+sight_uneven,"all cars, constant alpha",14,2,3.613,17.000,46.000,46,290,1.788,0.740,1.048,162.000,111.000
+sight_uneven,"all cars, constant alpha",14,3,4.178,17.100,35.000,35,250,1.803,0.868,0.935,192.000,111.000
+sight_uneven,"all cars, constant alpha",14,4,3.527,16.200,30.000,30,271,1.628,0.798,0.830,174.000,111.000
+sight_uneven,"all cars, constant alpha",14,5,3.634,16.000,40.000,40,263,1.623,0.700,0.923,150.000,111.000
+sight_uneven,"all cars, constant alpha",14,6,4.396,19.000,38.000,38,288,2.147,0.992,1.155,156.000,111.000
+sight_uneven,"all cars, constant alpha",14,7,4.126,20.000,39.000,39,286,2.015,0.822,1.193,156.000,111.000
+sight_uneven,"all cars, constant alpha",14,8,3.519,15.950,39.000,39,254,1.537,0.592,0.945,168.000,111.000
+sight_uneven,"all cars, constant alpha",14,9,3.666,18.050,42.000,42,311,1.955,0.808,1.147,156.000,111.000
+sight_uneven,"all cars, constant alpha",14,10,4.032,19.000,34.000,34,273,1.902,0.755,1.147,168.000,111.000
+sight_uneven,"all cars, constant alpha",14,11,4.401,18.000,44.000,44,282,2.157,1.042,1.115,162.000,111.000
+sight_uneven,"all cars, constant alpha",14,12,3.917,18.250,39.000,39,269,1.802,0.707,1.095,156.000,111.000
+sight_uneven,"all cars, constant alpha",14,13,4.807,22.950,45.000,45,308,2.580,1.215,1.365,150.000,111.000
+sight_uneven,"all cars, constant alpha",14,14,4.489,20.000,43.000,43,261,1.990,0.848,1.142,162.000,111.000
+sight_uneven,"all cars, constant alpha",14,15,3.716,17.000,35.000,35,280,1.790,0.875,0.915,156.000,111.000
+sight_uneven,"all cars, constant alpha",14,16,4.185,22.000,47.000,47,276,1.960,0.778,1.182,150.000,111.000
+sight_uneven,"all cars, constant alpha",14,17,4.458,22.300,46.000,46,314,2.370,1.030,1.340,156.000,111.000
+sight_uneven,"all cars, constant alpha",14,18,4.466,20.000,37.000,37,295,2.218,1.085,1.133,156.000,111.000
+sight_uneven,"all cars, constant alpha",14,19,4.437,22.000,36.000,36,282,2.115,0.955,1.160,156.000,111.000
+sight_uneven,"all cars, constant alpha",15,0,4.024,17.000,30.000,30,283,1.945,1.267,0.678,198.000,115.000
+sight_uneven,"all cars, constant alpha",15,1,4.570,18.000,36.000,36,299,2.323,1.497,0.827,192.000,115.000
+sight_uneven,"all cars, constant alpha",15,2,3.751,16.000,25.000,25,290,1.857,1.298,0.558,186.000,115.000
+sight_uneven,"all cars, constant alpha",15,3,3.873,16.000,25.000,25,252,1.672,0.952,0.720,216.000,115.000
+sight_uneven,"all cars, constant alpha",15,4,4.260,18.000,27.000,27,271,1.967,1.235,0.732,210.000,115.000
+sight_uneven,"all cars, constant alpha",15,5,3.746,16.000,42.000,42,261,1.673,1.057,0.617,186.000,115.000
+sight_uneven,"all cars, constant alpha",15,6,4.730,18.000,32.000,32,288,2.310,1.570,0.740,192.000,115.000
+sight_uneven,"all cars, constant alpha",15,7,4.215,17.000,31.000,31,286,2.058,1.260,0.798,192.000,115.000
+sight_uneven,"all cars, constant alpha",15,8,4.298,16.000,34.000,34,254,1.877,1.115,0.762,192.000,115.000
+sight_uneven,"all cars, constant alpha",15,9,4.547,18.000,32.000,32,311,2.425,1.605,0.820,192.000,115.000
+sight_uneven,"all cars, constant alpha",15,10,4.078,16.900,28.000,28,272,1.923,1.135,0.788,198.000,115.000
+sight_uneven,"all cars, constant alpha",15,11,4.024,17.000,59.000,59,282,1.972,1.113,0.858,186.000,115.000
+sight_uneven,"all cars, constant alpha",15,12,4.362,18.000,38.000,38,267,2.007,1.240,0.767,198.000,115.000
+sight_uneven,"all cars, constant alpha",15,13,4.522,18.000,34.000,34,304,2.427,1.447,0.980,180.000,115.000
+sight_uneven,"all cars, constant alpha",15,14,4.282,18.000,32.000,31,261,1.898,1.018,0.880,198.000,115.000
+sight_uneven,"all cars, constant alpha",15,15,4.246,17.600,35.000,35,278,2.045,1.300,0.745,198.000,115.000
+sight_uneven,"all cars, constant alpha",15,16,4.534,18.000,36.000,36,276,2.123,1.303,0.820,186.000,115.000
+sight_uneven,"all cars, constant alpha",15,17,4.508,18.000,38.000,38,315,2.397,1.387,1.010,192.000,115.000
+sight_uneven,"all cars, constant alpha",15,18,4.379,18.000,41.000,41,294,2.175,1.493,0.682,180.000,115.000
+sight_uneven,"all cars, constant alpha",15,19,4.990,18.000,33.000,33,279,2.378,1.607,0.772,198.000,115.000
+sight_uneven,"all cars, constant alpha",16,0,3.921,16.000,25.000,25,284,1.895,1.193,0.702,198.000,107.000
+sight_uneven,"all cars, constant alpha",16,1,4.957,18.000,45.000,45,295,2.520,1.332,1.188,198.000,107.000
+sight_uneven,"all cars, constant alpha",16,2,3.795,16.000,25.000,25,290,1.878,1.320,0.558,186.000,107.000
+sight_uneven,"all cars, constant alpha",16,3,4.255,16.000,23.000,23,250,1.837,1.128,0.708,216.000,107.000
+sight_uneven,"all cars, constant alpha",16,4,4.116,17.200,27.000,27,271,1.900,1.250,0.650,198.000,107.000
+sight_uneven,"all cars, constant alpha",16,5,4.257,16.000,42.000,42,261,1.902,1.235,0.667,198.000,107.000
+sight_uneven,"all cars, constant alpha",16,6,5.082,18.000,33.000,33,288,2.482,1.598,0.883,192.000,107.000
+sight_uneven,"all cars, constant alpha",16,7,4.280,17.000,31.000,31,285,2.090,1.310,0.780,198.000,107.000
+sight_uneven,"all cars, constant alpha",16,8,3.893,16.000,20.000,19,252,1.700,1.227,0.473,210.000,107.000
+sight_uneven,"all cars, constant alpha",16,9,5.497,18.000,35.000,35,306,2.932,1.857,1.075,204.000,107.000
+sight_uneven,"all cars, constant alpha",16,10,4.300,18.000,36.000,36,267,2.028,1.265,0.763,204.000,107.000
+sight_uneven,"all cars, constant alpha",16,11,4.150,17.000,45.000,45,282,2.033,1.288,0.745,186.000,107.000
+sight_uneven,"all cars, constant alpha",16,12,4.366,18.000,38.000,38,266,2.008,1.217,0.792,192.000,107.000
+sight_uneven,"all cars, constant alpha",16,13,5.177,18.000,30.000,30,304,2.778,1.677,1.102,180.000,107.000
+sight_uneven,"all cars, constant alpha",16,14,3.722,16.000,30.000,30,261,1.650,0.993,0.657,198.000,107.000
+sight_uneven,"all cars, constant alpha",16,15,4.325,16.000,37.000,37,278,2.083,1.340,0.743,186.000,107.000
+sight_uneven,"all cars, constant alpha",16,16,4.619,17.000,36.000,36,276,2.163,1.530,0.633,180.000,107.000
+sight_uneven,"all cars, constant alpha",16,17,4.254,17.000,48.000,48,309,2.262,1.543,0.718,192.000,107.000
+sight_uneven,"all cars, constant alpha",16,18,3.876,16.000,41.000,41,294,1.925,1.185,0.740,168.000,107.000
+sight_uneven,"all cars, constant alpha",16,19,4.014,16.000,35.000,35,279,1.913,1.210,0.703,186.000,107.000
+sight_uneven,"all cars, constant alpha",17,0,3.952,18.000,30.000,30,286,1.910,1.037,0.873,186.000,108.000
+sight_uneven,"all cars, constant alpha",17,1,3.921,16.000,36.000,36,293,1.993,1.232,0.762,192.000,108.000
+sight_uneven,"all cars, constant alpha",17,2,3.953,18.000,34.000,34,290,1.957,1.098,0.858,174.000,108.000
+sight_uneven,"all cars, constant alpha",17,3,3.560,16.000,25.000,25,252,1.537,0.903,0.633,204.000,108.000
+sight_uneven,"all cars, constant alpha",17,4,3.884,18.000,25.000,25,271,1.793,0.998,0.795,198.000,108.000
+sight_uneven,"all cars, constant alpha",17,5,3.407,16.000,42.000,42,263,1.522,0.842,0.680,174.000,108.000
+sight_uneven,"all cars, constant alpha",17,6,4.355,17.000,29.000,29,285,2.127,1.207,0.920,186.000,108.000
+sight_uneven,"all cars, constant alpha",17,7,4.205,18.000,31.000,31,286,2.053,1.113,0.940,180.000,108.000
+sight_uneven,"all cars, constant alpha",17,8,3.737,16.000,28.000,28,254,1.632,0.943,0.688,180.000,108.000
+sight_uneven,"all cars, constant alpha",17,9,4.181,19.000,33.000,33,306,2.230,1.202,1.028,180.000,108.000
+sight_uneven,"all cars, constant alpha",17,10,4.088,16.900,36.000,36,271,1.928,1.028,0.900,180.000,108.000
+sight_uneven,"all cars, constant alpha",17,11,3.796,16.000,69.000,69,285,1.860,0.920,0.940,168.000,108.000
+sight_uneven,"all cars, constant alpha",17,12,3.500,15.000,27.000,26,267,1.610,0.952,0.658,180.000,108.000
+sight_uneven,"all cars, constant alpha",17,13,4.714,19.000,37.000,37,303,2.530,1.428,1.102,168.000,108.000
+sight_uneven,"all cars, constant alpha",17,14,3.929,18.000,28.000,28,261,1.742,0.778,0.963,186.000,108.000
+sight_uneven,"all cars, constant alpha",17,15,3.668,16.000,37.000,37,278,1.767,0.993,0.773,180.000,108.000
+sight_uneven,"all cars, constant alpha",17,16,4.064,20.000,36.000,36,276,1.903,1.035,0.868,174.000,108.000
+sight_uneven,"all cars, constant alpha",17,17,4.179,19.000,33.000,33,309,2.222,1.270,0.952,180.000,108.000
+sight_uneven,"all cars, constant alpha",17,18,4.201,18.150,41.000,41,294,2.087,1.115,0.972,156.000,108.000
+sight_uneven,"all cars, constant alpha",17,19,4.035,17.000,35.000,35,282,1.923,1.085,0.838,180.000,108.000
+sight_uneven,"all cars, constant alpha",18,0,3.952,18.000,26.000,26,285,1.910,1.033,0.877,186.000,108.000
+sight_uneven,"all cars, constant alpha",18,1,4.659,20.000,34.000,35,297,2.368,1.320,1.048,186.000,108.000
+sight_uneven,"all cars, constant alpha",18,2,3.997,18.000,34.000,34,290,1.978,1.120,0.858,174.000,108.000
+sight_uneven,"all cars, constant alpha",18,3,4.151,16.000,31.000,31,250,1.792,1.195,0.597,204.000,108.000
+sight_uneven,"all cars, constant alpha",18,4,3.863,17.000,27.000,27,268,1.783,1.005,0.778,186.000,108.000
+sight_uneven,"all cars, constant alpha",18,5,3.694,16.000,34.000,34,263,1.650,0.972,0.678,186.000,108.000
+sight_uneven,"all cars, constant alpha",18,6,4.212,17.000,33.000,33,285,2.057,1.128,0.928,174.000,108.000
+sight_uneven,"all cars, constant alpha",18,7,4.283,18.000,26.000,26,284,2.092,1.137,0.955,186.000,108.000
+sight_uneven,"all cars, constant alpha",18,8,4.496,16.000,26.000,26,249,1.963,1.180,0.783,204.000,108.000
+sight_uneven,"all cars, constant alpha",18,9,4.306,18.050,40.000,40,308,2.297,1.208,1.088,180.000,108.000
+sight_uneven,"all cars, constant alpha",18,10,4.102,16.000,26.000,26,271,1.935,1.077,0.858,192.000,108.000
+sight_uneven,"all cars, constant alpha",18,11,4.068,17.000,39.000,39,285,1.993,1.207,0.787,180.000,108.000
+sight_uneven,"all cars, constant alpha",18,12,3.938,16.000,31.000,31,269,1.812,0.990,0.822,174.000,108.000
+sight_uneven,"all cars, constant alpha",18,13,4.885,19.950,37.000,37,302,2.622,1.452,1.170,168.000,108.000
+sight_uneven,"all cars, constant alpha",18,14,4.102,17.000,36.000,36,256,1.818,1.020,0.798,186.000,108.000
+sight_uneven,"all cars, constant alpha",18,15,3.765,16.000,37.000,37,277,1.813,1.025,0.788,174.000,108.000
+sight_uneven,"all cars, constant alpha",18,16,4.327,18.000,33.000,33,276,2.027,1.163,0.863,174.000,108.000
+sight_uneven,"all cars, constant alpha",18,17,4.320,18.100,32.000,31,309,2.297,1.372,0.925,192.000,108.000
+sight_uneven,"all cars, constant alpha",18,18,3.748,16.000,32.000,32,294,1.862,1.100,0.762,168.000,108.000
+sight_uneven,"all cars, constant alpha",18,19,4.601,19.000,33.000,33,279,2.193,1.328,0.865,174.000,108.000
+sight_uneven,"all cars, constant alpha",19,0,4.234,18.000,45.000,45,285,2.047,1.155,0.892,180.000,112.000
+sight_uneven,"all cars, constant alpha",19,1,4.423,18.000,48.000,48,294,2.248,1.050,1.198,186.000,112.000
+sight_uneven,"all cars, constant alpha",19,2,4.253,20.000,49.000,49,292,2.105,1.025,1.080,168.000,112.000
+sight_uneven,"all cars, constant alpha",19,3,3.853,16.000,25.000,25,252,1.663,1.022,0.642,216.000,112.000
+sight_uneven,"all cars, constant alpha",19,4,3.859,18.000,26.000,26,271,1.782,0.987,0.795,198.000,112.000
+sight_uneven,"all cars, constant alpha",19,5,3.806,16.000,39.000,39,263,1.700,0.957,0.743,162.000,112.000
+sight_uneven,"all cars, constant alpha",19,6,4.034,17.000,29.000,29,285,1.970,1.188,0.782,174.000,112.000
+sight_uneven,"all cars, constant alpha",19,7,4.427,19.400,46.000,46,284,2.162,1.143,1.018,174.000,112.000
+sight_uneven,"all cars, constant alpha",19,8,3.725,16.000,28.000,28,249,1.627,1.053,0.573,192.000,112.000
+sight_uneven,"all cars, constant alpha",19,9,4.366,19.050,40.000,40,308,2.328,1.167,1.162,180.000,112.000
+sight_uneven,"all cars, constant alpha",19,10,4.106,17.900,25.000,25,271,1.937,1.082,0.855,192.000,112.000
+sight_uneven,"all cars, constant alpha",19,11,3.912,17.000,37.000,37,285,1.917,1.178,0.738,192.000,112.000
+sight_uneven,"all cars, constant alpha",19,12,3.725,15.250,47.000,46,267,1.713,0.907,0.807,180.000,112.000
+sight_uneven,"all cars, constant alpha",19,13,4.606,19.000,40.000,40,308,2.472,1.310,1.162,162.000,112.000
+sight_uneven,"all cars, constant alpha",19,14,4.406,18.000,28.000,28,261,1.953,0.965,0.988,198.000,112.000
+sight_uneven,"all cars, constant alpha",19,15,3.796,16.000,29.000,29,280,1.828,0.970,0.858,180.000,112.000
+sight_uneven,"all cars, constant alpha",19,16,3.836,18.000,36.000,36,276,1.797,1.068,0.728,168.000,112.000
+sight_uneven,"all cars, constant alpha",19,17,4.141,18.000,32.000,31,314,2.202,1.218,0.983,180.000,112.000
+sight_uneven,"all cars, constant alpha",19,18,4.057,19.000,49.000,48,295,2.015,1.063,0.952,156.000,112.000
+sight_uneven,"all cars, constant alpha",19,19,4.605,18.000,33.000,33,281,2.195,1.145,1.050,174.000,112.000
+sight_uneven,"all cars, shrinking alpha",0,0,3.952,18.000,26.000,26,285,1.910,1.033,0.877,186.000,104.000
+sight_uneven,"all cars, shrinking alpha",0,1,4.623,18.000,48.000,48,294,2.350,1.072,1.278,186.000,104.000
+sight_uneven,"all cars, shrinking alpha",0,2,3.997,18.000,34.000,34,290,1.978,1.120,0.858,174.000,104.000
+sight_uneven,"all cars, shrinking alpha",0,3,3.830,16.000,25.000,25,252,1.653,1.003,0.650,204.000,104.000
+sight_uneven,"all cars, shrinking alpha",0,4,3.758,18.000,27.000,27,271,1.735,0.997,0.738,186.000,104.000
+sight_uneven,"all cars, shrinking alpha",0,5,3.694,16.000,34.000,34,263,1.650,0.972,0.678,186.000,104.000
+sight_uneven,"all cars, shrinking alpha",0,6,4.085,17.000,29.000,29,285,1.995,1.193,0.802,174.000,104.000
+sight_uneven,"all cars, shrinking alpha",0,7,4.065,18.000,26.000,26,284,1.985,1.068,0.917,186.000,104.000
+sight_uneven,"all cars, shrinking alpha",0,8,4.344,16.000,24.000,24,249,1.897,1.075,0.822,204.000,104.000
+sight_uneven,"all cars, shrinking alpha",0,9,4.306,18.050,40.000,40,308,2.297,1.208,1.088,180.000,104.000
+sight_uneven,"all cars, shrinking alpha",0,10,4.102,16.000,26.000,26,271,1.935,1.077,0.858,192.000,104.000
+sight_uneven,"all cars, shrinking alpha",0,11,3.830,16.000,44.000,44,285,1.877,1.030,0.847,168.000,104.000
+sight_uneven,"all cars, shrinking alpha",0,12,3.866,16.000,31.000,31,269,1.778,1.045,0.733,174.000,104.000
+sight_uneven,"all cars, shrinking alpha",0,13,4.674,19.000,40.000,40,308,2.508,1.347,1.162,162.000,104.000
+sight_uneven,"all cars, shrinking alpha",0,14,4.090,17.750,28.000,28,261,1.813,0.925,0.888,198.000,104.000
+sight_uneven,"all cars, shrinking alpha",0,15,3.664,16.000,37.000,37,278,1.765,1.027,0.738,180.000,104.000
+sight_uneven,"all cars, shrinking alpha",0,16,4.214,18.000,52.000,52,276,1.973,1.010,0.963,162.000,104.000
+sight_uneven,"all cars, shrinking alpha",0,17,4.235,18.000,32.000,31,309,2.252,1.298,0.953,192.000,104.000
+sight_uneven,"all cars, shrinking alpha",0,18,3.748,16.000,32.000,32,294,1.862,1.100,0.762,168.000,104.000
+sight_uneven,"all cars, shrinking alpha",0,19,4.594,18.000,33.000,33,279,2.190,1.230,0.960,186.000,104.000
+sight_uneven,"all cars, shrinking alpha",1,0,3.952,18.000,26.000,26,285,1.910,1.033,0.877,186.000,105.000
+sight_uneven,"all cars, shrinking alpha",1,1,3.931,18.000,45.000,45,299,1.998,0.975,1.023,168.000,105.000
+sight_uneven,"all cars, shrinking alpha",1,2,4.236,18.200,35.000,35,290,2.097,1.083,1.013,174.000,105.000
+sight_uneven,"all cars, shrinking alpha",1,3,4.004,16.000,25.000,25,252,1.728,1.008,0.720,192.000,105.000
+sight_uneven,"all cars, shrinking alpha",1,4,3.567,17.200,27.000,27,271,1.647,0.922,0.725,186.000,105.000
+sight_uneven,"all cars, shrinking alpha",1,5,3.556,16.000,42.000,42,263,1.588,0.877,0.712,150.000,105.000
+sight_uneven,"all cars, shrinking alpha",1,6,4.010,17.000,29.000,29,285,1.958,1.073,0.885,174.000,105.000
+sight_uneven,"all cars, shrinking alpha",1,7,4.116,18.400,31.000,31,286,2.010,1.058,0.952,180.000,105.000
+sight_uneven,"all cars, shrinking alpha",1,8,4.271,16.000,28.000,28,254,1.865,0.997,0.868,180.000,105.000
+sight_uneven,"all cars, shrinking alpha",1,9,3.978,19.000,29.000,29,306,2.122,1.078,1.043,180.000,105.000
+sight_uneven,"all cars, shrinking alpha",1,10,4.110,16.000,36.000,36,271,1.938,1.042,0.897,180.000,105.000
+sight_uneven,"all cars, shrinking alpha",1,11,4.408,18.000,43.000,43,285,2.160,1.327,0.833,168.000,105.000
+sight_uneven,"all cars, shrinking alpha",1,12,3.681,15.250,26.000,26,267,1.693,0.985,0.708,168.000,105.000
+sight_uneven,"all cars, shrinking alpha",1,13,4.602,18.950,34.000,34,302,2.470,1.405,1.065,168.000,105.000
+sight_uneven,"all cars, shrinking alpha",1,14,3.711,18.000,28.000,28,261,1.645,0.802,0.843,186.000,105.000
+sight_uneven,"all cars, shrinking alpha",1,15,3.841,16.000,35.000,35,278,1.850,1.080,0.770,180.000,105.000
+sight_uneven,"all cars, shrinking alpha",1,16,4.409,18.000,47.000,47,276,2.065,1.235,0.830,168.000,105.000
+sight_uneven,"all cars, shrinking alpha",1,17,4.179,19.000,33.000,33,309,2.222,1.270,0.952,180.000,105.000
+sight_uneven,"all cars, shrinking alpha",1,18,3.748,16.000,32.000,32,294,1.862,1.100,0.762,168.000,105.000
+sight_uneven,"all cars, shrinking alpha",1,19,4.371,17.000,27.000,26,282,2.083,1.192,0.892,180.000,105.000
+sight_uneven,"all cars, shrinking alpha",2,0,3.952,18.000,26.000,26,285,1.910,1.033,0.877,186.000,107.000
+sight_uneven,"all cars, shrinking alpha",2,1,4.161,18.800,45.000,45,295,2.115,0.932,1.183,174.000,107.000
+sight_uneven,"all cars, shrinking alpha",2,2,4.236,18.200,35.000,35,290,2.097,1.083,1.013,174.000,107.000
+sight_uneven,"all cars, shrinking alpha",2,3,4.004,16.000,25.000,25,252,1.728,1.008,0.720,192.000,107.000
+sight_uneven,"all cars, shrinking alpha",2,4,3.567,17.200,27.000,27,271,1.647,0.922,0.725,186.000,107.000
+sight_uneven,"all cars, shrinking alpha",2,5,3.507,15.000,42.000,42,263,1.567,0.837,0.730,150.000,107.000
+sight_uneven,"all cars, shrinking alpha",2,6,4.010,17.000,29.000,29,285,1.958,1.073,0.885,174.000,107.000
+sight_uneven,"all cars, shrinking alpha",2,7,4.116,18.400,31.000,31,286,2.010,1.058,0.952,180.000,107.000
+sight_uneven,"all cars, shrinking alpha",2,8,3.969,16.000,28.000,28,252,1.733,0.927,0.807,186.000,107.000
+sight_uneven,"all cars, shrinking alpha",2,9,3.978,19.000,29.000,29,306,2.122,1.078,1.043,180.000,107.000
+sight_uneven,"all cars, shrinking alpha",2,10,4.110,16.000,36.000,36,271,1.938,1.042,0.897,180.000,107.000
+sight_uneven,"all cars, shrinking alpha",2,11,3.997,16.000,43.000,43,285,1.958,1.147,0.812,180.000,107.000
+sight_uneven,"all cars, shrinking alpha",2,12,3.728,16.000,31.000,31,267,1.715,0.965,0.750,168.000,107.000
+sight_uneven,"all cars, shrinking alpha",2,13,4.602,18.950,34.000,34,302,2.470,1.405,1.065,168.000,107.000
+sight_uneven,"all cars, shrinking alpha",2,14,3.711,18.000,28.000,28,261,1.645,0.802,0.843,186.000,107.000
+sight_uneven,"all cars, shrinking alpha",2,15,3.841,16.000,35.000,35,278,1.850,1.080,0.770,180.000,107.000
+sight_uneven,"all cars, shrinking alpha",2,16,4.409,17.000,42.000,42,276,2.065,1.252,0.813,168.000,107.000
+sight_uneven,"all cars, shrinking alpha",2,17,4.219,19.000,33.000,33,309,2.243,1.190,1.053,180.000,107.000
+sight_uneven,"all cars, shrinking alpha",2,18,3.748,16.000,32.000,32,294,1.862,1.100,0.762,168.000,107.000
+sight_uneven,"all cars, shrinking alpha",2,19,4.371,17.000,27.000,26,282,2.083,1.192,0.892,180.000,107.000
+sight_uneven,"all cars, shrinking alpha",3,0,3.952,18.000,26.000,26,285,1.910,1.033,0.877,186.000,106.000
+sight_uneven,"all cars, shrinking alpha",3,1,4.161,18.800,45.000,45,295,2.115,0.932,1.183,174.000,106.000
+sight_uneven,"all cars, shrinking alpha",3,2,4.236,18.200,35.000,35,290,2.097,1.083,1.013,174.000,106.000
+sight_uneven,"all cars, shrinking alpha",3,3,4.004,16.000,25.000,25,252,1.728,1.008,0.720,192.000,106.000
+sight_uneven,"all cars, shrinking alpha",3,4,3.567,17.200,27.000,27,271,1.647,0.922,0.725,186.000,106.000
+sight_uneven,"all cars, shrinking alpha",3,5,3.407,16.000,42.000,42,263,1.522,0.847,0.675,162.000,106.000
+sight_uneven,"all cars, shrinking alpha",3,6,4.010,17.000,29.000,29,285,1.958,1.073,0.885,174.000,106.000
+sight_uneven,"all cars, shrinking alpha",3,7,4.116,18.400,31.000,31,286,2.010,1.058,0.952,180.000,106.000
+sight_uneven,"all cars, shrinking alpha",3,8,3.969,16.000,28.000,28,252,1.733,0.927,0.807,186.000,106.000
+sight_uneven,"all cars, shrinking alpha",3,9,3.978,19.000,29.000,29,306,2.122,1.078,1.043,180.000,106.000
+sight_uneven,"all cars, shrinking alpha",3,10,4.110,16.000,36.000,36,271,1.938,1.042,0.897,180.000,106.000
+sight_uneven,"all cars, shrinking alpha",3,11,4.048,16.000,43.000,43,285,1.983,1.180,0.803,180.000,106.000
+sight_uneven,"all cars, shrinking alpha",3,12,3.728,16.000,31.000,31,267,1.715,0.965,0.750,168.000,106.000
+sight_uneven,"all cars, shrinking alpha",3,13,4.602,18.950,34.000,34,302,2.470,1.405,1.065,168.000,106.000
+sight_uneven,"all cars, shrinking alpha",3,14,3.711,18.000,28.000,28,261,1.645,0.802,0.843,186.000,106.000
+sight_uneven,"all cars, shrinking alpha",3,15,3.841,16.000,35.000,35,278,1.850,1.080,0.770,180.000,106.000
+sight_uneven,"all cars, shrinking alpha",3,16,4.409,18.000,47.000,47,276,2.065,1.235,0.830,168.000,106.000
+sight_uneven,"all cars, shrinking alpha",3,17,4.179,19.000,33.000,33,309,2.222,1.270,0.952,180.000,106.000
+sight_uneven,"all cars, shrinking alpha",3,18,3.748,16.000,32.000,32,294,1.862,1.100,0.762,168.000,106.000
+sight_uneven,"all cars, shrinking alpha",3,19,4.371,17.000,27.000,26,282,2.083,1.192,0.892,180.000,106.000
+sight_uneven,"all cars, shrinking alpha",4,0,3.952,18.000,26.000,26,285,1.910,1.033,0.877,186.000,111.000
+sight_uneven,"all cars, shrinking alpha",4,1,3.931,18.000,45.000,45,299,1.998,0.975,1.023,168.000,111.000
+sight_uneven,"all cars, shrinking alpha",4,2,4.236,18.200,35.000,35,290,2.097,1.083,1.013,174.000,111.000
+sight_uneven,"all cars, shrinking alpha",4,3,4.004,16.000,25.000,25,252,1.728,1.008,0.720,192.000,111.000
+sight_uneven,"all cars, shrinking alpha",4,4,3.567,17.200,27.000,27,271,1.647,0.922,0.725,186.000,111.000
+sight_uneven,"all cars, shrinking alpha",4,5,3.556,16.000,42.000,42,263,1.588,0.877,0.712,150.000,111.000
+sight_uneven,"all cars, shrinking alpha",4,6,4.010,17.000,29.000,29,285,1.958,1.073,0.885,174.000,111.000
+sight_uneven,"all cars, shrinking alpha",4,7,4.116,18.400,31.000,31,286,2.010,1.058,0.952,180.000,111.000
+sight_uneven,"all cars, shrinking alpha",4,8,4.271,16.000,28.000,28,254,1.865,0.997,0.868,180.000,111.000
+sight_uneven,"all cars, shrinking alpha",4,9,3.978,19.000,29.000,29,306,2.122,1.078,1.043,180.000,111.000
+sight_uneven,"all cars, shrinking alpha",4,10,4.110,16.000,36.000,36,271,1.938,1.042,0.897,180.000,111.000
+sight_uneven,"all cars, shrinking alpha",4,11,4.408,18.000,43.000,43,285,2.160,1.327,0.833,168.000,111.000
+sight_uneven,"all cars, shrinking alpha",4,12,3.681,15.250,26.000,26,267,1.693,0.985,0.708,168.000,111.000
+sight_uneven,"all cars, shrinking alpha",4,13,4.602,18.950,34.000,34,302,2.470,1.405,1.065,168.000,111.000
+sight_uneven,"all cars, shrinking alpha",4,14,4.271,18.000,28.000,28,261,1.893,0.883,1.010,186.000,111.000
+sight_uneven,"all cars, shrinking alpha",4,15,3.841,16.000,35.000,35,278,1.850,1.080,0.770,180.000,111.000
+sight_uneven,"all cars, shrinking alpha",4,16,4.409,18.000,47.000,47,276,2.065,1.235,0.830,168.000,111.000
+sight_uneven,"all cars, shrinking alpha",4,17,4.179,19.000,33.000,33,309,2.222,1.270,0.952,180.000,111.000
+sight_uneven,"all cars, shrinking alpha",4,18,3.748,16.000,32.000,32,294,1.862,1.100,0.762,168.000,111.000
+sight_uneven,"all cars, shrinking alpha",4,19,4.371,17.000,27.000,26,282,2.083,1.192,0.892,180.000,111.000
+sight_uneven,"all cars, shrinking alpha",5,0,4.507,18.000,30.000,30,285,2.178,1.273,0.905,198.000,110.000
+sight_uneven,"all cars, shrinking alpha",5,1,4.390,18.000,48.000,48,294,2.232,1.050,1.182,186.000,110.000
+sight_uneven,"all cars, shrinking alpha",5,2,4.114,20.000,49.000,49,290,2.037,1.010,1.027,174.000,110.000
+sight_uneven,"all cars, shrinking alpha",5,3,3.853,16.000,25.000,25,252,1.663,1.022,0.642,216.000,110.000
+sight_uneven,"all cars, shrinking alpha",5,4,3.859,18.000,26.000,26,271,1.782,0.987,0.795,198.000,110.000
+sight_uneven,"all cars, shrinking alpha",5,5,3.530,16.000,34.000,34,263,1.577,0.907,0.670,186.000,110.000
+sight_uneven,"all cars, shrinking alpha",5,6,4.126,17.000,29.000,29,285,2.015,1.252,0.763,186.000,110.000
+sight_uneven,"all cars, shrinking alpha",5,7,4.154,18.000,26.000,26,284,2.028,1.123,0.905,186.000,110.000
+sight_uneven,"all cars, shrinking alpha",5,8,3.878,15.000,22.000,22,249,1.693,1.090,0.603,204.000,110.000
+sight_uneven,"all cars, shrinking alpha",5,9,4.316,19.050,40.000,40,308,2.302,1.157,1.145,180.000,110.000
+sight_uneven,"all cars, shrinking alpha",5,10,4.060,16.000,26.000,26,271,1.915,1.095,0.820,192.000,110.000
+sight_uneven,"all cars, shrinking alpha",5,11,3.922,17.000,32.000,32,285,1.922,1.192,0.730,192.000,110.000
+sight_uneven,"all cars, shrinking alpha",5,12,3.685,16.000,31.000,31,269,1.695,1.012,0.683,186.000,110.000
+sight_uneven,"all cars, shrinking alpha",5,13,4.606,19.000,40.000,40,308,2.472,1.310,1.162,162.000,110.000
+sight_uneven,"all cars, shrinking alpha",5,14,4.406,18.000,28.000,28,261,1.953,0.965,0.988,192.000,110.000
+sight_uneven,"all cars, shrinking alpha",5,15,3.619,16.000,34.000,34,278,1.743,0.940,0.803,192.000,110.000
+sight_uneven,"all cars, shrinking alpha",5,16,3.936,20.000,36.000,36,276,1.843,1.007,0.837,174.000,110.000
+sight_uneven,"all cars, shrinking alpha",5,17,4.235,18.000,32.000,31,309,2.252,1.298,0.953,192.000,110.000
+sight_uneven,"all cars, shrinking alpha",5,18,4.547,19.300,44.000,43,294,2.258,1.157,1.102,156.000,110.000
+sight_uneven,"all cars, shrinking alpha",5,19,4.056,17.000,35.000,35,279,1.933,1.067,0.867,186.000,110.000
+sight_uneven,"all cars, shrinking alpha",6,0,3.952,18.000,26.000,26,285,1.910,1.033,0.877,186.000,104.000
+sight_uneven,"all cars, shrinking alpha",6,1,3.931,18.000,45.000,45,299,1.998,0.975,1.023,168.000,104.000
+sight_uneven,"all cars, shrinking alpha",6,2,4.236,18.200,35.000,35,290,2.097,1.083,1.013,174.000,104.000
+sight_uneven,"all cars, shrinking alpha",6,3,4.004,16.000,25.000,25,252,1.728,1.008,0.720,192.000,104.000
+sight_uneven,"all cars, shrinking alpha",6,4,3.567,17.200,27.000,27,271,1.647,0.922,0.725,186.000,104.000
+sight_uneven,"all cars, shrinking alpha",6,5,3.407,16.000,42.000,42,263,1.522,0.847,0.675,162.000,104.000
+sight_uneven,"all cars, shrinking alpha",6,6,4.010,17.000,29.000,29,285,1.958,1.073,0.885,174.000,104.000
+sight_uneven,"all cars, shrinking alpha",6,7,4.116,18.400,31.000,31,286,2.010,1.058,0.952,180.000,104.000
+sight_uneven,"all cars, shrinking alpha",6,8,4.271,16.000,28.000,28,254,1.865,0.997,0.868,180.000,104.000
+sight_uneven,"all cars, shrinking alpha",6,9,3.978,19.000,29.000,29,306,2.122,1.078,1.043,180.000,104.000
+sight_uneven,"all cars, shrinking alpha",6,10,4.110,16.000,36.000,36,271,1.938,1.042,0.897,180.000,104.000
+sight_uneven,"all cars, shrinking alpha",6,11,4.408,18.000,43.000,43,285,2.160,1.327,0.833,168.000,104.000
+sight_uneven,"all cars, shrinking alpha",6,12,3.681,15.250,26.000,26,267,1.693,0.985,0.708,168.000,104.000
+sight_uneven,"all cars, shrinking alpha",6,13,4.578,18.950,34.000,34,302,2.457,1.442,1.015,168.000,104.000
+sight_uneven,"all cars, shrinking alpha",6,14,4.271,18.000,28.000,28,261,1.893,0.883,1.010,186.000,104.000
+sight_uneven,"all cars, shrinking alpha",6,15,3.841,16.000,35.000,35,278,1.850,1.080,0.770,180.000,104.000
+sight_uneven,"all cars, shrinking alpha",6,16,4.409,18.000,47.000,47,276,2.065,1.235,0.830,168.000,104.000
+sight_uneven,"all cars, shrinking alpha",6,17,4.179,19.000,33.000,33,309,2.222,1.270,0.952,180.000,104.000
+sight_uneven,"all cars, shrinking alpha",6,18,3.748,16.000,32.000,32,294,1.862,1.100,0.762,168.000,104.000
+sight_uneven,"all cars, shrinking alpha",6,19,4.371,17.000,27.000,26,282,2.083,1.192,0.892,180.000,104.000
+sight_uneven,"all cars, shrinking alpha",7,0,3.886,18.000,26.000,26,285,1.878,1.020,0.858,180.000,114.000
+sight_uneven,"all cars, shrinking alpha",7,1,4.341,18.000,36.000,36,295,2.207,1.165,1.042,168.000,114.000
+sight_uneven,"all cars, shrinking alpha",7,2,4.236,18.200,35.000,35,290,2.097,1.083,1.013,174.000,114.000
+sight_uneven,"all cars, shrinking alpha",7,3,4.058,16.000,25.000,25,252,1.752,0.978,0.773,192.000,114.000
+sight_uneven,"all cars, shrinking alpha",7,4,3.567,17.200,27.000,27,271,1.647,0.922,0.725,186.000,114.000
+sight_uneven,"all cars, shrinking alpha",7,5,3.571,16.650,42.000,42,263,1.595,0.842,0.753,150.000,114.000
+sight_uneven,"all cars, shrinking alpha",7,6,4.010,17.000,29.000,29,285,1.958,1.073,0.885,174.000,114.000
+sight_uneven,"all cars, shrinking alpha",7,7,4.116,18.400,31.000,31,286,2.010,1.058,0.952,180.000,114.000
+sight_uneven,"all cars, shrinking alpha",7,8,4.271,16.000,28.000,28,254,1.865,0.997,0.868,180.000,114.000
+sight_uneven,"all cars, shrinking alpha",7,9,4.050,19.050,29.000,29,306,2.160,1.105,1.055,180.000,114.000
+sight_uneven,"all cars, shrinking alpha",7,10,4.110,16.000,36.000,36,271,1.938,1.042,0.897,180.000,114.000
+sight_uneven,"all cars, shrinking alpha",7,11,4.075,17.350,39.000,39,281,1.997,1.022,0.975,168.000,114.000
+sight_uneven,"all cars, shrinking alpha",7,12,3.681,15.250,26.000,26,267,1.693,0.985,0.708,168.000,114.000
+sight_uneven,"all cars, shrinking alpha",7,13,4.602,18.950,34.000,34,302,2.470,1.405,1.065,168.000,114.000
+sight_uneven,"all cars, shrinking alpha",7,14,3.711,18.000,28.000,28,261,1.645,0.802,0.843,186.000,114.000
+sight_uneven,"all cars, shrinking alpha",7,15,3.841,16.000,35.000,35,278,1.850,1.080,0.770,180.000,114.000
+sight_uneven,"all cars, shrinking alpha",7,16,4.409,18.000,47.000,47,276,2.065,1.235,0.830,168.000,114.000
+sight_uneven,"all cars, shrinking alpha",7,17,4.179,19.000,33.000,33,309,2.222,1.270,0.952,180.000,114.000
+sight_uneven,"all cars, shrinking alpha",7,18,3.748,16.000,32.000,32,294,1.862,1.100,0.762,168.000,114.000
+sight_uneven,"all cars, shrinking alpha",7,19,4.073,17.000,26.000,26,282,1.942,1.137,0.805,168.000,114.000
+sight_uneven,"all cars, shrinking alpha",8,0,3.886,18.000,26.000,26,285,1.878,1.020,0.858,180.000,110.000
+sight_uneven,"all cars, shrinking alpha",8,1,4.541,19.000,45.000,45,297,2.308,1.110,1.198,186.000,110.000
+sight_uneven,"all cars, shrinking alpha",8,2,3.997,18.000,34.000,34,290,1.978,1.120,0.858,174.000,110.000
+sight_uneven,"all cars, shrinking alpha",8,3,3.911,16.000,25.000,25,252,1.688,1.038,0.650,204.000,110.000
+sight_uneven,"all cars, shrinking alpha",8,4,3.758,18.000,27.000,27,271,1.735,0.997,0.738,186.000,110.000
+sight_uneven,"all cars, shrinking alpha",8,5,3.709,16.000,34.000,34,263,1.657,0.937,0.720,186.000,110.000
+sight_uneven,"all cars, shrinking alpha",8,6,4.150,17.000,29.000,29,285,2.027,1.165,0.862,174.000,110.000
+sight_uneven,"all cars, shrinking alpha",8,7,4.065,18.000,26.000,26,284,1.985,1.068,0.917,186.000,110.000
+sight_uneven,"all cars, shrinking alpha",8,8,4.344,16.000,24.000,24,249,1.897,1.075,0.822,204.000,110.000
+sight_uneven,"all cars, shrinking alpha",8,9,4.381,20.050,40.000,40,306,2.337,1.132,1.205,180.000,110.000
+sight_uneven,"all cars, shrinking alpha",8,10,4.102,16.000,26.000,26,271,1.935,1.077,0.858,192.000,110.000
+sight_uneven,"all cars, shrinking alpha",8,11,4.024,17.350,44.000,44,281,1.972,0.935,1.037,168.000,110.000
+sight_uneven,"all cars, shrinking alpha",8,12,3.866,16.000,31.000,31,269,1.778,1.045,0.733,174.000,110.000
+sight_uneven,"all cars, shrinking alpha",8,13,4.621,19.950,37.000,37,302,2.480,1.248,1.232,168.000,110.000
+sight_uneven,"all cars, shrinking alpha",8,14,4.090,17.750,28.000,28,261,1.813,0.925,0.888,192.000,110.000
+sight_uneven,"all cars, shrinking alpha",8,15,3.654,16.000,37.000,37,278,1.760,1.005,0.755,180.000,110.000
+sight_uneven,"all cars, shrinking alpha",8,16,4.214,18.000,52.000,52,276,1.973,1.010,0.963,162.000,110.000
+sight_uneven,"all cars, shrinking alpha",8,17,4.103,18.000,33.000,33,309,2.182,1.202,0.980,180.000,110.000
+sight_uneven,"all cars, shrinking alpha",8,18,3.748,16.000,32.000,32,294,1.862,1.100,0.762,168.000,110.000
+sight_uneven,"all cars, shrinking alpha",8,19,4.601,18.000,33.000,33,279,2.193,1.187,1.007,186.000,110.000
+sight_uneven,"all cars, shrinking alpha",9,0,3.810,17.550,37.000,37,286,1.842,0.902,0.940,174.000,108.000
+sight_uneven,"all cars, shrinking alpha",9,1,4.616,18.000,45.000,45,298,2.347,1.148,1.198,180.000,108.000
+sight_uneven,"all cars, shrinking alpha",9,2,3.495,16.200,46.000,46,290,1.730,0.748,0.982,162.000,108.000
+sight_uneven,"all cars, shrinking alpha",9,3,3.795,17.100,38.000,38,252,1.638,0.812,0.827,192.000,108.000
+sight_uneven,"all cars, shrinking alpha",9,4,3.657,17.000,27.000,27,271,1.688,0.870,0.818,186.000,108.000
+sight_uneven,"all cars, shrinking alpha",9,5,3.672,16.000,40.000,40,263,1.640,0.902,0.738,186.000,108.000
+sight_uneven,"all cars, shrinking alpha",9,6,3.737,16.400,34.000,34,287,1.825,1.040,0.785,174.000,108.000
+sight_uneven,"all cars, shrinking alpha",9,7,3.928,20.000,36.000,36,287,1.918,0.812,1.107,156.000,108.000
+sight_uneven,"all cars, shrinking alpha",9,8,4.214,15.000,39.000,39,249,1.840,0.963,0.877,204.000,108.000
+sight_uneven,"all cars, shrinking alpha",9,9,3.922,19.100,42.000,42,308,2.092,0.887,1.205,162.000,108.000
+sight_uneven,"all cars, shrinking alpha",9,10,4.095,19.900,36.000,36,273,1.932,0.742,1.190,168.000,108.000
+sight_uneven,"all cars, shrinking alpha",9,11,4.296,17.350,39.000,39,281,2.105,1.155,0.950,180.000,108.000
+sight_uneven,"all cars, shrinking alpha",9,12,3.967,18.000,39.000,39,267,1.825,0.723,1.102,168.000,108.000
+sight_uneven,"all cars, shrinking alpha",9,13,4.689,19.000,42.000,42,302,2.517,1.325,1.192,156.000,108.000
+sight_uneven,"all cars, shrinking alpha",9,14,4.692,22.000,50.000,48,261,2.080,0.785,1.295,174.000,108.000
+sight_uneven,"all cars, shrinking alpha",9,15,3.664,17.000,37.000,37,280,1.765,0.790,0.975,156.000,108.000
+sight_uneven,"all cars, shrinking alpha",9,16,4.249,22.000,42.000,42,276,1.990,0.825,1.165,150.000,108.000
+sight_uneven,"all cars, shrinking alpha",9,17,4.803,21.000,41.000,41,313,2.553,1.140,1.413,180.000,108.000
+sight_uneven,"all cars, shrinking alpha",9,18,4.537,20.150,37.000,37,294,2.253,1.075,1.178,156.000,108.000
+sight_uneven,"all cars, shrinking alpha",9,19,4.122,16.750,36.000,36,281,1.965,1.033,0.932,174.000,108.000
+sight_uneven,"all cars, shrinking alpha",10,0,3.952,18.000,26.000,26,285,1.910,1.033,0.877,186.000,104.000
+sight_uneven,"all cars, shrinking alpha",10,1,4.131,18.000,45.000,45,299,2.100,1.025,1.075,168.000,104.000
+sight_uneven,"all cars, shrinking alpha",10,2,4.236,18.200,35.000,35,290,2.097,1.083,1.013,174.000,104.000
+sight_uneven,"all cars, shrinking alpha",10,3,4.004,16.000,25.000,25,252,1.728,1.008,0.720,192.000,104.000
+sight_uneven,"all cars, shrinking alpha",10,4,3.567,17.200,27.000,27,271,1.647,0.922,0.725,186.000,104.000
+sight_uneven,"all cars, shrinking alpha",10,5,3.765,16.000,54.000,54,263,1.682,0.802,0.880,150.000,104.000
+sight_uneven,"all cars, shrinking alpha",10,6,4.317,17.000,29.000,29,285,2.108,1.145,0.963,174.000,104.000
+sight_uneven,"all cars, shrinking alpha",10,7,4.116,18.400,31.000,31,286,2.010,1.058,0.952,180.000,104.000
+sight_uneven,"all cars, shrinking alpha",10,8,4.271,16.000,28.000,28,254,1.865,0.997,0.868,180.000,104.000
+sight_uneven,"all cars, shrinking alpha",10,9,3.978,19.000,29.000,29,306,2.122,1.078,1.043,180.000,104.000
+sight_uneven,"all cars, shrinking alpha",10,10,4.110,16.000,36.000,36,271,1.938,1.042,0.897,180.000,104.000
+sight_uneven,"all cars, shrinking alpha",10,11,3.762,16.000,44.000,44,285,1.843,0.992,0.852,168.000,104.000
+sight_uneven,"all cars, shrinking alpha",10,12,3.681,15.250,26.000,26,267,1.693,0.985,0.708,168.000,104.000
+sight_uneven,"all cars, shrinking alpha",10,13,4.602,18.950,34.000,34,302,2.470,1.405,1.065,168.000,104.000
+sight_uneven,"all cars, shrinking alpha",10,14,4.271,18.000,28.000,28,261,1.893,0.883,1.010,186.000,104.000
+sight_uneven,"all cars, shrinking alpha",10,15,3.841,16.000,35.000,35,278,1.850,1.080,0.770,180.000,104.000
+sight_uneven,"all cars, shrinking alpha",10,16,4.110,18.000,52.000,52,276,1.925,0.987,0.938,162.000,104.000
+sight_uneven,"all cars, shrinking alpha",10,17,4.179,19.000,33.000,33,309,2.222,1.270,0.952,180.000,104.000
+sight_uneven,"all cars, shrinking alpha",10,18,3.748,16.000,32.000,32,294,1.862,1.100,0.762,168.000,104.000
+sight_uneven,"all cars, shrinking alpha",10,19,4.371,17.000,27.000,26,282,2.083,1.192,0.892,180.000,104.000
+sight_uneven,"all cars, shrinking alpha",11,0,4.507,18.000,30.000,30,285,2.178,1.273,0.905,198.000,109.000
+sight_uneven,"all cars, shrinking alpha",11,1,4.390,18.000,48.000,48,294,2.232,1.050,1.182,186.000,109.000
+sight_uneven,"all cars, shrinking alpha",11,2,3.589,16.000,44.000,44,290,1.777,1.067,0.710,186.000,109.000
+sight_uneven,"all cars, shrinking alpha",11,3,3.853,16.000,25.000,25,252,1.663,1.022,0.642,216.000,109.000
+sight_uneven,"all cars, shrinking alpha",11,4,3.859,18.000,26.000,26,271,1.782,0.987,0.795,198.000,109.000
+sight_uneven,"all cars, shrinking alpha",11,5,3.530,16.000,34.000,34,263,1.577,0.907,0.670,186.000,109.000
+sight_uneven,"all cars, shrinking alpha",11,6,4.126,17.000,29.000,29,285,2.015,1.252,0.763,186.000,109.000
+sight_uneven,"all cars, shrinking alpha",11,7,4.154,18.000,26.000,26,284,2.028,1.123,0.905,186.000,109.000
+sight_uneven,"all cars, shrinking alpha",11,8,3.878,15.000,22.000,22,249,1.693,1.090,0.603,204.000,109.000
+sight_uneven,"all cars, shrinking alpha",11,9,4.316,19.050,40.000,40,308,2.302,1.157,1.145,180.000,109.000
+sight_uneven,"all cars, shrinking alpha",11,10,4.060,16.000,26.000,26,271,1.915,1.095,0.820,192.000,109.000
+sight_uneven,"all cars, shrinking alpha",11,11,3.922,17.000,32.000,32,285,1.922,1.192,0.730,192.000,109.000
+sight_uneven,"all cars, shrinking alpha",11,12,3.685,16.000,31.000,31,269,1.695,1.012,0.683,186.000,109.000
+sight_uneven,"all cars, shrinking alpha",11,13,4.693,19.000,37.000,37,302,2.518,1.355,1.163,168.000,109.000
+sight_uneven,"all cars, shrinking alpha",11,14,4.406,18.000,28.000,28,261,1.953,0.965,0.988,192.000,109.000
+sight_uneven,"all cars, shrinking alpha",11,15,3.619,16.000,34.000,34,278,1.743,0.940,0.803,192.000,109.000
+sight_uneven,"all cars, shrinking alpha",11,16,3.972,21.000,36.000,36,276,1.860,1.023,0.837,174.000,109.000
+sight_uneven,"all cars, shrinking alpha",11,17,4.235,18.000,32.000,31,309,2.252,1.298,0.953,192.000,109.000
+sight_uneven,"all cars, shrinking alpha",11,18,4.547,19.300,44.000,43,294,2.258,1.157,1.102,156.000,109.000
+sight_uneven,"all cars, shrinking alpha",11,19,4.056,17.000,35.000,35,279,1.933,1.067,0.867,186.000,109.000
+sight_uneven,"all cars, shrinking alpha",12,0,4.431,18.000,30.000,30,285,2.142,1.237,0.905,198.000,104.000
+sight_uneven,"all cars, shrinking alpha",12,1,4.390,18.000,48.000,48,294,2.232,1.050,1.182,186.000,104.000
+sight_uneven,"all cars, shrinking alpha",12,2,4.114,20.000,49.000,49,290,2.037,1.010,1.027,174.000,104.000
+sight_uneven,"all cars, shrinking alpha",12,3,3.931,16.000,25.000,25,252,1.697,0.952,0.745,216.000,104.000
+sight_uneven,"all cars, shrinking alpha",12,4,3.884,16.200,39.000,39,270,1.793,0.965,0.828,192.000,104.000
+sight_uneven,"all cars, shrinking alpha",12,5,3.530,16.000,34.000,34,263,1.577,0.907,0.670,186.000,104.000
+sight_uneven,"all cars, shrinking alpha",12,6,4.253,18.000,33.000,33,285,2.077,1.187,0.890,186.000,104.000
+sight_uneven,"all cars, shrinking alpha",12,7,4.154,18.000,26.000,26,284,2.028,1.123,0.905,186.000,104.000
+sight_uneven,"all cars, shrinking alpha",12,8,3.878,15.000,22.000,22,249,1.693,1.090,0.603,204.000,104.000
+sight_uneven,"all cars, shrinking alpha",12,9,4.316,19.050,40.000,40,308,2.302,1.157,1.145,180.000,104.000
+sight_uneven,"all cars, shrinking alpha",12,10,4.007,16.000,26.000,26,271,1.890,1.048,0.842,192.000,104.000
+sight_uneven,"all cars, shrinking alpha",12,11,3.922,17.000,32.000,32,285,1.922,1.192,0.730,192.000,104.000
+sight_uneven,"all cars, shrinking alpha",12,12,3.558,15.250,31.000,31,269,1.637,0.942,0.695,186.000,104.000
+sight_uneven,"all cars, shrinking alpha",12,13,4.606,19.000,40.000,40,308,2.472,1.310,1.162,162.000,104.000
+sight_uneven,"all cars, shrinking alpha",12,14,4.406,18.000,28.000,28,261,1.953,0.965,0.988,198.000,104.000
+sight_uneven,"all cars, shrinking alpha",12,15,3.619,16.000,34.000,34,278,1.743,0.940,0.803,192.000,104.000
+sight_uneven,"all cars, shrinking alpha",12,16,3.936,20.000,36.000,36,276,1.843,1.007,0.837,174.000,104.000
+sight_uneven,"all cars, shrinking alpha",12,17,4.339,18.000,32.000,31,309,2.307,1.283,1.023,192.000,104.000
+sight_uneven,"all cars, shrinking alpha",12,18,3.617,16.000,32.000,32,294,1.797,1.075,0.722,168.000,104.000
+sight_uneven,"all cars, shrinking alpha",12,19,4.056,17.000,35.000,35,279,1.933,1.067,0.867,186.000,104.000
+sight_uneven,"all cars, shrinking alpha",13,0,4.124,18.000,45.000,45,282,1.993,1.048,0.945,174.000,106.000
+sight_uneven,"all cars, shrinking alpha",13,1,4.656,18.000,48.000,48,294,2.367,1.072,1.295,186.000,106.000
+sight_uneven,"all cars, shrinking alpha",13,2,3.912,18.000,31.000,31,292,1.937,1.130,0.807,168.000,106.000
+sight_uneven,"all cars, shrinking alpha",13,3,3.907,16.000,25.000,25,252,1.687,0.933,0.753,204.000,106.000
+sight_uneven,"all cars, shrinking alpha",13,4,4.224,16.200,32.000,32,268,1.950,1.050,0.900,174.000,106.000
+sight_uneven,"all cars, shrinking alpha",13,5,4.041,16.000,42.000,42,263,1.805,1.010,0.795,162.000,106.000
+sight_uneven,"all cars, shrinking alpha",13,6,4.218,17.000,33.000,33,285,2.060,1.127,0.933,174.000,106.000
+sight_uneven,"all cars, shrinking alpha",13,7,4.174,18.400,36.000,36,286,2.038,1.095,0.943,180.000,106.000
+sight_uneven,"all cars, shrinking alpha",13,8,4.344,16.000,24.000,24,249,1.897,1.075,0.822,204.000,106.000
+sight_uneven,"all cars, shrinking alpha",13,9,4.356,19.000,40.000,40,308,2.323,1.218,1.105,180.000,106.000
+sight_uneven,"all cars, shrinking alpha",13,10,4.148,18.000,25.000,25,271,1.957,1.063,0.893,192.000,106.000
+sight_uneven,"all cars, shrinking alpha",13,11,4.058,17.000,39.000,39,285,1.988,1.193,0.795,180.000,106.000
+sight_uneven,"all cars, shrinking alpha",13,12,3.815,16.000,31.000,31,267,1.755,0.965,0.790,168.000,106.000
+sight_uneven,"all cars, shrinking alpha",13,13,4.761,19.000,37.000,37,302,2.555,1.392,1.163,168.000,106.000
+sight_uneven,"all cars, shrinking alpha",13,14,4.090,17.750,28.000,28,261,1.813,0.925,0.888,198.000,106.000
+sight_uneven,"all cars, shrinking alpha",13,15,3.862,16.000,29.000,29,280,1.860,1.062,0.798,168.000,106.000
+sight_uneven,"all cars, shrinking alpha",13,16,4.078,18.000,41.000,41,276,1.910,1.228,0.682,156.000,106.000
+sight_uneven,"all cars, shrinking alpha",13,17,4.141,18.000,32.000,31,314,2.202,1.218,0.983,180.000,106.000
+sight_uneven,"all cars, shrinking alpha",13,18,4.591,19.000,49.000,48,295,2.280,1.135,1.145,156.000,106.000
+sight_uneven,"all cars, shrinking alpha",13,19,4.038,16.000,35.000,35,281,1.925,1.102,0.823,174.000,106.000
+sight_uneven,"all cars, shrinking alpha",14,0,3.952,18.000,26.000,26,285,1.910,1.033,0.877,186.000,106.000
+sight_uneven,"all cars, shrinking alpha",14,1,3.931,18.000,45.000,45,299,1.998,0.975,1.023,168.000,106.000
+sight_uneven,"all cars, shrinking alpha",14,2,4.236,18.200,35.000,35,290,2.097,1.083,1.013,174.000,106.000
+sight_uneven,"all cars, shrinking alpha",14,3,4.004,16.000,25.000,25,252,1.728,1.008,0.720,192.000,106.000
+sight_uneven,"all cars, shrinking alpha",14,4,3.567,17.200,27.000,27,271,1.647,0.922,0.725,186.000,106.000
+sight_uneven,"all cars, shrinking alpha",14,5,3.407,16.000,42.000,42,263,1.522,0.847,0.675,162.000,106.000
+sight_uneven,"all cars, shrinking alpha",14,6,4.010,17.000,29.000,29,285,1.958,1.073,0.885,174.000,106.000
+sight_uneven,"all cars, shrinking alpha",14,7,4.116,18.400,31.000,31,286,2.010,1.058,0.952,180.000,106.000
+sight_uneven,"all cars, shrinking alpha",14,8,4.271,16.000,28.000,28,254,1.865,0.997,0.868,180.000,106.000
+sight_uneven,"all cars, shrinking alpha",14,9,3.978,19.000,29.000,29,306,2.122,1.078,1.043,180.000,106.000
+sight_uneven,"all cars, shrinking alpha",14,10,4.110,16.000,36.000,36,271,1.938,1.042,0.897,180.000,106.000
+sight_uneven,"all cars, shrinking alpha",14,11,4.408,18.000,43.000,43,285,2.160,1.327,0.833,168.000,106.000
+sight_uneven,"all cars, shrinking alpha",14,12,3.681,15.250,26.000,26,267,1.693,0.985,0.708,168.000,106.000
+sight_uneven,"all cars, shrinking alpha",14,13,4.578,18.950,34.000,34,302,2.457,1.442,1.015,168.000,106.000
+sight_uneven,"all cars, shrinking alpha",14,14,3.711,18.000,28.000,28,261,1.645,0.802,0.843,186.000,106.000
+sight_uneven,"all cars, shrinking alpha",14,15,3.841,16.000,35.000,35,278,1.850,1.080,0.770,180.000,106.000
+sight_uneven,"all cars, shrinking alpha",14,16,4.409,17.000,42.000,42,276,2.065,1.252,0.813,168.000,106.000
+sight_uneven,"all cars, shrinking alpha",14,17,4.219,19.000,33.000,33,309,2.243,1.190,1.053,180.000,106.000
+sight_uneven,"all cars, shrinking alpha",14,18,3.748,16.000,32.000,32,294,1.862,1.100,0.762,168.000,106.000
+sight_uneven,"all cars, shrinking alpha",14,19,4.371,17.000,27.000,26,282,2.083,1.192,0.892,180.000,106.000
+sight_uneven,"all cars, shrinking alpha",15,0,3.952,18.000,26.000,26,285,1.910,1.033,0.877,186.000,106.000
+sight_uneven,"all cars, shrinking alpha",15,1,3.931,18.000,45.000,45,299,1.998,0.975,1.023,168.000,106.000
+sight_uneven,"all cars, shrinking alpha",15,2,4.236,18.200,35.000,35,290,2.097,1.083,1.013,174.000,106.000
+sight_uneven,"all cars, shrinking alpha",15,3,4.004,16.000,25.000,25,252,1.728,1.008,0.720,192.000,106.000
+sight_uneven,"all cars, shrinking alpha",15,4,3.567,17.200,27.000,27,271,1.647,0.922,0.725,186.000,106.000
+sight_uneven,"all cars, shrinking alpha",15,5,3.407,16.000,42.000,42,263,1.522,0.847,0.675,162.000,106.000
+sight_uneven,"all cars, shrinking alpha",15,6,4.010,17.000,29.000,29,285,1.958,1.073,0.885,174.000,106.000
+sight_uneven,"all cars, shrinking alpha",15,7,4.116,18.400,31.000,31,286,2.010,1.058,0.952,180.000,106.000
+sight_uneven,"all cars, shrinking alpha",15,8,4.271,16.000,28.000,28,254,1.865,0.997,0.868,180.000,106.000
+sight_uneven,"all cars, shrinking alpha",15,9,3.978,19.000,29.000,29,306,2.122,1.078,1.043,180.000,106.000
+sight_uneven,"all cars, shrinking alpha",15,10,4.110,16.000,36.000,36,271,1.938,1.042,0.897,180.000,106.000
+sight_uneven,"all cars, shrinking alpha",15,11,4.408,18.000,43.000,43,285,2.160,1.327,0.833,168.000,106.000
+sight_uneven,"all cars, shrinking alpha",15,12,3.681,15.250,26.000,26,267,1.693,0.985,0.708,168.000,106.000
+sight_uneven,"all cars, shrinking alpha",15,13,4.578,18.950,34.000,34,302,2.457,1.442,1.015,168.000,106.000
+sight_uneven,"all cars, shrinking alpha",15,14,4.271,18.000,28.000,28,261,1.893,0.883,1.010,186.000,106.000
+sight_uneven,"all cars, shrinking alpha",15,15,3.841,16.000,35.000,35,278,1.850,1.080,0.770,180.000,106.000
+sight_uneven,"all cars, shrinking alpha",15,16,4.409,18.000,47.000,47,276,2.065,1.235,0.830,168.000,106.000
+sight_uneven,"all cars, shrinking alpha",15,17,4.179,19.000,33.000,33,309,2.222,1.270,0.952,180.000,106.000
+sight_uneven,"all cars, shrinking alpha",15,18,3.748,16.000,32.000,32,294,1.862,1.100,0.762,168.000,106.000
+sight_uneven,"all cars, shrinking alpha",15,19,4.371,17.000,27.000,26,282,2.083,1.192,0.892,180.000,106.000
+sight_uneven,"all cars, shrinking alpha",16,0,3.952,18.000,30.000,30,286,1.910,1.037,0.873,186.000,105.000
+sight_uneven,"all cars, shrinking alpha",16,1,4.043,18.000,45.000,45,299,2.055,1.057,0.998,180.000,105.000
+sight_uneven,"all cars, shrinking alpha",16,2,3.953,18.000,34.000,34,290,1.957,1.098,0.858,174.000,105.000
+sight_uneven,"all cars, shrinking alpha",16,3,3.560,16.000,25.000,25,252,1.537,0.903,0.633,204.000,105.000
+sight_uneven,"all cars, shrinking alpha",16,4,3.884,18.000,25.000,25,271,1.793,0.998,0.795,198.000,105.000
+sight_uneven,"all cars, shrinking alpha",16,5,3.407,16.000,42.000,42,263,1.522,0.842,0.680,174.000,105.000
+sight_uneven,"all cars, shrinking alpha",16,6,4.355,17.000,29.000,29,285,2.127,1.207,0.920,186.000,105.000
+sight_uneven,"all cars, shrinking alpha",16,7,4.205,18.000,31.000,31,286,2.053,1.113,0.940,180.000,105.000
+sight_uneven,"all cars, shrinking alpha",16,8,3.737,16.000,28.000,28,254,1.632,0.943,0.688,180.000,105.000
+sight_uneven,"all cars, shrinking alpha",16,9,3.987,19.050,30.000,30,306,2.127,1.027,1.100,180.000,105.000
+sight_uneven,"all cars, shrinking alpha",16,10,4.088,16.900,36.000,36,271,1.928,1.028,0.900,180.000,105.000
+sight_uneven,"all cars, shrinking alpha",16,11,4.289,18.000,64.000,64,285,2.102,1.225,0.877,168.000,105.000
+sight_uneven,"all cars, shrinking alpha",16,12,3.500,15.000,27.000,26,267,1.610,0.952,0.658,180.000,105.000
+sight_uneven,"all cars, shrinking alpha",16,13,4.693,19.000,37.000,37,302,2.518,1.355,1.163,168.000,105.000
+sight_uneven,"all cars, shrinking alpha",16,14,3.929,18.000,28.000,28,261,1.742,0.778,0.963,186.000,105.000
+sight_uneven,"all cars, shrinking alpha",16,15,3.668,16.000,37.000,37,278,1.767,0.993,0.773,180.000,105.000
+sight_uneven,"all cars, shrinking alpha",16,16,4.064,20.000,36.000,36,276,1.903,1.035,0.868,174.000,105.000
+sight_uneven,"all cars, shrinking alpha",16,17,4.179,19.000,33.000,33,309,2.222,1.270,0.952,180.000,105.000
+sight_uneven,"all cars, shrinking alpha",16,18,4.396,18.150,41.000,41,294,2.183,1.182,1.002,156.000,105.000
+sight_uneven,"all cars, shrinking alpha",16,19,4.035,17.000,35.000,35,282,1.923,1.085,0.838,180.000,105.000
+sight_uneven,"all cars, shrinking alpha",17,0,3.952,18.000,26.000,26,285,1.910,1.033,0.877,186.000,111.000
+sight_uneven,"all cars, shrinking alpha",17,1,3.931,18.000,45.000,45,299,1.998,0.975,1.023,168.000,111.000
+sight_uneven,"all cars, shrinking alpha",17,2,4.236,18.200,35.000,35,290,2.097,1.083,1.013,174.000,111.000
+sight_uneven,"all cars, shrinking alpha",17,3,4.004,16.000,25.000,25,252,1.728,1.008,0.720,192.000,111.000
+sight_uneven,"all cars, shrinking alpha",17,4,3.567,17.200,27.000,27,271,1.647,0.922,0.725,186.000,111.000
+sight_uneven,"all cars, shrinking alpha",17,5,3.407,16.000,42.000,42,263,1.522,0.847,0.675,162.000,111.000
+sight_uneven,"all cars, shrinking alpha",17,6,4.010,17.000,29.000,29,285,1.958,1.073,0.885,174.000,111.000
+sight_uneven,"all cars, shrinking alpha",17,7,4.116,18.400,31.000,31,286,2.010,1.058,0.952,180.000,111.000
+sight_uneven,"all cars, shrinking alpha",17,8,4.271,16.000,28.000,28,254,1.865,0.997,0.868,180.000,111.000
+sight_uneven,"all cars, shrinking alpha",17,9,3.978,19.000,29.000,29,306,2.122,1.078,1.043,180.000,111.000
+sight_uneven,"all cars, shrinking alpha",17,10,4.110,16.000,36.000,36,271,1.938,1.042,0.897,180.000,111.000
+sight_uneven,"all cars, shrinking alpha",17,11,4.408,18.000,43.000,43,285,2.160,1.327,0.833,168.000,111.000
+sight_uneven,"all cars, shrinking alpha",17,12,3.681,15.250,26.000,26,267,1.693,0.985,0.708,168.000,111.000
+sight_uneven,"all cars, shrinking alpha",17,13,4.602,18.950,34.000,34,302,2.470,1.405,1.065,168.000,111.000
+sight_uneven,"all cars, shrinking alpha",17,14,4.271,18.000,28.000,28,261,1.893,0.883,1.010,186.000,111.000
+sight_uneven,"all cars, shrinking alpha",17,15,3.841,16.000,35.000,35,278,1.850,1.080,0.770,180.000,111.000
+sight_uneven,"all cars, shrinking alpha",17,16,4.409,18.000,47.000,47,276,2.065,1.235,0.830,168.000,111.000
+sight_uneven,"all cars, shrinking alpha",17,17,4.179,19.000,33.000,33,309,2.222,1.270,0.952,180.000,111.000
+sight_uneven,"all cars, shrinking alpha",17,18,3.748,16.000,32.000,32,294,1.862,1.100,0.762,168.000,111.000
+sight_uneven,"all cars, shrinking alpha",17,19,4.371,17.000,27.000,26,282,2.083,1.192,0.892,180.000,111.000
+sight_uneven,"all cars, shrinking alpha",18,0,3.952,18.000,26.000,26,285,1.910,1.033,0.877,186.000,108.000
+sight_uneven,"all cars, shrinking alpha",18,1,4.623,18.000,48.000,48,294,2.350,1.072,1.278,186.000,108.000
+sight_uneven,"all cars, shrinking alpha",18,2,3.997,18.000,34.000,34,290,1.978,1.120,0.858,174.000,108.000
+sight_uneven,"all cars, shrinking alpha",18,3,3.907,16.000,25.000,25,252,1.687,0.933,0.753,204.000,108.000
+sight_uneven,"all cars, shrinking alpha",18,4,3.783,17.000,39.000,39,270,1.747,0.975,0.772,180.000,108.000
+sight_uneven,"all cars, shrinking alpha",18,5,3.694,16.000,34.000,34,263,1.650,0.972,0.678,186.000,108.000
+sight_uneven,"all cars, shrinking alpha",18,6,4.212,17.000,33.000,33,285,2.057,1.128,0.928,174.000,108.000
+sight_uneven,"all cars, shrinking alpha",18,7,4.065,18.000,26.000,26,284,1.985,1.068,0.917,186.000,108.000
+sight_uneven,"all cars, shrinking alpha",18,8,4.344,16.000,24.000,24,249,1.897,1.075,0.822,204.000,108.000
+sight_uneven,"all cars, shrinking alpha",18,9,4.306,18.050,40.000,40,308,2.297,1.208,1.088,180.000,108.000
+sight_uneven,"all cars, shrinking alpha",18,10,4.155,16.900,26.000,26,271,1.960,1.123,0.837,192.000,108.000
+sight_uneven,"all cars, shrinking alpha",18,11,3.643,16.000,44.000,44,285,1.785,0.982,0.803,168.000,108.000
+sight_uneven,"all cars, shrinking alpha",18,12,3.739,16.000,31.000,31,269,1.720,0.975,0.745,174.000,108.000
+sight_uneven,"all cars, shrinking alpha",18,13,4.674,19.000,40.000,40,308,2.508,1.347,1.162,162.000,108.000
+sight_uneven,"all cars, shrinking alpha",18,14,4.090,17.750,28.000,28,261,1.813,0.925,0.888,192.000,108.000
+sight_uneven,"all cars, shrinking alpha",18,15,3.654,16.000,37.000,37,278,1.760,1.005,0.755,180.000,108.000
+sight_uneven,"all cars, shrinking alpha",18,16,4.214,18.000,52.000,52,276,1.973,1.010,0.963,162.000,108.000
+sight_uneven,"all cars, shrinking alpha",18,17,4.235,18.000,32.000,31,309,2.252,1.298,0.953,192.000,108.000
+sight_uneven,"all cars, shrinking alpha",18,18,3.748,16.000,32.000,32,294,1.862,1.100,0.762,168.000,108.000
+sight_uneven,"all cars, shrinking alpha",18,19,4.594,18.000,33.000,33,279,2.190,1.230,0.960,186.000,108.000
+sight_uneven,"all cars, shrinking alpha",19,0,3.952,18.000,26.000,26,285,1.910,1.033,0.877,186.000,107.000
+sight_uneven,"all cars, shrinking alpha",19,1,3.931,18.000,45.000,45,299,1.998,0.975,1.023,168.000,107.000
+sight_uneven,"all cars, shrinking alpha",19,2,4.236,18.200,35.000,35,290,2.097,1.083,1.013,174.000,107.000
+sight_uneven,"all cars, shrinking alpha",19,3,4.004,16.000,25.000,25,252,1.728,1.008,0.720,192.000,107.000
+sight_uneven,"all cars, shrinking alpha",19,4,3.567,17.200,27.000,27,271,1.647,0.922,0.725,186.000,107.000
+sight_uneven,"all cars, shrinking alpha",19,5,3.556,16.000,42.000,42,263,1.588,0.877,0.712,150.000,107.000
+sight_uneven,"all cars, shrinking alpha",19,6,4.010,17.000,29.000,29,285,1.958,1.073,0.885,174.000,107.000
+sight_uneven,"all cars, shrinking alpha",19,7,4.116,18.400,31.000,31,286,2.010,1.058,0.952,180.000,107.000
+sight_uneven,"all cars, shrinking alpha",19,8,4.271,16.000,28.000,28,254,1.865,0.997,0.868,180.000,107.000
+sight_uneven,"all cars, shrinking alpha",19,9,3.978,19.000,29.000,29,306,2.122,1.078,1.043,180.000,107.000
+sight_uneven,"all cars, shrinking alpha",19,10,4.110,16.000,36.000,36,271,1.938,1.042,0.897,180.000,107.000
+sight_uneven,"all cars, shrinking alpha",19,11,4.408,18.000,43.000,43,285,2.160,1.327,0.833,168.000,107.000
+sight_uneven,"all cars, shrinking alpha",19,12,3.681,15.250,26.000,26,267,1.693,0.985,0.708,168.000,107.000
+sight_uneven,"all cars, shrinking alpha",19,13,4.578,18.950,34.000,34,302,2.457,1.442,1.015,168.000,107.000
+sight_uneven,"all cars, shrinking alpha",19,14,3.711,18.000,28.000,28,261,1.645,0.802,0.843,186.000,107.000
+sight_uneven,"all cars, shrinking alpha",19,15,3.841,16.000,35.000,35,278,1.850,1.080,0.770,180.000,107.000
+sight_uneven,"all cars, shrinking alpha",19,16,4.409,18.000,47.000,47,276,2.065,1.235,0.830,168.000,107.000
+sight_uneven,"all cars, shrinking alpha",19,17,4.219,19.000,33.000,33,309,2.243,1.190,1.053,180.000,107.000
+sight_uneven,"all cars, shrinking alpha",19,18,3.748,16.000,32.000,32,294,1.862,1.100,0.762,168.000,107.000
+sight_uneven,"all cars, shrinking alpha",19,19,4.371,17.000,27.000,26,282,2.083,1.192,0.892,180.000,107.000
+sight_uneven,Fixed-time,-1,0,10.576,33.550,50.000,38,282,5.112,4.147,0.965,102.000,
+sight_uneven,Fixed-time,-1,1,10.518,36.000,49.000,40,286,5.347,4.272,1.075,102.000,
+sight_uneven,Fixed-time,-1,2,11.801,36.000,51.000,38,288,5.842,4.780,1.062,102.000,
+sight_uneven,Fixed-time,-1,3,8.919,31.100,38.000,38,246,3.850,2.898,0.952,102.000,
+sight_uneven,Fixed-time,-1,4,9.653,34.000,42.000,38,264,4.457,3.588,0.868,102.000,
+sight_uneven,Fixed-time,-1,5,9.668,33.000,39.000,38,261,4.318,3.223,1.095,102.000,
+sight_uneven,Fixed-time,-1,6,11.775,34.000,54.000,40,280,5.750,4.837,0.913,102.000,
+sight_uneven,Fixed-time,-1,7,10.150,33.000,43.000,39,279,4.957,3.957,1.000,102.000,
+sight_uneven,Fixed-time,-1,8,8.298,32.000,41.000,38,249,3.623,2.940,0.683,102.000,
+sight_uneven,Fixed-time,-1,9,11.628,37.000,52.000,40,306,6.202,5.108,1.093,102.000,
+sight_uneven,Fixed-time,-1,10,8.731,32.000,39.000,37,271,4.118,3.115,1.003,102.000,
+sight_uneven,Fixed-time,-1,11,11.214,34.000,47.000,40,281,5.495,4.418,1.077,102.000,
+sight_uneven,Fixed-time,-1,12,12.062,35.250,54.000,40,267,5.548,4.868,0.680,102.000,
+sight_uneven,Fixed-time,-1,13,21.863,64.950,93.000,40,292,11.733,10.818,0.915,102.000,
+sight_uneven,Fixed-time,-1,14,9.496,31.000,38.000,38,255,4.210,3.372,0.838,102.000,
+sight_uneven,Fixed-time,-1,15,11.443,35.000,50.000,38,274,5.512,4.863,0.648,102.000,
+sight_uneven,Fixed-time,-1,16,13.979,38.000,57.000,40,271,6.547,5.605,0.942,102.000,
+sight_uneven,Fixed-time,-1,17,12.016,36.000,64.000,40,300,6.388,5.092,1.297,102.000,
+sight_uneven,Fixed-time,-1,18,15.433,44.000,71.000,40,283,7.665,6.922,0.743,102.000,
+sight_uneven,Fixed-time,-1,19,9.650,32.000,38.000,38,275,4.600,3.715,0.885,102.000,
+sight_uneven,Queue-based,-1,0,6.103,18.000,26.000,19,280,2.950,2.392,0.558,210.000,
+sight_uneven,Queue-based,-1,1,7.495,21.000,37.000,29,287,3.810,2.790,1.020,216.000,
+sight_uneven,Queue-based,-1,2,7.646,22.000,32.000,29,292,3.785,3.055,0.730,192.000,
+sight_uneven,Queue-based,-1,3,6.486,18.000,26.000,18,250,2.800,2.167,0.633,228.000,
+sight_uneven,Queue-based,-1,4,6.982,18.000,28.000,22,261,3.223,2.643,0.580,216.000,
+sight_uneven,Queue-based,-1,5,4.743,16.650,25.000,25,262,2.118,1.655,0.463,192.000,
+sight_uneven,Queue-based,-1,6,7.044,18.000,38.000,38,283,3.440,2.658,0.782,204.000,
+sight_uneven,Queue-based,-1,7,5.276,17.000,25.000,18,279,2.577,2.075,0.502,210.000,
+sight_uneven,Queue-based,-1,8,5.385,16.000,25.000,18,252,2.352,1.747,0.605,210.000,
+sight_uneven,Queue-based,-1,9,7.459,19.000,30.000,30,305,3.978,3.288,0.690,210.000,
+sight_uneven,Queue-based,-1,10,5.700,18.000,25.000,25,264,2.688,2.130,0.558,216.000,
+sight_uneven,Queue-based,-1,11,7.228,21.000,33.000,33,282,3.542,2.807,0.735,210.000,
+sight_uneven,Queue-based,-1,12,6.120,18.000,27.000,21,264,2.815,2.208,0.607,204.000,
+sight_uneven,Queue-based,-1,13,7.224,21.000,28.000,28,303,3.877,2.997,0.880,192.000,
+sight_uneven,Queue-based,-1,14,6.143,18.000,27.000,20,255,2.723,2.268,0.455,216.000,
+sight_uneven,Queue-based,-1,15,8.239,21.000,30.000,30,273,3.968,3.373,0.595,216.000,
+sight_uneven,Queue-based,-1,16,7.658,22.000,28.000,27,275,3.587,3.170,0.417,204.000,
+sight_uneven,Queue-based,-1,17,6.850,21.100,28.000,28,311,3.642,3.020,0.622,198.000,
+sight_uneven,Queue-based,-1,18,5.591,17.150,36.000,35,290,2.777,2.195,0.582,192.000,
+sight_uneven,Queue-based,-1,19,6.101,18.000,28.000,20,278,2.908,2.322,0.587,204.000,
+sight_uneven,Fixed-time (Webster),-1,0,4.869,19.000,26.000,26,284,2.353,1.308,1.045,180.000,
+sight_uneven,Fixed-time (Webster),-1,1,5.026,20.000,29.000,28,293,2.555,1.252,1.303,180.000,
+sight_uneven,Fixed-time (Webster),-1,2,4.896,18.000,26.000,26,292,2.423,1.400,1.023,180.000,
+sight_uneven,Fixed-time (Webster),-1,3,5.112,20.000,29.000,28,252,2.207,0.948,1.258,180.000,
+sight_uneven,Fixed-time (Webster),-1,4,4.408,18.000,26.000,26,270,2.035,1.127,0.908,180.000,
+sight_uneven,Fixed-time (Webster),-1,5,4.537,18.000,26.000,26,262,2.027,1.207,0.820,180.000,
+sight_uneven,Fixed-time (Webster),-1,6,4.532,19.000,28.000,28,287,2.213,1.318,0.895,180.000,
+sight_uneven,Fixed-time (Webster),-1,7,4.430,19.000,28.000,28,285,2.163,1.107,1.057,180.000,
+sight_uneven,Fixed-time (Webster),-1,8,4.607,18.000,26.000,26,254,2.012,1.073,0.938,180.000,
+sight_uneven,Fixed-time (Webster),-1,9,4.591,18.000,27.000,27,308,2.448,1.592,0.857,180.000,
+sight_uneven,Fixed-time (Webster),-1,10,4.530,18.000,26.000,26,273,2.137,1.178,0.958,180.000,
+sight_uneven,Fixed-time (Webster),-1,11,5.241,19.350,29.000,28,284,2.568,1.378,1.190,180.000,
+sight_uneven,Fixed-time (Webster),-1,12,4.873,18.000,29.000,28,269,2.242,1.302,0.940,180.000,
+sight_uneven,Fixed-time (Webster),-1,13,6.786,22.000,29.000,26,298,3.642,2.677,0.965,180.000,
+sight_uneven,Fixed-time (Webster),-1,14,4.259,17.000,28.000,26,260,1.888,1.167,0.722,180.000,
+sight_uneven,Fixed-time (Webster),-1,15,4.156,17.000,28.000,28,279,2.002,1.215,0.787,180.000,
+sight_uneven,Fixed-time (Webster),-1,16,5.093,17.000,26.000,26,276,2.385,1.720,0.665,180.000,
+sight_uneven,Fixed-time (Webster),-1,17,5.498,21.000,27.000,26,312,2.923,1.598,1.325,180.000,
+sight_uneven,Fixed-time (Webster),-1,18,4.359,18.000,26.000,26,291,2.165,1.492,0.673,180.000,
+sight_uneven,Fixed-time (Webster),-1,19,4.643,18.000,26.000,26,278,2.213,1.333,0.880,180.000,
+sight_uneven,Max-pressure,-1,0,3.697,17.550,44.000,44,286,1.787,0.722,1.065,162.000,
+sight_uneven,Max-pressure,-1,1,4.446,18.000,39.000,40,299,2.260,1.178,1.082,168.000,
+sight_uneven,Max-pressure,-1,2,4.226,21.000,51.000,51,290,2.092,0.812,1.280,132.000,
+sight_uneven,Max-pressure,-1,3,3.931,18.000,48.000,48,252,1.697,0.732,0.965,168.000,
+sight_uneven,Max-pressure,-1,4,3.866,17.400,67.000,67,270,1.785,0.735,1.050,144.000,
+sight_uneven,Max-pressure,-1,5,4.313,24.250,67.000,67,262,1.927,0.565,1.362,120.000,
+sight_uneven,Max-pressure,-1,6,3.990,19.000,51.000,51,285,1.948,0.777,1.172,150.000,
+sight_uneven,Max-pressure,-1,7,4.181,23.400,39.000,39,286,2.042,0.763,1.278,156.000,
+sight_uneven,Max-pressure,-1,8,3.924,18.000,41.000,41,249,1.713,0.722,0.992,144.000,
+sight_uneven,Max-pressure,-1,9,3.562,19.000,37.000,37,311,1.900,0.842,1.058,156.000,
+sight_uneven,Max-pressure,-1,10,4.191,23.900,41.000,41,273,1.977,0.698,1.278,144.000,
+sight_uneven,Max-pressure,-1,11,3.789,16.350,67.000,67,281,1.857,0.772,1.085,156.000,
+sight_uneven,Max-pressure,-1,12,4.033,21.000,82.000,81,267,1.855,0.728,1.127,120.000,
+sight_uneven,Max-pressure,-1,13,4.491,20.000,47.000,47,308,2.410,1.042,1.368,138.000,
+sight_uneven,Max-pressure,-1,14,4.271,21.500,69.000,69,259,1.893,0.720,1.173,150.000,
+sight_uneven,Max-pressure,-1,15,3.481,16.600,47.000,47,280,1.677,0.645,1.032,132.000,
+sight_uneven,Max-pressure,-1,16,3.826,23.000,53.000,53,277,1.792,0.657,1.135,120.000,
+sight_uneven,Max-pressure,-1,17,4.837,21.300,69.000,69,314,2.572,0.958,1.613,156.000,
+sight_uneven,Max-pressure,-1,18,4.084,23.000,59.000,59,294,2.028,0.690,1.338,120.000,
+sight_uneven,Max-pressure,-1,19,4.262,24.000,51.000,51,280,2.032,0.757,1.275,144.000,

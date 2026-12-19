@@ -6,7 +6,7 @@ Every number on this page was produced by
 uv run python scripts/run_experiments.py
 ```
 
-The script runs in about 2 minutes on a laptop with all cores. Raw per-episode results are in
+The script runs in about 5 minutes on a laptop with all cores. Raw per-episode results are in
 [`docs/results/*.csv`](results/), and the generated tables are in
 [`docs/results/summary.md`](results/summary.md). Nothing here is estimated or hand-edited.
 
@@ -68,6 +68,7 @@ The script runs in about 2 minutes on a laptop with all cores. Raw per-episode r
   but it also counts the cars that are still moving. It has the lowest mean wait of all, and
   beats the agent on every seed. The price is a longer worst-case wait (32 s). The agent's
   state only contains halted cars, so it cannot learn this behaviour.
+  [Section 5](#5-what-the-agent-can-see) lifts that restriction.
 * **Throughput is the same for every controller.** At this demand the intersection is not
   saturated, so every arriving car eventually gets through. A good controller changes *when*
   cars leave, not *how many* leave. This matters for reward design (section 2).
@@ -129,7 +130,7 @@ NS demand peaks at 2.2× its base rate in the middle of the episode.
 * **Training runs differ more here.** Mean waits range from 8.7 to 12.8 s between training
   seeds. The greedy evaluations taken *during* training can also drop sharply between two
   checkpoints; the dashboard's *Training* tab shows them live. This is a limitation of the
-  state design, not a bug to hide.
+  state design, not a bug to hide. Section 5 shows how much of it can be fixed.
 
 ## 4. Exploration schedules (balanced traffic)
 
@@ -165,6 +166,60 @@ seeds, of how many of the 216 states were visited at least once during training.
 * Most states are visited rarely or never (about 56–60 of 216), because good control keeps
   queues short. The heat map in the *Policy & decisions* tab shows this directly.
 
+## 5. What the agent can see
+
+The default agent only counts **halted** cars. When its green road is flowing freely, that road
+looks empty, even with several cars about to reach the light. In this picture, the agent cannot
+count the faded cars: East–West is busy, but it sees one halted car in total.
+
+![Live Lab with the cars the agent cannot count faded out](images/sight.jpg)
+
+Two settings change this:
+
+* **`sees = all_cars`** counts every car before the stop line, moving or not. The bins, the 216
+  states and the algorithm stay the same.
+* **`learning_rate_schedule = visits`** shrinks α from 0.5 as 1 / n^0.8 with the n-th update of
+  a state-action pair, down to 0.01. These values were chosen on a separate traffic seed (777).
+
+Mean wait (s), 20 training seeds each, with the worst seed in brackets:
+
+| Agent sees | Learning rate | Balanced | Uneven | Rush hour |
+|---|---|---:|---:|---:|
+| Halted cars | constant 0.2 (default) | 5.4 ± 0.1 (6.7) | 4.7 ± 0.1 (5.3) | 9.7 ± 0.5 (12.8) |
+| Halted cars | shrinking | 5.2 ± 0.0 (5.3) | 4.6 ± 0.0 (4.7) | 9.0 ± 0.1 (9.7) |
+| All cars | constant 0.2 | 4.6 ± 0.1 (5.0) | 4.2 ± 0.1 (4.4) | 8.5 ± 0.9 (15.9) |
+| **All cars** | **shrinking** | **4.4 ± 0.0 (4.6)** | **4.1 ± 0.0 (4.2)** | **7.5 ± 0.3 (10.0)** |
+| *Max-pressure* | *–* | *4.5* | *4.1* | *7.6* |
+| *Fixed-time (Webster)* | *–* | *5.5* | *4.8* | *8.5* |
+
+Average longest wait in an episode (s):
+
+| Controller | Balanced | Uneven | Rush hour |
+|---|---:|---:|---:|
+| Q-learning, halted cars, constant α (default) | 26.1 ± 1.1 | 34.3 ± 2.7 | 52.4 ± 4.0 |
+| Q-learning, all cars, shrinking α | 27.8 ± 0.7 | 33.6 ± 0.7 | 50.6 ± 2.5 |
+| Max-pressure | 32.1 ± 1.8 | 53.5 ± 6.0 | 47.1 ± 4.0 |
+
+* **Seeing more lowers the mean wait by 11–16 %.** With a constant α, counting moving cars
+  helps on all 20 seeds for balanced and uneven traffic, and on 18 of 20 at rush hour.
+* **A shrinking α mainly buys reliability.** With halted cars only, it lowers the mean wait by
+  just 1–7 %, but the spread between seeds becomes 3 to 9 times smaller. A constant α keeps
+  chasing the last few noisy outcomes.
+* **They work best together at rush hour.** All cars with a constant α still has one failed run
+  (15.9 s). With a shrinking α the worst seed is 10.0 s.
+* **The improved agent draws level with max-pressure on mean wait.** The differences are 0.05 s
+  or less in every scenario. It had to discover the rule from rewards, while max-pressure was
+  written by hand.
+* **On uneven traffic it is also much fairer**: its longest wait is 34 s on average, against
+  53 s for max-pressure, at the same mean wait. At rush hour it is not (51 s against 47 s).
+* **Lesson:** when an agent underperforms, first ask what it can see. No amount of training
+  reveals information that is missing from the state.
+
+The default stays at halted cars and a constant α, so that sections 1 to 4 and older saved runs
+keep their meaning, and because the limitation is instructive. In the dashboard, the
+*Experiment Lab* has a setting for it, and *Show what the controller sees* in the Live Lab fades
+the cars a controller cannot count.
+
 ## Limitations
 
 * **Simulator.**
@@ -174,8 +229,8 @@ seeds, of how many of the 216 states were visited at least once during training.
   * The car-following model is a simple constant-time-gap model chosen for transparency, not
     a calibrated one such as IDM or Krauss.
   * The absolute numbers are not predictions for any real intersection.
-* **State.** Binned axis totals hide within-axis imbalance, approaching vehicles, exact
-  counts and the time of day. The problem is a POMDP, and tabular Q-learning has no
+* **State.** Binned axis totals hide within-axis imbalance, exact counts, the time of day and,
+  by default, approaching vehicles. The problem is a POMDP, and tabular Q-learning has no
   convergence guarantees for it.
 * **Scale of evidence.**
   * 20 training seeds and 20 evaluation episodes per comparison.
