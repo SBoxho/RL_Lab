@@ -5,8 +5,8 @@ Edit the configuration block below and run:
     uv run python train.py
 
 The script trains a tabular Q-learning agent, evaluates it against the
-fixed-time and queue-based controllers on identical held-out traffic, and
-saves everything to experiments/<timestamp>_<name>_s<seed>/.
+rule-based controllers on identical held-out traffic, and saves everything to
+experiments/<timestamp>_<name>_s<seed>/.
 Every value maps onto a field of rl_traffic_lab.config (documented there).
 """
 

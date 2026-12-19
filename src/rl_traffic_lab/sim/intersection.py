@@ -138,6 +138,12 @@ class Intersection:
             for a in range(4)
         )
 
+    def on_road(self) -> tuple[int, int, int, int]:
+        """All cars still before the stop line, moving or not, plus the entry backlog."""
+        return tuple(  # type: ignore[return-value]
+            sum(1 for v in self.lanes[a] if not v.crossed) + len(self.backlog[a]) for a in range(4)
+        )
+
     def max_waits(self) -> tuple[float, float, float, float]:
         out = []
         for a in range(4):

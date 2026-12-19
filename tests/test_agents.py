@@ -10,17 +10,20 @@ import pytest
 from rl_traffic_lab.agents.base import Controller, Decision, LearningController
 from rl_traffic_lab.agents.baselines import (
     FixedTimeController,
+    MaxPressureController,
     QueueBasedController,
     RandomController,
+    make_baselines,
+    webster_greens,
 )
 from rl_traffic_lab.agents.encoders import StateComponents, TabularEncoder
 from rl_traffic_lab.agents.q_learning import UNVISITED, QLearningAgent, epsilon_for_episode
-from rl_traffic_lab.config import AgentConfig, EpsilonSchedule
+from rl_traffic_lab.config import AgentConfig, EpsilonSchedule, ExperimentConfig
 from rl_traffic_lab.sim.env import Action, Observation, StepResult
 from rl_traffic_lab.sim.signal import Phase
 
 
-def obs(ns=0, ew=0, axis=0, age=0, elapsed=None, t=0) -> Observation:
+def obs(ns=0, ew=0, axis=0, age=0, elapsed=None, t=0, moving=(0, 0)) -> Observation:
     return Observation(
         time=t,
         queues=(ns, 0, ew, 0),
@@ -30,6 +33,7 @@ def obs(ns=0, ew=0, axis=0, age=0, elapsed=None, t=0) -> Observation:
         green_axis=axis,
         switch_allowed=True,
         green_age=age,
+        on_road=(ns + moving[0], 0, ew + moving[1], 0),
     )
 
 
@@ -188,7 +192,7 @@ def test_load_snapshot_rejects_wrong_shape():
 
 def test_protocols():
     assert isinstance(QLearningAgent(AgentConfig()), LearningController)
-    for c in (FixedTimeController(), QueueBasedController(), RandomController()):
+    for c in (*make_baselines(ExperimentConfig()).values(), RandomController()):
         assert isinstance(c, Controller)
 
 
@@ -197,6 +201,39 @@ def test_fixed_time_switches_after_green_time():
     c = FixedTimeController(green_time=30)
     assert c.act(obs(elapsed=25)).action == Action.KEEP
     assert c.act(obs(elapsed=30)).action == Action.SWITCH
+
+
+def test_fixed_time_can_use_one_green_time_per_axis():
+    c = FixedTimeController((20, 10))
+    assert c.act(obs(axis=0, elapsed=15)).action == Action.KEEP
+    assert c.act(obs(axis=0, elapsed=20)).action == Action.SWITCH
+    assert c.act(obs(axis=1, elapsed=10)).action == Action.SWITCH
+
+
+def test_webster_greens():
+    """Balanced: y = 0.12 * 2.004 s per axis, so C = 20 / (1 - 0.481) = 38.5 s and
+    each axis gets (38.5 - 10) / 2 = 14.3 s, rounded to the decision point at 15 s."""
+
+    def greens(**traffic):
+        return webster_greens(ExperimentConfig().with_updates(traffic=traffic))
+
+    assert greens() == (15, 15)
+    ns, ew = greens(scenario="uneven")
+    assert ns == 2 * ew == 20  # 3x the demand, but the minimum green is 10 s
+    ns, ew = greens(scenario="rush_hour")
+    assert ns > ew
+    assert greens(intensity=0.01) == (10, 10)  # never below the minimum green
+    assert sum(greens(intensity=0.5)) == pytest.approx(110, abs=5)  # capped 120 s cycle
+
+
+def test_max_pressure_counts_moving_cars():
+    c = MaxPressureController(margin=1)
+    assert c.act(obs(ew=3)).action == Action.SWITCH
+    # Three halted cars on red, but two are still rolling towards the green light.
+    assert c.act(obs(ew=3, moving=(2, 0))).action == Action.KEEP
+    assert c.act(obs(ns=2, ew=1, axis=1)).action == Action.KEEP  # within the margin
+    assert c.act(obs(ew=1)).action == Action.SWITCH  # nobody left to serve
+    assert c.act(obs()).action == Action.KEEP  # empty junction
 
 
 def test_queue_based_rules():

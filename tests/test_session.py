@@ -7,6 +7,7 @@ import time
 import numpy as np
 import pytest
 
+from rl_traffic_lab.agents.baselines import make_baselines
 from rl_traffic_lab.config import ExperimentConfig
 from rl_traffic_lab.experiments import load_run
 from rl_traffic_lab.training import EpisodeEvent, iter_training, make_agent, train
@@ -81,7 +82,7 @@ def test_decision_records_match_agent_updates(cfg, tmp_path):
 
 def test_watch_modes_do_not_learn(cfg, tmp_path):
     s = LabSession(cfg, root=tmp_path, job_backend="thread")
-    for mode in (Mode.GREEDY, Mode.FIXED, Mode.QUEUE, Mode.RANDOM):
+    for mode in (m for m in Mode if m is not Mode.LEARN):
         s.live.set_mode(mode)
         q = s.agent.q.copy()
         play_episode(s)
@@ -163,7 +164,7 @@ def test_comparison_and_save(cfg, tmp_path):
     play_episode(s)
     q = s.agent.q.copy()
     rows = s.run_comparison(2)
-    assert {r["controller"] for r in rows} == {"Q-learning", "Fixed-time", "Queue-based"}
+    assert {r["controller"] for r in rows} == {"Q-learning", *make_baselines(cfg)}
     assert np.array_equal(q, s.agent.q)
     path = s.save("ui run", notes="hello")
     assert (path / "comparison.csv").exists() and (path / "agent.npz").exists()

@@ -90,6 +90,12 @@ def _base(y_name: str, x_name: str = "Episode") -> dict:
     }
 
 
+def make_room_for_controller_legend(opt: dict) -> None:
+    """Five controller names wrap onto up to three rows in a narrow card."""
+    opt["legend"] |= {"left": 8, "itemGap": 12}
+    opt["grid"]["top"] = 88
+
+
 def _line(
     name: str, xs, ys, color: str, *, width: float = 2, opacity: float = 1.0, dashed: bool = False
 ) -> dict:
@@ -370,6 +376,7 @@ def comparison_bars(
         "axisLine": {"lineStyle": {"color": AXIS}},
     }
     opt["yAxis"] |= {"scale": False, "min": 0}
+    make_room_for_controller_legend(opt)
     opt["tooltip"] = {
         "trigger": "axis",
         "axisPointer": {"type": "shadow"},

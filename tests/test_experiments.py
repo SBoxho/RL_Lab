@@ -5,6 +5,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
+from rl_traffic_lab.agents.baselines import make_baselines
 from rl_traffic_lab.cli import main, run_training
 from rl_traffic_lab.config import ExperimentConfig
 from rl_traffic_lab.experiments import comparison_summary, list_runs, load_run, run_overview
@@ -29,7 +30,7 @@ def test_save_and_load_round_trip(tmp_path):
     run = load_run(path)
     assert run.config == cfg
     assert len(run.episodes) == 4 and list(run.evals["episode"]) == [2, 4]
-    assert set(run.comparison["controller"]) == {"Q-learning", "Fixed-time", "Queue-based"}
+    assert set(run.comparison["controller"]) == {"Q-learning", *make_baselines(run.config)}
     for key in ("git_commit", "python", "versions", "created"):
         assert key in run.meta
     agent = run.load_agent()

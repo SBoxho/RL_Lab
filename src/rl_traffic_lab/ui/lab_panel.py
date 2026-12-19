@@ -281,8 +281,10 @@ class LabPanel:
     def _section_results(self) -> None:
         with card(
             "Evaluate against the baselines",
-            "Greedy evaluation (exploration off, no learning) of the current agent, the "
-            "fixed-time and the queue-based controller on identical held-out traffic.",
+            "Greedy evaluation (exploration off, no learning) of the current agent and four "
+            "rule-based controllers on identical held-out traffic. The Webster plan is timed "
+            "with the true average demand, and max-pressure also counts moving cars. The "
+            "agent knows neither.",
         ):
             with ui.row().classes("items-center gap-2"):
                 self.eval_episodes = ui.number(
@@ -293,10 +295,10 @@ class LabPanel:
                 ).props("unelevated no-caps")
                 self.eval_spinner = ui.spinner(size="md")
                 self.eval_spinner.set_visibility(False)
-            self.chart_wait = ui.echart(charts._base("")).classes("w-full")
+            self.chart_wait = ui.echart(charts._base("")).classes("w-full lab-chart-tall")
             self.table = (
                 ui.table(columns=[], rows=[], row_key="metric")
-                .props("dense flat dark")
+                .props("dense flat dark wrap-cells")
                 .classes("w-full")
             )
             self.results_note = ui.label().classes("lab-help")
@@ -454,7 +456,8 @@ class LabPanel:
         for key, label in METRIC_LABELS.items():
             row = {"metric": label}
             for c in controllers:
-                row[c] = f"{summary.loc[c, key]:.1f} ± {summary.loc[c, key + '_ci95']:.1f}"
+                # The no-break space keeps "± x" together when a narrow column wraps.
+                row[c] = f"{summary.loc[c, key]:.1f} ±\u00a0{summary.loc[c, key + '_ci95']:.1f}"
             table_rows.append(row)
         self.table.columns = columns
         self.table.rows = table_rows

@@ -5,7 +5,8 @@ dark-mode palette, checked for colour-vision deficiency on the #191919 surface.
 Colours are assigned by *meaning* and never cycled:
 
 * KEEP is always blue, SWITCH is always orange (actions);
-* Q-learning, fixed-time and queue-based use the first three categorical slots;
+* Q-learning and the baselines use the first five categorical slots, in the order in
+  which they are always listed;
 * traffic lights use the status colours (good / warning / critical).
 """
 
@@ -28,6 +29,8 @@ CONTROLLER_COLORS = {
     "Q-learning": SERIES[0],
     "Fixed-time": SERIES[1],
     "Queue-based": SERIES[2],
+    "Fixed-time (Webster)": SERIES[3],
+    "Max-pressure": SERIES[4],
     "Random": INK_2,
 }
 
@@ -63,4 +66,5 @@ body {{ background: {PAGE}; font-family: {FONT}; }}
 .q-btn-toggle {{ flex-wrap: wrap; }}
 .q-tab-panels {{ background: transparent !important; }}
 .nicegui-echart {{ height: 260px; }}
+.nicegui-echart.lab-chart-tall {{ height: 320px; }}
 """

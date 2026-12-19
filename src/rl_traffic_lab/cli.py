@@ -16,8 +16,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from rl_traffic_lab.agents.baselines import FixedTimeController, QueueBasedController
-from rl_traffic_lab.agents.q_learning import QLearningAgent
+from rl_traffic_lab.agents.baselines import make_baselines
 from rl_traffic_lab.config import ExperimentConfig, RewardKind, Scenario
 from rl_traffic_lab.evaluation import METRIC_LABELS, compare
 from rl_traffic_lab.experiments import (
@@ -30,15 +29,6 @@ from rl_traffic_lab.experiments import (
     save_run,
 )
 from rl_traffic_lab.training import DoneEvent, EpisodeEvent, EvalEvent, iter_training, make_agent
-
-
-def baseline_controllers(agent: QLearningAgent | None = None) -> dict:
-    controllers: dict = {}
-    if agent is not None:
-        controllers["Q-learning"] = agent
-    controllers["Fixed-time"] = FixedTimeController()
-    controllers["Queue-based"] = QueueBasedController()
-    return controllers
 
 
 def format_comparison(rows: list[dict] | pd.DataFrame) -> str:
@@ -112,7 +102,7 @@ def run_training(
             )
     if not quiet:
         print(f"\nEvaluating on {cfg.train.eval_episodes} held-out traffic seeds ...")
-    rows = compare(baseline_controllers(agent), cfg)
+    rows = compare({agent.name: agent} | make_baselines(cfg), cfg)
     if not quiet:
         print(format_comparison(rows))
     if out is None:
@@ -207,7 +197,8 @@ def main(argv: list[str] | None = None) -> int:
         if args.intensity:
             traffic["intensity"] = args.intensity
         cfg = run.config.with_updates(traffic=traffic) if traffic else run.config
-        rows = compare(baseline_controllers(run.load_agent()), cfg, args.episodes)
+        agent = run.load_agent()
+        rows = compare({agent.name: agent} | make_baselines(cfg), cfg, args.episodes)
         print(f"Run {run.name} - traffic: {cfg.traffic.scenario}, {cfg.traffic.intensity} veh/s")
         print(format_comparison(rows))
     elif args.command == "compare":

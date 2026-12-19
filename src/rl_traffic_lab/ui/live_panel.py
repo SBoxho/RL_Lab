@@ -299,6 +299,10 @@ MODE_HELP = {
     Mode.GREEDY: "The agent acts greedily on its current Q-table, without exploring or "
     "learning. Traffic replays the held-out evaluation seeds.",
     Mode.FIXED: "Baseline: each axis gets 30 s of green, regardless of traffic.",
+    Mode.WEBSTER: "Baseline: fixed green times from Webster's formula, the textbook method. "
+    "They are computed from the true average demand, which the agent is never told.",
+    Mode.PRESSURE: "Baseline: switch when more cars are approaching or waiting on the red axis "
+    "than on the green one (by more than 1). It also sees moving cars, unlike the agent.",
     Mode.QUEUE: "Baseline: switch when the waiting axis has more than 2 vehicles more than "
     "the served axis (or the served axis is empty); max green 60 s.",
     Mode.RANDOM: "Baseline: switch with probability 0.5 at every decision point.",

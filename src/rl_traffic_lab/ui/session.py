@@ -23,11 +23,7 @@ from pathlib import Path
 import numpy as np
 
 from rl_traffic_lab.agents.base import Controller, Decision, DecisionRecord
-from rl_traffic_lab.agents.baselines import (
-    FixedTimeController,
-    QueueBasedController,
-    RandomController,
-)
+from rl_traffic_lab.agents.baselines import RandomController, make_baselines
 from rl_traffic_lab.agents.q_learning import UNVISITED, QLearningAgent
 from rl_traffic_lab.config import ExperimentConfig
 from rl_traffic_lab.evaluation import compare, evaluate, summarize
@@ -44,6 +40,8 @@ class Mode(StrEnum):
     GREEDY = "greedy"  # Q-agent acts greedily on its current Q-table, no learning
     FIXED = "fixed"
     QUEUE = "queue"
+    WEBSTER = "webster"
+    PRESSURE = "pressure"
     RANDOM = "random"
 
 
@@ -52,6 +50,8 @@ MODE_LABELS = {
     Mode.GREEDY: "Q-agent · greedy (watch)",
     Mode.FIXED: "Fixed-time",
     Mode.QUEUE: "Queue-based",
+    Mode.WEBSTER: "Fixed-time (Webster)",
+    Mode.PRESSURE: "Max-pressure",
     Mode.RANDOM: "Random",
 }
 
@@ -124,7 +124,7 @@ class LiveRunner:
         self.training_episode: int | None = None
         self.last_record: DecisionRecord | None = None
         self.last_tick: TickStats | None = None
-        self._baselines: dict[Mode, Controller] = {}
+        self._baselines: dict[str, Controller] = {}
         self.reset_episode()
 
     # ------------------------------------------------------------------ setup
@@ -132,13 +132,10 @@ class LiveRunner:
     def controller(self) -> Controller:
         if self.mode in (Mode.LEARN, Mode.GREEDY):
             return self.session.agent
-        if self.mode not in self._baselines:
-            self._baselines[self.mode] = {
-                Mode.FIXED: FixedTimeController,
-                Mode.QUEUE: QueueBasedController,
-                Mode.RANDOM: RandomController,
-            }[self.mode]()
-        return self._baselines[self.mode]
+        if not self._baselines:
+            self._baselines = make_baselines(self.session.config)
+            self._baselines[MODE_LABELS[Mode.RANDOM]] = RandomController()
+        return self._baselines[MODE_LABELS[self.mode]]
 
     @property
     def learning(self) -> bool:
@@ -492,11 +489,7 @@ class LabSession:
         replaced in the meantime: the result would describe an agent that is gone.
         """
         agent, trained = self.agent, self.agent.episodes_trained
-        controllers = {
-            "Q-learning": self.agent_copy(),
-            "Fixed-time": FixedTimeController(),
-            "Queue-based": QueueBasedController(),
-        }
+        controllers = {"Q-learning": self.agent_copy()} | make_baselines(self.config)
         rows = compare(controllers, self.config, episodes)
         if self.agent is not agent or agent.episodes_trained != trained:
             return None

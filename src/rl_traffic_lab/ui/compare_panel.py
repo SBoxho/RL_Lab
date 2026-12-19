@@ -81,12 +81,12 @@ class ComparePanel:
                 "Final evaluation · mean wait",
                 "Q-learning agent of each run vs. the baselines on the same traffic.",
             ):
-                self.c_final = ui.echart(charts._base("")).classes("w-full")
+                self.c_final = ui.echart(charts._base("")).classes("w-full lab-chart-tall")
             with card(
                 "Final evaluation · fairness",
                 "Longest red time endured by an approach with waiting vehicles.",
             ):
-                self.c_starve = ui.echart(charts._base("")).classes("w-full")
+                self.c_starve = ui.echart(charts._base("")).classes("w-full lab-chart-tall")
         self.empty_note = ui.label().classes("lab-help")
 
     def refresh_runs(self) -> None:
@@ -163,6 +163,7 @@ def _runs_bars(values: dict[str, dict[str, float]], y_name: str) -> dict:
         "axisLabel": {"color": "#9c9c9c", "interval": 0, "rotate": 12},
     }
     opt["yAxis"] |= {"scale": False, "min": 0}
+    charts.make_room_for_controller_legend(opt)
     opt["tooltip"] = {"trigger": "axis", "axisPointer": {"type": "shadow"}}
     for i, (controller, per) in enumerate(values.items()):
         opt["series"].append(

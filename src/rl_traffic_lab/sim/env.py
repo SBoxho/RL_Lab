@@ -40,7 +40,11 @@ ACTION_NAMES = ("KEEP", "SWITCH")
 
 @dataclass(frozen=True, slots=True)
 class Observation:
-    """Everything a controller may look at. Tabular agents discretise it further."""
+    """Everything a controller may look at. Tabular agents discretise it further.
+
+    ``on_road`` is what the max-pressure baseline uses. The Q-learning agent does not
+    look at it: its state only contains ``queues``, the halted cars.
+    """
 
     time: int
     queues: tuple[int, int, int, int]  # N, S, E, W: halted before the line + entry backlog
@@ -50,6 +54,7 @@ class Observation:
     green_axis: int  # 0 = North–South, 1 = East–West (axis served by the current phase)
     switch_allowed: bool
     green_age: int  # seconds since a switch became allowed
+    on_road: tuple[int, int, int, int]  # N, S, E, W: all cars before the line + entry backlog
 
     @property
     def ns_queue(self) -> int:
@@ -175,6 +180,7 @@ class TrafficEnv:
             green_axis=sig.served_axis,
             switch_allowed=sig.can_switch,
             green_age=sig.green_age,
+            on_road=sim.on_road(),
         )
 
     def episode_metrics(self) -> EpisodeMetrics:

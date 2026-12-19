@@ -158,3 +158,14 @@ def test_snapshot_is_json_friendly(sim_cfg):
     assert snap["t"] == 5
     assert len(snap["cars"]) == 2
     assert snap["lights"] == ["G", "G", "R", "R"]
+
+
+def test_on_road_counts_every_car_before_the_line(sim_cfg):
+    sim = make_intersection(sim_cfg, arrivals={(0, 0): 1, (0, 2): 1, (4, 2): 1})
+    sim.tick()
+    assert sim.queues() == (0, 0, 0, 0)  # both cars are still rolling
+    assert sim.on_road() == (1, 0, 1, 0)
+    for _ in range(25):
+        sim.tick()
+    assert sim.on_road() == (0, 0, 2, 0)  # N crossed on green, E waits at red
+    assert sim.queues() == (0, 0, 2, 0)
