@@ -2,23 +2,29 @@
 
 Run with ``uv run python main.py`` or ``uv run rl-traffic ui``.
 
-Every browser tab gets its own :class:`LabSession` (created inside the page
-function), so sessions never share an agent, a training job or a history.
+Every browser tab gets its own :class:`LabSession`, so sessions never share an agent, a
+training job or a history. A tab keeps its session when the page reloads (see store.py).
 """
 
 from __future__ import annotations
 
-from nicegui import ui
+from collections.abc import Callable
+
+from nicegui import app, ui
 
 from rl_traffic_lab.ui.compare_panel import ComparePanel
 from rl_traffic_lab.ui.lab_panel import LabPanel
 from rl_traffic_lab.ui.live_panel import FRAME_INTERVAL, LivePanel
 from rl_traffic_lab.ui.policy_panel import PolicyPanel
 from rl_traffic_lab.ui.session import LabSession
+from rl_traffic_lab.ui.store import SessionStore
 from rl_traffic_lab.ui.theme import CSS, KEEP_COLOR, PAGE, SURFACE, SWITCH_COLOR
 from rl_traffic_lab.ui.training_panel import TrainingPanel
 
 POLL_INTERVAL = 0.25
+DEFAULT_HOST = "127.0.0.1"  # this computer only; use 0.0.0.0 to share on the network
+
+SESSIONS = SessionStore()
 
 
 class PageContext:
@@ -35,13 +41,14 @@ class PageContext:
     def refresh_all(self) -> None:
         self.training.refresh(force=True)
         self.policy.refresh(force=True)
+        self.lab.refresh_results()
         self.live.refresh_side()
         self.refresh_header()
 
     def on_config_applied(self) -> None:
         self.live.sync_mode()
         self.lab.sync_from_session()
-        self.lab.refresh_results()
+        self.policy.sync_bins()
         self.refresh_all()
 
     def on_live_episode_end(self) -> None:
@@ -64,19 +71,26 @@ class PageContext:
         )
 
 
-def build_page() -> None:
+def build_page(
+    session: LabSession | None = None, is_current: Callable[[], bool] = lambda: True
+) -> None:
+    """Build the dashboard around ``session`` (a new one by default).
+
+    ``is_current`` turns False once another page has taken the session over.
+    """
     ui.add_css(CSS)
     ui.dark_mode(True)
     ui.colors(primary=KEEP_COLOR, accent=SWITCH_COLOR, dark=SURFACE, dark_page=PAGE)
     ui.query("body").style(f"background:{PAGE}")
 
-    session = LabSession()
+    if session is None:
+        session = LabSession()
+        ui.context.client.on_delete(session.close)
     ctx = PageContext(session)
-    ui.context.client.on_delete(session.close)
 
     with (
         ui.header()
-        .classes("items-center px-6 py-3 gap-4")
+        .classes("items-center px-4 sm:px-6 py-3 gap-4")
         .style(f"background:{SURFACE};border-bottom:1px solid rgba(255,255,255,0.08)")
     ):
         ui.label("🚦").classes("text-2xl")
@@ -86,11 +100,11 @@ def build_page() -> None:
                 "lab-help"
             )
         ui.space()
-        with ui.row().classes("items-center gap-3 no-wrap"):
+        with ui.row().classes("items-center gap-3 sm:flex-nowrap"):
             ctx.header_info = ui.label().classes("lab-muted text-sm")
             ctx.header_badge = ui.badge("idle").classes("text-sm px-3 py-1")
 
-    with ui.column().classes("w-full px-6 pb-8 gap-4"):
+    with ui.column().classes("w-full px-3 sm:px-6 pb-8 gap-4"):
         with (
             ui.tabs()
             .classes("w-full")
@@ -115,23 +129,38 @@ def build_page() -> None:
                 ctx.compare = ComparePanel(ctx)
     ctx.refresh_header()
 
+    def animate() -> None:
+        if is_current():
+            ctx.live.on_timer()
+
     def poll() -> None:
+        if not is_current():
+            return
         ctx.training.on_poll()
         if tabs.value == "policy":
             ctx.policy.refresh()
+        ctx.lab.refresh_if_stale()
         ctx.refresh_header()
 
-    ui.timer(FRAME_INTERVAL, ctx.live.on_timer)
+    ui.timer(FRAME_INTERVAL, animate)
     ui.timer(POLL_INTERVAL, poll)
 
 
 @ui.page("/", title="RL Traffic Lab")
-def index() -> None:
-    build_page()
+async def index() -> None:
+    client = ui.context.client
+    await client.connected()  # the tab id is only known once the browser has connected
+    tab, page = client.tab_id or client.id, client.id
+    session = SESSIONS.attach(tab, page, LabSession)
+    client.on_delete(lambda: SESSIONS.release(tab, page))
+    build_page(session, lambda: SESSIONS.owns(tab, page))
 
 
-def run(port: int = 8080, show: bool = True) -> None:
+def run(port: int = 8080, show: bool = True, host: str = DEFAULT_HOST) -> None:
+    app.timer(60.0, SESSIONS.sweep)
+    app.on_shutdown(SESSIONS.close_all)
     ui.run(
+        host=host,
         title="RL Traffic Lab",
         favicon="🚦",
         dark=True,
@@ -139,6 +168,7 @@ def run(port: int = 8080, show: bool = True) -> None:
         show=show,
         reload=False,
         reconnect_timeout=10.0,
-        message_history_length=50,
+        # Frames arrive at 10 Hz: keep enough of them to cover a drop of reconnect_timeout.
+        message_history_length=2000,
         show_welcome_message=True,
     )

@@ -7,7 +7,9 @@ and can be unit-tested without a browser.
 :class:`LiveRunner` drives the *visible* episode one simulated second at a time.
 In LEARN mode, the visible episode is a real training episode. It uses the same
 traffic seed, exploration stream and update rule as :func:`iter_training`, so
-watching an episode and fast-training it produce identical Q-tables.
+watching an episode and fast-training it produce identical Q-tables. An episode
+that is abandoned half-way (restart, mode change, fast training) is rolled back,
+so the agent only ever keeps whole episodes and a run stays reproducible.
 """
 
 from __future__ import annotations
@@ -29,7 +31,7 @@ from rl_traffic_lab.agents.baselines import (
 from rl_traffic_lab.agents.q_learning import UNVISITED, QLearningAgent
 from rl_traffic_lab.config import ExperimentConfig
 from rl_traffic_lab.evaluation import compare, evaluate, summarize
-from rl_traffic_lab.experiments import DEFAULT_ROOT, eval_summary_to_row, save_run
+from rl_traffic_lab.experiments import DEFAULT_ROOT, LoadedRun, eval_summary_to_row, save_run
 from rl_traffic_lab.sim.arrivals import Stream, make_rng
 from rl_traffic_lab.sim.env import ACTION_NAMES, Observation, StepResult, TrafficEnv
 from rl_traffic_lab.sim.intersection import TickStats
@@ -61,6 +63,7 @@ class LiveDecision:
     seq: int
     episode_label: str
     mode: Mode
+    episode: int | None  # 0-based training episode; None in the watch modes
     time: int
     queues: tuple[int, int, int, int]
     state: int | None
@@ -72,6 +75,7 @@ class LiveDecision:
     reward_sum: float | None = None
     elapsed: int | None = None
     record: DecisionRecord | None = None
+    undone: bool = False  # its training episode was abandoned, so its update was rolled back
 
     @property
     def action_name(self) -> str:
@@ -80,7 +84,7 @@ class LiveDecision:
     def as_table_row(self) -> dict:
         return {
             "seq": self.seq,
-            "episode": self.episode_label,
+            "episode": self.episode_label + (" (undone)" if self.undone else ""),
             "t": self.time,
             "state": self.state_label,
             "action": self.action_name,
@@ -113,6 +117,8 @@ class LiveRunner:
         self._decision: Decision | None = None
         self._current: LiveDecision | None = None
         self._policy_before: np.ndarray | None = None
+        # The agent as it was before the training episode in progress (None otherwise).
+        self._before_episode: dict | None = None
         self.progress = EpisodeProgress()
         self.episode_done = False
         self.training_episode: int | None = None
@@ -148,8 +154,34 @@ class LiveRunner:
         self.mode = Mode(mode)
         self.reset_episode()
 
+    @property
+    def agent_before_episode(self) -> dict | None:
+        """Agent snapshot without the unfinished training episode, if one is in progress."""
+        return self._before_episode
+
+    def rollback_episode(self) -> bool:
+        """Undo the updates of an unfinished training episode. Returns True if there were any."""
+        before, self._before_episode = self._before_episode, None
+        if before is None:
+            return False
+        session = self.session
+        changed = session.agent.updates != before["updates"]
+        session.agent.load_snapshot(before)
+        if changed:
+            for d in session.decisions:
+                if d.mode is Mode.LEARN and d.episode == self.training_episode:
+                    d.undone = True
+            session.agent_version += 1
+        return changed
+
+    def forget_episode(self) -> None:
+        """The agent was replaced: drop the old one's rollback point and baselines."""
+        self._before_episode = None
+        self._baselines.clear()
+
     def reset_episode(self, next_traffic: bool = False) -> None:
-        """Start (or restart) the visible episode."""
+        """Start (or restart) the visible episode. Unfinished learning is rolled back."""
+        self.rollback_episode()
         cfg = self.session.config
         self.env = TrafficEnv(cfg)
         if next_traffic and not self.learning:
@@ -158,6 +190,7 @@ class LiveRunner:
             agent = self.session.agent
             ep = agent.episodes_trained
             self.training_episode = ep
+            self._before_episode = agent.snapshot()
             agent.start_training_episode(ep)
             rng = make_rng(cfg.train.seed, Stream.TRAIN, ep)
             self._policy_before = agent.greedy_policy()
@@ -175,6 +208,7 @@ class LiveRunner:
         self.progress = EpisodeProgress()
         self.episode_done = False
         self.last_tick = None
+        self.last_record = None
 
     # ------------------------------------------------------------------ stepping
     @property
@@ -195,6 +229,7 @@ class LiveRunner:
             seq=self.session.next_decision_seq(),
             episode_label=self.episode_label,
             mode=self.mode,
+            episode=self.training_episode,
             time=self._obs.time,
             queues=self._obs.queues,
             state=decision.state if is_q else agent.encoder.encode(self._obs),
@@ -269,6 +304,7 @@ class LiveRunner:
     def _end_episode(self) -> None:
         if not self.learning:
             return
+        self._before_episode = None  # the episode is complete: keep what it taught
         agent = self.session.agent
         agent.end_episode()
         after = agent.greedy_policy()
@@ -307,6 +343,7 @@ class LabSession:
         self.history: list[dict] = []
         self.evals: list[dict] = []
         self.comparison_rows: list[dict] | None = None
+        self.comparison_outdated = False  # an evaluation was dropped: the agent has changed
         self.decisions: deque[LiveDecision] = deque(maxlen=400)
         self.job: TrainingJob | None = None
         self.job_error: str | None = None
@@ -322,12 +359,16 @@ class LabSession:
 
     def add_episode_row(self, row: dict) -> None:
         self.history.append(row)
+        if self.comparison_rows is not None:
+            # It described the agent before this episode.
+            self.comparison_rows = None
+            self.comparison_outdated = True
         self.history_version += 1
 
     def maybe_periodic_eval(self) -> None:
         every = self.config.train.eval_every
         n = self.agent.episodes_trained
-        if every and n % every == 0:
+        if every and (n % every == 0 or n == self.config.train.num_episodes):
             summary = summarize(
                 evaluate(
                     self.agent_copy(), self.config, self.config.train.eval_episodes_during_training
@@ -337,9 +378,13 @@ class LabSession:
             self.history_version += 1
 
     def agent_copy(self) -> QLearningAgent:
-        """An independent copy (evaluation must never touch the live agent's RNGs)."""
+        """An independent copy (evaluation must never touch the live agent's RNGs).
+
+        It leaves out a training episode that is still in progress, so evaluations and
+        saved runs always describe an agent after a whole number of episodes.
+        """
         copy = QLearningAgent(self.agent.cfg, num_episodes=self.agent.num_episodes)
-        copy.load_snapshot(self.agent.snapshot())
+        copy.load_snapshot(self.live.agent_before_episode or self.agent.snapshot())
         return copy
 
     # ------------------------------------------------------------------ configuration
@@ -352,10 +397,24 @@ class LabSession:
     def reset_agent(self) -> None:
         self.stop_training()
         self.agent = make_agent(self.config)
-        self.history.clear()
-        self.evals.clear()
+        self.live.forget_episode()
+        self.history = []
+        self.evals = []
         self.comparison_rows = None
+        self.comparison_outdated = False
         self.decisions.clear()
+        self.agent_version += 1
+        self.history_version += 1
+        self.live.reset_episode()
+
+    def load_run(self, run: LoadedRun) -> None:
+        """Adopt a saved run and watch it. Greedy mode, so pressing Play never trains it."""
+        self.apply_config(run.config)
+        self.live.set_mode(Mode.GREEDY)
+        self.agent.load_snapshot(run.load_agent().snapshot())
+        self.history = [row | {"source": "saved"} for row in run.episodes.to_dict(orient="records")]
+        self.evals = run.evals.to_dict(orient="records")
+        self.comparison_rows = run.comparison.to_dict(orient="records") or None
         self.agent_version += 1
         self.history_version += 1
         self.live.reset_episode()
@@ -395,6 +454,7 @@ class LabSession:
                 self.job.stop()
             self.poll_training()
             self.job = None
+            self._drop_unsaved_rows()
 
     def poll_training(self) -> int:
         """Pull progress from the worker into this session. Returns #messages handled."""
@@ -412,18 +472,36 @@ class LabSession:
                 self.agent_version += 1
             elif kind == "error":
                 self.job_error = payload
+                self._drop_unsaved_rows()
         return len(messages)
 
+    def _drop_unsaved_rows(self) -> None:
+        """After a worker was killed: forget episodes newer than its last agent snapshot."""
+        n = self.agent.episodes_trained
+        history = [r for r in self.history if r["episode"] < n]
+        evals = [e for e in self.evals if e["episode"] <= n]
+        if len(history) != len(self.history) or len(evals) != len(self.evals):
+            self.history, self.evals = history, evals
+            self.history_version += 1
+
     # ------------------------------------------------------------------ evaluation & saving
-    def run_comparison(self, episodes: int | None = None) -> list[dict]:
-        """Greedy evaluation of the agent and the baselines on identical traffic (blocking)."""
+    def run_comparison(self, episodes: int | None = None) -> list[dict] | None:
+        """Greedy evaluation of the agent and the baselines on identical traffic (blocking).
+
+        Returns None, and stores nothing, if the agent was trained further, reset or
+        replaced in the meantime: the result would describe an agent that is gone.
+        """
+        agent, trained = self.agent, self.agent.episodes_trained
         controllers = {
             "Q-learning": self.agent_copy(),
             "Fixed-time": FixedTimeController(),
             "Queue-based": QueueBasedController(),
         }
         rows = compare(controllers, self.config, episodes)
+        if self.agent is not agent or agent.episodes_trained != trained:
+            return None
         self.comparison_rows = rows
+        self.comparison_outdated = False
         self.history_version += 1
         return rows
 

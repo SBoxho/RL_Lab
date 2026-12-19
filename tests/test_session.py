@@ -8,7 +8,9 @@ import numpy as np
 import pytest
 
 from rl_traffic_lab.config import ExperimentConfig
+from rl_traffic_lab.experiments import load_run
 from rl_traffic_lab.training import EpisodeEvent, iter_training, make_agent, train
+from rl_traffic_lab.ui import session as session_module
 from rl_traffic_lab.ui.session import LabSession, Mode
 
 
@@ -165,3 +167,96 @@ def test_comparison_and_save(cfg, tmp_path):
     assert np.array_equal(q, s.agent.q)
     path = s.save("ui run", notes="hello")
     assert (path / "comparison.csv").exists() and (path / "agent.npz").exists()
+
+
+# ----------------------------------------------------------------- whole episodes only
+@pytest.mark.parametrize("leave", ["restart", "mode", "fast", "save"])
+def test_abandoned_training_episode_leaves_no_trace(cfg, tmp_path, leave):
+    """Only complete episodes may change the agent, whichever way an episode is left."""
+    s = LabSession(cfg, root=tmp_path, job_backend="thread")
+    play_episode(s)
+    s.live.reset_episode()
+    for _ in range(60):
+        s.live.tick()
+    assert s.agent.updates > s.agent_copy().updates  # the partial episode did teach something
+    if leave == "restart":
+        s.live.reset_episode()
+    elif leave == "mode":
+        s.live.set_mode(Mode.GREEDY)
+    elif leave == "fast":
+        s.start_training()
+        deadline = time.time() + 30
+        while s.training and time.time() < deadline:
+            s.poll_training()
+            time.sleep(0.02)
+        assert np.array_equal(s.agent.q, train(cfg).agent.q)
+        return
+    else:
+        saved = load_run(s.save("partial")).load_agent()
+        assert saved.episodes_trained == 1 and saved.updates < s.agent.updates
+        return
+    assert s.decisions[0].undone is False and s.decisions[-1].undone is True
+    s.live.set_mode(Mode.LEARN)
+    play_episode(s)
+    agent = make_agent(cfg)
+    for i, _ in enumerate(e for e in iter_training(cfg, agent) if isinstance(e, EpisodeEvent)):
+        if i == 1:
+            break
+    assert s.agent.episodes_trained == 2
+    assert np.array_equal(s.agent.q, agent.q)
+
+
+def test_live_training_ends_with_a_final_evaluation(cfg, tmp_path):
+    cfg = cfg.with_updates(train={"num_episodes": 2, "eval_every": 10})
+    s = LabSession(cfg, root=tmp_path, job_backend="thread")
+    play_episode(s)
+    assert s.evals == []
+    s.live.reset_episode()
+    play_episode(s)
+    assert [e["episode"] for e in s.evals] == [2]
+
+
+# ----------------------------------------------------------------- evaluation results
+def test_comparison_is_dropped_once_the_agent_learns_more(cfg, tmp_path):
+    s = LabSession(cfg, root=tmp_path, job_backend="thread")
+    play_episode(s)
+    s.run_comparison(2)
+    s.live.reset_episode()
+    play_episode(s)
+    assert s.comparison_rows is None and s.comparison_outdated
+    assert not (s.save() / "comparison.csv").exists()
+    s.run_comparison(2)
+    assert s.comparison_rows and not s.comparison_outdated
+
+
+def test_comparison_of_a_replaced_agent_is_discarded(cfg, tmp_path, monkeypatch):
+    s = LabSession(cfg, root=tmp_path, job_backend="thread")
+
+    def compare_while_user_resets(*args):
+        s.reset_agent()
+        return [{"controller": "Q-learning"}]
+
+    monkeypatch.setattr(session_module, "compare", compare_while_user_resets)
+    assert s.run_comparison(2) is None
+    assert s.comparison_rows is None
+
+
+def test_loaded_run_is_watched_not_trained(cfg, tmp_path):
+    s = LabSession(cfg, root=tmp_path, job_backend="thread")
+    play_episode(s)
+    s.run_comparison(2)
+    run = load_run(s.save("first"))
+    other = LabSession(root=tmp_path, job_backend="thread")
+    for _ in range(40):
+        other.live.tick()  # a half-finished episode of another agent must not leak in
+    other.load_run(run)
+    assert other.live.mode is Mode.GREEDY
+    play_episode(other)
+    assert np.array_equal(other.agent.q, s.agent.q)
+    assert other.agent.episodes_trained == 1 and len(other.history) == 1
+    assert other.comparison_rows
+    # Learning on from a loaded run continues exactly where the original left off.
+    for session in (s, other):
+        session.live.set_mode(Mode.LEARN)
+        play_episode(session)
+    assert np.array_equal(other.agent.q, s.agent.q)

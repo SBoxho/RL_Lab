@@ -25,6 +25,7 @@ class PolicyPanel:
         self.age_bin = 0
         self.view = "policy"
         self.follow = True
+        self._syncing = False  # True while the code, not the user, moves the toggles
         self.selected: tuple[int, int] | None = None
         self._seen = (-1, None, None)
         self._last = 0.0
@@ -33,11 +34,7 @@ class PolicyPanel:
 
     def _build(self) -> None:
         enc = self.session.agent.encoder
-        with (
-            ui.element("div")
-            .classes("w-full grid gap-4")
-            .style("grid-template-columns: minmax(0, 1fr) 420px")
-        ):
+        with ui.element("div").classes("lab-grid lab-grid-side"):
             with card(
                 "Learned policy",
                 "Each cell is one discrete state: North–South queue (rows) × East–West "
@@ -53,16 +50,16 @@ class PolicyPanel:
                         value=0,
                         on_change=self._on_controls,
                     ).props("dense unelevated no-caps toggle-color=primary")
-                    ui.switch("Follow live state", value=True, on_change=self._on_follow).tooltip(
-                        "Show the axis/age of the state the live agent is in (white border)"
-                    )
+                    self.follow_switch = ui.switch(
+                        "Follow live state", value=True, on_change=self._on_follow
+                    ).tooltip("Show the axis/age of the state the live agent is in (white border)")
                 self.view_toggle = ui.toggle(
                     charts.POLICY_VIEWS, value="policy", on_change=self._on_view
                 ).props("dense unelevated no-caps toggle-color=primary")
                 self.chart_box = ui.column().classes("w-full")
                 self._make_chart()
                 self.legend = ui.html("", sanitize=False).classes("lab-help")
-            with ui.column().classes("gap-3"):
+            with ui.column().classes("gap-3 min-w-0"):
                 with card("State inspector", "Click a cell to inspect it."):
                     self.inspect_title = ui.label("No state selected").classes("font-medium")
                     self.inspect_q = ui.html("", sanitize=False)
@@ -76,8 +73,9 @@ class PolicyPanel:
                         "sparsity problem."
                     ).classes("lab-help")
                     ui.label(
-                        "Q(s,a) estimates the discounted sum of future rewards. Rewards are "
-                        "penalties here, so all values are negative: closer to 0 is better."
+                        "Q(s,a) estimates the discounted sum of future rewards: higher is "
+                        "better. The congestion reward is a penalty, so its values are negative "
+                        "and closer to 0 is better. The throughput reward gives positive values."
                     ).classes("lab-help")
 
         with card(
@@ -85,11 +83,7 @@ class PolicyPanel:
             "Every decision taken in the Live Lab (newest first). Select one to see "
             "the exact numbers the algorithm used.",
         ).classes("mt-4"):
-            with (
-                ui.element("div")
-                .classes("w-full grid gap-4")
-                .style("grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr)")
-            ):
+            with ui.element("div").classes("lab-grid lab-grid-half"):
                 columns = [
                     {"name": "seq", "label": "#", "field": "seq", "align": "left"},
                     {"name": "episode", "label": "Episode", "field": "episode", "align": "left"},
@@ -112,7 +106,7 @@ class PolicyPanel:
                     .props("dense flat dark")
                     .classes("w-full")
                 )
-                with ui.column().classes("gap-2"):
+                with ui.column().classes("gap-2 min-w-0"):
                     self.detail_title = ui.label("Select a decision").classes("font-medium")
                     self.detail_q = ui.html("", sanitize=False)
                     self.detail = ui.html("", sanitize=False).classes("lab-formula w-full")
@@ -133,6 +127,10 @@ class PolicyPanel:
 
     # ------------------------------------------------------------------ events
     def _on_controls(self, _=None) -> None:
+        if self._syncing:
+            return
+        if self.follow:
+            self.follow_switch.set_value(False)  # or the next refresh would undo the choice
         self.axis = int(self.axis_toggle.value)
         self.age_bin = int(self.age_toggle.value)
         self.refresh(force=True)
@@ -169,7 +167,11 @@ class PolicyPanel:
         self.detail_q.content = q_bars_html(decision.q_values, decision.action)
         self.detail.set_visibility(True)
         if decision.record is not None:
-            self.detail.content = td_update_text(decision.record)
+            self.detail.content = td_update_text(decision.record) + (
+                "\nUndone: this training episode was abandoned before it ended."
+                if decision.undone
+                else ""
+            )
         else:
             how = "exploration" if decision.explored else "greedy or rule"
             outcome = (
@@ -184,6 +186,30 @@ class PolicyPanel:
                 "No Q-update: this decision was taken in a watch mode (no learning)."
             )
 
+    def _show_controls(self) -> None:
+        self._syncing = True
+        try:
+            self.axis_toggle.set_value(self.axis)
+            self.age_toggle.set_value(self.age_bin)
+        finally:
+            self._syncing = False
+
+    def sync_bins(self) -> None:
+        """The agent was replaced, possibly by one with other queue or age bins."""
+        enc = self.session.agent.encoder
+        self.axis = self.age_bin = 0
+        self.selected = None
+        self.inspect_title.text = "No state selected"
+        self.inspect_q.content = self.inspect_text.text = ""
+        self._syncing = True
+        try:
+            self.age_toggle.set_options(
+                {i: f"age {label}" for i, label in enumerate(enc.age_labels)}, value=0
+            )
+        finally:
+            self._syncing = False
+        self._show_controls()
+
     # ------------------------------------------------------------------ refresh
     def live_cell(self) -> tuple[int, int] | None:
         live = self.session.live
@@ -195,8 +221,7 @@ class PolicyPanel:
             axis, age = obs.green_axis, enc.age_bin(obs.green_age)
             if (axis, age) != (self.axis, self.age_bin):
                 self.axis, self.age_bin = axis, age
-                self.axis_toggle.set_value(axis)
-                self.age_toggle.set_value(age)
+                self._show_controls()
         if obs.green_axis != self.axis or enc.age_bin(obs.green_age) != self.age_bin:
             return None
         return enc.queue_bin(obs.ns_queue), enc.queue_bin(obs.ew_queue)

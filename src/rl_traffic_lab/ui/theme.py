@@ -55,6 +55,12 @@ body {{ background: {PAGE}; font-family: {FONT}; }}
                 white-space: pre-wrap; font-size: 0.85rem; line-height: 1.55; }}
 .lab-section-title {{ font-size: 0.95rem; font-weight: 650; color: {INK}; }}
 .lab-help {{ color: {INK_2}; font-size: 0.85rem; line-height: 1.45; }}
+.lab-grid {{ display: grid; gap: 1rem; width: 100%; grid-template-columns: minmax(0, 1fr); }}
+@media (min-width: 1024px) {{
+  .lab-grid-side {{ grid-template-columns: minmax(0, 1fr) 410px; }}
+  .lab-grid-half {{ grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }}
+}}
+.q-btn-toggle {{ flex-wrap: wrap; }}
 .q-tab-panels {{ background: transparent !important; }}
 .nicegui-echart {{ height: 260px; }}
 """

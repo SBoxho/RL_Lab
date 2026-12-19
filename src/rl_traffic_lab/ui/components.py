@@ -48,41 +48,61 @@ def q_bars_html(
     chosen: int | None,
     labels: tuple[str, str] = ("KEEP", "SWITCH"),
 ) -> str:
-    """Two horizontal bars showing Q(s, KEEP) and Q(s, SWITCH); ★ marks the greedy action."""
+    """Both Q-values plus one bar that points to the better action (★ = greedy choice).
+
+    The bar shows the *difference*. Drawing |Q| itself would be misleading: with negative
+    rewards the worse action would get the longer bar.
+    """
     if not q_values:
         return (
             f'<div style="color:{INK_2}">No Q-values: this controller follows a fixed rule.</div>'
         )
-    mags = [abs(v) for v in q_values]
-    top = max(mags) or 1.0
-    best = max(range(len(q_values)), key=lambda i: q_values[i])
-    unvisited = all(v == 0 for v in q_values)
-    rows = []
+    keep, switch = q_values
+    if keep == switch == 0:
+        best, share = None, 0.0
+    else:
+        best = None if keep == switch else int(switch > keep)
+        share = min(1.0, abs(switch - keep) / max(abs(keep), abs(switch)))
+
+    cells = []
     for i, (name, v) in enumerate(zip(labels, q_values, strict=True)):
-        color = (KEEP_COLOR, SWITCH_COLOR)[i]
-        width = 4 + 96 * (abs(v) / top) if not unvisited else 4
-        star = " ★" if i == best and not unvisited else ""
         ring = "box-shadow:0 0 0 2px #fff;" if chosen == i else ""
-        rows.append(
-            f'<div style="display:flex;align-items:center;gap:8px;margin:4px 0">'
-            f'<span style="width:62px;font-size:12px;color:{INK_2}">{name}{star}</span>'
-            f'<span style="flex:1;background:#111;border-radius:6px;height:16px;position:relative">'
-            f'<span style="position:absolute;left:0;top:0;bottom:0;width:{width:.1f}%;'
-            f'background:{color};border-radius:6px;{ring}"></span></span>'
-            f'<span class="lab-mono" style="width:64px;text-align:right">{v:+.3f}</span></div>'
+        star = " ★" if i == best else ""
+        cells.append(
+            f'<div style="flex:1;background:#111;border-radius:6px;padding:4px 8px;{ring}'
+            f'text-align:{"left" if i == 0 else "right"}">'
+            f'<div style="font-size:12px;color:{INK_2}">'
+            f'<span style="color:{(KEEP_COLOR, SWITCH_COLOR)[i]}">■</span> Q({name}){star}</div>'
+            f'<div class="lab-mono">{v:+.3f}</div></div>'
         )
-    note = ""
-    if unvisited:
+    bar = ""
+    if best is not None:
+        side = "right:50%" if best == 0 else "left:50%"
+        bar = (
+            f'<span style="position:absolute;{side};top:0;bottom:0;'
+            f"width:{max(1.0, 50 * share):.1f}%;background:{(KEEP_COLOR, SWITCH_COLOR)[best]};"
+            f'border-radius:4px"></span>'
+        )
+    track = (
+        '<div style="position:relative;height:12px;background:#111;border-radius:4px;'
+        f'margin:8px 0 4px">{bar}<span style="position:absolute;left:50%;top:-3px;bottom:-3px;'
+        f'width:1px;background:{INK_2}"></span></div>'
+    )
+    if keep == switch == 0:
         note = (
-            f'<div style="color:{INK_2};font-size:12px">State never updated yet: both '
-            "values are the initial Q, so the agent picks at random.</div>"
+            "State never updated yet: both values are the initial Q, so the agent picks at random."
         )
+    elif best is None:
+        note = "Both actions look equally good, so the agent picks at random."
     else:
         note = (
-            f'<div style="color:{INK_2};font-size:12px">Bar length = |Q| (expected discounted '
-            "return). Higher (less negative) is better; ★ = greedy choice.</div>"
+            f"{labels[best]} looks better by {abs(switch - keep):.3f} "
+            f"({100 * share:.0f} % of the larger |Q|). Higher Q is better; ★ = greedy choice."
         )
-    return "".join(rows) + note
+    return (
+        f'<div style="display:flex;gap:8px;margin:4px 2px">{"".join(cells)}</div>{track}'
+        f'<div style="color:{INK_2};font-size:12px">{note}</div>'
+    )
 
 
 def lights_html(lights: list[str]) -> str:

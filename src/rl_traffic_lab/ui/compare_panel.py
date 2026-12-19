@@ -68,7 +68,7 @@ class ComparePanel:
         with (
             ui.element("div")
             .classes("w-full grid gap-4 mt-4")
-            .style("grid-template-columns: repeat(auto-fit, minmax(460px, 1fr))")
+            .style("grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr))")
         ):
             with card("Learning curves", "Moving average of the training episode reward."):
                 self.c_reward = ui.echart(charts._base("")).classes("w-full")
@@ -148,17 +148,7 @@ class ComparePanel:
             ui.notify("Select exactly one run to load.", type="warning")
             return
         run = runs[0]
-        s = self.session
-        s.apply_config(run.config)
-        s.agent.load_snapshot(run.load_agent().snapshot())
-        s.history = [
-            dict(row) | {"source": "saved"} for row in run.episodes.to_dict(orient="records")
-        ]
-        s.evals = run.evals.to_dict(orient="records")
-        s.comparison_rows = run.comparison.to_dict(orient="records") or None
-        s.agent_version += 1
-        s.history_version += 1
-        s.live.reset_episode()
+        self.session.load_run(run)
         self.ctx.on_config_applied()
         ui.notify(f"Loaded {run.name}: watch it in the Live Lab (greedy mode).", type="positive")
 

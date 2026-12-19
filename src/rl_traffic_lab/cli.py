@@ -187,6 +187,11 @@ def main(argv: list[str] | None = None) -> int:
 
     p_ui = sub.add_parser("ui", help="start the NiceGUI dashboard")
     p_ui.add_argument("--port", type=int, default=8080)
+    p_ui.add_argument(
+        "--host",
+        default="127.0.0.1",
+        help="address to listen on; 0.0.0.0 also lets other computers on the network connect",
+    )
     p_ui.add_argument("--no-browser", action="store_true")
 
     args = parser.parse_args(argv)
@@ -220,7 +225,7 @@ def main(argv: list[str] | None = None) -> int:
     elif args.command == "ui":
         from rl_traffic_lab.ui.app import run as run_ui
 
-        run_ui(port=args.port, show=not args.no_browser)
+        run_ui(port=args.port, show=not args.no_browser, host=args.host)
     return 0
 
 

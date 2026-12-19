@@ -5,6 +5,7 @@ animation and charts stutter, so a separate process is used instead (spawn
 start method, which also works on Windows). The worker never touches the UI. It
 sends plain messages through a queue:
 
+    ("ready", None)        the worker is up and about to train
     ("episode", row)       one training episode (EpisodeSummary.as_row())
     ("eval", row)          a periodic greedy evaluation
     ("snapshot", snap)     a copy of the agent (Q-table, visits, ε, RNG state)
@@ -13,11 +14,14 @@ sends plain messages through a queue:
 
 This module deliberately does not import NiceGUI, so it stays cheap to import in
 the child process. A thread backend exists for tests.
+
+A worker never outlives the app: it exits by itself when its parent process is gone.
 """
 
 from __future__ import annotations
 
 import multiprocessing as mp
+import os
 import queue as queue_mod
 import threading
 import time
@@ -38,6 +42,19 @@ from rl_traffic_lab.training import (
 SNAPSHOT_INTERVAL_S = 0.3
 
 
+def _exit_with_parent() -> None:
+    """Kill this process as soon as the app is gone, even if it crashed or was killed."""
+    parent = mp.parent_process()
+    if parent is not None:
+        parent.join()
+        os._exit(1)
+
+
+def _process_main(*args: Any) -> None:
+    threading.Thread(target=_exit_with_parent, daemon=True).start()
+    training_worker(*args)
+
+
 def training_worker(
     cfg_json: str,
     snapshot: dict | None,
@@ -54,6 +71,7 @@ def training_worker(
             agent.load_snapshot(snapshot)
         control = RunControl(pause=pause, cancel=cancel)
         last_snapshot = time.perf_counter()
+        out.put(("ready", None))
         for event in iter_training(cfg, agent, control=control):
             if isinstance(event, EpisodeEvent):
                 out.put(("episode", event.summary.as_row()))
@@ -91,7 +109,7 @@ class TrainingJob:
             self.pause_flag: Any = ctx.Event()
             self.cancel_flag: Any = ctx.Event()
             self._runner: Any = ctx.Process(
-                target=training_worker,
+                target=_process_main,
                 args=(
                     cfg.model_dump_json(),
                     snapshot,
@@ -122,9 +140,13 @@ class TrainingJob:
         self.finished = False
         self.cancelled = False
         self.error: str | None = None
+        self._ready = False
+        self._started = False
+        self._backlog: list[tuple[str, Any]] = []  # received, not yet returned by poll()
 
     def start(self) -> None:
         self._runner.start()
+        self._started = True
 
     @property
     def paused(self) -> bool:
@@ -137,32 +159,58 @@ class TrainingJob:
         self.pause_flag.clear()
 
     def stop(self, timeout: float = 3.0) -> None:
-        """Request cancellation and wait for the worker to exit (terminate if needed)."""
+        """Request cancellation and wait for the worker to finish (terminate if needed).
+
+        Messages are drained while waiting: a process cannot exit while its queue is full.
+        """
         self.cancel_flag.set()
         self.pause_flag.clear()
-        self._runner.join(timeout)
-        if self.backend == "process" and self._runner.is_alive():
+        deadline = time.monotonic() + timeout
+        while not self.finished and self.alive and time.monotonic() < deadline:
+            self._drain()
+            if self.backend == "process" and not self._ready:
+                break  # still importing: nothing has been trained, so nothing is lost
+            time.sleep(0.01)
+        self._drain()
+        if self.backend == "process" and not self.finished and self.alive:
             self._runner.terminate()
+        if not self.finished:
+            self.finished = self.cancelled = True
 
     @property
     def alive(self) -> bool:
         return self._runner.is_alive()
 
     def poll(self, max_items: int = 10_000) -> list[tuple[str, Any]]:
-        """Drain up to ``max_items`` messages without blocking."""
-        messages = []
+        """Return up to ``max_items`` new messages without blocking.
+
+        If the worker died without a word, the last message is an "error".
+        """
+        dead = self._started and not self.alive  # checked first: what it sent is in the queue
+        drained = self._drain(max_items)
+        if dead and drained and not self.finished:
+            code = getattr(self._runner, "exitcode", None)
+            self.finished = True
+            self.error = f"The training process stopped unexpectedly (exit code {code})."
+            self._backlog.append(("error", self.error))
+        messages, self._backlog = self._backlog, []
+        return messages
+
+    def _drain(self, max_items: int = 10_000) -> bool:
+        """Move messages from the queue to the backlog. True if the queue is now empty."""
         for _ in range(max_items):
             try:
                 msg = self.queue.get_nowait()
             except queue_mod.Empty:
-                break
+                return True
             except (EOFError, OSError):  # pragma: no cover - queue closed
-                break
-            messages.append(msg)
+                return True
+            self._ready = True
+            self._backlog.append(msg)
             if msg[0] == "done":
                 self.finished = True
                 self.cancelled = bool(msg[1]["cancelled"])
             elif msg[0] == "error":
                 self.finished = True
                 self.error = msg[1]
-        return messages
+        return False

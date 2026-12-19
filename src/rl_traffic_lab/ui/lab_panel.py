@@ -63,17 +63,14 @@ class LabPanel:
         self.session = ctx.session
         self.draft: dict = self.session.config.model_dump(mode="json")
         self.inputs: dict[tuple[str, str], Any] = {}
+        self._shown_rows: list[dict] | None = None
         self._build()
         self.update_pending()
         self.refresh_results()
 
     # ------------------------------------------------------------------ layout
     def _build(self) -> None:
-        with (
-            ui.element("div")
-            .classes("w-full grid gap-4")
-            .style("grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)")
-        ):
+        with ui.element("div").classes("lab-grid lab-grid-half"):
             with ui.column().classes("gap-3 min-w-0"):
                 with card("Experiment configuration", RESTART_NOTE):
                     with ui.row().classes("items-center gap-2 w-full"):
@@ -143,7 +140,7 @@ class LabPanel:
         return (
             ui.element("div")
             .classes("w-full grid gap-x-4 gap-y-1")
-            .style("grid-template-columns: repeat(3, minmax(0, 1fr))")
+            .style("grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr))")
         )
 
     def _section_rl(self) -> None:
@@ -315,8 +312,8 @@ class LabPanel:
 
     # ------------------------------------------------------------------ draft handling
     def _set(self, section: str, key: str, value: Any) -> None:
-        if value is None:
-            return
+        # A cleared field stays None: it is reported as invalid instead of silently
+        # keeping the old value behind an empty box.
         if section:
             self.draft[section][key] = value
         else:
@@ -328,7 +325,8 @@ class LabPanel:
             return ExperimentConfig.model_validate(self.draft), ""
         except ValidationError as err:
             first = err.errors()[0]
-            return None, f"{'.'.join(map(str, first['loc']))}: {first['msg']}"
+            message = "enter a value" if first["input"] is None else first["msg"]
+            return None, f"{'.'.join(map(str, first['loc']))}: {message}"
 
     def update_pending(self) -> None:
         _cfg, error = self._validated()
@@ -370,7 +368,8 @@ class LabPanel:
         cfg = ExperimentConfig().with_updates(**PRESETS[e.value])
         data = cfg.model_dump(mode="json")
         data["name"] = e.value.split(" (")[0].split(" ·")[0].lower().replace(" ", "-")[:40]
-        data["train"]["seed"] = self.draft["train"]["seed"]
+        seed = self.draft["train"]["seed"]
+        data["train"]["seed"] = self.session.config.train.seed if seed is None else seed
         self._load_draft(data)
 
     def revert(self) -> None:
@@ -402,18 +401,31 @@ class LabPanel:
         self.eval_btn.set_enabled(False)
         self.eval_spinner.set_visibility(True)
         try:
-            await run.io_bound(self.session.run_comparison, episodes)
+            rows = await run.io_bound(self.session.run_comparison, episodes)
         finally:
             self.eval_btn.set_enabled(True)
             self.eval_spinner.set_visibility(False)
         self.refresh_results()
+        if rows is None:
+            ui.notify(
+                "The agent changed while it was being evaluated, so the result was dropped. "
+                "Pause the Live Lab and run the evaluation again.",
+                type="warning",
+            )
+            return
         ui.notify(f"Evaluated on {episodes} held-out episodes.", type="positive")
 
+    def refresh_if_stale(self) -> None:
+        if self.session.comparison_rows is not self._shown_rows:
+            self.refresh_results()
+
     def refresh_results(self) -> None:
-        rows = self.session.comparison_rows
+        rows = self._shown_rows = self.session.comparison_rows
         if not rows:
             self.results_note.text = (
-                "No evaluation yet for this agent. Run one to compare it with the baselines."
+                "The agent has been trained further since the last evaluation. Run a new one."
+                if self.session.comparison_outdated
+                else "No evaluation yet for this agent. Run one to compare it with the baselines."
             )
             self.table.rows = []
             self.table.update()

@@ -69,7 +69,7 @@ class TrainingPanel:
         with (
             ui.element("div")
             .classes("w-full grid gap-4")
-            .style("grid-template-columns: repeat(auto-fit, minmax(460px, 1fr))")
+            .style("grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr))")
         ):
             self.c_reward = chart_card(
                 "Learning curve · episode reward",
@@ -140,6 +140,7 @@ class TrainingPanel:
                 ui.notify("Training failed; see the terminal for details.", type="negative")
                 print(s.job_error)
                 s.job = None
+                self.ctx.refresh_all()
             elif was_training and not s.training:
                 done = s.job
                 s.job = None

@@ -43,11 +43,7 @@ class LivePanel:
     # ------------------------------------------------------------------ layout
     def _build(self) -> None:
         s = self.session
-        with (
-            ui.element("div")
-            .classes("w-full grid gap-4")
-            .style("grid-template-columns: minmax(0, 1fr) 400px")
-        ):
+        with ui.element("div").classes("lab-grid lab-grid-side"):
             with ui.column().classes("gap-3 min-w-0"):
                 with card().classes("p-3"):
                     self.view = IntersectionView(s.config.sim).style(
@@ -68,7 +64,9 @@ class LivePanel:
                         )
                         ui.button("Restart", icon="replay", on_click=self.restart).props(
                             "flat no-caps"
-                        ).tooltip("Restart the visible episode")
+                        ).tooltip(
+                            "Restart the visible episode and undo what the agent learned in it"
+                        )
                         ui.button(
                             "Finish episode", icon="last_page", on_click=self.finish_episode
                         ).props("flat no-caps").tooltip(
@@ -88,14 +86,18 @@ class LivePanel:
                         ui.label("simulated seconds per real second").classes("lab-help")
                     with ui.row().classes("items-center gap-3 w-full"):
                         ui.label("Controller").classes("lab-muted")
-                        self.mode_toggle = ui.toggle(
-                            {m.value: label for m, label in MODE_LABELS.items()},
-                            value=s.live.mode.value,
-                            on_change=self._on_mode,
-                        ).props("dense unelevated no-caps toggle-color=primary")
+                        self.mode_select = (
+                            ui.select(
+                                {m.value: label for m, label in MODE_LABELS.items()},
+                                value=s.live.mode.value,
+                                on_change=self._on_mode,
+                            )
+                            .props("dense outlined options-dense")
+                            .classes("min-w-[260px]")
+                        )
                     self.mode_help = ui.label().classes("lab-help")
 
-            with ui.column().classes("gap-3"):
+            with ui.column().classes("gap-3 min-w-0"):
                 with card("Episode"):
                     self.episode_label = ui.label().classes("lab-muted")
                     self.progress = ui.linear_progress(value=0, show_value=False).props(
@@ -134,11 +136,13 @@ class LivePanel:
         self._ensure_running_episode()
         self.session.live.tick()
         self.push_frame(sim_seconds=1, duration_ms=350)
+        self._after_manual_step()
 
     def step_decision(self) -> None:
         self._ensure_running_episode()
         n = self.session.live.run_until_decision()
         self.push_frame(sim_seconds=max(n, 1), duration_ms=500)
+        self._after_manual_step()
 
     def restart(self) -> None:
         self.session.live.reset_episode()
@@ -150,6 +154,12 @@ class LivePanel:
         while live.tick() is not None:
             n += 1
         self.push_frame(sim_seconds=max(n, 1), duration_ms=300)
+        if n:
+            self._after_manual_step()
+
+    def _after_manual_step(self) -> None:
+        if self.session.live.episode_done:
+            self.ctx.on_live_episode_end()
 
     def _ensure_running_episode(self) -> None:
         if self.session.live.episode_done:
@@ -158,9 +168,11 @@ class LivePanel:
 
     def _on_mode(self, e) -> None:
         mode = Mode(e.value)
+        if mode is self.session.live.mode:
+            return  # the selector was only brought in line with the session
         if mode is Mode.LEARN and self.session.training:
             ui.notify("Fast training is running: stop it before learning live.", type="warning")
-            self.mode_toggle.value = self.session.live.mode.value
+            self.mode_select.value = self.session.live.mode.value
             return
         self.session.live.set_mode(mode)
         self.push_frame(reset=True)
@@ -168,8 +180,8 @@ class LivePanel:
 
     def sync_mode(self) -> None:
         """Reflect a mode change made elsewhere (e.g. fast training forced GREEDY)."""
-        if self.mode_toggle.value != self.session.live.mode.value:
-            self.mode_toggle.set_value(self.session.live.mode.value)
+        if self.mode_select.value != self.session.live.mode.value:
+            self.mode_select.set_value(self.session.live.mode.value)
         self.push_frame(reset=True)
 
     # ------------------------------------------------------------------ animation loop
@@ -282,7 +294,8 @@ class LivePanel:
 
 MODE_HELP = {
     Mode.LEARN: "The visible episode is a real training episode: every decision is chosen "
-    "ε-greedily and immediately updates the Q-table (identical to fast training).",
+    "ε-greedily and immediately updates the Q-table (identical to fast training). Leaving "
+    "an episode before it ends undoes what it taught.",
     Mode.GREEDY: "The agent acts greedily on its current Q-table, without exploring or "
     "learning. Traffic replays the held-out evaluation seeds.",
     Mode.FIXED: "Baseline: each axis gets 30 s of green, regardless of traffic.",

@@ -99,3 +99,12 @@ def test_q_bars_mark_the_chosen_action():
     html = q_bars_html((-3.5, -3.2), 1)
     assert "KEEP" in html and "SWITCH" in html
     assert "-3.200" in html or "-3.2" in html
+
+
+def test_q_bar_points_to_the_better_action():
+    """With negative rewards the better action has the smaller |Q|; it must still win."""
+    keep_better = q_bars_html((-1.0, -4.0), None)
+    assert "right:50%" in keep_better and "width:37.5%" in keep_better
+    assert "KEEP looks better by 3.000" in keep_better
+    assert "left:50%;top:0" in q_bars_html((-4.0, -1.0), None)
+    assert "never updated" in q_bars_html((0.0, 0.0), None)

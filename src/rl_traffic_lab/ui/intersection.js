@@ -307,11 +307,11 @@ export default {
         ctx.fillStyle = q > 0 ? COLORS.ink : COLORS.ink2;
         ctx.fillText(text, p.x, p.y);
       });
-      // Clock
-      ctx.textAlign = "right";
+      // Clock: bottom left, the only corner without a queue label next to it
+      ctx.textAlign = "left";
       ctx.fillStyle = COLORS.ink2;
       ctx.font = `500 ${font}px system-ui, -apple-system, "Segoe UI", sans-serif`;
-      ctx.fillText(`t = ${f.t} s`, S - pad, S - pad * 1.4);
+      ctx.fillText(`t = ${f.t} s`, pad, S - pad * 1.4);
     },
 
     drawFlash(ctx, w, now) {
