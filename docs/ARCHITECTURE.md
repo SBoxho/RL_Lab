@@ -26,7 +26,7 @@ src/rl_traffic_lab/
     base.py          Controller protocol, Decision, Transition, DecisionRecord
     encoders.py      Observation → discrete state index for tabular learning
     q_learning.py    NumPy tabular Q-learning agent
-    baselines.py     fixed-time and queue-based controllers
+    baselines.py     fixed-time, queue-based, Webster and max-pressure controllers
   training.py        iter_training(): one generator shared by the CLI, notebook and UI
   evaluation.py      matched-seed, greedy evaluation of any controller
   experiments.py     saving and loading runs (JSON / CSV / NPZ in experiments/)
@@ -111,7 +111,8 @@ watch every one of them.
 * Under rush hour the demand changes over time without appearing in the state.
 
 The problem is therefore a POMDP, and tabular Q-learning offers no guarantees here. Those
-failure modes are part of what the lab demonstrates.
+failure modes are part of what the lab demonstrates. The max-pressure baseline does see
+approaching cars (`Observation.on_road`), which shows what the missing information costs.
 
 ## Rewards (per simulated second, summed over a decision)
 
@@ -162,8 +163,17 @@ Untried actions look better than tried ones, which drives some exploration even 
 | **Fast train** | Separate worker process (`multiprocessing`, spawn) | Training at full speed. Snapshots (episode metrics, Q-table copies) stream back through a queue. The live view meanwhile plays the latest policy. |
 
 Pure-Python training holds the GIL, so a thread would make the animation stutter. A process
-keeps the UI responsive. All mutable state is created per browser session inside the
-`@ui.page` function. Sessions never share experiment state.
+keeps the UI responsive. The worker exits by itself when the app is gone.
+
+All mutable state lives in one `LabSession` per browser tab, and sessions never share
+experiment state. A session belongs to the tab rather than the page (`ui/store.py`), so a page
+reload or a dropped connection does not lose the agent. It is dropped 10 minutes after the
+tab is closed.
+
+**Whole episodes only.** A visible training episode that is abandoned (restart, controller
+change, fast training) is rolled back. Evaluations and saved runs use the agent as it was after
+its last complete episode. Learning live and fast training therefore always give the same
+Q-table for the same configuration.
 
 ## UI
 
@@ -210,8 +220,9 @@ of the mean, because the number of episodes or seeds is small.
   (a trained agent beats an untrained one and the fixed-time plan).
 * **Evaluation and persistence** (`test_training.py`, `test_experiments.py`): matched seeds,
   statistics, and the save → load round trip.
-* **UI** (`test_session.py`, `test_charts.py`, `test_ui.py`):
+* **UI** (`test_session.py`, `test_store.py`, `test_worker.py`, `test_charts.py`, `test_ui.py`):
   * session logic without a browser, including a check that learning live produces exactly
     the same Q-table as headless training;
+  * the training process: stopping, crashes, and no orphans when the app is killed;
   * chart builders;
   * the page driven by NiceGUI's simulated user.

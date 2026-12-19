@@ -99,6 +99,306 @@ exploration,linear decay over 60 % (default),4,16,6.449,18.000,26.000,18,287,3.1
 exploration,linear decay over 60 % (default),4,17,5.642,18.000,29.000,18,299,2.840,1.652,1.188,240.000,63.000
 exploration,linear decay over 60 % (default),4,18,5.946,18.000,25.000,18,293,2.933,1.807,1.127,240.000,63.000
 exploration,linear decay over 60 % (default),4,19,5.098,16.250,20.000,19,288,2.515,1.207,1.308,240.000,63.000
+exploration,linear decay over 60 % (default),5,0,5.196,16.300,20.000,18,268,2.382,1.242,1.140,234.000,60.000
+exploration,linear decay over 60 % (default),5,1,6.229,18.000,30.000,25,283,3.125,1.773,1.352,228.000,60.000
+exploration,linear decay over 60 % (default),5,2,4.757,16.000,25.000,18,272,2.220,1.228,0.992,228.000,60.000
+exploration,linear decay over 60 % (default),5,3,4.537,15.000,20.000,18,262,2.042,0.947,1.095,234.000,60.000
+exploration,linear decay over 60 % (default),5,4,5.207,17.000,24.000,20,264,2.395,1.070,1.325,222.000,60.000
+exploration,linear decay over 60 % (default),5,5,4.670,16.000,27.000,18,259,2.055,1.295,0.760,228.000,60.000
+exploration,linear decay over 60 % (default),5,6,6.007,18.000,28.000,21,280,2.963,1.538,1.425,234.000,60.000
+exploration,linear decay over 60 % (default),5,7,5.597,16.800,24.000,18,283,2.733,1.573,1.160,234.000,60.000
+exploration,linear decay over 60 % (default),5,8,4.778,15.000,23.000,23,258,2.150,1.078,1.072,228.000,60.000
+exploration,linear decay over 60 % (default),5,9,5.774,18.000,26.000,18,285,2.897,1.715,1.182,234.000,60.000
+exploration,linear decay over 60 % (default),5,10,4.838,16.000,19.000,18,256,2.145,1.080,1.065,228.000,60.000
+exploration,linear decay over 60 % (default),5,11,5.700,17.000,28.000,18,262,2.593,1.407,1.187,234.000,60.000
+exploration,linear decay over 60 % (default),5,12,4.928,16.000,21.000,18,283,2.407,1.048,1.358,228.000,60.000
+exploration,linear decay over 60 % (default),5,13,6.911,22.000,32.000,20,306,3.767,2.572,1.195,234.000,60.000
+exploration,linear decay over 60 % (default),5,14,4.493,15.000,35.000,35,264,2.022,0.865,1.157,222.000,60.000
+exploration,linear decay over 60 % (default),5,15,4.449,16.000,19.000,18,265,2.032,0.997,1.035,228.000,60.000
+exploration,linear decay over 60 % (default),5,16,6.176,18.000,27.000,18,293,3.047,1.703,1.343,234.000,60.000
+exploration,linear decay over 60 % (default),5,17,5.762,17.000,29.000,18,297,2.900,1.810,1.090,228.000,60.000
+exploration,linear decay over 60 % (default),5,18,6.297,18.000,26.000,19,293,3.107,1.883,1.223,228.000,60.000
+exploration,linear decay over 60 % (default),5,19,5.010,16.000,24.000,23,287,2.472,1.460,1.012,228.000,60.000
+exploration,linear decay over 60 % (default),6,0,5.316,17.300,20.000,18,270,2.437,1.278,1.158,234.000,56.000
+exploration,linear decay over 60 % (default),6,1,6.272,18.000,28.000,20,282,3.147,1.700,1.447,234.000,56.000
+exploration,linear decay over 60 % (default),6,2,4.257,16.000,25.000,18,272,1.987,1.022,0.965,228.000,56.000
+exploration,linear decay over 60 % (default),6,3,5.144,16.000,22.000,18,261,2.315,1.030,1.285,234.000,56.000
+exploration,linear decay over 60 % (default),6,4,5.225,17.000,19.000,18,263,2.403,0.980,1.423,234.000,56.000
+exploration,linear decay over 60 % (default),6,5,4.295,16.000,20.000,18,259,1.890,1.142,0.748,228.000,56.000
+exploration,linear decay over 60 % (default),6,6,5.666,17.000,24.000,23,280,2.795,1.303,1.492,234.000,56.000
+exploration,linear decay over 60 % (default),6,7,5.440,17.400,24.000,20,284,2.657,1.467,1.190,234.000,56.000
+exploration,linear decay over 60 % (default),6,8,5.207,16.000,21.000,18,258,2.343,1.088,1.255,234.000,56.000
+exploration,linear decay over 60 % (default),6,9,5.219,17.000,23.000,19,285,2.618,1.380,1.238,234.000,56.000
+exploration,linear decay over 60 % (default),6,10,4.853,16.000,20.000,18,255,2.152,1.200,0.952,234.000,56.000
+exploration,linear decay over 60 % (default),6,11,5.674,17.000,28.000,18,262,2.582,1.395,1.187,234.000,56.000
+exploration,linear decay over 60 % (default),6,12,5.614,17.000,25.000,18,282,2.742,1.263,1.478,228.000,56.000
+exploration,linear decay over 60 % (default),6,13,6.245,18.000,29.000,19,302,3.403,2.160,1.243,234.000,56.000
+exploration,linear decay over 60 % (default),6,14,5.059,15.550,24.000,18,264,2.277,0.818,1.458,234.000,56.000
+exploration,linear decay over 60 % (default),6,15,4.449,16.000,19.000,18,265,2.032,0.997,1.035,228.000,56.000
+exploration,linear decay over 60 % (default),6,16,6.382,18.250,27.000,18,290,3.148,1.862,1.287,234.000,56.000
+exploration,linear decay over 60 % (default),6,17,5.179,16.000,25.000,18,298,2.607,1.495,1.112,228.000,56.000
+exploration,linear decay over 60 % (default),6,18,6.220,18.000,25.000,19,293,3.068,1.785,1.283,228.000,56.000
+exploration,linear decay over 60 % (default),6,19,4.632,16.000,19.000,19,288,2.285,1.210,1.075,228.000,56.000
+exploration,linear decay over 60 % (default),7,0,5.196,16.300,20.000,18,268,2.382,1.242,1.140,234.000,63.000
+exploration,linear decay over 60 % (default),7,1,6.578,20.000,36.000,30,283,3.300,1.502,1.798,222.000,63.000
+exploration,linear decay over 60 % (default),7,2,4.971,16.000,25.000,18,272,2.320,1.325,0.995,228.000,63.000
+exploration,linear decay over 60 % (default),7,3,5.144,16.000,22.000,18,261,2.315,1.030,1.285,234.000,63.000
+exploration,linear decay over 60 % (default),7,4,5.315,17.000,24.000,20,264,2.445,1.088,1.357,222.000,63.000
+exploration,linear decay over 60 % (default),7,5,4.295,16.000,20.000,18,259,1.890,1.142,0.748,228.000,63.000
+exploration,linear decay over 60 % (default),7,6,5.253,18.000,24.000,23,283,2.592,1.280,1.312,228.000,63.000
+exploration,linear decay over 60 % (default),7,7,5.440,17.400,24.000,20,284,2.657,1.467,1.190,234.000,63.000
+exploration,linear decay over 60 % (default),7,8,4.570,15.550,22.000,22,258,2.057,0.957,1.100,222.000,63.000
+exploration,linear decay over 60 % (default),7,9,5.365,17.000,23.000,19,285,2.692,1.438,1.253,234.000,63.000
+exploration,linear decay over 60 % (default),7,10,4.545,15.750,20.000,18,255,2.015,1.127,0.888,222.000,63.000
+exploration,linear decay over 60 % (default),7,11,5.908,17.400,28.000,23,262,2.688,1.425,1.263,234.000,63.000
+exploration,linear decay over 60 % (default),7,12,5.058,17.000,21.000,20,283,2.470,1.015,1.455,228.000,63.000
+exploration,linear decay over 60 % (default),7,13,6.468,19.000,29.000,24,303,3.525,2.317,1.208,228.000,63.000
+exploration,linear decay over 60 % (default),7,14,4.359,16.000,20.000,18,263,1.962,0.788,1.173,228.000,63.000
+exploration,linear decay over 60 % (default),7,15,4.449,16.000,19.000,18,265,2.032,0.997,1.035,228.000,63.000
+exploration,linear decay over 60 % (default),7,16,6.176,18.000,27.000,18,293,3.047,1.703,1.343,234.000,63.000
+exploration,linear decay over 60 % (default),7,17,5.762,17.000,29.000,18,297,2.900,1.810,1.090,228.000,63.000
+exploration,linear decay over 60 % (default),7,18,5.324,18.000,28.000,28,293,2.627,1.422,1.205,216.000,63.000
+exploration,linear decay over 60 % (default),7,19,4.544,16.250,24.000,23,288,2.242,1.277,0.965,228.000,63.000
+exploration,linear decay over 60 % (default),8,0,5.102,18.000,24.000,23,270,2.338,0.875,1.463,216.000,58.000
+exploration,linear decay over 60 % (default),8,1,6.950,21.000,32.000,28,285,3.487,1.690,1.797,222.000,58.000
+exploration,linear decay over 60 % (default),8,2,5.821,18.000,28.000,28,272,2.717,1.103,1.613,216.000,58.000
+exploration,linear decay over 60 % (default),8,3,4.974,18.000,25.000,25,260,2.238,0.708,1.530,222.000,58.000
+exploration,linear decay over 60 % (default),8,4,5.764,18.000,26.000,26,264,2.652,0.983,1.668,216.000,58.000
+exploration,linear decay over 60 % (default),8,5,4.284,16.000,26.000,26,255,1.885,0.905,0.980,222.000,58.000
+exploration,linear decay over 60 % (default),8,6,5.392,19.000,35.000,27,282,2.660,1.267,1.393,216.000,58.000
+exploration,linear decay over 60 % (default),8,7,4.853,18.000,29.000,28,286,2.370,0.977,1.393,216.000,58.000
+exploration,linear decay over 60 % (default),8,8,5.393,18.550,26.000,25,258,2.427,0.948,1.478,222.000,58.000
+exploration,linear decay over 60 % (default),8,9,4.528,18.000,29.000,29,287,2.272,0.870,1.402,216.000,58.000
+exploration,linear decay over 60 % (default),8,10,4.820,18.000,25.000,25,255,2.137,0.845,1.292,222.000,58.000
+exploration,linear decay over 60 % (default),8,11,5.564,18.000,31.000,23,264,2.532,0.993,1.538,222.000,58.000
+exploration,linear decay over 60 % (default),8,12,5.648,18.000,29.000,28,282,2.758,1.023,1.735,222.000,58.000
+exploration,linear decay over 60 % (default),8,13,5.881,18.000,24.000,24,308,3.205,1.315,1.890,216.000,58.000
+exploration,linear decay over 60 % (default),8,14,5.167,16.000,24.000,24,264,2.325,0.715,1.610,228.000,58.000
+exploration,linear decay over 60 % (default),8,15,4.555,18.000,28.000,28,265,2.080,0.712,1.368,216.000,58.000
+exploration,linear decay over 60 % (default),8,16,6.014,19.000,28.000,26,291,2.967,1.487,1.480,216.000,58.000
+exploration,linear decay over 60 % (default),8,17,5.493,17.950,24.000,23,297,2.765,1.188,1.577,216.000,58.000
+exploration,linear decay over 60 % (default),8,18,6.064,18.000,30.000,28,291,2.992,1.637,1.355,228.000,58.000
+exploration,linear decay over 60 % (default),8,19,5.118,18.000,28.000,28,286,2.525,0.865,1.660,222.000,58.000
+exploration,linear decay over 60 % (default),9,0,5.498,18.000,24.000,24,270,2.520,1.142,1.378,216.000,59.000
+exploration,linear decay over 60 % (default),9,1,6.502,18.000,30.000,28,283,3.262,1.473,1.788,216.000,59.000
+exploration,linear decay over 60 % (default),9,2,5.786,18.000,25.000,22,272,2.700,1.362,1.338,216.000,59.000
+exploration,linear decay over 60 % (default),9,3,4.493,16.000,21.000,21,262,2.022,0.662,1.360,204.000,59.000
+exploration,linear decay over 60 % (default),9,4,5.576,17.250,24.000,20,264,2.565,0.925,1.640,216.000,59.000
+exploration,linear decay over 60 % (default),9,5,4.545,16.850,23.000,23,259,2.000,0.932,1.068,204.000,59.000
+exploration,linear decay over 60 % (default),9,6,5.226,17.250,30.000,27,280,2.578,1.053,1.525,210.000,59.000
+exploration,linear decay over 60 % (default),9,7,5.693,18.000,26.000,25,286,2.780,1.240,1.540,216.000,59.000
+exploration,linear decay over 60 % (default),9,8,5.100,18.000,26.000,23,258,2.295,0.935,1.360,210.000,59.000
+exploration,linear decay over 60 % (default),9,9,5.033,18.000,28.000,28,288,2.525,1.185,1.340,210.000,59.000
+exploration,linear decay over 60 % (default),9,10,5.263,18.000,22.000,22,256,2.333,1.043,1.290,204.000,59.000
+exploration,linear decay over 60 % (default),9,11,5.780,18.000,29.000,25,264,2.630,1.188,1.442,222.000,59.000
+exploration,linear decay over 60 % (default),9,12,5.003,17.000,26.000,25,282,2.443,0.797,1.647,216.000,59.000
+exploration,linear decay over 60 % (default),9,13,5.440,18.000,26.000,25,308,2.965,1.152,1.813,204.000,59.000
+exploration,linear decay over 60 % (default),9,14,4.904,16.000,26.000,26,263,2.207,0.910,1.297,204.000,59.000
+exploration,linear decay over 60 % (default),9,15,5.113,16.000,24.000,24,264,2.335,0.940,1.395,210.000,59.000
+exploration,linear decay over 60 % (default),9,16,6.284,18.000,28.000,22,291,3.100,1.427,1.673,216.000,59.000
+exploration,linear decay over 60 % (default),9,17,5.636,18.000,28.000,28,298,2.837,1.310,1.527,204.000,59.000
+exploration,linear decay over 60 % (default),9,18,5.743,18.250,30.000,28,291,2.833,1.273,1.560,204.000,59.000
+exploration,linear decay over 60 % (default),9,19,5.456,18.000,28.000,28,286,2.692,1.125,1.567,210.000,59.000
+exploration,linear decay over 60 % (default),10,0,5.000,18.000,25.000,25,267,2.292,1.102,1.190,186.000,58.000
+exploration,linear decay over 60 % (default),10,1,5.854,19.000,30.000,28,284,2.937,1.635,1.302,198.000,58.000
+exploration,linear decay over 60 % (default),10,2,4.986,18.000,28.000,28,273,2.327,1.198,1.128,186.000,58.000
+exploration,linear decay over 60 % (default),10,3,5.067,18.000,24.000,24,260,2.280,1.063,1.217,186.000,58.000
+exploration,linear decay over 60 % (default),10,4,6.047,18.000,22.000,22,263,2.782,1.323,1.458,198.000,58.000
+exploration,linear decay over 60 % (default),10,5,4.799,17.000,27.000,27,259,2.112,1.145,0.967,186.000,58.000
+exploration,linear decay over 60 % (default),10,6,6.111,19.000,30.000,25,280,3.015,1.408,1.607,198.000,58.000
+exploration,linear decay over 60 % (default),10,7,5.266,18.000,26.000,26,282,2.572,1.343,1.228,204.000,58.000
+exploration,linear decay over 60 % (default),10,8,5.219,19.000,26.000,26,259,2.348,1.078,1.270,180.000,58.000
+exploration,linear decay over 60 % (default),10,9,4.927,17.000,28.000,28,288,2.472,1.215,1.257,192.000,58.000
+exploration,linear decay over 60 % (default),10,10,5.297,18.000,29.000,27,255,2.348,1.205,1.143,198.000,58.000
+exploration,linear decay over 60 % (default),10,11,5.593,18.000,29.000,28,264,2.545,1.255,1.290,204.000,58.000
+exploration,linear decay over 60 % (default),10,12,4.444,17.400,28.000,28,283,2.170,1.113,1.057,180.000,58.000
+exploration,linear decay over 60 % (default),10,13,5.367,18.000,24.000,24,307,2.925,1.493,1.432,192.000,58.000
+exploration,linear decay over 60 % (default),10,14,4.996,18.000,28.000,28,264,2.248,1.140,1.108,180.000,58.000
+exploration,linear decay over 60 % (default),10,15,5.047,18.000,28.000,26,262,2.305,1.097,1.208,186.000,58.000
+exploration,linear decay over 60 % (default),10,16,5.608,18.000,28.000,28,292,2.767,1.388,1.378,192.000,58.000
+exploration,linear decay over 60 % (default),10,17,5.407,18.000,26.000,26,299,2.722,1.437,1.285,204.000,58.000
+exploration,linear decay over 60 % (default),10,18,5.757,18.000,26.000,26,291,2.840,1.515,1.325,192.000,58.000
+exploration,linear decay over 60 % (default),10,19,5.145,17.250,28.000,26,286,2.538,1.272,1.267,198.000,58.000
+exploration,linear decay over 60 % (default),11,0,5.196,16.300,20.000,18,268,2.382,1.242,1.140,234.000,63.000
+exploration,linear decay over 60 % (default),11,1,6.269,18.000,29.000,25,281,3.145,1.510,1.635,228.000,63.000
+exploration,linear decay over 60 % (default),11,2,4.971,16.000,25.000,18,272,2.320,1.325,0.995,228.000,63.000
+exploration,linear decay over 60 % (default),11,3,5.144,16.000,22.000,18,261,2.315,1.030,1.285,234.000,63.000
+exploration,linear decay over 60 % (default),11,4,4.888,17.000,20.000,20,264,2.248,0.962,1.287,222.000,63.000
+exploration,linear decay over 60 % (default),11,5,4.295,16.000,20.000,18,259,1.890,1.142,0.748,228.000,63.000
+exploration,linear decay over 60 % (default),11,6,5.666,17.000,24.000,23,280,2.795,1.303,1.492,234.000,63.000
+exploration,linear decay over 60 % (default),11,7,5.440,17.400,24.000,20,284,2.657,1.467,1.190,234.000,63.000
+exploration,linear decay over 60 % (default),11,8,4.570,15.550,22.000,22,258,2.057,0.957,1.100,222.000,63.000
+exploration,linear decay over 60 % (default),11,9,5.365,17.000,23.000,19,285,2.692,1.438,1.253,234.000,63.000
+exploration,linear decay over 60 % (default),11,10,4.665,16.000,24.000,20,258,2.068,1.005,1.063,228.000,63.000
+exploration,linear decay over 60 % (default),11,11,5.908,17.400,28.000,23,262,2.688,1.425,1.263,234.000,63.000
+exploration,linear decay over 60 % (default),11,12,5.058,17.000,21.000,20,283,2.470,1.015,1.455,228.000,63.000
+exploration,linear decay over 60 % (default),11,13,6.235,18.000,29.000,19,304,3.398,2.155,1.243,228.000,63.000
+exploration,linear decay over 60 % (default),11,14,4.359,16.000,20.000,18,263,1.962,0.788,1.173,228.000,63.000
+exploration,linear decay over 60 % (default),11,15,4.449,16.000,19.000,18,265,2.032,0.997,1.035,228.000,63.000
+exploration,linear decay over 60 % (default),11,16,6.176,18.000,27.000,18,293,3.047,1.703,1.343,234.000,63.000
+exploration,linear decay over 60 % (default),11,17,5.179,16.000,25.000,18,298,2.607,1.495,1.112,228.000,63.000
+exploration,linear decay over 60 % (default),11,18,5.324,18.000,28.000,28,293,2.627,1.422,1.205,216.000,63.000
+exploration,linear decay over 60 % (default),11,19,4.632,16.000,19.000,19,288,2.285,1.210,1.075,228.000,63.000
+exploration,linear decay over 60 % (default),12,0,4.738,18.000,25.000,25,267,2.172,0.907,1.265,186.000,61.000
+exploration,linear decay over 60 % (default),12,1,6.007,19.000,29.000,28,280,3.013,1.807,1.207,204.000,61.000
+exploration,linear decay over 60 % (default),12,2,5.568,18.000,28.000,28,273,2.598,1.338,1.260,198.000,61.000
+exploration,linear decay over 60 % (default),12,3,5.130,18.000,28.000,28,260,2.308,0.960,1.348,186.000,61.000
+exploration,linear decay over 60 % (default),12,4,5.783,18.000,25.000,25,263,2.660,1.290,1.370,210.000,61.000
+exploration,linear decay over 60 % (default),12,5,4.894,18.000,26.000,26,259,2.153,1.182,0.972,186.000,61.000
+exploration,linear decay over 60 % (default),12,6,6.152,19.000,30.000,26,280,3.035,1.638,1.397,204.000,61.000
+exploration,linear decay over 60 % (default),12,7,5.085,18.000,26.000,26,282,2.483,1.373,1.110,204.000,61.000
+exploration,linear decay over 60 % (default),12,8,4.863,18.550,26.000,26,259,2.188,1.022,1.167,180.000,61.000
+exploration,linear decay over 60 % (default),12,9,5.319,18.000,28.000,28,288,2.668,1.327,1.342,192.000,61.000
+exploration,linear decay over 60 % (default),12,10,5.199,18.000,29.000,27,255,2.305,1.133,1.172,198.000,61.000
+exploration,linear decay over 60 % (default),12,11,5.062,17.400,28.000,28,264,2.303,1.203,1.100,204.000,61.000
+exploration,linear decay over 60 % (default),12,12,4.870,18.000,28.000,28,284,2.378,1.205,1.173,198.000,61.000
+exploration,linear decay over 60 % (default),12,13,5.914,18.000,28.000,26,304,3.223,1.745,1.478,222.000,61.000
+exploration,linear decay over 60 % (default),12,14,4.896,18.550,27.000,26,264,2.203,1.073,1.130,180.000,61.000
+exploration,linear decay over 60 % (default),12,15,4.708,18.000,24.000,24,260,2.150,1.175,0.975,192.000,61.000
+exploration,linear decay over 60 % (default),12,16,5.963,18.250,30.000,27,291,2.942,1.468,1.473,210.000,61.000
+exploration,linear decay over 60 % (default),12,17,5.281,18.000,25.000,25,299,2.658,1.365,1.293,204.000,61.000
+exploration,linear decay over 60 % (default),12,18,5.905,18.000,26.000,26,291,2.913,1.507,1.407,204.000,61.000
+exploration,linear decay over 60 % (default),12,19,5.392,19.000,28.000,26,286,2.660,1.392,1.268,198.000,61.000
+exploration,linear decay over 60 % (default),13,0,5.400,18.000,28.000,28,269,2.475,1.637,0.838,216.000,60.000
+exploration,linear decay over 60 % (default),13,1,5.940,19.000,30.000,28,284,2.980,1.795,1.185,210.000,60.000
+exploration,linear decay over 60 % (default),13,2,5.086,18.000,26.000,26,273,2.373,1.460,0.913,210.000,60.000
+exploration,linear decay over 60 % (default),13,3,4.644,17.000,24.000,24,259,2.090,1.193,0.897,198.000,60.000
+exploration,linear decay over 60 % (default),13,4,4.880,17.000,23.000,23,262,2.245,1.283,0.962,204.000,60.000
+exploration,linear decay over 60 % (default),13,5,5.386,17.000,25.000,20,259,2.370,1.610,0.760,204.000,60.000
+exploration,linear decay over 60 % (default),13,6,5.736,18.000,30.000,26,280,2.830,1.610,1.220,204.000,60.000
+exploration,linear decay over 60 % (default),13,7,5.225,18.000,21.000,21,283,2.552,1.553,0.998,222.000,60.000
+exploration,linear decay over 60 % (default),13,8,5.007,16.000,20.000,20,256,2.253,1.263,0.990,210.000,60.000
+exploration,linear decay over 60 % (default),13,9,5.346,18.000,25.000,25,287,2.682,1.760,0.922,216.000,60.000
+exploration,linear decay over 60 % (default),13,10,5.173,16.000,23.000,23,256,2.293,1.343,0.950,216.000,60.000
+exploration,linear decay over 60 % (default),13,11,6.018,18.000,28.000,23,261,2.738,1.670,1.068,228.000,60.000
+exploration,linear decay over 60 % (default),13,12,5.638,19.000,28.000,28,283,2.753,1.685,1.068,204.000,60.000
+exploration,linear decay over 60 % (default),13,13,6.483,18.000,31.000,23,305,3.533,2.298,1.235,216.000,60.000
+exploration,linear decay over 60 % (default),13,14,5.048,18.550,33.000,33,263,2.272,1.375,0.897,198.000,60.000
+exploration,linear decay over 60 % (default),13,15,4.690,16.000,26.000,26,265,2.142,1.272,0.870,204.000,60.000
+exploration,linear decay over 60 % (default),13,16,6.608,18.250,27.000,23,292,3.260,2.015,1.245,228.000,60.000
+exploration,linear decay over 60 % (default),13,17,4.877,16.950,23.000,23,295,2.455,1.465,0.990,216.000,60.000
+exploration,linear decay over 60 % (default),13,18,6.929,18.250,31.000,28,291,3.418,2.200,1.218,222.000,60.000
+exploration,linear decay over 60 % (default),13,19,5.182,18.000,28.000,28,285,2.557,1.665,0.892,216.000,60.000
+exploration,linear decay over 60 % (default),14,0,5.196,16.300,20.000,18,268,2.382,1.242,1.140,234.000,63.000
+exploration,linear decay over 60 % (default),14,1,6.013,18.000,30.000,20,282,3.017,1.638,1.378,234.000,63.000
+exploration,linear decay over 60 % (default),14,2,4.971,16.000,25.000,18,272,2.320,1.325,0.995,228.000,63.000
+exploration,linear decay over 60 % (default),14,3,5.144,16.000,22.000,18,261,2.315,1.030,1.285,234.000,63.000
+exploration,linear decay over 60 % (default),14,4,4.996,17.000,20.000,20,264,2.298,0.980,1.318,222.000,63.000
+exploration,linear decay over 60 % (default),14,5,4.295,16.000,20.000,18,259,1.890,1.142,0.748,228.000,63.000
+exploration,linear decay over 60 % (default),14,6,5.666,17.000,24.000,23,280,2.795,1.303,1.492,234.000,63.000
+exploration,linear decay over 60 % (default),14,7,5.440,17.400,24.000,20,284,2.657,1.467,1.190,234.000,63.000
+exploration,linear decay over 60 % (default),14,8,4.570,15.550,22.000,22,258,2.057,0.957,1.100,222.000,63.000
+exploration,linear decay over 60 % (default),14,9,5.365,17.000,23.000,19,285,2.692,1.438,1.253,234.000,63.000
+exploration,linear decay over 60 % (default),14,10,4.545,15.750,20.000,18,255,2.015,1.127,0.888,222.000,63.000
+exploration,linear decay over 60 % (default),14,11,5.700,17.000,28.000,18,262,2.593,1.407,1.187,234.000,63.000
+exploration,linear decay over 60 % (default),14,12,4.928,16.000,21.000,18,283,2.407,1.048,1.358,228.000,63.000
+exploration,linear decay over 60 % (default),14,13,6.245,18.000,29.000,19,302,3.403,2.160,1.243,234.000,63.000
+exploration,linear decay over 60 % (default),14,14,4.359,16.000,20.000,18,263,1.962,0.788,1.173,228.000,63.000
+exploration,linear decay over 60 % (default),14,15,4.449,16.000,19.000,18,265,2.032,0.997,1.035,228.000,63.000
+exploration,linear decay over 60 % (default),14,16,6.176,18.000,27.000,18,293,3.047,1.703,1.343,234.000,63.000
+exploration,linear decay over 60 % (default),14,17,5.179,16.000,25.000,18,298,2.607,1.495,1.112,228.000,63.000
+exploration,linear decay over 60 % (default),14,18,6.277,18.000,25.000,19,293,3.097,1.825,1.272,228.000,63.000
+exploration,linear decay over 60 % (default),14,19,4.632,16.000,19.000,19,288,2.285,1.210,1.075,228.000,63.000
+exploration,linear decay over 60 % (default),15,0,4.738,18.000,25.000,25,267,2.172,0.907,1.265,186.000,60.000
+exploration,linear decay over 60 % (default),15,1,6.007,19.000,29.000,28,280,3.013,1.807,1.207,204.000,60.000
+exploration,linear decay over 60 % (default),15,2,5.568,18.000,28.000,28,273,2.598,1.338,1.260,198.000,60.000
+exploration,linear decay over 60 % (default),15,3,5.130,18.000,28.000,28,260,2.308,0.960,1.348,186.000,60.000
+exploration,linear decay over 60 % (default),15,4,5.978,18.000,28.000,28,263,2.750,1.307,1.443,210.000,60.000
+exploration,linear decay over 60 % (default),15,5,4.894,18.000,26.000,26,259,2.153,1.182,0.972,186.000,60.000
+exploration,linear decay over 60 % (default),15,6,6.152,19.000,30.000,26,280,3.035,1.638,1.397,204.000,60.000
+exploration,linear decay over 60 % (default),15,7,5.085,18.000,26.000,26,282,2.483,1.373,1.110,204.000,60.000
+exploration,linear decay over 60 % (default),15,8,4.863,18.550,26.000,26,259,2.188,1.022,1.167,180.000,60.000
+exploration,linear decay over 60 % (default),15,9,5.319,18.000,28.000,28,288,2.668,1.327,1.342,192.000,60.000
+exploration,linear decay over 60 % (default),15,10,5.199,18.000,29.000,27,255,2.305,1.133,1.172,198.000,60.000
+exploration,linear decay over 60 % (default),15,11,5.062,17.400,28.000,28,264,2.303,1.203,1.100,204.000,60.000
+exploration,linear decay over 60 % (default),15,12,4.870,18.000,28.000,28,284,2.378,1.205,1.173,198.000,60.000
+exploration,linear decay over 60 % (default),15,13,5.914,18.000,28.000,26,304,3.223,1.745,1.478,222.000,60.000
+exploration,linear decay over 60 % (default),15,14,4.896,18.550,27.000,26,264,2.203,1.073,1.130,180.000,60.000
+exploration,linear decay over 60 % (default),15,15,4.708,18.000,24.000,24,260,2.150,1.175,0.975,192.000,60.000
+exploration,linear decay over 60 % (default),15,16,5.963,18.250,30.000,27,291,2.942,1.468,1.473,210.000,60.000
+exploration,linear decay over 60 % (default),15,17,5.281,18.000,25.000,25,299,2.658,1.365,1.293,204.000,60.000
+exploration,linear decay over 60 % (default),15,18,5.905,18.000,26.000,26,291,2.913,1.507,1.407,204.000,60.000
+exploration,linear decay over 60 % (default),15,19,5.392,19.000,28.000,26,286,2.660,1.392,1.268,198.000,60.000
+exploration,linear decay over 60 % (default),16,0,4.738,17.300,24.000,24,270,2.172,0.772,1.400,216.000,58.000
+exploration,linear decay over 60 % (default),16,1,6.767,19.000,29.000,20,278,3.395,1.730,1.665,240.000,58.000
+exploration,linear decay over 60 % (default),16,2,5.821,18.000,28.000,28,272,2.717,1.103,1.613,216.000,58.000
+exploration,linear decay over 60 % (default),16,3,4.948,16.550,21.000,20,262,2.227,0.760,1.467,216.000,58.000
+exploration,linear decay over 60 % (default),16,4,5.764,18.000,26.000,26,264,2.652,0.983,1.668,216.000,58.000
+exploration,linear decay over 60 % (default),16,5,4.284,16.000,26.000,26,255,1.885,0.905,0.980,222.000,58.000
+exploration,linear decay over 60 % (default),16,6,5.554,18.000,30.000,27,280,2.740,1.212,1.528,222.000,58.000
+exploration,linear decay over 60 % (default),16,7,4.915,18.000,25.000,25,286,2.400,1.058,1.342,216.000,58.000
+exploration,linear decay over 60 % (default),16,8,5.378,18.550,26.000,23,257,2.420,0.865,1.555,222.000,58.000
+exploration,linear decay over 60 % (default),16,9,5.123,18.000,29.000,28,287,2.570,1.063,1.507,216.000,58.000
+exploration,linear decay over 60 % (default),16,10,4.786,17.000,25.000,25,255,2.122,0.837,1.285,210.000,58.000
+exploration,linear decay over 60 % (default),16,11,5.623,18.000,28.000,28,264,2.558,1.095,1.463,222.000,58.000
+exploration,linear decay over 60 % (default),16,12,5.724,18.000,29.000,28,282,2.795,0.953,1.842,216.000,58.000
+exploration,linear decay over 60 % (default),16,13,5.884,18.000,24.000,24,306,3.207,1.417,1.790,222.000,58.000
+exploration,linear decay over 60 % (default),16,14,5.230,17.000,25.000,23,263,2.353,0.783,1.570,222.000,58.000
+exploration,linear decay over 60 % (default),16,15,4.555,18.000,28.000,28,265,2.080,0.712,1.368,216.000,58.000
+exploration,linear decay over 60 % (default),16,16,6.253,18.250,26.000,25,290,3.085,1.437,1.648,222.000,58.000
+exploration,linear decay over 60 % (default),16,17,5.394,18.000,28.000,28,297,2.715,1.057,1.658,216.000,58.000
+exploration,linear decay over 60 % (default),16,18,6.064,18.000,30.000,28,291,2.992,1.637,1.355,228.000,58.000
+exploration,linear decay over 60 % (default),16,19,5.307,18.000,28.000,28,286,2.618,1.033,1.585,222.000,58.000
+exploration,linear decay over 60 % (default),17,0,4.716,16.000,23.000,23,271,2.162,0.853,1.308,210.000,57.000
+exploration,linear decay over 60 % (default),17,1,6.767,19.000,29.000,20,278,3.395,1.730,1.665,240.000,57.000
+exploration,linear decay over 60 % (default),17,2,5.821,18.000,28.000,28,272,2.717,1.103,1.613,216.000,57.000
+exploration,linear decay over 60 % (default),17,3,4.948,16.550,21.000,20,262,2.227,0.760,1.467,216.000,57.000
+exploration,linear decay over 60 % (default),17,4,5.764,18.000,26.000,26,264,2.652,0.983,1.668,216.000,57.000
+exploration,linear decay over 60 % (default),17,5,4.284,16.000,26.000,26,255,1.885,0.905,0.980,222.000,57.000
+exploration,linear decay over 60 % (default),17,6,5.382,18.000,35.000,27,282,2.655,1.307,1.348,216.000,57.000
+exploration,linear decay over 60 % (default),17,7,4.915,18.000,25.000,25,286,2.400,1.058,1.342,216.000,57.000
+exploration,linear decay over 60 % (default),17,8,5.378,18.550,26.000,23,257,2.420,0.865,1.555,222.000,57.000
+exploration,linear decay over 60 % (default),17,9,4.970,18.000,28.000,28,288,2.493,1.033,1.460,204.000,57.000
+exploration,linear decay over 60 % (default),17,10,4.786,17.000,25.000,25,255,2.122,0.837,1.285,210.000,57.000
+exploration,linear decay over 60 % (default),17,11,5.623,18.000,28.000,28,264,2.558,1.095,1.463,222.000,57.000
+exploration,linear decay over 60 % (default),17,12,5.717,18.000,34.000,33,282,2.792,0.938,1.853,216.000,57.000
+exploration,linear decay over 60 % (default),17,13,5.884,18.000,24.000,24,306,3.207,1.417,1.790,222.000,57.000
+exploration,linear decay over 60 % (default),17,14,4.915,16.000,24.000,24,264,2.212,0.888,1.323,216.000,57.000
+exploration,linear decay over 60 % (default),17,15,4.555,18.000,28.000,28,265,2.080,0.712,1.368,216.000,57.000
+exploration,linear decay over 60 % (default),17,16,6.172,18.000,26.000,25,291,3.045,1.598,1.447,216.000,57.000
+exploration,linear decay over 60 % (default),17,17,5.394,18.000,28.000,28,297,2.715,1.057,1.658,216.000,57.000
+exploration,linear decay over 60 % (default),17,18,6.064,18.000,30.000,28,291,2.992,1.637,1.355,228.000,57.000
+exploration,linear decay over 60 % (default),17,19,5.307,18.000,28.000,28,286,2.618,1.033,1.585,222.000,57.000
+exploration,linear decay over 60 % (default),18,0,5.575,19.000,26.000,26,269,2.555,1.275,1.280,180.000,57.000
+exploration,linear decay over 60 % (default),18,1,5.877,19.000,28.000,28,285,2.948,1.407,1.542,192.000,57.000
+exploration,linear decay over 60 % (default),18,2,5.132,16.050,22.000,22,273,2.395,1.215,1.180,186.000,57.000
+exploration,linear decay over 60 % (default),18,3,5.067,18.000,24.000,24,260,2.280,1.063,1.217,186.000,57.000
+exploration,linear decay over 60 % (default),18,4,6.047,18.000,22.000,22,263,2.782,1.323,1.458,198.000,57.000
+exploration,linear decay over 60 % (default),18,5,4.799,17.000,27.000,27,259,2.112,1.145,0.967,186.000,57.000
+exploration,linear decay over 60 % (default),18,6,6.179,19.000,30.000,25,280,3.048,1.408,1.640,198.000,57.000
+exploration,linear decay over 60 % (default),18,7,5.266,18.000,26.000,26,282,2.572,1.343,1.228,204.000,57.000
+exploration,linear decay over 60 % (default),18,8,5.219,19.000,26.000,26,259,2.348,1.078,1.270,180.000,57.000
+exploration,linear decay over 60 % (default),18,9,4.937,18.000,28.000,28,288,2.477,1.193,1.283,192.000,57.000
+exploration,linear decay over 60 % (default),18,10,5.398,18.750,29.000,27,255,2.393,1.263,1.130,186.000,57.000
+exploration,linear decay over 60 % (default),18,11,5.802,18.000,29.000,28,264,2.640,1.290,1.350,204.000,57.000
+exploration,linear decay over 60 % (default),18,12,4.669,19.000,28.000,28,284,2.280,1.113,1.167,174.000,57.000
+exploration,linear decay over 60 % (default),18,13,5.697,18.700,26.000,26,306,3.105,1.470,1.635,192.000,57.000
+exploration,linear decay over 60 % (default),18,14,5.089,18.000,24.000,22,264,2.290,1.123,1.167,180.000,57.000
+exploration,linear decay over 60 % (default),18,15,5.047,18.000,28.000,26,262,2.305,1.097,1.208,186.000,57.000
+exploration,linear decay over 60 % (default),18,16,5.655,19.000,30.000,28,292,2.790,1.418,1.372,192.000,57.000
+exploration,linear decay over 60 % (default),18,17,4.957,18.950,25.000,25,298,2.495,1.363,1.132,186.000,57.000
+exploration,linear decay over 60 % (default),18,18,5.750,19.000,28.000,28,290,2.837,1.347,1.490,198.000,57.000
+exploration,linear decay over 60 % (default),18,19,5.145,17.250,28.000,26,286,2.538,1.272,1.267,198.000,57.000
+exploration,linear decay over 60 % (default),19,0,5.000,18.000,25.000,25,267,2.292,1.102,1.190,186.000,55.000
+exploration,linear decay over 60 % (default),19,1,6.040,19.000,30.000,28,284,3.030,1.643,1.387,198.000,55.000
+exploration,linear decay over 60 % (default),19,2,4.986,18.000,28.000,28,273,2.327,1.198,1.128,186.000,55.000
+exploration,linear decay over 60 % (default),19,3,5.067,18.000,24.000,24,260,2.280,1.063,1.217,186.000,55.000
+exploration,linear decay over 60 % (default),19,4,6.047,18.000,22.000,22,263,2.782,1.323,1.458,198.000,55.000
+exploration,linear decay over 60 % (default),19,5,4.799,17.000,27.000,27,259,2.112,1.145,0.967,186.000,55.000
+exploration,linear decay over 60 % (default),19,6,6.111,19.000,30.000,25,280,3.015,1.408,1.607,198.000,55.000
+exploration,linear decay over 60 % (default),19,7,5.266,18.000,26.000,26,282,2.572,1.343,1.228,204.000,55.000
+exploration,linear decay over 60 % (default),19,8,5.219,19.000,26.000,26,259,2.348,1.078,1.270,180.000,55.000
+exploration,linear decay over 60 % (default),19,9,4.927,17.000,28.000,28,288,2.472,1.215,1.257,192.000,55.000
+exploration,linear decay over 60 % (default),19,10,5.496,18.000,25.000,25,255,2.437,1.318,1.118,186.000,55.000
+exploration,linear decay over 60 % (default),19,11,5.593,18.000,29.000,28,264,2.545,1.255,1.290,204.000,55.000
+exploration,linear decay over 60 % (default),19,12,4.744,18.000,33.000,33,283,2.317,1.177,1.140,180.000,55.000
+exploration,linear decay over 60 % (default),19,13,5.544,18.000,29.000,28,308,3.022,1.667,1.355,192.000,55.000
+exploration,linear decay over 60 % (default),19,14,5.063,18.550,26.000,26,264,2.278,1.187,1.092,180.000,55.000
+exploration,linear decay over 60 % (default),19,15,5.047,18.000,28.000,26,262,2.305,1.097,1.208,186.000,55.000
+exploration,linear decay over 60 % (default),19,16,5.409,18.000,30.000,27,292,2.668,1.343,1.325,192.000,55.000
+exploration,linear decay over 60 % (default),19,17,5.417,19.000,25.000,25,299,2.727,1.552,1.175,192.000,55.000
+exploration,linear decay over 60 % (default),19,18,5.757,18.000,26.000,26,291,2.840,1.515,1.325,192.000,55.000
+exploration,linear decay over 60 % (default),19,19,5.145,17.250,28.000,26,286,2.538,1.272,1.267,198.000,55.000
 exploration,fast decay over 10 %,0,0,5.564,18.600,28.000,28,269,2.550,1.342,1.208,204.000,54.000
 exploration,fast decay over 10 %,0,1,6.910,22.000,30.000,28,281,3.467,1.402,2.065,180.000,54.000
 exploration,fast decay over 10 %,0,2,6.111,23.050,28.000,28,271,2.852,1.273,1.578,186.000,54.000
@@ -199,6 +499,306 @@ exploration,fast decay over 10 %,4,16,6.284,18.000,28.000,22,291,3.100,1.427,1.6
 exploration,fast decay over 10 %,4,17,5.666,18.000,26.000,26,297,2.852,1.303,1.548,204.000,51.000
 exploration,fast decay over 10 %,4,18,6.088,18.000,30.000,28,291,3.003,1.515,1.488,204.000,51.000
 exploration,fast decay over 10 %,4,19,5.456,18.000,28.000,28,286,2.692,1.125,1.567,210.000,51.000
+exploration,fast decay over 10 %,5,0,5.135,18.000,24.000,24,270,2.353,0.977,1.377,204.000,55.000
+exploration,fast decay over 10 %,5,1,6.502,18.000,30.000,28,283,3.262,1.473,1.788,216.000,55.000
+exploration,fast decay over 10 %,5,2,5.461,18.000,25.000,22,272,2.548,1.280,1.268,204.000,55.000
+exploration,fast decay over 10 %,5,3,4.441,15.550,21.000,21,263,1.998,0.728,1.270,204.000,55.000
+exploration,fast decay over 10 %,5,4,5.518,18.000,53.000,53,262,2.538,0.993,1.545,204.000,55.000
+exploration,fast decay over 10 %,5,5,4.606,17.000,23.000,23,259,2.027,0.913,1.113,204.000,55.000
+exploration,fast decay over 10 %,5,6,5.980,18.000,30.000,22,280,2.950,1.137,1.813,210.000,55.000
+exploration,fast decay over 10 %,5,7,5.345,18.000,25.000,25,286,2.610,1.120,1.490,216.000,55.000
+exploration,fast decay over 10 %,5,8,5.193,18.000,26.000,23,257,2.337,0.932,1.405,210.000,55.000
+exploration,fast decay over 10 %,5,9,4.907,17.000,28.000,28,288,2.462,1.072,1.390,204.000,55.000
+exploration,fast decay over 10 %,5,10,5.000,17.750,25.000,25,255,2.217,0.913,1.303,210.000,55.000
+exploration,fast decay over 10 %,5,11,5.780,18.000,29.000,25,264,2.630,1.188,1.442,222.000,55.000
+exploration,fast decay over 10 %,5,12,5.003,17.000,26.000,25,282,2.443,0.797,1.647,216.000,55.000
+exploration,fast decay over 10 %,5,13,5.440,18.000,26.000,25,308,2.965,1.152,1.813,204.000,55.000
+exploration,fast decay over 10 %,5,14,5.274,18.550,45.000,45,263,2.373,0.850,1.523,198.000,55.000
+exploration,fast decay over 10 %,5,15,4.595,16.350,29.000,29,264,2.098,0.777,1.322,198.000,55.000
+exploration,fast decay over 10 %,5,16,6.176,18.000,26.000,25,291,3.047,1.413,1.633,216.000,55.000
+exploration,fast decay over 10 %,5,17,5.536,18.000,26.000,26,297,2.787,1.242,1.545,204.000,55.000
+exploration,fast decay over 10 %,5,18,5.743,18.250,30.000,28,291,2.833,1.273,1.560,204.000,55.000
+exploration,fast decay over 10 %,5,19,5.331,18.000,23.000,23,286,2.630,1.105,1.525,210.000,55.000
+exploration,fast decay over 10 %,6,0,5.316,17.300,20.000,18,270,2.437,1.278,1.158,234.000,57.000
+exploration,fast decay over 10 %,6,1,6.272,18.000,28.000,20,282,3.147,1.700,1.447,234.000,57.000
+exploration,fast decay over 10 %,6,2,4.257,16.000,25.000,18,272,1.987,1.022,0.965,228.000,57.000
+exploration,fast decay over 10 %,6,3,4.537,15.000,20.000,18,262,2.042,0.947,1.095,234.000,57.000
+exploration,fast decay over 10 %,6,4,5.225,17.000,19.000,18,263,2.403,0.980,1.423,234.000,57.000
+exploration,fast decay over 10 %,6,5,4.670,16.000,27.000,18,259,2.055,1.295,0.760,228.000,57.000
+exploration,fast decay over 10 %,6,6,5.943,18.000,28.000,20,281,2.932,1.412,1.520,234.000,57.000
+exploration,fast decay over 10 %,6,7,5.597,16.800,24.000,18,283,2.733,1.573,1.160,234.000,57.000
+exploration,fast decay over 10 %,6,8,5.207,16.000,21.000,18,258,2.343,1.088,1.255,234.000,57.000
+exploration,fast decay over 10 %,6,9,5.628,18.000,26.000,18,285,2.823,1.657,1.167,234.000,57.000
+exploration,fast decay over 10 %,6,10,4.853,16.000,20.000,18,255,2.152,1.200,0.952,234.000,57.000
+exploration,fast decay over 10 %,6,11,5.674,17.000,28.000,18,262,2.582,1.395,1.187,234.000,57.000
+exploration,fast decay over 10 %,6,12,5.614,17.000,25.000,18,282,2.742,1.263,1.478,228.000,57.000
+exploration,fast decay over 10 %,6,13,6.911,22.000,32.000,20,306,3.767,2.572,1.195,234.000,57.000
+exploration,fast decay over 10 %,6,14,5.059,15.550,24.000,18,264,2.277,0.818,1.458,234.000,57.000
+exploration,fast decay over 10 %,6,15,4.449,16.000,19.000,18,265,2.032,0.997,1.035,228.000,57.000
+exploration,fast decay over 10 %,6,16,6.382,18.250,27.000,18,290,3.148,1.862,1.287,234.000,57.000
+exploration,fast decay over 10 %,6,17,5.179,16.000,25.000,18,298,2.607,1.495,1.112,228.000,57.000
+exploration,fast decay over 10 %,6,18,6.223,18.000,26.000,19,293,3.070,1.835,1.235,228.000,57.000
+exploration,fast decay over 10 %,6,19,4.922,16.000,19.000,19,287,2.428,1.343,1.085,228.000,57.000
+exploration,fast decay over 10 %,7,0,5.400,18.000,28.000,28,269,2.475,1.637,0.838,216.000,55.000
+exploration,fast decay over 10 %,7,1,5.940,19.000,30.000,28,284,2.980,1.795,1.185,210.000,55.000
+exploration,fast decay over 10 %,7,2,5.086,18.000,26.000,26,273,2.373,1.460,0.913,210.000,55.000
+exploration,fast decay over 10 %,7,3,4.644,17.000,24.000,24,259,2.090,1.193,0.897,198.000,55.000
+exploration,fast decay over 10 %,7,4,4.880,17.000,23.000,23,262,2.245,1.283,0.962,204.000,55.000
+exploration,fast decay over 10 %,7,5,5.386,17.000,25.000,20,259,2.370,1.610,0.760,204.000,55.000
+exploration,fast decay over 10 %,7,6,5.071,17.250,24.000,24,284,2.502,1.415,1.087,204.000,55.000
+exploration,fast decay over 10 %,7,7,5.225,18.000,21.000,21,283,2.552,1.553,0.998,222.000,55.000
+exploration,fast decay over 10 %,7,8,5.007,16.000,20.000,20,256,2.253,1.263,0.990,210.000,55.000
+exploration,fast decay over 10 %,7,9,5.346,18.000,25.000,25,287,2.682,1.760,0.922,216.000,55.000
+exploration,fast decay over 10 %,7,10,5.173,16.000,23.000,23,256,2.293,1.343,0.950,216.000,55.000
+exploration,fast decay over 10 %,7,11,6.018,18.000,28.000,23,261,2.738,1.670,1.068,228.000,55.000
+exploration,fast decay over 10 %,7,12,5.638,19.000,28.000,28,283,2.753,1.685,1.068,204.000,55.000
+exploration,fast decay over 10 %,7,13,6.483,18.000,31.000,23,305,3.533,2.298,1.235,216.000,55.000
+exploration,fast decay over 10 %,7,14,5.048,18.550,33.000,33,263,2.272,1.375,0.897,198.000,55.000
+exploration,fast decay over 10 %,7,15,4.690,16.000,26.000,26,265,2.142,1.272,0.870,204.000,55.000
+exploration,fast decay over 10 %,7,16,6.608,18.250,27.000,23,292,3.260,2.015,1.245,228.000,55.000
+exploration,fast decay over 10 %,7,17,4.877,16.950,23.000,23,295,2.455,1.465,0.990,216.000,55.000
+exploration,fast decay over 10 %,7,18,6.929,18.250,31.000,28,291,3.418,2.200,1.218,222.000,55.000
+exploration,fast decay over 10 %,7,19,5.182,18.000,28.000,28,285,2.557,1.665,0.892,216.000,55.000
+exploration,fast decay over 10 %,8,0,6.338,23.000,44.000,44,269,2.905,1.713,1.192,156.000,61.000
+exploration,fast decay over 10 %,8,1,65.728,309.000,374.000,374,193,32.973,0.547,32.427,48.000,61.000
+exploration,fast decay over 10 %,8,2,145.493,520.150,589.000,589,142,67.897,0.037,67.860,0.000,61.000
+exploration,fast decay over 10 %,8,3,5.604,20.550,29.000,28,263,2.522,1.492,1.030,168.000,61.000
+exploration,fast decay over 10 %,8,4,5.554,20.250,28.000,28,263,2.555,1.495,1.060,162.000,61.000
+exploration,fast decay over 10 %,8,5,110.754,473.650,548.000,548,153,48.732,0.182,48.550,12.000,61.000
+exploration,fast decay over 10 %,8,6,10.828,46.500,63.000,63,270,5.342,3.992,1.350,162.000,61.000
+exploration,fast decay over 10 %,8,7,36.976,218.800,257.000,256,218,18.057,17.408,0.648,90.000,61.000
+exploration,fast decay over 10 %,8,8,5.330,21.000,31.000,31,258,2.398,1.337,1.062,150.000,61.000
+exploration,fast decay over 10 %,8,9,6.279,21.000,36.000,36,283,3.150,1.965,1.185,168.000,61.000
+exploration,fast decay over 10 %,8,10,142.805,521.000,588.000,588,132,63.310,0.030,63.280,0.000,61.000
+exploration,fast decay over 10 %,8,11,19.817,126.200,186.000,186,226,9.017,1.362,7.655,108.000,61.000
+exploration,fast decay over 10 %,8,12,5.392,20.000,26.000,26,279,2.633,1.558,1.075,162.000,61.000
+exploration,fast decay over 10 %,8,13,7.327,23.000,34.000,28,301,3.993,2.803,1.190,186.000,61.000
+exploration,fast decay over 10 %,8,14,5.870,20.000,27.000,27,263,2.642,1.395,1.247,162.000,61.000
+exploration,fast decay over 10 %,8,15,143.865,523.050,590.000,590,136,65.698,0.022,65.677,0.000,61.000
+exploration,fast decay over 10 %,8,16,145.858,513.750,589.000,589,157,71.957,0.053,71.903,0.000,61.000
+exploration,fast decay over 10 %,8,17,5.626,20.950,27.000,27,297,2.832,1.863,0.968,168.000,61.000
+exploration,fast decay over 10 %,8,18,88.625,412.000,476.000,476,187,43.722,0.572,43.150,36.000,61.000
+exploration,fast decay over 10 %,8,19,6.672,23.000,33.000,33,281,3.292,2.177,1.115,168.000,61.000
+exploration,fast decay over 10 %,9,0,4.771,17.300,24.000,24,270,2.187,0.787,1.400,216.000,61.000
+exploration,fast decay over 10 %,9,1,7.502,32.000,49.000,50,282,3.763,1.073,2.690,198.000,61.000
+exploration,fast decay over 10 %,9,2,5.821,18.000,28.000,28,272,2.717,1.133,1.583,216.000,61.000
+exploration,fast decay over 10 %,9,3,4.611,16.000,24.000,24,262,2.075,0.648,1.427,204.000,61.000
+exploration,fast decay over 10 %,9,4,5.725,18.000,26.000,26,264,2.633,0.995,1.638,216.000,61.000
+exploration,fast decay over 10 %,9,5,4.663,17.000,27.000,26,259,2.052,0.935,1.117,204.000,61.000
+exploration,fast decay over 10 %,9,6,5.774,18.000,35.000,23,282,2.848,1.230,1.618,204.000,61.000
+exploration,fast decay over 10 %,9,7,5.454,18.000,26.000,26,286,2.663,1.125,1.538,216.000,61.000
+exploration,fast decay over 10 %,9,8,5.152,18.000,26.000,23,257,2.318,0.930,1.388,210.000,61.000
+exploration,fast decay over 10 %,9,9,5.186,18.000,29.000,29,288,2.602,1.093,1.508,204.000,61.000
+exploration,fast decay over 10 %,9,10,4.925,17.750,25.000,25,255,2.183,0.922,1.262,210.000,61.000
+exploration,fast decay over 10 %,9,11,5.637,18.000,28.000,28,264,2.565,1.095,1.470,222.000,61.000
+exploration,fast decay over 10 %,9,12,4.976,17.000,26.000,25,282,2.430,0.818,1.612,216.000,61.000
+exploration,fast decay over 10 %,9,13,5.251,18.000,26.000,25,306,2.862,1.223,1.638,210.000,61.000
+exploration,fast decay over 10 %,9,14,4.978,18.000,27.000,26,264,2.240,0.747,1.493,210.000,61.000
+exploration,fast decay over 10 %,9,15,4.850,18.000,28.000,28,265,2.215,0.793,1.422,216.000,61.000
+exploration,fast decay over 10 %,9,16,6.372,18.000,26.000,22,291,3.143,1.492,1.652,216.000,61.000
+exploration,fast decay over 10 %,9,17,5.421,18.000,28.000,28,297,2.728,1.057,1.672,216.000,61.000
+exploration,fast decay over 10 %,9,18,6.152,18.000,30.000,28,291,3.035,1.497,1.538,216.000,61.000
+exploration,fast decay over 10 %,9,19,5.689,18.000,28.000,28,286,2.807,1.077,1.730,210.000,61.000
+exploration,fast decay over 10 %,10,0,5.196,16.300,20.000,18,268,2.382,1.242,1.140,234.000,63.000
+exploration,fast decay over 10 %,10,1,6.013,18.000,30.000,20,282,3.017,1.638,1.378,234.000,63.000
+exploration,fast decay over 10 %,10,2,4.971,16.000,25.000,18,272,2.320,1.325,0.995,228.000,63.000
+exploration,fast decay over 10 %,10,3,5.144,16.000,22.000,18,261,2.315,1.030,1.285,234.000,63.000
+exploration,fast decay over 10 %,10,4,4.703,16.000,19.000,18,265,2.163,0.852,1.312,228.000,63.000
+exploration,fast decay over 10 %,10,5,4.295,16.000,20.000,18,259,1.890,1.142,0.748,228.000,63.000
+exploration,fast decay over 10 %,10,6,5.666,17.000,24.000,23,280,2.795,1.303,1.492,234.000,63.000
+exploration,fast decay over 10 %,10,7,5.440,17.400,24.000,20,284,2.657,1.467,1.190,234.000,63.000
+exploration,fast decay over 10 %,10,8,4.570,15.550,22.000,22,258,2.057,0.957,1.100,222.000,63.000
+exploration,fast decay over 10 %,10,9,5.365,17.000,23.000,19,285,2.692,1.438,1.253,234.000,63.000
+exploration,fast decay over 10 %,10,10,4.838,16.000,19.000,18,256,2.145,1.080,1.065,228.000,63.000
+exploration,fast decay over 10 %,10,11,5.700,17.000,28.000,18,262,2.593,1.407,1.187,234.000,63.000
+exploration,fast decay over 10 %,10,12,4.928,16.000,21.000,18,283,2.407,1.048,1.358,228.000,63.000
+exploration,fast decay over 10 %,10,13,6.245,18.000,29.000,19,302,3.403,2.160,1.243,234.000,63.000
+exploration,fast decay over 10 %,10,14,4.359,16.000,20.000,18,263,1.962,0.788,1.173,228.000,63.000
+exploration,fast decay over 10 %,10,15,4.449,16.000,19.000,18,265,2.032,0.997,1.035,228.000,63.000
+exploration,fast decay over 10 %,10,16,6.176,18.000,27.000,18,293,3.047,1.703,1.343,234.000,63.000
+exploration,fast decay over 10 %,10,17,5.179,16.000,25.000,18,298,2.607,1.495,1.112,228.000,63.000
+exploration,fast decay over 10 %,10,18,6.277,18.000,25.000,19,293,3.097,1.825,1.272,228.000,63.000
+exploration,fast decay over 10 %,10,19,4.632,16.000,19.000,19,288,2.285,1.210,1.075,228.000,63.000
+exploration,fast decay over 10 %,11,0,5.400,18.000,28.000,28,269,2.475,1.637,0.838,216.000,60.000
+exploration,fast decay over 10 %,11,1,5.940,19.000,30.000,28,284,2.980,1.795,1.185,210.000,60.000
+exploration,fast decay over 10 %,11,2,5.086,18.000,26.000,26,273,2.373,1.460,0.913,210.000,60.000
+exploration,fast decay over 10 %,11,3,4.644,17.000,24.000,24,259,2.090,1.193,0.897,198.000,60.000
+exploration,fast decay over 10 %,11,4,4.880,17.000,23.000,23,262,2.245,1.283,0.962,204.000,60.000
+exploration,fast decay over 10 %,11,5,5.386,17.000,25.000,20,259,2.370,1.610,0.760,204.000,60.000
+exploration,fast decay over 10 %,11,6,5.736,18.000,30.000,26,280,2.830,1.610,1.220,204.000,60.000
+exploration,fast decay over 10 %,11,7,5.225,18.000,21.000,21,283,2.552,1.553,0.998,222.000,60.000
+exploration,fast decay over 10 %,11,8,5.007,16.000,20.000,20,256,2.253,1.263,0.990,210.000,60.000
+exploration,fast decay over 10 %,11,9,5.346,18.000,25.000,25,287,2.682,1.760,0.922,216.000,60.000
+exploration,fast decay over 10 %,11,10,5.252,16.000,21.000,21,256,2.328,1.398,0.930,216.000,60.000
+exploration,fast decay over 10 %,11,11,6.018,18.000,28.000,23,261,2.738,1.670,1.068,228.000,60.000
+exploration,fast decay over 10 %,11,12,5.771,18.000,33.000,33,283,2.818,1.780,1.038,204.000,60.000
+exploration,fast decay over 10 %,11,13,6.379,18.000,26.000,23,303,3.477,2.195,1.282,216.000,60.000
+exploration,fast decay over 10 %,11,14,5.048,18.550,33.000,33,263,2.272,1.375,0.897,198.000,60.000
+exploration,fast decay over 10 %,11,15,4.690,16.000,26.000,26,265,2.142,1.272,0.870,204.000,60.000
+exploration,fast decay over 10 %,11,16,6.608,18.250,27.000,23,292,3.260,2.015,1.245,228.000,60.000
+exploration,fast decay over 10 %,11,17,4.877,16.950,23.000,23,295,2.455,1.465,0.990,216.000,60.000
+exploration,fast decay over 10 %,11,18,6.736,18.000,25.000,24,291,3.323,2.053,1.270,222.000,60.000
+exploration,fast decay over 10 %,11,19,5.182,18.000,28.000,28,285,2.557,1.665,0.892,216.000,60.000
+exploration,fast decay over 10 %,12,0,5.400,18.000,28.000,28,269,2.475,1.637,0.838,216.000,58.000
+exploration,fast decay over 10 %,12,1,5.821,18.000,30.000,28,287,2.920,1.757,1.163,204.000,58.000
+exploration,fast decay over 10 %,12,2,5.086,18.000,26.000,26,273,2.373,1.460,0.913,210.000,58.000
+exploration,fast decay over 10 %,12,3,4.974,17.000,24.000,24,259,2.238,1.225,1.013,198.000,58.000
+exploration,fast decay over 10 %,12,4,5.174,17.250,21.000,21,262,2.380,1.350,1.030,204.000,58.000
+exploration,fast decay over 10 %,12,5,5.386,17.000,25.000,20,259,2.370,1.610,0.760,204.000,58.000
+exploration,fast decay over 10 %,12,6,5.736,18.000,30.000,26,280,2.830,1.610,1.220,204.000,58.000
+exploration,fast decay over 10 %,12,7,5.444,18.000,28.000,28,283,2.658,1.740,0.918,222.000,58.000
+exploration,fast decay over 10 %,12,8,5.007,16.000,20.000,20,256,2.253,1.263,0.990,210.000,58.000
+exploration,fast decay over 10 %,12,9,5.342,18.000,25.000,25,289,2.680,1.780,0.900,210.000,58.000
+exploration,fast decay over 10 %,12,10,4.929,17.000,28.000,28,256,2.185,1.272,0.913,192.000,58.000
+exploration,fast decay over 10 %,12,11,6.018,18.000,28.000,23,261,2.738,1.670,1.068,228.000,58.000
+exploration,fast decay over 10 %,12,12,5.765,19.000,28.000,28,283,2.815,1.747,1.068,216.000,58.000
+exploration,fast decay over 10 %,12,13,6.820,18.000,28.000,26,307,3.717,2.240,1.477,222.000,58.000
+exploration,fast decay over 10 %,12,14,4.967,17.000,26.000,26,263,2.235,1.262,0.973,198.000,58.000
+exploration,fast decay over 10 %,12,15,4.690,16.000,26.000,26,265,2.142,1.323,0.818,204.000,58.000
+exploration,fast decay over 10 %,12,16,6.493,18.000,27.000,23,290,3.203,2.053,1.150,222.000,58.000
+exploration,fast decay over 10 %,12,17,5.119,17.000,23.000,23,295,2.577,1.595,0.982,216.000,58.000
+exploration,fast decay over 10 %,12,18,5.963,18.000,28.000,28,291,2.942,1.660,1.282,210.000,58.000
+exploration,fast decay over 10 %,12,19,5.115,18.000,28.000,28,285,2.523,1.722,0.802,216.000,58.000
+exploration,fast decay over 10 %,13,0,5.342,18.000,28.000,28,269,2.448,1.630,0.818,216.000,52.000
+exploration,fast decay over 10 %,13,1,6.056,19.000,30.000,28,284,3.038,1.870,1.168,210.000,52.000
+exploration,fast decay over 10 %,13,2,5.314,18.000,28.000,28,273,2.480,1.542,0.938,210.000,52.000
+exploration,fast decay over 10 %,13,3,4.696,17.550,26.000,25,259,2.113,1.233,0.880,198.000,52.000
+exploration,fast decay over 10 %,13,4,4.841,17.000,24.000,24,262,2.227,1.307,0.920,204.000,52.000
+exploration,fast decay over 10 %,13,5,5.564,18.000,25.000,25,259,2.448,1.700,0.748,204.000,52.000
+exploration,fast decay over 10 %,13,6,5.787,18.000,30.000,26,280,2.855,1.647,1.208,204.000,52.000
+exploration,fast decay over 10 %,13,7,5.239,18.000,21.000,21,283,2.558,1.587,0.972,222.000,52.000
+exploration,fast decay over 10 %,13,8,4.967,16.000,21.000,21,256,2.235,1.270,0.965,210.000,52.000
+exploration,fast decay over 10 %,13,9,5.797,18.000,29.000,26,286,2.908,1.973,0.935,222.000,52.000
+exploration,fast decay over 10 %,13,10,4.940,16.000,26.000,26,256,2.190,1.350,0.840,216.000,52.000
+exploration,fast decay over 10 %,13,11,5.989,18.000,28.000,23,261,2.725,1.670,1.055,228.000,52.000
+exploration,fast decay over 10 %,13,12,4.966,18.000,33.000,33,285,2.425,1.517,0.908,198.000,52.000
+exploration,fast decay over 10 %,13,13,6.116,18.700,31.000,23,305,3.333,2.287,1.047,216.000,52.000
+exploration,fast decay over 10 %,13,14,4.926,18.550,28.000,28,263,2.217,1.342,0.875,198.000,52.000
+exploration,fast decay over 10 %,13,15,4.719,16.000,26.000,26,265,2.155,1.303,0.852,204.000,52.000
+exploration,fast decay over 10 %,13,16,6.625,19.000,27.000,22,292,3.268,1.948,1.320,228.000,52.000
+exploration,fast decay over 10 %,13,17,4.844,16.950,23.000,23,295,2.438,1.465,0.973,216.000,52.000
+exploration,fast decay over 10 %,13,18,6.537,18.000,31.000,28,291,3.225,2.050,1.175,222.000,52.000
+exploration,fast decay over 10 %,13,19,5.135,18.000,28.000,28,285,2.533,1.565,0.968,216.000,52.000
+exploration,fast decay over 10 %,14,0,5.065,19.000,26.000,26,269,2.322,1.198,1.123,180.000,54.000
+exploration,fast decay over 10 %,14,1,6.973,20.000,32.000,28,284,3.498,1.708,1.790,204.000,54.000
+exploration,fast decay over 10 %,14,2,4.986,18.050,28.000,28,273,2.327,1.235,1.092,186.000,54.000
+exploration,fast decay over 10 %,14,3,5.204,18.000,24.000,24,260,2.342,1.118,1.223,186.000,54.000
+exploration,fast decay over 10 %,14,4,5.663,18.000,28.000,28,263,2.605,1.357,1.248,198.000,54.000
+exploration,fast decay over 10 %,14,5,5.015,18.000,26.000,26,259,2.207,1.217,0.990,186.000,54.000
+exploration,fast decay over 10 %,14,6,6.152,19.000,30.000,26,280,3.035,1.638,1.397,204.000,54.000
+exploration,fast decay over 10 %,14,7,5.085,18.000,26.000,26,282,2.483,1.373,1.110,204.000,54.000
+exploration,fast decay over 10 %,14,8,4.926,18.550,26.000,26,259,2.217,1.052,1.165,180.000,54.000
+exploration,fast decay over 10 %,14,9,5.209,20.000,26.000,25,291,2.613,1.352,1.262,186.000,54.000
+exploration,fast decay over 10 %,14,10,5.184,19.750,29.000,27,255,2.298,1.207,1.092,186.000,54.000
+exploration,fast decay over 10 %,14,11,5.271,18.000,28.000,28,264,2.398,1.238,1.160,204.000,54.000
+exploration,fast decay over 10 %,14,12,5.314,18.000,28.000,28,282,2.595,1.332,1.263,192.000,54.000
+exploration,fast decay over 10 %,14,13,5.615,18.000,28.000,26,306,3.060,1.553,1.507,204.000,54.000
+exploration,fast decay over 10 %,14,14,4.959,19.000,27.000,26,264,2.232,1.145,1.087,180.000,54.000
+exploration,fast decay over 10 %,14,15,4.686,18.350,24.000,24,260,2.140,1.193,0.947,192.000,54.000
+exploration,fast decay over 10 %,14,16,5.689,18.000,25.000,25,291,2.807,1.395,1.412,198.000,54.000
+exploration,fast decay over 10 %,14,17,5.026,17.950,28.000,28,295,2.530,1.302,1.228,204.000,54.000
+exploration,fast decay over 10 %,14,18,6.074,20.000,28.000,28,290,2.997,1.498,1.498,198.000,54.000
+exploration,fast decay over 10 %,14,19,5.392,19.000,28.000,26,286,2.660,1.392,1.268,198.000,54.000
+exploration,fast decay over 10 %,15,0,6.025,18.000,34.000,34,268,2.762,1.812,0.950,216.000,59.000
+exploration,fast decay over 10 %,15,1,6.880,21.000,33.000,33,284,3.452,2.222,1.230,222.000,59.000
+exploration,fast decay over 10 %,15,2,5.954,18.000,33.000,33,273,2.778,1.807,0.972,210.000,59.000
+exploration,fast decay over 10 %,15,3,5.233,18.000,34.000,34,260,2.355,1.423,0.932,198.000,59.000
+exploration,fast decay over 10 %,15,4,5.127,18.000,35.000,35,263,2.358,1.473,0.885,186.000,59.000
+exploration,fast decay over 10 %,15,5,5.023,18.000,27.000,27,259,2.210,1.483,0.727,210.000,59.000
+exploration,fast decay over 10 %,15,6,5.807,19.000,36.000,36,280,2.865,1.723,1.142,204.000,59.000
+exploration,fast decay over 10 %,15,7,5.444,18.000,28.000,28,283,2.658,1.740,0.918,222.000,59.000
+exploration,fast decay over 10 %,15,8,4.870,18.000,30.000,30,256,2.192,1.315,0.877,198.000,59.000
+exploration,fast decay over 10 %,15,9,5.841,18.000,31.000,31,286,2.930,2.027,0.903,222.000,59.000
+exploration,fast decay over 10 %,15,10,5.075,18.000,33.000,33,256,2.250,1.443,0.807,204.000,59.000
+exploration,fast decay over 10 %,15,11,5.223,18.000,29.000,29,261,2.377,1.583,0.793,216.000,59.000
+exploration,fast decay over 10 %,15,12,5.758,18.000,33.000,33,283,2.812,1.788,1.023,216.000,59.000
+exploration,fast decay over 10 %,15,13,7.263,21.000,38.000,36,303,3.958,2.647,1.312,228.000,59.000
+exploration,fast decay over 10 %,15,14,5.170,17.000,40.000,40,263,2.327,1.342,0.985,198.000,59.000
+exploration,fast decay over 10 %,15,15,4.850,18.000,26.000,26,265,2.215,1.397,0.818,204.000,59.000
+exploration,fast decay over 10 %,15,16,6.622,19.000,27.000,22,291,3.267,1.953,1.313,234.000,59.000
+exploration,fast decay over 10 %,15,17,4.927,17.000,30.000,30,294,2.480,1.520,0.960,216.000,59.000
+exploration,fast decay over 10 %,15,18,6.753,18.000,33.000,33,289,3.332,2.005,1.327,222.000,59.000
+exploration,fast decay over 10 %,15,19,5.601,18.000,26.000,26,288,2.763,1.683,1.080,222.000,59.000
+exploration,fast decay over 10 %,16,0,5.316,17.300,20.000,18,270,2.437,1.278,1.158,234.000,59.000
+exploration,fast decay over 10 %,16,1,6.329,18.000,32.000,28,284,3.175,1.547,1.628,228.000,59.000
+exploration,fast decay over 10 %,16,2,4.257,16.000,25.000,18,272,1.987,1.022,0.965,228.000,59.000
+exploration,fast decay over 10 %,16,3,5.144,16.000,22.000,18,261,2.315,1.030,1.285,234.000,59.000
+exploration,fast decay over 10 %,16,4,5.225,17.000,19.000,18,263,2.403,0.980,1.423,234.000,59.000
+exploration,fast decay over 10 %,16,5,4.295,16.000,20.000,18,259,1.890,1.142,0.748,228.000,59.000
+exploration,fast decay over 10 %,16,6,5.666,17.000,24.000,23,280,2.795,1.303,1.492,234.000,59.000
+exploration,fast decay over 10 %,16,7,5.440,17.400,24.000,20,284,2.657,1.467,1.190,234.000,59.000
+exploration,fast decay over 10 %,16,8,5.207,16.000,21.000,18,258,2.343,1.088,1.255,234.000,59.000
+exploration,fast decay over 10 %,16,9,5.219,17.000,23.000,19,285,2.618,1.380,1.238,234.000,59.000
+exploration,fast decay over 10 %,16,10,4.853,16.000,20.000,18,255,2.152,1.200,0.952,234.000,59.000
+exploration,fast decay over 10 %,16,11,5.908,17.400,28.000,23,262,2.688,1.425,1.263,234.000,59.000
+exploration,fast decay over 10 %,16,12,5.744,18.000,25.000,20,282,2.805,1.230,1.575,228.000,59.000
+exploration,fast decay over 10 %,16,13,6.235,18.000,29.000,19,304,3.398,2.155,1.243,228.000,59.000
+exploration,fast decay over 10 %,16,14,5.059,15.550,24.000,18,264,2.277,0.818,1.458,234.000,59.000
+exploration,fast decay over 10 %,16,15,4.449,16.000,19.000,18,265,2.032,0.997,1.035,228.000,59.000
+exploration,fast decay over 10 %,16,16,6.382,18.250,27.000,18,290,3.148,1.862,1.287,234.000,59.000
+exploration,fast decay over 10 %,16,17,5.179,16.000,25.000,18,298,2.607,1.495,1.112,228.000,59.000
+exploration,fast decay over 10 %,16,18,5.500,18.000,28.000,28,293,2.713,1.440,1.273,216.000,59.000
+exploration,fast decay over 10 %,16,19,4.632,16.000,19.000,19,288,2.285,1.210,1.075,228.000,59.000
+exploration,fast decay over 10 %,17,0,5.196,16.300,20.000,18,268,2.382,1.242,1.140,234.000,65.000
+exploration,fast decay over 10 %,17,1,10.860,71.000,94.000,90,263,5.448,4.395,1.053,204.000,65.000
+exploration,fast decay over 10 %,17,2,4.971,16.000,25.000,18,272,2.320,1.325,0.995,228.000,65.000
+exploration,fast decay over 10 %,17,3,5.144,16.000,22.000,18,261,2.315,1.030,1.285,234.000,65.000
+exploration,fast decay over 10 %,17,4,5.207,17.000,24.000,20,264,2.395,1.070,1.325,222.000,65.000
+exploration,fast decay over 10 %,17,5,4.295,16.000,20.000,18,259,1.890,1.142,0.748,228.000,65.000
+exploration,fast decay over 10 %,17,6,5.253,18.000,24.000,23,283,2.592,1.280,1.312,228.000,65.000
+exploration,fast decay over 10 %,17,7,5.440,17.400,24.000,20,284,2.657,1.467,1.190,234.000,65.000
+exploration,fast decay over 10 %,17,8,4.570,15.550,22.000,22,258,2.057,0.957,1.100,222.000,65.000
+exploration,fast decay over 10 %,17,9,5.365,17.000,23.000,19,285,2.692,1.438,1.253,234.000,65.000
+exploration,fast decay over 10 %,17,10,4.838,16.000,19.000,18,256,2.145,1.080,1.065,228.000,65.000
+exploration,fast decay over 10 %,17,11,5.700,17.000,28.000,18,262,2.593,1.407,1.187,234.000,65.000
+exploration,fast decay over 10 %,17,12,4.928,16.000,21.000,18,283,2.407,1.048,1.358,228.000,65.000
+exploration,fast decay over 10 %,17,13,6.131,19.000,33.000,24,306,3.342,2.297,1.045,228.000,65.000
+exploration,fast decay over 10 %,17,14,4.359,16.000,20.000,18,263,1.962,0.788,1.173,228.000,65.000
+exploration,fast decay over 10 %,17,15,4.449,16.000,19.000,18,265,2.032,0.997,1.035,228.000,65.000
+exploration,fast decay over 10 %,17,16,6.176,18.000,27.000,18,293,3.047,1.703,1.343,234.000,65.000
+exploration,fast decay over 10 %,17,17,6.457,21.000,39.000,23,294,3.250,2.172,1.078,222.000,65.000
+exploration,fast decay over 10 %,17,18,6.443,18.000,31.000,23,293,3.178,1.958,1.220,228.000,65.000
+exploration,fast decay over 10 %,17,19,4.855,17.000,24.000,23,288,2.395,1.403,0.992,228.000,65.000
+exploration,fast decay over 10 %,18,0,4.884,18.000,24.000,24,270,2.238,0.977,1.262,204.000,54.000
+exploration,fast decay over 10 %,18,1,6.628,21.000,36.000,28,279,3.325,1.737,1.588,216.000,54.000
+exploration,fast decay over 10 %,18,2,5.175,18.000,25.000,23,272,2.415,1.130,1.285,204.000,54.000
+exploration,fast decay over 10 %,18,3,4.493,16.000,21.000,21,262,2.022,0.662,1.360,204.000,54.000
+exploration,fast decay over 10 %,18,4,5.576,17.250,24.000,20,264,2.565,0.925,1.640,216.000,54.000
+exploration,fast decay over 10 %,18,5,4.606,17.000,23.000,23,259,2.027,0.913,1.113,204.000,54.000
+exploration,fast decay over 10 %,18,6,5.807,18.000,35.000,23,282,2.865,1.232,1.633,204.000,54.000
+exploration,fast decay over 10 %,18,7,5.345,18.000,25.000,25,286,2.610,1.120,1.490,216.000,54.000
+exploration,fast decay over 10 %,18,8,5.193,18.000,26.000,23,257,2.337,0.932,1.405,210.000,54.000
+exploration,fast decay over 10 %,18,9,4.907,17.000,28.000,28,288,2.462,1.072,1.390,204.000,54.000
+exploration,fast decay over 10 %,18,10,4.992,17.750,25.000,25,255,2.213,0.935,1.278,210.000,54.000
+exploration,fast decay over 10 %,18,11,5.780,18.000,29.000,25,264,2.630,1.188,1.442,222.000,54.000
+exploration,fast decay over 10 %,18,12,5.003,17.000,26.000,25,282,2.443,0.797,1.647,216.000,54.000
+exploration,fast decay over 10 %,18,13,5.443,18.000,26.000,25,306,2.967,1.253,1.713,210.000,54.000
+exploration,fast decay over 10 %,18,14,5.315,17.550,26.000,26,263,2.392,0.815,1.577,210.000,54.000
+exploration,fast decay over 10 %,18,15,4.967,18.000,29.000,29,264,2.268,0.807,1.462,204.000,54.000
+exploration,fast decay over 10 %,18,16,6.176,18.000,26.000,25,291,3.047,1.413,1.633,216.000,54.000
+exploration,fast decay over 10 %,18,17,5.536,18.000,26.000,26,297,2.787,1.242,1.545,204.000,54.000
+exploration,fast decay over 10 %,18,18,6.088,18.000,30.000,28,291,3.003,1.515,1.488,204.000,54.000
+exploration,fast decay over 10 %,18,19,5.331,18.000,23.000,23,286,2.630,1.105,1.525,210.000,54.000
+exploration,fast decay over 10 %,19,0,4.884,18.000,24.000,24,270,2.238,0.977,1.262,204.000,61.000
+exploration,fast decay over 10 %,19,1,10.468,54.000,84.000,85,267,5.252,1.147,4.105,186.000,61.000
+exploration,fast decay over 10 %,19,2,5.175,18.000,25.000,23,272,2.415,1.130,1.285,204.000,61.000
+exploration,fast decay over 10 %,19,3,4.493,16.000,21.000,21,262,2.022,0.662,1.360,204.000,61.000
+exploration,fast decay over 10 %,19,4,5.576,17.250,24.000,20,264,2.565,0.925,1.640,216.000,61.000
+exploration,fast decay over 10 %,19,5,4.606,17.000,23.000,23,259,2.027,0.913,1.113,204.000,61.000
+exploration,fast decay over 10 %,19,6,5.980,18.000,30.000,22,280,2.950,1.137,1.813,210.000,61.000
+exploration,fast decay over 10 %,19,7,5.345,18.000,25.000,25,286,2.610,1.120,1.490,216.000,61.000
+exploration,fast decay over 10 %,19,8,5.193,18.000,26.000,23,257,2.337,0.932,1.405,210.000,61.000
+exploration,fast decay over 10 %,19,9,4.907,17.000,28.000,28,288,2.462,1.072,1.390,204.000,61.000
+exploration,fast decay over 10 %,19,10,4.992,17.750,25.000,25,255,2.213,0.935,1.278,210.000,61.000
+exploration,fast decay over 10 %,19,11,5.780,18.000,29.000,25,264,2.630,1.188,1.442,222.000,61.000
+exploration,fast decay over 10 %,19,12,5.003,17.000,26.000,25,282,2.443,0.797,1.647,216.000,61.000
+exploration,fast decay over 10 %,19,13,5.443,18.000,26.000,25,306,2.967,1.253,1.713,210.000,61.000
+exploration,fast decay over 10 %,19,14,5.315,17.550,26.000,26,263,2.392,0.815,1.577,210.000,61.000
+exploration,fast decay over 10 %,19,15,4.967,18.000,29.000,29,264,2.268,0.807,1.462,204.000,61.000
+exploration,fast decay over 10 %,19,16,6.176,18.000,26.000,25,291,3.047,1.413,1.633,216.000,61.000
+exploration,fast decay over 10 %,19,17,5.503,18.000,26.000,26,297,2.770,1.060,1.710,204.000,61.000
+exploration,fast decay over 10 %,19,18,6.088,18.000,30.000,28,291,3.003,1.515,1.488,204.000,61.000
+exploration,fast decay over 10 %,19,19,5.331,18.000,23.000,23,286,2.630,1.105,1.525,210.000,61.000
 exploration,constant eps = 0.3,0,0,5.196,16.300,20.000,18,268,2.382,1.242,1.140,234.000,67.000
 exploration,constant eps = 0.3,0,1,6.585,19.000,37.000,30,278,3.303,2.012,1.292,228.000,67.000
 exploration,constant eps = 0.3,0,2,4.757,16.000,25.000,18,272,2.220,1.228,0.992,228.000,67.000
@@ -299,6 +899,306 @@ exploration,constant eps = 0.3,4,16,6.176,18.000,27.000,18,293,3.047,1.703,1.343
 exploration,constant eps = 0.3,4,17,5.762,17.000,29.000,18,297,2.900,1.810,1.090,228.000,61.000
 exploration,constant eps = 0.3,4,18,5.101,18.000,28.000,28,293,2.517,1.298,1.218,216.000,61.000
 exploration,constant eps = 0.3,4,19,4.770,16.000,24.000,23,288,2.353,1.313,1.040,228.000,61.000
+exploration,constant eps = 0.3,5,0,4.738,17.300,24.000,24,270,2.172,0.772,1.400,216.000,56.000
+exploration,constant eps = 0.3,5,1,7.199,20.000,30.000,28,281,3.612,1.582,2.030,228.000,56.000
+exploration,constant eps = 0.3,5,2,5.821,18.000,28.000,28,272,2.717,1.103,1.613,216.000,56.000
+exploration,constant eps = 0.3,5,3,4.948,16.550,21.000,20,262,2.227,0.760,1.467,216.000,56.000
+exploration,constant eps = 0.3,5,4,5.764,18.000,26.000,26,264,2.652,0.983,1.668,216.000,56.000
+exploration,constant eps = 0.3,5,5,4.284,16.000,26.000,26,255,1.885,0.905,0.980,222.000,56.000
+exploration,constant eps = 0.3,5,6,5.605,18.000,30.000,27,280,2.765,1.212,1.553,222.000,56.000
+exploration,constant eps = 0.3,5,7,5.215,18.000,25.000,25,286,2.547,1.117,1.430,216.000,56.000
+exploration,constant eps = 0.3,5,8,5.378,18.550,26.000,23,257,2.420,0.865,1.555,222.000,56.000
+exploration,constant eps = 0.3,5,9,5.123,18.000,29.000,28,287,2.570,1.063,1.507,216.000,56.000
+exploration,constant eps = 0.3,5,10,4.786,17.000,25.000,25,255,2.122,0.837,1.285,210.000,56.000
+exploration,constant eps = 0.3,5,11,5.623,18.000,28.000,28,264,2.558,1.095,1.463,222.000,56.000
+exploration,constant eps = 0.3,5,12,5.717,18.000,34.000,33,282,2.792,0.938,1.853,216.000,56.000
+exploration,constant eps = 0.3,5,13,5.881,18.000,24.000,24,308,3.205,1.315,1.890,216.000,56.000
+exploration,constant eps = 0.3,5,14,5.230,17.000,25.000,23,263,2.353,0.783,1.570,222.000,56.000
+exploration,constant eps = 0.3,5,15,4.555,18.000,28.000,28,265,2.080,0.712,1.368,216.000,56.000
+exploration,constant eps = 0.3,5,16,6.253,18.250,26.000,25,290,3.085,1.437,1.648,222.000,56.000
+exploration,constant eps = 0.3,5,17,5.536,18.000,28.000,28,298,2.787,1.038,1.748,216.000,56.000
+exploration,constant eps = 0.3,5,18,6.064,18.000,30.000,28,291,2.992,1.637,1.355,228.000,56.000
+exploration,constant eps = 0.3,5,19,5.307,18.000,28.000,28,286,2.618,1.033,1.585,222.000,56.000
+exploration,constant eps = 0.3,6,0,5.400,18.000,28.000,28,269,2.475,1.637,0.838,216.000,55.000
+exploration,constant eps = 0.3,6,1,6.442,19.000,28.000,28,282,3.232,1.753,1.478,222.000,55.000
+exploration,constant eps = 0.3,6,2,4.593,18.000,28.000,28,274,2.143,1.315,0.828,216.000,55.000
+exploration,constant eps = 0.3,6,3,4.644,17.000,24.000,24,259,2.090,1.193,0.897,198.000,55.000
+exploration,constant eps = 0.3,6,4,4.837,17.250,28.000,28,265,2.225,1.240,0.985,204.000,55.000
+exploration,constant eps = 0.3,6,5,5.598,17.000,25.000,20,259,2.463,1.613,0.850,216.000,55.000
+exploration,constant eps = 0.3,6,6,5.736,18.000,30.000,26,280,2.830,1.610,1.220,204.000,55.000
+exploration,constant eps = 0.3,6,7,5.225,18.000,21.000,21,283,2.552,1.553,0.998,222.000,55.000
+exploration,constant eps = 0.3,6,8,4.944,16.000,20.000,20,256,2.225,1.233,0.992,210.000,55.000
+exploration,constant eps = 0.3,6,9,5.346,18.000,25.000,25,287,2.682,1.760,0.922,216.000,55.000
+exploration,constant eps = 0.3,6,10,4.898,16.000,22.000,22,256,2.172,1.217,0.955,216.000,55.000
+exploration,constant eps = 0.3,6,11,6.018,18.000,28.000,23,261,2.738,1.670,1.068,228.000,55.000
+exploration,constant eps = 0.3,6,12,5.638,19.000,28.000,28,283,2.753,1.685,1.068,204.000,55.000
+exploration,constant eps = 0.3,6,13,6.379,18.000,26.000,23,303,3.477,2.195,1.282,216.000,55.000
+exploration,constant eps = 0.3,6,14,5.093,18.550,33.000,33,263,2.292,1.382,0.910,198.000,55.000
+exploration,constant eps = 0.3,6,15,4.690,17.000,23.000,23,263,2.142,1.243,0.898,210.000,55.000
+exploration,constant eps = 0.3,6,16,6.608,18.250,27.000,23,292,3.260,2.015,1.245,228.000,55.000
+exploration,constant eps = 0.3,6,17,4.877,16.950,23.000,23,295,2.455,1.465,0.990,216.000,55.000
+exploration,constant eps = 0.3,6,18,6.821,18.000,25.000,24,291,3.365,2.078,1.287,222.000,55.000
+exploration,constant eps = 0.3,6,19,5.182,18.000,28.000,28,285,2.557,1.665,0.892,216.000,55.000
+exploration,constant eps = 0.3,7,0,5.418,18.000,28.000,28,269,2.483,1.667,0.817,216.000,59.000
+exploration,constant eps = 0.3,7,1,6.837,20.000,28.000,28,285,3.430,2.018,1.412,216.000,59.000
+exploration,constant eps = 0.3,7,2,5.336,18.050,28.000,28,274,2.490,1.585,0.905,216.000,59.000
+exploration,constant eps = 0.3,7,3,5.337,18.000,22.000,21,259,2.402,1.330,1.072,210.000,59.000
+exploration,constant eps = 0.3,7,4,4.989,18.000,28.000,28,262,2.295,1.378,0.917,204.000,59.000
+exploration,constant eps = 0.3,7,5,5.742,18.000,25.000,25,259,2.527,1.745,0.782,216.000,59.000
+exploration,constant eps = 0.3,7,6,5.777,18.000,30.000,21,280,2.850,1.582,1.268,216.000,59.000
+exploration,constant eps = 0.3,7,7,5.444,18.000,28.000,28,283,2.658,1.740,0.918,222.000,59.000
+exploration,constant eps = 0.3,7,8,4.715,16.000,27.000,27,258,2.122,1.257,0.865,210.000,59.000
+exploration,constant eps = 0.3,7,9,5.973,18.000,26.000,25,286,2.997,1.798,1.198,222.000,59.000
+exploration,constant eps = 0.3,7,10,4.778,16.000,28.000,28,256,2.118,1.238,0.880,204.000,59.000
+exploration,constant eps = 0.3,7,11,5.018,16.000,24.000,24,264,2.283,1.387,0.897,222.000,59.000
+exploration,constant eps = 0.3,7,12,5.788,18.400,28.000,28,283,2.827,1.797,1.030,216.000,59.000
+exploration,constant eps = 0.3,7,13,6.820,18.000,28.000,26,307,3.717,2.240,1.477,222.000,59.000
+exploration,constant eps = 0.3,7,14,4.900,17.000,28.000,28,263,2.205,1.215,0.990,198.000,59.000
+exploration,constant eps = 0.3,7,15,4.872,18.000,25.000,25,263,2.225,1.345,0.880,210.000,59.000
+exploration,constant eps = 0.3,7,16,6.622,19.000,27.000,22,291,3.267,1.953,1.313,234.000,59.000
+exploration,constant eps = 0.3,7,17,5.262,17.000,25.000,25,294,2.648,1.635,1.013,216.000,59.000
+exploration,constant eps = 0.3,7,18,6.213,18.000,27.000,23,293,3.065,1.830,1.235,228.000,59.000
+exploration,constant eps = 0.3,7,19,5.601,18.000,26.000,26,288,2.763,1.683,1.080,222.000,59.000
+exploration,constant eps = 0.3,8,0,5.418,18.000,28.000,28,269,2.483,1.667,0.817,216.000,61.000
+exploration,constant eps = 0.3,8,1,6.834,19.000,30.000,28,287,3.428,2.168,1.260,216.000,61.000
+exploration,constant eps = 0.3,8,2,5.336,18.050,28.000,28,274,2.490,1.585,0.905,216.000,61.000
+exploration,constant eps = 0.3,8,3,5.337,18.000,22.000,21,259,2.402,1.330,1.072,210.000,61.000
+exploration,constant eps = 0.3,8,4,5.283,18.000,28.000,28,262,2.430,1.445,0.985,204.000,61.000
+exploration,constant eps = 0.3,8,5,5.742,18.000,25.000,25,259,2.527,1.745,0.782,216.000,61.000
+exploration,constant eps = 0.3,8,6,5.777,18.000,30.000,21,280,2.850,1.582,1.268,216.000,61.000
+exploration,constant eps = 0.3,8,7,5.444,18.000,28.000,28,283,2.658,1.740,0.918,222.000,61.000
+exploration,constant eps = 0.3,8,8,4.715,16.000,27.000,27,258,2.122,1.257,0.865,210.000,61.000
+exploration,constant eps = 0.3,8,9,5.973,18.000,26.000,25,286,2.997,1.798,1.198,222.000,61.000
+exploration,constant eps = 0.3,8,10,4.778,16.000,28.000,28,256,2.118,1.238,0.880,204.000,61.000
+exploration,constant eps = 0.3,8,11,5.103,18.000,24.000,24,264,2.322,1.452,0.870,216.000,61.000
+exploration,constant eps = 0.3,8,12,5.788,18.400,28.000,28,283,2.827,1.797,1.030,216.000,61.000
+exploration,constant eps = 0.3,8,13,6.820,18.000,28.000,26,307,3.717,2.240,1.477,222.000,61.000
+exploration,constant eps = 0.3,8,14,4.967,17.000,26.000,26,263,2.235,1.262,0.973,198.000,61.000
+exploration,constant eps = 0.3,8,15,4.872,18.000,25.000,25,263,2.225,1.345,0.880,210.000,61.000
+exploration,constant eps = 0.3,8,16,6.497,18.000,26.000,22,290,3.205,1.987,1.218,222.000,61.000
+exploration,constant eps = 0.3,8,17,5.262,17.000,25.000,25,294,2.648,1.635,1.013,216.000,61.000
+exploration,constant eps = 0.3,8,18,6.213,18.000,27.000,23,293,3.065,1.830,1.235,228.000,61.000
+exploration,constant eps = 0.3,8,19,5.601,18.000,26.000,26,288,2.763,1.683,1.080,222.000,61.000
+exploration,constant eps = 0.3,9,0,5.418,18.000,28.000,28,269,2.483,1.667,0.817,216.000,63.000
+exploration,constant eps = 0.3,9,1,6.930,21.000,30.000,28,284,3.477,2.197,1.280,222.000,63.000
+exploration,constant eps = 0.3,9,2,5.336,18.050,28.000,28,274,2.490,1.585,0.905,216.000,63.000
+exploration,constant eps = 0.3,9,3,5.337,18.000,22.000,21,259,2.402,1.330,1.072,210.000,63.000
+exploration,constant eps = 0.3,9,4,5.645,18.000,25.000,25,262,2.597,1.320,1.277,216.000,63.000
+exploration,constant eps = 0.3,9,5,5.742,18.000,25.000,25,259,2.527,1.745,0.782,216.000,63.000
+exploration,constant eps = 0.3,9,6,5.919,18.000,30.000,26,280,2.920,1.675,1.245,216.000,63.000
+exploration,constant eps = 0.3,9,7,5.444,18.000,28.000,28,283,2.658,1.740,0.918,222.000,63.000
+exploration,constant eps = 0.3,9,8,4.630,16.000,22.000,22,258,2.083,1.217,0.867,210.000,63.000
+exploration,constant eps = 0.3,9,9,5.721,18.000,29.000,26,291,2.870,1.983,0.887,222.000,63.000
+exploration,constant eps = 0.3,9,10,5.105,16.000,21.000,21,256,2.263,1.347,0.917,216.000,63.000
+exploration,constant eps = 0.3,9,11,5.103,18.000,24.000,24,264,2.322,1.452,0.870,216.000,63.000
+exploration,constant eps = 0.3,9,12,5.788,18.400,28.000,28,283,2.827,1.797,1.030,216.000,63.000
+exploration,constant eps = 0.3,9,13,7.226,21.000,28.000,26,303,3.938,2.617,1.322,228.000,63.000
+exploration,constant eps = 0.3,9,14,4.926,18.550,28.000,28,263,2.217,1.342,0.875,198.000,63.000
+exploration,constant eps = 0.3,9,15,4.872,18.000,25.000,25,263,2.225,1.345,0.880,210.000,63.000
+exploration,constant eps = 0.3,9,16,6.497,18.000,26.000,22,290,3.205,1.987,1.218,222.000,63.000
+exploration,constant eps = 0.3,9,17,5.967,18.000,31.000,23,297,3.003,1.783,1.220,234.000,63.000
+exploration,constant eps = 0.3,9,18,6.213,18.000,27.000,23,293,3.065,1.830,1.235,228.000,63.000
+exploration,constant eps = 0.3,9,19,5.601,18.000,26.000,26,288,2.763,1.683,1.080,222.000,63.000
+exploration,constant eps = 0.3,10,0,5.418,18.000,28.000,28,269,2.483,1.667,0.817,216.000,56.000
+exploration,constant eps = 0.3,10,1,6.771,21.000,30.000,28,284,3.397,2.145,1.252,222.000,56.000
+exploration,constant eps = 0.3,10,2,5.389,18.050,30.000,30,271,2.515,1.618,0.897,216.000,56.000
+exploration,constant eps = 0.3,10,3,5.337,18.000,22.000,21,259,2.402,1.330,1.072,210.000,56.000
+exploration,constant eps = 0.3,10,4,5.645,18.000,25.000,25,262,2.597,1.320,1.277,216.000,56.000
+exploration,constant eps = 0.3,10,5,5.742,18.000,25.000,25,259,2.527,1.745,0.782,216.000,56.000
+exploration,constant eps = 0.3,10,6,5.919,18.000,30.000,26,280,2.920,1.675,1.245,216.000,56.000
+exploration,constant eps = 0.3,10,7,5.444,18.000,28.000,28,283,2.658,1.740,0.918,222.000,56.000
+exploration,constant eps = 0.3,10,8,4.630,16.000,22.000,22,258,2.083,1.217,0.867,210.000,56.000
+exploration,constant eps = 0.3,10,9,5.721,18.000,29.000,26,291,2.870,1.983,0.887,222.000,56.000
+exploration,constant eps = 0.3,10,10,5.124,16.000,22.000,22,256,2.272,1.370,0.902,216.000,56.000
+exploration,constant eps = 0.3,10,11,5.018,16.000,24.000,24,264,2.283,1.387,0.897,222.000,56.000
+exploration,constant eps = 0.3,10,12,5.922,18.000,33.000,33,283,2.892,1.892,1.000,216.000,56.000
+exploration,constant eps = 0.3,10,13,7.226,21.000,28.000,26,303,3.938,2.617,1.322,228.000,56.000
+exploration,constant eps = 0.3,10,14,4.926,18.550,28.000,28,263,2.217,1.342,0.875,198.000,56.000
+exploration,constant eps = 0.3,10,15,4.872,18.000,25.000,25,263,2.225,1.345,0.880,210.000,56.000
+exploration,constant eps = 0.3,10,16,6.622,19.000,27.000,22,291,3.267,1.953,1.313,234.000,56.000
+exploration,constant eps = 0.3,10,17,5.924,17.950,26.000,25,296,2.982,1.797,1.185,222.000,56.000
+exploration,constant eps = 0.3,10,18,6.213,18.000,27.000,23,293,3.065,1.830,1.235,228.000,56.000
+exploration,constant eps = 0.3,10,19,5.601,18.000,26.000,26,288,2.763,1.683,1.080,222.000,56.000
+exploration,constant eps = 0.3,11,0,5.196,16.300,20.000,18,268,2.382,1.242,1.140,234.000,55.000
+exploration,constant eps = 0.3,11,1,6.229,18.000,30.000,25,283,3.125,1.773,1.352,228.000,55.000
+exploration,constant eps = 0.3,11,2,4.971,16.000,25.000,18,272,2.320,1.325,0.995,228.000,55.000
+exploration,constant eps = 0.3,11,3,5.144,16.000,22.000,18,261,2.315,1.030,1.285,234.000,55.000
+exploration,constant eps = 0.3,11,4,5.315,17.000,24.000,20,264,2.445,1.088,1.357,222.000,55.000
+exploration,constant eps = 0.3,11,5,4.295,16.000,20.000,18,259,1.890,1.142,0.748,228.000,55.000
+exploration,constant eps = 0.3,11,6,5.253,18.000,24.000,23,283,2.592,1.280,1.312,228.000,55.000
+exploration,constant eps = 0.3,11,7,5.440,17.400,24.000,20,284,2.657,1.467,1.190,234.000,55.000
+exploration,constant eps = 0.3,11,8,4.570,15.550,22.000,22,258,2.057,0.957,1.100,222.000,55.000
+exploration,constant eps = 0.3,11,9,5.365,17.000,23.000,19,285,2.692,1.438,1.253,234.000,55.000
+exploration,constant eps = 0.3,11,10,4.545,15.750,20.000,18,255,2.015,1.127,0.888,222.000,55.000
+exploration,constant eps = 0.3,11,11,5.700,17.000,28.000,18,262,2.593,1.407,1.187,234.000,55.000
+exploration,constant eps = 0.3,11,12,4.928,16.000,21.000,18,283,2.407,1.048,1.358,228.000,55.000
+exploration,constant eps = 0.3,11,13,6.468,19.000,29.000,24,303,3.525,2.317,1.208,228.000,55.000
+exploration,constant eps = 0.3,11,14,4.359,16.000,20.000,18,263,1.962,0.788,1.173,228.000,55.000
+exploration,constant eps = 0.3,11,15,4.449,16.000,19.000,18,265,2.032,0.997,1.035,228.000,55.000
+exploration,constant eps = 0.3,11,16,6.176,18.000,27.000,18,293,3.047,1.703,1.343,234.000,55.000
+exploration,constant eps = 0.3,11,17,5.762,17.000,29.000,18,297,2.900,1.810,1.090,228.000,55.000
+exploration,constant eps = 0.3,11,18,6.277,18.000,25.000,19,293,3.097,1.825,1.272,228.000,55.000
+exploration,constant eps = 0.3,11,19,4.544,16.250,24.000,23,288,2.242,1.277,0.965,228.000,55.000
+exploration,constant eps = 0.3,12,0,4.960,17.000,19.000,19,269,2.273,1.172,1.102,234.000,62.000
+exploration,constant eps = 0.3,12,1,6.924,19.000,29.000,22,282,3.473,1.847,1.627,234.000,62.000
+exploration,constant eps = 0.3,12,2,5.854,18.000,27.000,18,272,2.732,1.342,1.390,240.000,62.000
+exploration,constant eps = 0.3,12,3,4.622,15.000,19.000,18,262,2.080,0.835,1.245,234.000,62.000
+exploration,constant eps = 0.3,12,4,4.656,16.000,20.000,20,262,2.142,0.867,1.275,240.000,62.000
+exploration,constant eps = 0.3,12,5,4.917,16.000,20.000,18,259,2.163,1.317,0.847,240.000,62.000
+exploration,constant eps = 0.3,12,6,5.497,17.250,25.000,18,281,2.712,1.338,1.373,240.000,62.000
+exploration,constant eps = 0.3,12,7,4.860,16.000,24.000,19,280,2.373,1.270,1.103,240.000,62.000
+exploration,constant eps = 0.3,12,8,4.404,16.000,21.000,18,258,1.982,0.955,1.027,234.000,62.000
+exploration,constant eps = 0.3,12,9,5.575,18.000,28.000,18,287,2.797,1.673,1.123,240.000,62.000
+exploration,constant eps = 0.3,12,10,5.071,16.000,22.000,22,255,2.248,1.203,1.045,234.000,62.000
+exploration,constant eps = 0.3,12,11,5.601,17.400,23.000,23,262,2.548,1.177,1.372,234.000,62.000
+exploration,constant eps = 0.3,12,12,5.471,17.000,27.000,18,283,2.672,1.048,1.623,240.000,62.000
+exploration,constant eps = 0.3,12,13,6.899,19.000,26.000,23,307,3.760,2.058,1.702,234.000,62.000
+exploration,constant eps = 0.3,12,14,4.467,16.000,20.000,18,264,2.010,0.852,1.158,234.000,62.000
+exploration,constant eps = 0.3,12,15,4.876,16.000,19.000,18,260,2.227,1.183,1.043,240.000,62.000
+exploration,constant eps = 0.3,12,16,6.449,18.000,26.000,18,287,3.182,1.960,1.222,240.000,62.000
+exploration,constant eps = 0.3,12,17,5.483,16.950,26.000,18,295,2.760,1.562,1.198,240.000,62.000
+exploration,constant eps = 0.3,12,18,5.946,18.000,25.000,18,293,2.933,1.807,1.127,240.000,62.000
+exploration,constant eps = 0.3,12,19,5.098,16.250,20.000,19,288,2.515,1.207,1.308,240.000,62.000
+exploration,constant eps = 0.3,13,0,5.575,19.000,26.000,26,269,2.555,1.275,1.280,180.000,55.000
+exploration,constant eps = 0.3,13,1,5.877,19.000,28.000,28,285,2.948,1.407,1.542,192.000,55.000
+exploration,constant eps = 0.3,13,2,4.986,18.000,28.000,28,273,2.327,1.198,1.128,186.000,55.000
+exploration,constant eps = 0.3,13,3,5.067,18.000,24.000,24,260,2.280,1.063,1.217,186.000,55.000
+exploration,constant eps = 0.3,13,4,6.047,18.000,22.000,22,263,2.782,1.323,1.458,198.000,55.000
+exploration,constant eps = 0.3,13,5,4.799,17.000,27.000,27,259,2.112,1.145,0.967,186.000,55.000
+exploration,constant eps = 0.3,13,6,6.179,19.000,30.000,25,280,3.048,1.408,1.640,198.000,55.000
+exploration,constant eps = 0.3,13,7,5.266,18.000,26.000,26,282,2.572,1.343,1.228,204.000,55.000
+exploration,constant eps = 0.3,13,8,5.219,19.000,26.000,26,259,2.348,1.078,1.270,180.000,55.000
+exploration,constant eps = 0.3,13,9,4.877,18.000,26.000,25,286,2.447,1.208,1.238,186.000,55.000
+exploration,constant eps = 0.3,13,10,5.398,18.750,29.000,27,255,2.393,1.263,1.130,186.000,55.000
+exploration,constant eps = 0.3,13,11,5.802,18.000,29.000,28,264,2.640,1.290,1.350,204.000,55.000
+exploration,constant eps = 0.3,13,12,4.969,19.000,33.000,33,284,2.427,1.177,1.250,174.000,55.000
+exploration,constant eps = 0.3,13,13,5.697,18.700,26.000,26,306,3.105,1.470,1.635,192.000,55.000
+exploration,constant eps = 0.3,13,14,5.085,18.000,24.000,23,264,2.288,1.148,1.140,180.000,55.000
+exploration,constant eps = 0.3,13,15,5.047,18.000,28.000,26,262,2.305,1.097,1.208,186.000,55.000
+exploration,constant eps = 0.3,13,16,5.655,19.000,30.000,28,292,2.790,1.418,1.372,192.000,55.000
+exploration,constant eps = 0.3,13,17,4.957,18.950,25.000,25,298,2.495,1.363,1.132,186.000,55.000
+exploration,constant eps = 0.3,13,18,5.750,19.000,28.000,28,290,2.837,1.347,1.490,198.000,55.000
+exploration,constant eps = 0.3,13,19,5.145,17.250,28.000,26,286,2.538,1.272,1.267,198.000,55.000
+exploration,constant eps = 0.3,14,0,5.491,18.000,24.000,24,270,2.517,1.040,1.477,204.000,58.000
+exploration,constant eps = 0.3,14,1,6.545,20.000,30.000,28,285,3.283,1.403,1.880,210.000,58.000
+exploration,constant eps = 0.3,14,2,5.104,18.000,25.000,23,272,2.382,1.097,1.285,204.000,58.000
+exploration,constant eps = 0.3,14,3,4.519,17.100,25.000,25,260,2.033,0.610,1.423,210.000,58.000
+exploration,constant eps = 0.3,14,4,5.746,18.000,26.000,26,264,2.643,0.952,1.692,216.000,58.000
+exploration,constant eps = 0.3,14,5,4.568,17.000,23.000,23,259,2.010,0.897,1.113,204.000,58.000
+exploration,constant eps = 0.3,14,6,5.209,17.000,30.000,27,280,2.570,1.018,1.552,210.000,58.000
+exploration,constant eps = 0.3,14,7,5.693,18.000,26.000,25,286,2.780,1.240,1.540,216.000,58.000
+exploration,constant eps = 0.3,14,8,5.644,18.000,26.000,25,258,2.540,0.920,1.620,222.000,58.000
+exploration,constant eps = 0.3,14,9,4.711,17.000,28.000,28,287,2.363,1.035,1.328,216.000,58.000
+exploration,constant eps = 0.3,14,10,5.135,18.000,25.000,25,255,2.277,0.940,1.337,210.000,58.000
+exploration,constant eps = 0.3,14,11,5.780,18.000,29.000,25,264,2.630,1.188,1.442,222.000,58.000
+exploration,constant eps = 0.3,14,12,5.113,17.000,26.000,23,279,2.497,0.818,1.678,222.000,58.000
+exploration,constant eps = 0.3,14,13,5.440,18.000,26.000,25,308,2.965,1.152,1.813,204.000,58.000
+exploration,constant eps = 0.3,14,14,5.185,16.000,26.000,26,263,2.333,0.802,1.532,216.000,58.000
+exploration,constant eps = 0.3,14,15,4.905,17.350,29.000,29,264,2.240,0.765,1.475,210.000,58.000
+exploration,constant eps = 0.3,14,16,5.642,18.000,26.000,25,291,2.783,1.415,1.368,204.000,58.000
+exploration,constant eps = 0.3,14,17,5.474,18.000,28.000,28,298,2.755,1.067,1.688,204.000,58.000
+exploration,constant eps = 0.3,14,18,5.865,18.250,30.000,28,291,2.893,1.303,1.590,204.000,58.000
+exploration,constant eps = 0.3,14,19,5.280,18.000,28.000,28,286,2.605,1.035,1.570,210.000,58.000
+exploration,constant eps = 0.3,15,0,5.196,16.300,20.000,18,268,2.382,1.242,1.140,234.000,58.000
+exploration,constant eps = 0.3,15,1,6.013,18.000,30.000,20,282,3.017,1.638,1.378,234.000,58.000
+exploration,constant eps = 0.3,15,2,4.971,16.000,25.000,18,272,2.320,1.325,0.995,228.000,58.000
+exploration,constant eps = 0.3,15,3,5.144,16.000,22.000,18,261,2.315,1.030,1.285,234.000,58.000
+exploration,constant eps = 0.3,15,4,4.703,16.000,19.000,18,265,2.163,0.852,1.312,228.000,58.000
+exploration,constant eps = 0.3,15,5,4.295,16.000,20.000,18,259,1.890,1.142,0.748,228.000,58.000
+exploration,constant eps = 0.3,15,6,5.666,17.000,24.000,23,280,2.795,1.303,1.492,234.000,58.000
+exploration,constant eps = 0.3,15,7,5.440,17.400,24.000,20,284,2.657,1.467,1.190,234.000,58.000
+exploration,constant eps = 0.3,15,8,4.570,15.550,22.000,22,258,2.057,0.957,1.100,222.000,58.000
+exploration,constant eps = 0.3,15,9,5.365,17.000,23.000,19,285,2.692,1.438,1.253,234.000,58.000
+exploration,constant eps = 0.3,15,10,4.838,16.000,19.000,18,256,2.145,1.080,1.065,228.000,58.000
+exploration,constant eps = 0.3,15,11,5.700,17.000,28.000,18,262,2.593,1.407,1.187,234.000,58.000
+exploration,constant eps = 0.3,15,12,4.928,16.000,21.000,18,283,2.407,1.048,1.358,228.000,58.000
+exploration,constant eps = 0.3,15,13,6.245,18.000,29.000,19,302,3.403,2.160,1.243,234.000,58.000
+exploration,constant eps = 0.3,15,14,4.359,16.000,20.000,18,263,1.962,0.788,1.173,228.000,58.000
+exploration,constant eps = 0.3,15,15,4.449,16.000,19.000,18,265,2.032,0.997,1.035,228.000,58.000
+exploration,constant eps = 0.3,15,16,6.176,18.000,27.000,18,293,3.047,1.703,1.343,234.000,58.000
+exploration,constant eps = 0.3,15,17,5.179,16.000,25.000,18,298,2.607,1.495,1.112,228.000,58.000
+exploration,constant eps = 0.3,15,18,6.277,18.000,25.000,19,293,3.097,1.825,1.272,228.000,58.000
+exploration,constant eps = 0.3,15,19,4.632,16.000,19.000,19,288,2.285,1.210,1.075,228.000,58.000
+exploration,constant eps = 0.3,16,0,5.575,19.000,26.000,26,269,2.555,1.275,1.280,180.000,57.000
+exploration,constant eps = 0.3,16,1,5.930,18.000,28.000,28,285,2.975,1.388,1.587,192.000,57.000
+exploration,constant eps = 0.3,16,2,5.071,18.050,31.000,31,273,2.367,1.168,1.198,186.000,57.000
+exploration,constant eps = 0.3,16,3,5.067,18.000,24.000,24,260,2.280,1.063,1.217,186.000,57.000
+exploration,constant eps = 0.3,16,4,5.779,18.000,26.000,26,263,2.658,1.273,1.385,198.000,57.000
+exploration,constant eps = 0.3,16,5,4.799,17.000,27.000,27,259,2.112,1.145,0.967,186.000,57.000
+exploration,constant eps = 0.3,16,6,5.899,19.000,30.000,25,280,2.910,1.370,1.540,198.000,57.000
+exploration,constant eps = 0.3,16,7,5.123,18.000,25.000,25,281,2.502,1.252,1.250,192.000,57.000
+exploration,constant eps = 0.3,16,8,5.326,20.000,26.000,26,258,2.397,1.080,1.317,186.000,57.000
+exploration,constant eps = 0.3,16,9,4.867,18.000,28.000,28,289,2.442,1.142,1.300,198.000,57.000
+exploration,constant eps = 0.3,16,10,5.361,18.000,30.000,30,255,2.377,1.192,1.185,186.000,57.000
+exploration,constant eps = 0.3,16,11,5.802,18.000,29.000,28,264,2.640,1.290,1.350,204.000,57.000
+exploration,constant eps = 0.3,16,12,4.969,19.000,33.000,33,284,2.427,1.177,1.250,174.000,57.000
+exploration,constant eps = 0.3,16,13,5.697,18.700,26.000,26,306,3.105,1.470,1.635,192.000,57.000
+exploration,constant eps = 0.3,16,14,5.144,19.000,26.000,26,264,2.315,1.148,1.167,180.000,57.000
+exploration,constant eps = 0.3,16,15,5.004,17.350,23.000,23,259,2.285,1.093,1.192,192.000,57.000
+exploration,constant eps = 0.3,16,16,5.655,19.000,30.000,28,292,2.790,1.418,1.372,192.000,57.000
+exploration,constant eps = 0.3,16,17,4.957,18.950,25.000,25,298,2.495,1.363,1.132,186.000,57.000
+exploration,constant eps = 0.3,16,18,5.547,19.000,28.000,28,290,2.737,1.212,1.525,198.000,57.000
+exploration,constant eps = 0.3,16,19,5.145,17.250,28.000,26,286,2.538,1.272,1.267,198.000,57.000
+exploration,constant eps = 0.3,17,0,5.313,19.000,26.000,26,269,2.435,1.080,1.355,180.000,59.000
+exploration,constant eps = 0.3,17,1,6.007,19.000,29.000,28,280,3.013,1.807,1.207,204.000,59.000
+exploration,constant eps = 0.3,17,2,5.568,18.000,28.000,28,273,2.598,1.338,1.260,198.000,59.000
+exploration,constant eps = 0.3,17,3,5.130,18.000,28.000,28,260,2.308,0.960,1.348,186.000,59.000
+exploration,constant eps = 0.3,17,4,5.978,18.000,28.000,28,263,2.750,1.307,1.443,210.000,59.000
+exploration,constant eps = 0.3,17,5,4.894,18.000,26.000,26,259,2.153,1.182,0.972,186.000,59.000
+exploration,constant eps = 0.3,17,6,6.152,19.000,30.000,26,280,3.035,1.638,1.397,204.000,59.000
+exploration,constant eps = 0.3,17,7,5.085,18.000,26.000,26,282,2.483,1.373,1.110,204.000,59.000
+exploration,constant eps = 0.3,17,8,4.863,18.550,26.000,26,259,2.188,1.022,1.167,180.000,59.000
+exploration,constant eps = 0.3,17,9,5.319,18.000,28.000,28,288,2.668,1.327,1.342,192.000,59.000
+exploration,constant eps = 0.3,17,10,5.199,18.000,29.000,27,255,2.305,1.133,1.172,198.000,59.000
+exploration,constant eps = 0.3,17,11,5.062,17.400,28.000,28,264,2.303,1.203,1.100,204.000,59.000
+exploration,constant eps = 0.3,17,12,5.171,18.000,33.000,33,284,2.525,1.268,1.257,198.000,59.000
+exploration,constant eps = 0.3,17,13,5.914,18.000,28.000,26,304,3.223,1.745,1.478,222.000,59.000
+exploration,constant eps = 0.3,17,14,4.896,18.550,27.000,26,264,2.203,1.073,1.130,180.000,59.000
+exploration,constant eps = 0.3,17,15,4.708,18.000,24.000,24,260,2.150,1.175,0.975,192.000,59.000
+exploration,constant eps = 0.3,17,16,5.963,18.250,30.000,27,291,2.942,1.468,1.473,210.000,59.000
+exploration,constant eps = 0.3,17,17,5.281,18.000,25.000,25,299,2.658,1.365,1.293,204.000,59.000
+exploration,constant eps = 0.3,17,18,5.905,18.000,26.000,26,291,2.913,1.507,1.407,204.000,59.000
+exploration,constant eps = 0.3,17,19,5.392,19.000,28.000,26,286,2.660,1.392,1.268,198.000,59.000
+exploration,constant eps = 0.3,18,0,4.738,17.300,24.000,24,270,2.172,0.772,1.400,216.000,55.000
+exploration,constant eps = 0.3,18,1,6.847,19.000,29.000,22,282,3.435,1.613,1.822,234.000,55.000
+exploration,constant eps = 0.3,18,2,5.821,18.000,28.000,28,272,2.717,1.103,1.613,216.000,55.000
+exploration,constant eps = 0.3,18,3,6.126,18.000,28.000,28,261,2.757,0.942,1.815,228.000,55.000
+exploration,constant eps = 0.3,18,4,5.978,18.000,26.000,26,264,2.750,0.955,1.795,216.000,55.000
+exploration,constant eps = 0.3,18,5,4.398,16.000,26.000,26,255,1.935,0.880,1.055,210.000,55.000
+exploration,constant eps = 0.3,18,6,5.432,18.250,35.000,27,282,2.680,1.307,1.373,216.000,55.000
+exploration,constant eps = 0.3,18,7,5.215,18.000,25.000,25,286,2.547,1.117,1.430,216.000,55.000
+exploration,constant eps = 0.3,18,8,5.285,18.550,26.000,23,258,2.378,0.868,1.510,222.000,55.000
+exploration,constant eps = 0.3,18,9,5.478,18.000,28.000,28,287,2.748,1.210,1.538,216.000,55.000
+exploration,constant eps = 0.3,18,10,4.835,18.000,25.000,25,255,2.143,0.878,1.265,210.000,55.000
+exploration,constant eps = 0.3,18,11,5.623,18.000,28.000,28,264,2.558,1.095,1.463,222.000,55.000
+exploration,constant eps = 0.3,18,12,5.720,18.000,34.000,33,282,2.793,0.935,1.858,216.000,55.000
+exploration,constant eps = 0.3,18,13,6.587,18.000,27.000,23,308,3.590,1.852,1.738,228.000,55.000
+exploration,constant eps = 0.3,18,14,5.611,18.000,26.000,23,265,2.525,0.730,1.795,228.000,55.000
+exploration,constant eps = 0.3,18,15,4.555,18.000,28.000,28,265,2.080,0.712,1.368,216.000,55.000
+exploration,constant eps = 0.3,18,16,6.253,18.250,26.000,25,290,3.085,1.437,1.648,222.000,55.000
+exploration,constant eps = 0.3,18,17,5.662,18.000,25.000,23,296,2.850,1.172,1.678,222.000,55.000
+exploration,constant eps = 0.3,18,18,6.064,18.000,30.000,28,291,2.992,1.637,1.355,228.000,55.000
+exploration,constant eps = 0.3,18,19,5.307,18.000,28.000,28,286,2.618,1.033,1.585,222.000,55.000
+exploration,constant eps = 0.3,19,0,4.738,18.000,25.000,25,267,2.172,0.907,1.265,186.000,54.000
+exploration,constant eps = 0.3,19,1,6.272,18.000,30.000,27,287,3.147,1.658,1.488,204.000,54.000
+exploration,constant eps = 0.3,19,2,4.986,18.050,28.000,28,273,2.327,1.235,1.092,186.000,54.000
+exploration,constant eps = 0.3,19,3,5.204,18.000,24.000,24,260,2.342,1.118,1.223,186.000,54.000
+exploration,constant eps = 0.3,19,4,5.663,18.000,28.000,28,263,2.605,1.357,1.248,198.000,54.000
+exploration,constant eps = 0.3,19,5,5.015,18.000,26.000,26,259,2.207,1.217,0.990,186.000,54.000
+exploration,constant eps = 0.3,19,6,6.152,19.000,30.000,26,280,3.035,1.638,1.397,204.000,54.000
+exploration,constant eps = 0.3,19,7,5.085,18.000,26.000,26,282,2.483,1.373,1.110,204.000,54.000
+exploration,constant eps = 0.3,19,8,4.926,18.550,26.000,26,259,2.217,1.052,1.165,180.000,54.000
+exploration,constant eps = 0.3,19,9,5.209,20.000,26.000,25,291,2.613,1.352,1.262,186.000,54.000
+exploration,constant eps = 0.3,19,10,5.184,19.750,29.000,27,255,2.298,1.207,1.092,186.000,54.000
+exploration,constant eps = 0.3,19,11,5.271,18.000,28.000,28,264,2.398,1.238,1.160,204.000,54.000
+exploration,constant eps = 0.3,19,12,5.614,18.000,33.000,33,282,2.742,1.395,1.347,192.000,54.000
+exploration,constant eps = 0.3,19,13,5.615,18.000,28.000,26,306,3.060,1.553,1.507,204.000,54.000
+exploration,constant eps = 0.3,19,14,4.893,18.550,28.000,28,264,2.202,1.098,1.103,180.000,54.000
+exploration,constant eps = 0.3,19,15,4.686,18.350,24.000,24,260,2.140,1.193,0.947,192.000,54.000
+exploration,constant eps = 0.3,19,16,6.179,18.000,25.000,25,291,3.048,1.422,1.627,210.000,54.000
+exploration,constant eps = 0.3,19,17,5.066,17.950,28.000,28,295,2.550,1.308,1.242,204.000,54.000
+exploration,constant eps = 0.3,19,18,6.078,18.000,28.000,28,290,2.998,1.503,1.495,210.000,54.000
+exploration,constant eps = 0.3,19,19,5.392,19.000,28.000,26,286,2.660,1.392,1.268,198.000,54.000
 exploration,no exploration (eps = 0),0,0,5.575,19.000,26.000,26,269,2.555,1.275,1.280,180.000,52.000
 exploration,no exploration (eps = 0),0,1,5.877,19.000,28.000,28,285,2.948,1.407,1.542,192.000,52.000
 exploration,no exploration (eps = 0),0,2,4.986,18.000,28.000,28,273,2.327,1.198,1.128,186.000,52.000
@@ -399,6 +1299,306 @@ exploration,no exploration (eps = 0),4,16,6.608,18.250,27.000,23,292,3.260,2.015
 exploration,no exploration (eps = 0),4,17,4.877,16.950,23.000,23,295,2.455,1.465,0.990,216.000,52.000
 exploration,no exploration (eps = 0),4,18,111.064,455.750,538.000,538,174,54.792,0.242,54.550,24.000,52.000
 exploration,no exploration (eps = 0),4,19,5.182,18.000,28.000,28,285,2.557,1.665,0.892,216.000,52.000
+exploration,no exploration (eps = 0),5,0,5.575,19.000,26.000,26,269,2.555,1.275,1.280,180.000,54.000
+exploration,no exploration (eps = 0),5,1,5.900,18.000,30.000,28,287,2.960,1.513,1.447,192.000,54.000
+exploration,no exploration (eps = 0),5,2,4.986,18.000,28.000,28,273,2.327,1.198,1.128,186.000,54.000
+exploration,no exploration (eps = 0),5,3,5.067,18.000,24.000,24,260,2.280,1.063,1.217,186.000,54.000
+exploration,no exploration (eps = 0),5,4,6.047,18.000,22.000,22,263,2.782,1.323,1.458,198.000,54.000
+exploration,no exploration (eps = 0),5,5,4.799,17.000,27.000,27,259,2.112,1.145,0.967,186.000,54.000
+exploration,no exploration (eps = 0),5,6,6.179,19.000,30.000,25,280,3.048,1.408,1.640,198.000,54.000
+exploration,no exploration (eps = 0),5,7,5.266,18.000,26.000,26,282,2.572,1.343,1.228,204.000,54.000
+exploration,no exploration (eps = 0),5,8,5.219,19.000,26.000,26,259,2.348,1.078,1.270,180.000,54.000
+exploration,no exploration (eps = 0),5,9,4.877,18.000,26.000,25,286,2.447,1.208,1.238,186.000,54.000
+exploration,no exploration (eps = 0),5,10,5.297,18.000,28.000,28,255,2.348,1.170,1.178,186.000,54.000
+exploration,no exploration (eps = 0),5,11,5.802,18.000,29.000,28,264,2.640,1.290,1.350,204.000,54.000
+exploration,no exploration (eps = 0),5,12,4.669,19.000,28.000,28,284,2.280,1.113,1.167,174.000,54.000
+exploration,no exploration (eps = 0),5,13,5.697,18.700,26.000,26,306,3.105,1.470,1.635,192.000,54.000
+exploration,no exploration (eps = 0),5,14,5.019,18.000,28.000,28,264,2.258,1.102,1.157,180.000,54.000
+exploration,no exploration (eps = 0),5,15,5.047,18.000,28.000,26,262,2.305,1.097,1.208,186.000,54.000
+exploration,no exploration (eps = 0),5,16,5.723,18.000,28.000,28,292,2.823,1.372,1.452,192.000,54.000
+exploration,no exploration (eps = 0),5,17,4.947,18.000,26.000,26,298,2.490,1.248,1.242,198.000,54.000
+exploration,no exploration (eps = 0),5,18,5.750,19.000,28.000,28,290,2.837,1.347,1.490,198.000,54.000
+exploration,no exploration (eps = 0),5,19,5.145,17.250,28.000,26,286,2.538,1.272,1.267,198.000,54.000
+exploration,no exploration (eps = 0),6,0,6.178,19.300,25.000,25,269,2.832,1.425,1.407,180.000,57.000
+exploration,no exploration (eps = 0),6,1,6.326,20.000,43.000,43,284,3.173,1.750,1.423,198.000,57.000
+exploration,no exploration (eps = 0),6,2,5.350,18.000,28.000,28,273,2.497,1.325,1.172,186.000,57.000
+exploration,no exploration (eps = 0),6,3,4.807,19.000,34.000,34,260,2.163,1.138,1.025,174.000,57.000
+exploration,no exploration (eps = 0),6,4,5.928,19.000,35.000,35,263,2.727,1.432,1.295,186.000,57.000
+exploration,no exploration (eps = 0),6,5,5.053,19.000,30.000,30,259,2.223,1.335,0.888,174.000,57.000
+exploration,no exploration (eps = 0),6,6,6.709,21.000,63.000,63,282,3.310,1.985,1.325,180.000,57.000
+exploration,no exploration (eps = 0),6,7,5.198,18.000,25.000,25,282,2.538,1.280,1.258,204.000,57.000
+exploration,no exploration (eps = 0),6,8,5.359,19.000,31.000,31,256,2.412,1.207,1.205,174.000,57.000
+exploration,no exploration (eps = 0),6,9,5.485,18.000,31.000,30,287,2.752,1.445,1.307,204.000,57.000
+exploration,no exploration (eps = 0),6,10,5.556,19.000,33.000,33,255,2.463,1.393,1.070,186.000,57.000
+exploration,no exploration (eps = 0),6,11,5.634,18.000,34.000,34,264,2.563,1.278,1.285,198.000,57.000
+exploration,no exploration (eps = 0),6,12,5.058,18.400,33.000,33,284,2.470,1.272,1.198,174.000,57.000
+exploration,no exploration (eps = 0),6,13,5.869,18.700,30.000,30,306,3.198,1.687,1.512,192.000,57.000
+exploration,no exploration (eps = 0),6,14,5.070,17.550,28.000,28,264,2.282,1.158,1.123,180.000,57.000
+exploration,no exploration (eps = 0),6,15,4.792,19.000,34.000,34,262,2.188,1.130,1.058,174.000,57.000
+exploration,no exploration (eps = 0),6,16,5.635,18.000,33.000,32,292,2.780,1.362,1.418,192.000,57.000
+exploration,no exploration (eps = 0),6,17,4.947,18.000,26.000,26,298,2.490,1.248,1.242,198.000,57.000
+exploration,no exploration (eps = 0),6,18,5.557,21.000,29.000,29,290,2.742,1.363,1.378,186.000,57.000
+exploration,no exploration (eps = 0),6,19,5.382,18.000,28.000,26,286,2.655,1.405,1.250,198.000,57.000
+exploration,no exploration (eps = 0),7,0,5.400,18.000,28.000,28,269,2.475,1.637,0.838,216.000,54.000
+exploration,no exploration (eps = 0),7,1,5.821,18.000,30.000,28,287,2.920,1.757,1.163,204.000,54.000
+exploration,no exploration (eps = 0),7,2,5.086,18.000,26.000,26,273,2.373,1.460,0.913,210.000,54.000
+exploration,no exploration (eps = 0),7,3,4.974,17.000,24.000,24,259,2.238,1.225,1.013,198.000,54.000
+exploration,no exploration (eps = 0),7,4,4.880,17.000,23.000,23,262,2.245,1.283,0.962,204.000,54.000
+exploration,no exploration (eps = 0),7,5,5.386,17.000,25.000,20,259,2.370,1.610,0.760,204.000,54.000
+exploration,no exploration (eps = 0),7,6,5.736,18.000,30.000,26,280,2.830,1.610,1.220,204.000,54.000
+exploration,no exploration (eps = 0),7,7,5.444,18.000,28.000,28,283,2.658,1.740,0.918,222.000,54.000
+exploration,no exploration (eps = 0),7,8,5.007,16.000,20.000,20,256,2.253,1.263,0.990,210.000,54.000
+exploration,no exploration (eps = 0),7,9,5.346,18.000,25.000,25,287,2.682,1.760,0.922,216.000,54.000
+exploration,no exploration (eps = 0),7,10,4.906,16.000,28.000,28,256,2.175,1.262,0.913,204.000,54.000
+exploration,no exploration (eps = 0),7,11,6.018,18.000,28.000,23,261,2.738,1.670,1.068,228.000,54.000
+exploration,no exploration (eps = 0),7,12,5.765,19.000,28.000,28,283,2.815,1.747,1.068,216.000,54.000
+exploration,no exploration (eps = 0),7,13,6.820,18.000,28.000,26,307,3.717,2.240,1.477,222.000,54.000
+exploration,no exploration (eps = 0),7,14,4.900,17.000,28.000,28,263,2.205,1.215,0.990,198.000,54.000
+exploration,no exploration (eps = 0),7,15,4.690,16.000,26.000,26,265,2.142,1.323,0.818,204.000,54.000
+exploration,no exploration (eps = 0),7,16,6.608,18.250,27.000,23,292,3.260,2.015,1.245,228.000,54.000
+exploration,no exploration (eps = 0),7,17,4.877,16.950,23.000,23,295,2.455,1.465,0.990,216.000,54.000
+exploration,no exploration (eps = 0),7,18,5.963,18.000,28.000,28,291,2.942,1.660,1.282,210.000,54.000
+exploration,no exploration (eps = 0),7,19,5.182,18.000,28.000,28,285,2.557,1.665,0.892,216.000,54.000
+exploration,no exploration (eps = 0),8,0,5.000,18.000,25.000,25,267,2.292,1.102,1.190,186.000,57.000
+exploration,no exploration (eps = 0),8,1,5.907,19.000,30.000,28,284,2.963,1.617,1.347,198.000,57.000
+exploration,no exploration (eps = 0),8,2,4.986,18.000,28.000,28,273,2.327,1.198,1.128,186.000,57.000
+exploration,no exploration (eps = 0),8,3,5.067,18.000,24.000,24,260,2.280,1.063,1.217,186.000,57.000
+exploration,no exploration (eps = 0),8,4,6.047,18.000,22.000,22,263,2.782,1.323,1.458,198.000,57.000
+exploration,no exploration (eps = 0),8,5,4.799,17.000,27.000,27,259,2.112,1.145,0.967,186.000,57.000
+exploration,no exploration (eps = 0),8,6,5.939,19.000,35.000,25,282,2.930,1.503,1.427,192.000,57.000
+exploration,no exploration (eps = 0),8,7,5.266,18.000,26.000,26,282,2.572,1.343,1.228,204.000,57.000
+exploration,no exploration (eps = 0),8,8,5.219,19.000,26.000,26,259,2.348,1.078,1.270,180.000,57.000
+exploration,no exploration (eps = 0),8,9,4.927,17.000,28.000,28,288,2.472,1.215,1.257,192.000,57.000
+exploration,no exploration (eps = 0),8,10,5.496,18.000,25.000,25,255,2.437,1.318,1.118,186.000,57.000
+exploration,no exploration (eps = 0),8,11,5.593,18.000,29.000,28,264,2.545,1.255,1.290,204.000,57.000
+exploration,no exploration (eps = 0),8,12,4.744,18.000,33.000,33,283,2.317,1.177,1.140,180.000,57.000
+exploration,no exploration (eps = 0),8,13,5.578,19.000,29.000,28,308,3.040,1.742,1.298,192.000,57.000
+exploration,no exploration (eps = 0),8,14,5.063,18.550,26.000,26,264,2.278,1.187,1.092,180.000,57.000
+exploration,no exploration (eps = 0),8,15,5.047,18.000,28.000,26,262,2.305,1.097,1.208,186.000,57.000
+exploration,no exploration (eps = 0),8,16,5.655,19.000,30.000,28,292,2.790,1.418,1.372,192.000,57.000
+exploration,no exploration (eps = 0),8,17,5.417,19.000,25.000,25,299,2.727,1.552,1.175,192.000,57.000
+exploration,no exploration (eps = 0),8,18,5.757,18.000,26.000,26,291,2.840,1.515,1.325,192.000,57.000
+exploration,no exploration (eps = 0),8,19,5.145,17.250,28.000,26,286,2.538,1.272,1.267,198.000,57.000
+exploration,no exploration (eps = 0),9,0,4.738,18.000,25.000,25,267,2.172,0.907,1.265,186.000,59.000
+exploration,no exploration (eps = 0),9,1,6.272,18.000,30.000,27,287,3.147,1.658,1.488,204.000,59.000
+exploration,no exploration (eps = 0),9,2,4.986,18.050,28.000,28,273,2.327,1.235,1.092,186.000,59.000
+exploration,no exploration (eps = 0),9,3,5.204,18.000,24.000,24,260,2.342,1.118,1.223,186.000,59.000
+exploration,no exploration (eps = 0),9,4,5.793,18.000,25.000,25,263,2.665,1.340,1.325,210.000,59.000
+exploration,no exploration (eps = 0),9,5,5.015,18.000,26.000,26,259,2.207,1.217,0.990,186.000,59.000
+exploration,no exploration (eps = 0),9,6,6.152,19.000,30.000,26,280,3.035,1.638,1.397,204.000,59.000
+exploration,no exploration (eps = 0),9,7,5.085,18.000,26.000,26,282,2.483,1.373,1.110,204.000,59.000
+exploration,no exploration (eps = 0),9,8,4.926,18.550,26.000,26,259,2.217,1.052,1.165,180.000,59.000
+exploration,no exploration (eps = 0),9,9,5.209,20.000,26.000,25,291,2.613,1.352,1.262,186.000,59.000
+exploration,no exploration (eps = 0),9,10,5.184,19.750,29.000,27,255,2.298,1.207,1.092,186.000,59.000
+exploration,no exploration (eps = 0),9,11,5.271,18.000,28.000,28,264,2.398,1.238,1.160,204.000,59.000
+exploration,no exploration (eps = 0),9,12,5.614,18.000,33.000,33,282,2.742,1.395,1.347,192.000,59.000
+exploration,no exploration (eps = 0),9,13,5.615,18.000,28.000,26,306,3.060,1.553,1.507,204.000,59.000
+exploration,no exploration (eps = 0),9,14,4.893,18.550,28.000,28,264,2.202,1.098,1.103,180.000,59.000
+exploration,no exploration (eps = 0),9,15,4.686,18.350,24.000,24,260,2.140,1.193,0.947,192.000,59.000
+exploration,no exploration (eps = 0),9,16,6.179,18.000,25.000,25,291,3.048,1.422,1.627,210.000,59.000
+exploration,no exploration (eps = 0),9,17,5.026,17.950,28.000,28,295,2.530,1.302,1.228,204.000,59.000
+exploration,no exploration (eps = 0),9,18,6.078,18.000,28.000,28,290,2.998,1.503,1.495,210.000,59.000
+exploration,no exploration (eps = 0),9,19,5.392,19.000,28.000,26,286,2.660,1.392,1.268,198.000,59.000
+exploration,no exploration (eps = 0),10,0,5.000,18.000,25.000,25,267,2.292,1.102,1.190,186.000,54.000
+exploration,no exploration (eps = 0),10,1,5.907,19.000,30.000,28,284,2.963,1.617,1.347,198.000,54.000
+exploration,no exploration (eps = 0),10,2,4.986,18.000,28.000,28,273,2.327,1.198,1.128,186.000,54.000
+exploration,no exploration (eps = 0),10,3,5.204,18.000,24.000,24,260,2.342,1.118,1.223,186.000,54.000
+exploration,no exploration (eps = 0),10,4,6.047,18.000,22.000,22,263,2.782,1.323,1.458,198.000,54.000
+exploration,no exploration (eps = 0),10,5,4.799,17.000,27.000,27,259,2.112,1.145,0.967,186.000,54.000
+exploration,no exploration (eps = 0),10,6,5.939,19.000,35.000,25,282,2.930,1.503,1.427,192.000,54.000
+exploration,no exploration (eps = 0),10,7,5.085,18.000,26.000,26,282,2.483,1.373,1.110,204.000,54.000
+exploration,no exploration (eps = 0),10,8,5.219,19.000,26.000,26,259,2.348,1.078,1.270,180.000,54.000
+exploration,no exploration (eps = 0),10,9,4.927,17.000,28.000,28,288,2.472,1.215,1.257,192.000,54.000
+exploration,no exploration (eps = 0),10,10,5.297,18.000,29.000,27,255,2.348,1.205,1.143,198.000,54.000
+exploration,no exploration (eps = 0),10,11,5.593,18.000,29.000,28,264,2.545,1.255,1.290,204.000,54.000
+exploration,no exploration (eps = 0),10,12,4.720,18.000,28.000,28,283,2.305,1.190,1.115,192.000,54.000
+exploration,no exploration (eps = 0),10,13,5.835,18.000,28.000,26,304,3.180,1.630,1.550,210.000,54.000
+exploration,no exploration (eps = 0),10,14,4.996,18.000,28.000,28,264,2.248,1.140,1.108,180.000,54.000
+exploration,no exploration (eps = 0),10,15,4.982,18.000,28.000,26,262,2.275,1.205,1.070,186.000,54.000
+exploration,no exploration (eps = 0),10,16,5.703,18.250,30.000,27,292,2.813,1.327,1.487,192.000,54.000
+exploration,no exploration (eps = 0),10,17,5.407,18.000,26.000,26,299,2.722,1.437,1.285,204.000,54.000
+exploration,no exploration (eps = 0),10,18,5.757,18.000,26.000,26,291,2.840,1.515,1.325,192.000,54.000
+exploration,no exploration (eps = 0),10,19,5.145,17.250,28.000,26,286,2.538,1.272,1.267,198.000,54.000
+exploration,no exploration (eps = 0),11,0,4.840,18.300,25.000,25,267,2.218,1.045,1.173,186.000,59.000
+exploration,no exploration (eps = 0),11,1,6.209,19.000,30.000,28,284,3.115,1.745,1.370,198.000,59.000
+exploration,no exploration (eps = 0),11,2,4.936,18.000,28.000,28,273,2.303,1.205,1.098,186.000,59.000
+exploration,no exploration (eps = 0),11,3,5.119,18.000,26.000,25,260,2.303,1.103,1.200,186.000,59.000
+exploration,no exploration (eps = 0),11,4,6.007,18.000,24.000,24,263,2.763,1.347,1.417,198.000,59.000
+exploration,no exploration (eps = 0),11,5,4.784,17.000,27.000,27,259,2.105,1.135,0.970,186.000,59.000
+exploration,no exploration (eps = 0),11,6,6.162,19.000,30.000,25,280,3.040,1.445,1.595,198.000,59.000
+exploration,no exploration (eps = 0),11,7,5.280,18.000,26.000,26,282,2.578,1.377,1.202,204.000,59.000
+exploration,no exploration (eps = 0),11,8,5.022,19.000,26.000,26,259,2.260,1.085,1.175,180.000,59.000
+exploration,no exploration (eps = 0),11,9,5.336,18.000,28.000,28,288,2.677,1.348,1.328,192.000,59.000
+exploration,no exploration (eps = 0),11,10,5.429,18.000,25.000,25,255,2.407,1.305,1.102,186.000,59.000
+exploration,no exploration (eps = 0),11,11,5.564,18.000,29.000,28,264,2.532,1.255,1.277,204.000,59.000
+exploration,no exploration (eps = 0),11,12,5.239,18.000,33.000,33,283,2.558,1.263,1.295,192.000,59.000
+exploration,no exploration (eps = 0),11,13,5.260,18.000,26.000,26,304,2.867,1.403,1.463,198.000,59.000
+exploration,no exploration (eps = 0),11,14,4.907,18.550,27.000,26,264,2.208,1.115,1.093,180.000,59.000
+exploration,no exploration (eps = 0),11,15,5.077,18.350,28.000,26,262,2.318,1.128,1.190,186.000,59.000
+exploration,no exploration (eps = 0),11,16,5.743,18.000,28.000,28,292,2.833,1.477,1.357,192.000,59.000
+exploration,no exploration (eps = 0),11,17,5.384,19.000,25.000,25,299,2.710,1.552,1.158,192.000,59.000
+exploration,no exploration (eps = 0),11,18,5.378,18.000,26.000,26,291,2.653,1.398,1.255,192.000,59.000
+exploration,no exploration (eps = 0),11,19,5.176,18.000,28.000,26,286,2.553,1.240,1.313,198.000,59.000
+exploration,no exploration (eps = 0),12,0,5.000,18.000,25.000,25,267,2.292,1.102,1.190,186.000,55.000
+exploration,no exploration (eps = 0),12,1,5.907,19.000,30.000,28,284,2.963,1.617,1.347,198.000,55.000
+exploration,no exploration (eps = 0),12,2,4.986,18.000,28.000,28,273,2.327,1.198,1.128,186.000,55.000
+exploration,no exploration (eps = 0),12,3,5.067,18.000,24.000,24,260,2.280,1.063,1.217,186.000,55.000
+exploration,no exploration (eps = 0),12,4,6.047,18.000,22.000,22,263,2.782,1.323,1.458,198.000,55.000
+exploration,no exploration (eps = 0),12,5,4.799,17.000,27.000,27,259,2.112,1.145,0.967,186.000,55.000
+exploration,no exploration (eps = 0),12,6,5.939,19.000,35.000,25,282,2.930,1.503,1.427,192.000,55.000
+exploration,no exploration (eps = 0),12,7,5.266,18.000,26.000,26,282,2.572,1.343,1.228,204.000,55.000
+exploration,no exploration (eps = 0),12,8,5.219,19.000,26.000,26,259,2.348,1.078,1.270,180.000,55.000
+exploration,no exploration (eps = 0),12,9,4.927,17.000,28.000,28,288,2.472,1.215,1.257,192.000,55.000
+exploration,no exploration (eps = 0),12,10,5.297,18.000,29.000,27,255,2.348,1.205,1.143,198.000,55.000
+exploration,no exploration (eps = 0),12,11,5.593,18.000,29.000,28,264,2.545,1.255,1.290,204.000,55.000
+exploration,no exploration (eps = 0),12,12,4.444,17.400,28.000,28,283,2.170,1.113,1.057,180.000,55.000
+exploration,no exploration (eps = 0),12,13,5.367,18.000,24.000,24,307,2.925,1.493,1.432,192.000,55.000
+exploration,no exploration (eps = 0),12,14,4.996,18.000,28.000,28,264,2.248,1.140,1.108,180.000,55.000
+exploration,no exploration (eps = 0),12,15,5.047,18.000,28.000,26,262,2.305,1.097,1.208,186.000,55.000
+exploration,no exploration (eps = 0),12,16,5.703,18.250,30.000,27,292,2.813,1.327,1.487,192.000,55.000
+exploration,no exploration (eps = 0),12,17,5.407,18.000,26.000,26,299,2.722,1.437,1.285,204.000,55.000
+exploration,no exploration (eps = 0),12,18,5.757,18.000,26.000,26,291,2.840,1.515,1.325,192.000,55.000
+exploration,no exploration (eps = 0),12,19,5.145,17.250,28.000,26,286,2.538,1.272,1.267,198.000,55.000
+exploration,no exploration (eps = 0),13,0,5.120,18.300,26.000,26,269,2.347,1.187,1.160,180.000,56.000
+exploration,no exploration (eps = 0),13,1,6.512,20.000,28.000,26,282,3.267,1.753,1.513,198.000,56.000
+exploration,no exploration (eps = 0),13,2,5.200,18.000,28.000,28,273,2.427,1.265,1.162,186.000,56.000
+exploration,no exploration (eps = 0),13,3,5.204,18.000,24.000,24,260,2.342,1.118,1.223,186.000,56.000
+exploration,no exploration (eps = 0),13,4,5.739,18.000,27.000,27,263,2.640,1.288,1.352,186.000,56.000
+exploration,no exploration (eps = 0),13,5,5.428,18.850,32.000,31,259,2.388,1.250,1.138,186.000,56.000
+exploration,no exploration (eps = 0),13,6,5.912,19.000,35.000,30,282,2.917,1.443,1.473,192.000,56.000
+exploration,no exploration (eps = 0),13,7,5.150,18.000,30.000,30,284,2.515,1.368,1.147,198.000,56.000
+exploration,no exploration (eps = 0),13,8,5.022,19.000,26.000,26,259,2.260,1.085,1.175,180.000,56.000
+exploration,no exploration (eps = 0),13,9,5.329,18.000,28.000,28,288,2.673,1.338,1.335,180.000,56.000
+exploration,no exploration (eps = 0),13,10,5.526,18.000,34.000,34,255,2.450,1.300,1.150,186.000,56.000
+exploration,no exploration (eps = 0),13,11,5.454,18.000,28.000,28,264,2.482,1.332,1.150,204.000,56.000
+exploration,no exploration (eps = 0),13,12,4.908,18.000,29.000,29,282,2.397,1.173,1.223,186.000,56.000
+exploration,no exploration (eps = 0),13,13,5.401,18.000,28.000,26,304,2.943,1.448,1.495,198.000,56.000
+exploration,no exploration (eps = 0),13,14,5.252,20.000,49.000,49,262,2.363,1.127,1.237,168.000,56.000
+exploration,no exploration (eps = 0),13,15,5.135,18.350,38.000,36,262,2.345,1.240,1.105,186.000,56.000
+exploration,no exploration (eps = 0),13,16,5.821,18.000,33.000,33,292,2.872,1.483,1.388,192.000,56.000
+exploration,no exploration (eps = 0),13,17,5.215,19.000,26.000,26,299,2.625,1.470,1.155,192.000,56.000
+exploration,no exploration (eps = 0),13,18,5.486,18.000,36.000,36,291,2.707,1.358,1.348,192.000,56.000
+exploration,no exploration (eps = 0),13,19,5.186,20.000,28.000,26,286,2.558,1.278,1.280,186.000,56.000
+exploration,no exploration (eps = 0),14,0,5.000,18.000,25.000,25,267,2.292,1.102,1.190,186.000,53.000
+exploration,no exploration (eps = 0),14,1,6.040,19.000,30.000,28,284,3.030,1.643,1.387,198.000,53.000
+exploration,no exploration (eps = 0),14,2,4.986,18.000,28.000,28,273,2.327,1.198,1.128,186.000,53.000
+exploration,no exploration (eps = 0),14,3,5.067,18.000,24.000,24,260,2.280,1.063,1.217,186.000,53.000
+exploration,no exploration (eps = 0),14,4,6.047,18.000,22.000,22,263,2.782,1.323,1.458,198.000,53.000
+exploration,no exploration (eps = 0),14,5,4.799,17.000,27.000,27,259,2.112,1.145,0.967,186.000,53.000
+exploration,no exploration (eps = 0),14,6,5.939,19.000,35.000,25,282,2.930,1.503,1.427,192.000,53.000
+exploration,no exploration (eps = 0),14,7,5.266,18.000,26.000,26,282,2.572,1.343,1.228,204.000,53.000
+exploration,no exploration (eps = 0),14,8,5.219,19.000,26.000,26,259,2.348,1.078,1.270,180.000,53.000
+exploration,no exploration (eps = 0),14,9,4.927,17.000,28.000,28,288,2.472,1.215,1.257,192.000,53.000
+exploration,no exploration (eps = 0),14,10,5.496,18.000,25.000,25,255,2.437,1.318,1.118,186.000,53.000
+exploration,no exploration (eps = 0),14,11,5.593,18.000,29.000,28,264,2.545,1.255,1.290,204.000,53.000
+exploration,no exploration (eps = 0),14,12,4.744,18.000,33.000,33,283,2.317,1.177,1.140,180.000,53.000
+exploration,no exploration (eps = 0),14,13,5.578,19.000,29.000,28,308,3.040,1.742,1.298,192.000,53.000
+exploration,no exploration (eps = 0),14,14,5.063,18.550,26.000,26,264,2.278,1.187,1.092,180.000,53.000
+exploration,no exploration (eps = 0),14,15,5.047,18.000,28.000,26,262,2.305,1.097,1.208,186.000,53.000
+exploration,no exploration (eps = 0),14,16,5.608,18.000,28.000,28,292,2.767,1.388,1.378,192.000,53.000
+exploration,no exploration (eps = 0),14,17,5.417,19.000,25.000,25,299,2.727,1.552,1.175,192.000,53.000
+exploration,no exploration (eps = 0),14,18,5.757,18.000,26.000,26,291,2.840,1.515,1.325,192.000,53.000
+exploration,no exploration (eps = 0),14,19,5.145,17.250,28.000,26,286,2.538,1.272,1.267,198.000,53.000
+exploration,no exploration (eps = 0),15,0,5.000,18.000,25.000,25,267,2.292,1.102,1.190,186.000,58.000
+exploration,no exploration (eps = 0),15,1,5.854,19.000,30.000,28,284,2.937,1.635,1.302,198.000,58.000
+exploration,no exploration (eps = 0),15,2,4.986,18.000,28.000,28,273,2.327,1.198,1.128,186.000,58.000
+exploration,no exploration (eps = 0),15,3,5.067,18.000,24.000,24,260,2.280,1.063,1.217,186.000,58.000
+exploration,no exploration (eps = 0),15,4,6.047,18.000,22.000,22,263,2.782,1.323,1.458,198.000,58.000
+exploration,no exploration (eps = 0),15,5,4.799,17.000,27.000,27,259,2.112,1.145,0.967,186.000,58.000
+exploration,no exploration (eps = 0),15,6,5.939,19.000,35.000,25,282,2.930,1.503,1.427,192.000,58.000
+exploration,no exploration (eps = 0),15,7,5.266,18.000,26.000,26,282,2.572,1.343,1.228,204.000,58.000
+exploration,no exploration (eps = 0),15,8,5.219,19.000,26.000,26,259,2.348,1.078,1.270,180.000,58.000
+exploration,no exploration (eps = 0),15,9,4.927,17.000,28.000,28,288,2.472,1.215,1.257,192.000,58.000
+exploration,no exploration (eps = 0),15,10,5.297,18.000,29.000,27,255,2.348,1.205,1.143,198.000,58.000
+exploration,no exploration (eps = 0),15,11,5.593,18.000,29.000,28,264,2.545,1.255,1.290,204.000,58.000
+exploration,no exploration (eps = 0),15,12,4.444,17.400,28.000,28,283,2.170,1.113,1.057,180.000,58.000
+exploration,no exploration (eps = 0),15,13,5.367,18.000,24.000,24,307,2.925,1.493,1.432,192.000,58.000
+exploration,no exploration (eps = 0),15,14,4.996,18.000,28.000,28,264,2.248,1.140,1.108,180.000,58.000
+exploration,no exploration (eps = 0),15,15,5.047,18.000,28.000,26,262,2.305,1.097,1.208,186.000,58.000
+exploration,no exploration (eps = 0),15,16,5.608,18.000,28.000,28,292,2.767,1.388,1.378,192.000,58.000
+exploration,no exploration (eps = 0),15,17,5.407,18.000,26.000,26,299,2.722,1.437,1.285,204.000,58.000
+exploration,no exploration (eps = 0),15,18,5.757,18.000,26.000,26,291,2.840,1.515,1.325,192.000,58.000
+exploration,no exploration (eps = 0),15,19,5.145,17.250,28.000,26,286,2.538,1.272,1.267,198.000,58.000
+exploration,no exploration (eps = 0),16,0,5.196,16.300,20.000,18,268,2.382,1.242,1.140,234.000,66.000
+exploration,no exploration (eps = 0),16,1,6.229,18.000,30.000,25,283,3.125,1.773,1.352,228.000,66.000
+exploration,no exploration (eps = 0),16,2,4.971,16.000,25.000,18,272,2.320,1.325,0.995,228.000,66.000
+exploration,no exploration (eps = 0),16,3,5.144,16.000,22.000,18,261,2.315,1.030,1.285,234.000,66.000
+exploration,no exploration (eps = 0),16,4,4.703,16.000,19.000,18,265,2.163,0.852,1.312,228.000,66.000
+exploration,no exploration (eps = 0),16,5,4.295,16.000,20.000,18,259,1.890,1.142,0.748,228.000,66.000
+exploration,no exploration (eps = 0),16,6,5.253,18.000,24.000,23,283,2.592,1.280,1.312,228.000,66.000
+exploration,no exploration (eps = 0),16,7,5.440,17.400,24.000,20,284,2.657,1.467,1.190,234.000,66.000
+exploration,no exploration (eps = 0),16,8,4.570,15.550,22.000,22,258,2.057,0.957,1.100,222.000,66.000
+exploration,no exploration (eps = 0),16,9,5.365,17.000,23.000,19,285,2.692,1.438,1.253,234.000,66.000
+exploration,no exploration (eps = 0),16,10,4.838,16.000,19.000,18,256,2.145,1.080,1.065,228.000,66.000
+exploration,no exploration (eps = 0),16,11,5.700,17.000,28.000,18,262,2.593,1.407,1.187,234.000,66.000
+exploration,no exploration (eps = 0),16,12,4.928,16.000,21.000,18,283,2.407,1.048,1.358,228.000,66.000
+exploration,no exploration (eps = 0),16,13,6.468,19.000,29.000,24,303,3.525,2.317,1.208,228.000,66.000
+exploration,no exploration (eps = 0),16,14,4.359,16.000,20.000,18,263,1.962,0.788,1.173,228.000,66.000
+exploration,no exploration (eps = 0),16,15,4.449,16.000,19.000,18,265,2.032,0.997,1.035,228.000,66.000
+exploration,no exploration (eps = 0),16,16,6.176,18.000,27.000,18,293,3.047,1.703,1.343,234.000,66.000
+exploration,no exploration (eps = 0),16,17,5.762,17.000,29.000,18,297,2.900,1.810,1.090,228.000,66.000
+exploration,no exploration (eps = 0),16,18,6.277,18.000,25.000,19,293,3.097,1.825,1.272,228.000,66.000
+exploration,no exploration (eps = 0),16,19,4.544,16.250,24.000,23,288,2.242,1.277,0.965,228.000,66.000
+exploration,no exploration (eps = 0),17,0,5.000,18.000,25.000,25,267,2.292,1.102,1.190,186.000,51.000
+exploration,no exploration (eps = 0),17,1,5.907,19.000,30.000,28,284,2.963,1.617,1.347,198.000,51.000
+exploration,no exploration (eps = 0),17,2,4.986,18.000,28.000,28,273,2.327,1.198,1.128,186.000,51.000
+exploration,no exploration (eps = 0),17,3,5.067,18.000,24.000,24,260,2.280,1.063,1.217,186.000,51.000
+exploration,no exploration (eps = 0),17,4,6.047,18.000,22.000,22,263,2.782,1.323,1.458,198.000,51.000
+exploration,no exploration (eps = 0),17,5,4.799,17.000,27.000,27,259,2.112,1.145,0.967,186.000,51.000
+exploration,no exploration (eps = 0),17,6,5.939,19.000,35.000,25,282,2.930,1.503,1.427,192.000,51.000
+exploration,no exploration (eps = 0),17,7,5.266,18.000,26.000,26,282,2.572,1.343,1.228,204.000,51.000
+exploration,no exploration (eps = 0),17,8,5.219,19.000,26.000,26,259,2.348,1.078,1.270,180.000,51.000
+exploration,no exploration (eps = 0),17,9,4.927,17.000,28.000,28,288,2.472,1.215,1.257,192.000,51.000
+exploration,no exploration (eps = 0),17,10,5.496,18.000,25.000,25,255,2.437,1.318,1.118,186.000,51.000
+exploration,no exploration (eps = 0),17,11,5.593,18.000,29.000,28,264,2.545,1.255,1.290,204.000,51.000
+exploration,no exploration (eps = 0),17,12,4.744,18.000,33.000,33,283,2.317,1.177,1.140,180.000,51.000
+exploration,no exploration (eps = 0),17,13,5.954,19.000,37.000,36,304,3.245,1.862,1.383,198.000,51.000
+exploration,no exploration (eps = 0),17,14,5.063,18.550,26.000,26,264,2.278,1.187,1.092,180.000,51.000
+exploration,no exploration (eps = 0),17,15,5.047,18.000,28.000,26,262,2.305,1.097,1.208,186.000,51.000
+exploration,no exploration (eps = 0),17,16,5.608,18.000,28.000,28,292,2.767,1.388,1.378,192.000,51.000
+exploration,no exploration (eps = 0),17,17,6.166,19.950,43.000,43,299,3.103,1.865,1.238,192.000,51.000
+exploration,no exploration (eps = 0),17,18,5.757,18.000,26.000,26,291,2.840,1.515,1.325,192.000,51.000
+exploration,no exploration (eps = 0),17,19,5.145,17.250,28.000,26,286,2.538,1.272,1.267,198.000,51.000
+exploration,no exploration (eps = 0),18,0,5.000,18.000,25.000,25,267,2.292,1.102,1.190,186.000,53.000
+exploration,no exploration (eps = 0),18,1,5.854,19.000,30.000,28,284,2.937,1.635,1.302,198.000,53.000
+exploration,no exploration (eps = 0),18,2,4.986,18.000,28.000,28,273,2.327,1.198,1.128,186.000,53.000
+exploration,no exploration (eps = 0),18,3,5.204,18.000,24.000,24,260,2.342,1.118,1.223,186.000,53.000
+exploration,no exploration (eps = 0),18,4,6.047,18.000,22.000,22,263,2.782,1.323,1.458,198.000,53.000
+exploration,no exploration (eps = 0),18,5,4.799,17.000,27.000,27,259,2.112,1.145,0.967,186.000,53.000
+exploration,no exploration (eps = 0),18,6,6.111,19.000,30.000,25,280,3.015,1.408,1.607,198.000,53.000
+exploration,no exploration (eps = 0),18,7,5.085,18.000,26.000,26,282,2.483,1.373,1.110,204.000,53.000
+exploration,no exploration (eps = 0),18,8,5.219,19.000,26.000,26,259,2.348,1.078,1.270,180.000,53.000
+exploration,no exploration (eps = 0),18,9,4.927,17.000,28.000,28,288,2.472,1.215,1.257,192.000,53.000
+exploration,no exploration (eps = 0),18,10,5.286,18.000,25.000,25,255,2.343,1.247,1.097,186.000,53.000
+exploration,no exploration (eps = 0),18,11,5.593,18.000,29.000,28,264,2.545,1.255,1.290,204.000,53.000
+exploration,no exploration (eps = 0),18,12,5.020,18.000,33.000,33,283,2.452,1.253,1.198,192.000,53.000
+exploration,no exploration (eps = 0),18,13,5.835,18.000,28.000,26,304,3.180,1.630,1.550,210.000,53.000
+exploration,no exploration (eps = 0),18,14,4.996,18.000,28.000,28,264,2.248,1.140,1.108,180.000,53.000
+exploration,no exploration (eps = 0),18,15,4.982,18.000,28.000,26,262,2.275,1.205,1.070,186.000,53.000
+exploration,no exploration (eps = 0),18,16,5.703,18.250,30.000,27,292,2.813,1.327,1.487,192.000,53.000
+exploration,no exploration (eps = 0),18,17,5.407,18.000,26.000,26,299,2.722,1.437,1.285,204.000,53.000
+exploration,no exploration (eps = 0),18,18,5.757,18.000,26.000,26,291,2.840,1.515,1.325,192.000,53.000
+exploration,no exploration (eps = 0),18,19,5.145,17.250,28.000,26,286,2.538,1.272,1.267,198.000,53.000
+exploration,no exploration (eps = 0),19,0,5.225,19.000,25.000,25,267,2.395,1.152,1.243,186.000,56.000
+exploration,no exploration (eps = 0),19,1,6.073,19.000,28.000,28,284,3.047,1.610,1.437,198.000,56.000
+exploration,no exploration (eps = 0),19,2,4.950,18.050,28.000,28,273,2.310,1.193,1.117,186.000,56.000
+exploration,no exploration (eps = 0),19,3,5.085,18.550,24.000,24,260,2.288,1.110,1.178,186.000,56.000
+exploration,no exploration (eps = 0),19,4,6.047,18.000,22.000,22,263,2.782,1.323,1.458,198.000,56.000
+exploration,no exploration (eps = 0),19,5,4.799,17.000,27.000,27,259,2.112,1.145,0.967,186.000,56.000
+exploration,no exploration (eps = 0),19,6,6.179,19.000,30.000,25,280,3.048,1.408,1.640,198.000,56.000
+exploration,no exploration (eps = 0),19,7,5.266,18.000,26.000,26,282,2.572,1.343,1.228,204.000,56.000
+exploration,no exploration (eps = 0),19,8,5.407,18.000,26.000,26,259,2.433,1.182,1.252,192.000,56.000
+exploration,no exploration (eps = 0),19,9,5.279,18.000,26.000,25,288,2.648,1.343,1.305,198.000,56.000
+exploration,no exploration (eps = 0),19,10,5.286,18.000,25.000,25,255,2.343,1.247,1.097,186.000,56.000
+exploration,no exploration (eps = 0),19,11,5.802,18.000,29.000,28,264,2.640,1.290,1.350,204.000,56.000
+exploration,no exploration (eps = 0),19,12,4.969,19.000,33.000,33,284,2.427,1.177,1.250,174.000,56.000
+exploration,no exploration (eps = 0),19,13,5.697,18.700,26.000,26,306,3.105,1.470,1.635,192.000,56.000
+exploration,no exploration (eps = 0),19,14,5.019,18.000,28.000,28,264,2.258,1.102,1.157,180.000,56.000
+exploration,no exploration (eps = 0),19,15,5.047,18.000,28.000,26,262,2.305,1.097,1.208,186.000,56.000
+exploration,no exploration (eps = 0),19,16,5.703,18.250,30.000,27,292,2.813,1.327,1.487,192.000,56.000
+exploration,no exploration (eps = 0),19,17,4.947,18.000,26.000,26,298,2.490,1.248,1.242,198.000,56.000
+exploration,no exploration (eps = 0),19,18,5.750,19.000,28.000,28,290,2.837,1.347,1.490,198.000,56.000
+exploration,no exploration (eps = 0),19,19,5.280,18.000,28.000,26,286,2.605,1.355,1.250,198.000,56.000
 exploration,"no exploration, pessimistic q_init = -50",0,0,8.233,28.000,40.000,38,266,3.773,2.130,1.643,174.000,64.000
 exploration,"no exploration, pessimistic q_init = -50",0,1,7.993,25.000,48.000,48,280,4.010,1.490,2.520,168.000,64.000
 exploration,"no exploration, pessimistic q_init = -50",0,2,7.650,29.050,40.000,40,271,3.570,2.232,1.338,174.000,64.000
@@ -499,26 +1699,326 @@ exploration,"no exploration, pessimistic q_init = -50",4,16,7.297,24.000,41.000,
 exploration,"no exploration, pessimistic q_init = -50",4,17,6.937,25.000,48.000,28,294,3.492,2.395,1.097,228.000,38.000
 exploration,"no exploration, pessimistic q_init = -50",4,18,6.189,18.250,35.000,23,290,3.053,1.845,1.208,240.000,38.000
 exploration,"no exploration, pessimistic q_init = -50",4,19,5.568,18.000,28.000,28,282,2.747,1.475,1.272,234.000,38.000
-exploration,Fixed-time (30 s),-1,0,8.825,32.300,36.000,38,269,4.045,2.245,1.800,102.000,
-exploration,Fixed-time (30 s),-1,1,8.571,34.000,45.000,38,281,4.300,2.370,1.930,102.000,
-exploration,Fixed-time (30 s),-1,2,7.539,31.000,36.000,36,273,3.518,1.775,1.743,102.000,
-exploration,Fixed-time (30 s),-1,3,8.433,30.000,37.000,36,260,3.795,1.948,1.847,102.000,
-exploration,Fixed-time (30 s),-1,4,8.420,31.000,36.000,36,262,3.873,1.680,2.193,102.000,
-exploration,Fixed-time (30 s),-1,5,8.913,31.850,37.000,36,258,3.922,2.175,1.747,102.000,
-exploration,Fixed-time (30 s),-1,6,9.571,32.250,37.000,36,280,4.722,2.412,2.310,102.000,
-exploration,Fixed-time (30 s),-1,7,8.908,33.000,37.000,36,282,4.350,2.362,1.988,102.000,
-exploration,Fixed-time (30 s),-1,8,7.967,30.550,37.000,39,256,3.585,1.612,1.973,102.000,
-exploration,Fixed-time (30 s),-1,9,8.528,32.000,39.000,38,287,4.278,2.245,2.033,102.000,
-exploration,Fixed-time (30 s),-1,10,8.350,32.000,36.000,36,253,3.702,1.852,1.850,102.000,
-exploration,Fixed-time (30 s),-1,11,8.678,34.000,39.000,37,263,3.948,2.240,1.708,102.000,
-exploration,Fixed-time (30 s),-1,12,7.700,30.400,37.000,36,282,3.760,2.217,1.543,102.000,
-exploration,Fixed-time (30 s),-1,13,9.067,31.000,39.000,38,306,4.942,2.740,2.202,102.000,
-exploration,Fixed-time (30 s),-1,14,9.107,31.000,39.000,37,263,4.098,2.050,2.048,102.000,
-exploration,Fixed-time (30 s),-1,15,8.409,33.000,37.000,37,261,3.840,2.057,1.783,102.000,
-exploration,Fixed-time (30 s),-1,16,9.105,33.000,39.000,38,288,4.492,2.297,2.195,102.000,
-exploration,Fixed-time (30 s),-1,17,7.811,30.950,36.000,36,295,3.932,1.828,2.103,102.000,
-exploration,Fixed-time (30 s),-1,18,8.747,32.000,36.000,39,290,4.315,2.520,1.795,102.000,
-exploration,Fixed-time (30 s),-1,19,9.311,33.250,36.000,37,286,4.593,2.512,2.082,102.000,
+exploration,"no exploration, pessimistic q_init = -50",5,0,9.476,30.300,51.000,38,265,4.343,3.123,1.220,174.000,90.000
+exploration,"no exploration, pessimistic q_init = -50",5,1,9.718,36.000,68.000,50,280,4.875,3.428,1.447,144.000,90.000
+exploration,"no exploration, pessimistic q_init = -50",5,2,14.336,51.050,96.000,58,268,6.690,5.855,0.835,138.000,90.000
+exploration,"no exploration, pessimistic q_init = -50",5,3,8.381,31.550,47.000,44,261,3.772,2.563,1.208,138.000,90.000
+exploration,"no exploration, pessimistic q_init = -50",5,4,7.583,28.000,46.000,46,260,3.488,1.987,1.502,150.000,90.000
+exploration,"no exploration, pessimistic q_init = -50",5,5,9.519,30.000,45.000,42,259,4.188,3.165,1.023,162.000,90.000
+exploration,"no exploration, pessimistic q_init = -50",5,6,11.666,41.250,72.000,48,282,5.755,4.520,1.235,150.000,90.000
+exploration,"no exploration, pessimistic q_init = -50",5,7,9.191,28.000,42.000,31,279,4.488,3.620,0.868,174.000,90.000
+exploration,"no exploration, pessimistic q_init = -50",5,8,8.648,30.550,48.000,48,257,3.892,2.995,0.897,150.000,90.000
+exploration,"no exploration, pessimistic q_init = -50",5,9,11.349,43.000,70.000,55,288,5.693,4.555,1.138,162.000,90.000
+exploration,"no exploration, pessimistic q_init = -50",5,10,7.925,31.750,44.000,43,255,3.513,1.825,1.688,132.000,90.000
+exploration,"no exploration, pessimistic q_init = -50",5,11,11.326,45.400,80.000,53,261,5.153,4.285,0.868,150.000,90.000
+exploration,"no exploration, pessimistic q_init = -50",5,12,8.782,33.000,43.000,43,283,4.288,3.135,1.153,138.000,90.000
+exploration,"no exploration, pessimistic q_init = -50",5,13,12.187,39.000,73.000,48,305,6.642,4.388,2.253,144.000,90.000
+exploration,"no exploration, pessimistic q_init = -50",5,14,9.452,33.000,46.000,46,264,4.253,2.632,1.622,144.000,90.000
+exploration,"no exploration, pessimistic q_init = -50",5,15,8.423,29.000,44.000,38,259,3.847,2.793,1.053,150.000,90.000
+exploration,"no exploration, pessimistic q_init = -50",5,16,13.277,45.000,90.000,53,289,6.550,5.493,1.057,156.000,90.000
+exploration,"no exploration, pessimistic q_init = -50",5,17,11.288,39.950,55.000,51,296,5.682,3.533,2.148,138.000,90.000
+exploration,"no exploration, pessimistic q_init = -50",5,18,8.311,27.000,34.000,31,293,4.100,2.477,1.623,156.000,90.000
+exploration,"no exploration, pessimistic q_init = -50",5,19,10.118,36.000,63.000,53,281,4.992,4.022,0.970,162.000,90.000
+exploration,"no exploration, pessimistic q_init = -50",6,0,7.193,25.000,42.000,42,265,3.297,1.812,1.485,156.000,67.000
+exploration,"no exploration, pessimistic q_init = -50",6,1,7.136,25.000,39.000,33,284,3.580,2.070,1.510,174.000,67.000
+exploration,"no exploration, pessimistic q_init = -50",6,2,6.675,22.050,46.000,46,273,3.115,1.785,1.330,162.000,67.000
+exploration,"no exploration, pessimistic q_init = -50",6,3,6.952,25.000,39.000,39,263,3.128,2.147,0.982,168.000,67.000
+exploration,"no exploration, pessimistic q_init = -50",6,4,6.101,22.250,35.000,35,259,2.807,1.770,1.037,168.000,67.000
+exploration,"no exploration, pessimistic q_init = -50",6,5,6.125,22.000,40.000,40,259,2.695,1.742,0.953,162.000,67.000
+exploration,"no exploration, pessimistic q_init = -50",6,6,6.757,22.250,31.000,30,283,3.333,2.257,1.077,180.000,67.000
+exploration,"no exploration, pessimistic q_init = -50",6,7,7.119,24.000,41.000,41,283,3.477,2.108,1.368,156.000,67.000
+exploration,"no exploration, pessimistic q_init = -50",6,8,6.970,24.550,36.000,36,256,3.137,1.885,1.252,162.000,67.000
+exploration,"no exploration, pessimistic q_init = -50",6,9,6.113,23.000,39.000,37,288,3.067,1.800,1.267,156.000,67.000
+exploration,"no exploration, pessimistic q_init = -50",6,10,6.744,23.750,35.000,28,255,2.990,1.877,1.113,162.000,67.000
+exploration,"no exploration, pessimistic q_init = -50",6,11,6.484,23.000,30.000,30,261,2.950,1.913,1.037,162.000,67.000
+exploration,"no exploration, pessimistic q_init = -50",6,12,6.604,23.000,44.000,44,281,3.225,1.903,1.322,162.000,67.000
+exploration,"no exploration, pessimistic q_init = -50",6,13,6.422,24.000,43.000,43,306,3.500,1.985,1.515,156.000,67.000
+exploration,"no exploration, pessimistic q_init = -50",6,14,6.241,23.550,37.000,36,260,2.808,1.557,1.252,156.000,67.000
+exploration,"no exploration, pessimistic q_init = -50",6,15,5.591,21.350,34.000,34,261,2.553,1.662,0.892,162.000,67.000
+exploration,"no exploration, pessimistic q_init = -50",6,16,7.929,25.000,35.000,28,284,3.912,2.615,1.297,180.000,67.000
+exploration,"no exploration, pessimistic q_init = -50",6,17,6.980,23.000,35.000,28,298,3.513,2.350,1.163,168.000,67.000
+exploration,"no exploration, pessimistic q_init = -50",6,18,6.919,23.000,29.000,28,290,3.413,2.123,1.290,174.000,67.000
+exploration,"no exploration, pessimistic q_init = -50",6,19,5.878,22.000,31.000,31,286,2.900,1.952,0.948,174.000,67.000
+exploration,"no exploration, pessimistic q_init = -50",7,0,11.585,38.300,58.000,48,268,5.310,1.008,4.302,180.000,63.000
+exploration,"no exploration, pessimistic q_init = -50",7,1,11.598,39.000,52.000,48,281,5.818,0.987,4.832,162.000,63.000
+exploration,"no exploration, pessimistic q_init = -50",7,2,12.593,44.000,59.000,43,269,5.877,0.773,5.103,168.000,63.000
+exploration,"no exploration, pessimistic q_init = -50",7,3,9.059,36.550,63.000,38,252,4.077,0.647,3.430,192.000,63.000
+exploration,"no exploration, pessimistic q_init = -50",7,4,14.011,50.250,67.000,48,262,6.445,0.753,5.692,162.000,63.000
+exploration,"no exploration, pessimistic q_init = -50",7,5,6.803,23.000,36.000,36,256,2.993,0.832,2.162,192.000,63.000
+exploration,"no exploration, pessimistic q_init = -50",7,6,8.949,34.000,47.000,42,274,4.415,0.928,3.487,180.000,63.000
+exploration,"no exploration, pessimistic q_init = -50",7,7,10.618,40.400,59.000,48,282,5.185,0.813,4.372,168.000,63.000
+exploration,"no exploration, pessimistic q_init = -50",7,8,11.056,39.550,61.000,49,255,4.975,0.623,4.352,162.000,63.000
+exploration,"no exploration, pessimistic q_init = -50",7,9,9.960,38.000,54.000,48,277,4.997,1.068,3.928,174.000,63.000
+exploration,"no exploration, pessimistic q_init = -50",7,10,9.192,34.000,54.000,43,254,4.075,0.822,3.253,162.000,63.000
+exploration,"no exploration, pessimistic q_init = -50",7,11,8.194,28.400,43.000,38,263,3.728,0.808,2.920,180.000,63.000
+exploration,"no exploration, pessimistic q_init = -50",7,12,9.908,36.400,77.000,48,281,4.838,0.745,4.093,174.000,63.000
+exploration,"no exploration, pessimistic q_init = -50",7,13,11.691,40.700,64.000,48,301,6.372,1.167,5.205,174.000,63.000
+exploration,"no exploration, pessimistic q_init = -50",7,14,13.333,49.550,84.000,48,255,6.000,0.467,5.533,156.000,63.000
+exploration,"no exploration, pessimistic q_init = -50",7,15,11.292,37.000,71.000,48,262,5.157,0.680,4.477,168.000,63.000
+exploration,"no exploration, pessimistic q_init = -50",7,16,11.750,44.000,68.000,48,291,5.797,0.990,4.807,168.000,63.000
+exploration,"no exploration, pessimistic q_init = -50",7,17,10.755,38.850,71.000,43,291,5.413,0.883,4.530,180.000,63.000
+exploration,"no exploration, pessimistic q_init = -50",7,18,15.159,53.000,87.000,48,287,7.478,0.902,6.577,144.000,63.000
+exploration,"no exploration, pessimistic q_init = -50",7,19,9.328,33.750,61.000,48,288,4.602,1.287,3.315,180.000,63.000
+exploration,"no exploration, pessimistic q_init = -50",8,0,8.167,26.600,37.000,33,269,3.743,1.000,2.743,192.000,65.000
+exploration,"no exploration, pessimistic q_init = -50",8,1,10.914,31.000,53.000,43,286,5.475,2.085,3.390,168.000,65.000
+exploration,"no exploration, pessimistic q_init = -50",8,2,9.036,32.000,46.000,40,275,4.217,0.680,3.537,174.000,65.000
+exploration,"no exploration, pessimistic q_init = -50",8,3,8.770,33.550,62.000,48,258,3.947,1.937,2.010,180.000,65.000
+exploration,"no exploration, pessimistic q_init = -50",8,4,10.348,34.250,51.000,33,259,4.760,0.657,4.103,180.000,65.000
+exploration,"no exploration, pessimistic q_init = -50",8,5,7.261,29.000,52.000,52,254,3.195,0.710,2.485,168.000,65.000
+exploration,"no exploration, pessimistic q_init = -50",8,6,8.078,28.000,43.000,43,277,3.985,0.777,3.208,180.000,65.000
+exploration,"no exploration, pessimistic q_init = -50",8,7,8.546,28.400,49.000,31,283,4.173,1.115,3.058,192.000,65.000
+exploration,"no exploration, pessimistic q_init = -50",8,8,9.159,33.550,46.000,33,256,4.122,0.670,3.452,180.000,65.000
+exploration,"no exploration, pessimistic q_init = -50",8,9,9.196,32.000,46.000,42,285,4.613,2.042,2.572,174.000,65.000
+exploration,"no exploration, pessimistic q_init = -50",8,10,8.117,28.000,46.000,39,250,3.598,0.857,2.742,186.000,65.000
+exploration,"no exploration, pessimistic q_init = -50",8,11,8.227,31.400,46.000,35,261,3.743,0.892,2.852,192.000,65.000
+exploration,"no exploration, pessimistic q_init = -50",8,12,8.478,25.000,39.000,30,280,4.140,0.965,3.175,192.000,65.000
+exploration,"no exploration, pessimistic q_init = -50",8,13,10.168,34.700,47.000,35,304,5.542,1.385,4.157,186.000,65.000
+exploration,"no exploration, pessimistic q_init = -50",8,14,10.678,36.100,49.000,35,258,4.805,0.610,4.195,192.000,65.000
+exploration,"no exploration, pessimistic q_init = -50",8,15,9.208,29.000,51.000,33,262,4.205,0.777,3.428,180.000,65.000
+exploration,"no exploration, pessimistic q_init = -50",8,16,10.209,33.000,47.000,28,288,5.037,1.032,4.005,186.000,65.000
+exploration,"no exploration, pessimistic q_init = -50",8,17,9.123,31.000,44.000,33,298,4.592,0.987,3.605,192.000,65.000
+exploration,"no exploration, pessimistic q_init = -50",8,18,8.588,33.000,44.000,43,287,4.237,0.855,3.382,180.000,65.000
+exploration,"no exploration, pessimistic q_init = -50",8,19,8.747,30.000,47.000,33,283,4.315,0.933,3.382,186.000,65.000
+exploration,"no exploration, pessimistic q_init = -50",9,0,9.975,39.000,48.000,46,269,4.572,1.493,3.078,108.000,79.000
+exploration,"no exploration, pessimistic q_init = -50",9,1,11.844,43.000,51.000,47,283,5.942,2.990,2.952,108.000,79.000
+exploration,"no exploration, pessimistic q_init = -50",9,2,12.214,43.050,59.000,48,274,5.700,1.898,3.802,108.000,79.000
+exploration,"no exploration, pessimistic q_init = -50",9,3,11.952,43.000,49.000,48,256,5.378,1.853,3.525,102.000,79.000
+exploration,"no exploration, pessimistic q_init = -50",9,4,12.254,41.250,48.000,48,252,5.637,2.472,3.165,102.000,79.000
+exploration,"no exploration, pessimistic q_init = -50",9,5,8.379,38.850,52.000,52,259,3.687,1.745,1.942,108.000,79.000
+exploration,"no exploration, pessimistic q_init = -50",9,6,13.301,42.250,49.000,49,278,6.562,2.253,4.308,102.000,79.000
+exploration,"no exploration, pessimistic q_init = -50",9,7,11.587,42.400,60.000,48,283,5.658,1.998,3.660,96.000,79.000
+exploration,"no exploration, pessimistic q_init = -50",9,8,13.011,44.000,67.000,48,254,5.855,2.110,3.745,102.000,79.000
+exploration,"no exploration, pessimistic q_init = -50",9,9,11.794,42.000,49.000,49,286,5.917,2.557,3.360,96.000,79.000
+exploration,"no exploration, pessimistic q_init = -50",9,10,12.782,41.750,52.000,48,252,5.667,2.738,2.928,102.000,79.000
+exploration,"no exploration, pessimistic q_init = -50",9,11,16.044,46.000,85.000,50,255,7.300,2.760,4.540,102.000,79.000
+exploration,"no exploration, pessimistic q_init = -50",9,12,13.317,43.000,59.000,48,272,6.503,1.743,4.760,108.000,79.000
+exploration,"no exploration, pessimistic q_init = -50",9,13,12.700,39.000,52.000,45,300,6.922,4.107,2.815,138.000,79.000
+exploration,"no exploration, pessimistic q_init = -50",9,14,13.196,53.850,90.000,50,259,5.938,0.917,5.022,120.000,79.000
+exploration,"no exploration, pessimistic q_init = -50",9,15,11.347,42.350,48.000,48,261,5.182,2.438,2.743,102.000,79.000
+exploration,"no exploration, pessimistic q_init = -50",9,16,11.233,42.000,48.000,48,286,5.542,2.455,3.087,102.000,79.000
+exploration,"no exploration, pessimistic q_init = -50",9,17,11.119,42.000,52.000,48,295,5.597,1.767,3.830,102.000,79.000
+exploration,"no exploration, pessimistic q_init = -50",9,18,12.466,41.250,49.000,48,288,6.150,3.332,2.818,96.000,79.000
+exploration,"no exploration, pessimistic q_init = -50",9,19,10.818,39.000,48.000,48,285,5.337,1.780,3.557,102.000,79.000
+exploration,"no exploration, pessimistic q_init = -50",10,0,7.989,24.300,36.000,33,267,3.662,2.847,0.815,192.000,49.000
+exploration,"no exploration, pessimistic q_init = -50",10,1,7.548,26.000,36.000,28,285,3.787,2.620,1.167,204.000,49.000
+exploration,"no exploration, pessimistic q_init = -50",10,2,7.100,23.050,37.000,28,273,3.313,2.543,0.770,192.000,49.000
+exploration,"no exploration, pessimistic q_init = -50",10,3,6.007,21.000,29.000,28,260,2.703,1.853,0.850,186.000,49.000
+exploration,"no exploration, pessimistic q_init = -50",10,4,6.301,24.000,32.000,28,264,2.898,2.088,0.810,192.000,49.000
+exploration,"no exploration, pessimistic q_init = -50",10,5,6.561,22.000,33.000,28,258,2.887,2.230,0.657,192.000,49.000
+exploration,"no exploration, pessimistic q_init = -50",10,6,6.777,25.000,39.000,30,285,3.343,2.463,0.880,180.000,49.000
+exploration,"no exploration, pessimistic q_init = -50",10,7,6.519,24.000,35.000,28,279,3.183,2.445,0.738,180.000,49.000
+exploration,"no exploration, pessimistic q_init = -50",10,8,5.530,20.550,33.000,33,260,2.488,1.785,0.703,180.000,49.000
+exploration,"no exploration, pessimistic q_init = -50",10,9,7.498,23.000,34.000,29,283,3.762,2.847,0.915,204.000,49.000
+exploration,"no exploration, pessimistic q_init = -50",10,10,6.895,24.000,35.000,28,254,3.057,2.293,0.763,186.000,49.000
+exploration,"no exploration, pessimistic q_init = -50",10,11,7.088,23.000,33.000,29,261,3.225,2.575,0.650,198.000,49.000
+exploration,"no exploration, pessimistic q_init = -50",10,12,6.447,23.000,35.000,28,279,3.148,2.240,0.908,198.000,49.000
+exploration,"no exploration, pessimistic q_init = -50",10,13,7.135,24.000,46.000,45,307,3.888,2.868,1.020,180.000,49.000
+exploration,"no exploration, pessimistic q_init = -50",10,14,6.322,23.000,38.000,38,262,2.845,2.190,0.655,186.000,49.000
+exploration,"no exploration, pessimistic q_init = -50",10,15,6.507,23.000,31.000,31,261,2.972,2.267,0.705,186.000,49.000
+exploration,"no exploration, pessimistic q_init = -50",10,16,8.514,26.000,36.000,28,287,4.200,3.270,0.930,198.000,49.000
+exploration,"no exploration, pessimistic q_init = -50",10,17,6.616,22.000,34.000,28,295,3.330,2.443,0.887,198.000,49.000
+exploration,"no exploration, pessimistic q_init = -50",10,18,7.213,23.000,36.000,28,290,3.558,2.707,0.852,198.000,49.000
+exploration,"no exploration, pessimistic q_init = -50",10,19,7.628,25.000,37.000,28,286,3.763,2.933,0.830,198.000,49.000
+exploration,"no exploration, pessimistic q_init = -50",11,0,4.960,17.000,19.000,19,269,2.273,1.172,1.102,234.000,39.000
+exploration,"no exploration, pessimistic q_init = -50",11,1,6.738,18.000,28.000,23,281,3.380,1.707,1.673,240.000,39.000
+exploration,"no exploration, pessimistic q_init = -50",11,2,5.818,18.000,27.000,18,274,2.715,1.317,1.398,240.000,39.000
+exploration,"no exploration, pessimistic q_init = -50",11,3,4.563,15.000,19.000,18,262,2.053,0.888,1.165,234.000,39.000
+exploration,"no exploration, pessimistic q_init = -50",11,4,4.764,16.000,19.000,18,265,2.192,0.942,1.250,240.000,39.000
+exploration,"no exploration, pessimistic q_init = -50",11,5,4.686,16.000,22.000,18,258,2.062,1.295,0.767,240.000,39.000
+exploration,"no exploration, pessimistic q_init = -50",11,6,5.497,17.250,25.000,18,281,2.712,1.338,1.373,240.000,39.000
+exploration,"no exploration, pessimistic q_init = -50",11,7,4.860,16.000,24.000,19,280,2.373,1.270,1.103,240.000,39.000
+exploration,"no exploration, pessimistic q_init = -50",11,8,4.419,16.000,21.000,18,258,1.988,0.910,1.078,234.000,39.000
+exploration,"no exploration, pessimistic q_init = -50",11,9,5.575,18.000,28.000,18,287,2.797,1.673,1.123,240.000,39.000
+exploration,"no exploration, pessimistic q_init = -50",11,10,5.071,16.000,22.000,22,255,2.248,1.203,1.045,234.000,39.000
+exploration,"no exploration, pessimistic q_init = -50",11,11,5.535,16.400,23.000,23,262,2.518,1.283,1.235,234.000,39.000
+exploration,"no exploration, pessimistic q_init = -50",11,12,5.471,17.000,27.000,18,283,2.672,1.048,1.623,240.000,39.000
+exploration,"no exploration, pessimistic q_init = -50",11,13,6.899,19.000,26.000,23,307,3.760,2.058,1.702,234.000,39.000
+exploration,"no exploration, pessimistic q_init = -50",11,14,4.059,16.000,30.000,30,263,1.827,0.858,0.968,228.000,39.000
+exploration,"no exploration, pessimistic q_init = -50",11,15,4.876,16.000,19.000,18,260,2.227,1.183,1.043,240.000,39.000
+exploration,"no exploration, pessimistic q_init = -50",11,16,6.081,18.000,31.000,23,287,3.000,1.883,1.117,240.000,39.000
+exploration,"no exploration, pessimistic q_init = -50",11,17,4.997,16.950,19.000,19,297,2.515,1.403,1.112,234.000,39.000
+exploration,"no exploration, pessimistic q_init = -50",11,18,6.111,18.000,31.000,23,293,3.015,1.940,1.075,240.000,39.000
+exploration,"no exploration, pessimistic q_init = -50",11,19,5.098,16.250,20.000,19,288,2.515,1.207,1.308,240.000,39.000
+exploration,"no exploration, pessimistic q_init = -50",12,0,5.400,18.000,28.000,28,269,2.475,1.637,0.838,216.000,48.000
+exploration,"no exploration, pessimistic q_init = -50",12,1,6.219,19.000,32.000,30,287,3.120,1.710,1.410,204.000,48.000
+exploration,"no exploration, pessimistic q_init = -50",12,2,5.050,18.000,26.000,26,274,2.357,1.435,0.922,216.000,48.000
+exploration,"no exploration, pessimistic q_init = -50",12,3,5.230,18.000,26.000,26,259,2.353,1.348,1.005,210.000,48.000
+exploration,"no exploration, pessimistic q_init = -50",12,4,5.174,17.250,21.000,21,262,2.380,1.350,1.030,204.000,48.000
+exploration,"no exploration, pessimistic q_init = -50",12,5,5.386,17.000,25.000,20,259,2.370,1.610,0.760,204.000,48.000
+exploration,"no exploration, pessimistic q_init = -50",12,6,5.736,18.000,30.000,26,280,2.830,1.610,1.220,204.000,48.000
+exploration,"no exploration, pessimistic q_init = -50",12,7,5.444,18.000,28.000,28,283,2.658,1.740,0.918,222.000,48.000
+exploration,"no exploration, pessimistic q_init = -50",12,8,4.944,16.000,20.000,20,256,2.225,1.233,0.992,210.000,48.000
+exploration,"no exploration, pessimistic q_init = -50",12,9,8.409,34.000,54.000,54,277,4.218,3.402,0.817,198.000,48.000
+exploration,"no exploration, pessimistic q_init = -50",12,10,4.929,17.000,28.000,28,256,2.185,1.272,0.913,192.000,48.000
+exploration,"no exploration, pessimistic q_init = -50",12,11,6.018,18.000,28.000,23,261,2.738,1.670,1.068,228.000,48.000
+exploration,"no exploration, pessimistic q_init = -50",12,12,5.765,19.000,28.000,28,283,2.815,1.747,1.068,216.000,48.000
+exploration,"no exploration, pessimistic q_init = -50",12,13,6.719,18.000,28.000,26,307,3.662,2.205,1.457,222.000,48.000
+exploration,"no exploration, pessimistic q_init = -50",12,14,4.907,17.000,26.000,26,263,2.208,1.243,0.965,198.000,48.000
+exploration,"no exploration, pessimistic q_init = -50",12,15,4.690,16.000,26.000,26,265,2.142,1.323,0.818,204.000,48.000
+exploration,"no exploration, pessimistic q_init = -50",12,16,6.493,18.000,27.000,23,290,3.203,2.053,1.150,222.000,48.000
+exploration,"no exploration, pessimistic q_init = -50",12,17,11.334,41.000,63.000,63,298,5.705,4.657,1.048,192.000,48.000
+exploration,"no exploration, pessimistic q_init = -50",12,18,6.297,18.000,38.000,38,291,3.107,1.643,1.463,210.000,48.000
+exploration,"no exploration, pessimistic q_init = -50",12,19,5.115,18.000,28.000,28,285,2.523,1.722,0.802,216.000,48.000
+exploration,"no exploration, pessimistic q_init = -50",13,0,11.502,45.000,63.000,64,262,5.272,1.623,3.648,156.000,81.000
+exploration,"no exploration, pessimistic q_init = -50",13,1,11.844,44.000,64.000,64,287,5.942,1.905,4.037,144.000,81.000
+exploration,"no exploration, pessimistic q_init = -50",13,2,11.418,46.000,63.000,53,267,5.328,1.520,3.808,156.000,81.000
+exploration,"no exploration, pessimistic q_init = -50",13,3,18.352,57.000,79.000,65,252,8.258,0.768,7.490,156.000,81.000
+exploration,"no exploration, pessimistic q_init = -50",13,4,15.290,53.250,76.000,76,263,7.033,0.920,6.113,144.000,81.000
+exploration,"no exploration, pessimistic q_init = -50",13,5,10.807,43.850,81.000,81,249,4.755,1.705,3.050,132.000,81.000
+exploration,"no exploration, pessimistic q_init = -50",13,6,10.294,40.250,66.000,50,274,5.078,1.570,3.508,156.000,81.000
+exploration,"no exploration, pessimistic q_init = -50",13,7,10.082,43.800,65.000,65,278,4.923,1.362,3.562,168.000,81.000
+exploration,"no exploration, pessimistic q_init = -50",13,8,15.163,50.550,78.000,58,256,6.823,0.657,6.167,156.000,81.000
+exploration,"no exploration, pessimistic q_init = -50",13,9,15.096,52.000,73.000,73,282,7.573,1.595,5.978,144.000,81.000
+exploration,"no exploration, pessimistic q_init = -50",13,10,15.647,55.000,104.000,83,248,6.937,0.788,6.148,150.000,81.000
+exploration,"no exploration, pessimistic q_init = -50",13,11,14.718,68.400,86.000,86,255,6.697,1.255,5.442,126.000,81.000
+exploration,"no exploration, pessimistic q_init = -50",13,12,14.102,49.800,83.000,63,269,6.887,0.855,6.032,138.000,81.000
+exploration,"no exploration, pessimistic q_init = -50",13,13,11.654,38.000,65.000,49,303,6.352,2.138,4.213,144.000,81.000
+exploration,"no exploration, pessimistic q_init = -50",13,14,14.422,55.000,81.000,65,255,6.490,0.727,5.763,156.000,81.000
+exploration,"no exploration, pessimistic q_init = -50",13,15,13.617,53.350,82.000,82,258,6.218,0.762,5.457,150.000,81.000
+exploration,"no exploration, pessimistic q_init = -50",13,16,14.919,53.250,88.000,53,284,7.360,1.207,6.153,156.000,81.000
+exploration,"no exploration, pessimistic q_init = -50",13,17,9.848,33.000,56.000,56,299,4.957,1.983,2.973,180.000,81.000
+exploration,"no exploration, pessimistic q_init = -50",13,18,14.601,53.250,72.000,71,283,7.203,1.642,5.562,120.000,81.000
+exploration,"no exploration, pessimistic q_init = -50",13,19,12.804,50.500,66.000,57,280,6.317,1.382,4.935,144.000,81.000
+exploration,"no exploration, pessimistic q_init = -50",14,0,9.353,30.300,46.000,39,268,4.287,0.862,3.425,168.000,78.000
+exploration,"no exploration, pessimistic q_init = -50",14,1,11.435,35.000,59.000,30,280,5.737,0.883,4.853,174.000,78.000
+exploration,"no exploration, pessimistic q_init = -50",14,2,7.807,28.000,46.000,31,272,3.643,0.613,3.030,168.000,78.000
+exploration,"no exploration, pessimistic q_init = -50",14,3,9.993,39.000,46.000,32,254,4.497,0.610,3.887,168.000,78.000
+exploration,"no exploration, pessimistic q_init = -50",14,4,12.438,41.250,56.000,29,257,5.722,0.622,5.100,174.000,78.000
+exploration,"no exploration, pessimistic q_init = -50",14,5,5.580,24.850,38.000,38,257,2.455,0.723,1.732,168.000,78.000
+exploration,"no exploration, pessimistic q_init = -50",14,6,11.801,40.250,56.000,46,272,5.822,1.533,4.288,168.000,78.000
+exploration,"no exploration, pessimistic q_init = -50",14,7,9.440,35.400,50.000,29,282,4.610,0.940,3.670,180.000,78.000
+exploration,"no exploration, pessimistic q_init = -50",14,8,8.996,32.650,55.000,28,256,4.048,0.685,3.363,168.000,78.000
+exploration,"no exploration, pessimistic q_init = -50",14,9,10.874,39.000,48.000,48,284,5.455,1.772,3.683,168.000,78.000
+exploration,"no exploration, pessimistic q_init = -50",14,10,8.947,35.000,47.000,33,255,3.967,0.727,3.240,168.000,78.000
+exploration,"no exploration, pessimistic q_init = -50",14,11,7.348,26.000,43.000,28,263,3.343,0.722,2.622,168.000,78.000
+exploration,"no exploration, pessimistic q_init = -50",14,12,12.352,41.400,57.000,29,281,6.032,0.742,5.290,174.000,78.000
+exploration,"no exploration, pessimistic q_init = -50",14,13,10.303,37.400,47.000,33,302,5.615,0.760,4.855,174.000,78.000
+exploration,"no exploration, pessimistic q_init = -50",14,14,11.241,40.100,52.000,30,260,5.058,0.530,4.528,168.000,78.000
+exploration,"no exploration, pessimistic q_init = -50",14,15,7.672,28.000,43.000,29,258,3.503,0.673,2.830,174.000,78.000
+exploration,"no exploration, pessimistic q_init = -50",14,16,9.547,35.000,57.000,30,290,4.710,0.728,3.982,168.000,78.000
+exploration,"no exploration, pessimistic q_init = -50",14,17,10.156,39.000,58.000,28,290,5.112,0.817,4.295,180.000,78.000
+exploration,"no exploration, pessimistic q_init = -50",14,18,8.611,33.250,46.000,41,290,4.248,0.783,3.465,168.000,78.000
+exploration,"no exploration, pessimistic q_init = -50",14,19,12.301,41.000,60.000,29,288,6.068,0.880,5.188,174.000,78.000
+exploration,"no exploration, pessimistic q_init = -50",15,0,10.549,40.000,58.000,58,266,4.835,1.302,3.533,96.000,86.000
+exploration,"no exploration, pessimistic q_init = -50",15,1,10.651,39.000,61.000,61,279,5.343,1.967,3.377,102.000,86.000
+exploration,"no exploration, pessimistic q_init = -50",15,2,11.561,42.050,71.000,71,272,5.395,1.855,3.540,108.000,86.000
+exploration,"no exploration, pessimistic q_init = -50",15,3,13.537,50.550,70.000,70,253,6.092,1.368,4.723,96.000,86.000
+exploration,"no exploration, pessimistic q_init = -50",15,4,11.127,40.000,76.000,76,262,5.118,1.657,3.462,96.000,86.000
+exploration,"no exploration, pessimistic q_init = -50",15,5,9.864,37.700,47.000,47,248,4.340,2.238,2.102,120.000,86.000
+exploration,"no exploration, pessimistic q_init = -50",15,6,9.328,33.250,46.000,46,280,4.602,1.752,2.850,114.000,86.000
+exploration,"no exploration, pessimistic q_init = -50",15,7,11.765,45.000,71.000,71,281,5.745,1.653,4.092,102.000,86.000
+exploration,"no exploration, pessimistic q_init = -50",15,8,13.685,55.000,76.000,76,247,6.158,1.345,4.813,84.000,86.000
+exploration,"no exploration, pessimistic q_init = -50",15,9,12.043,44.000,73.000,73,285,6.042,1.437,4.605,114.000,86.000
+exploration,"no exploration, pessimistic q_init = -50",15,10,11.132,39.500,66.000,66,252,4.935,1.697,3.238,96.000,86.000
+exploration,"no exploration, pessimistic q_init = -50",15,11,12.454,49.400,70.000,70,260,5.667,1.672,3.995,108.000,86.000
+exploration,"no exploration, pessimistic q_init = -50",15,12,10.392,40.800,58.000,58,271,5.075,1.608,3.467,96.000,86.000
+exploration,"no exploration, pessimistic q_init = -50",15,13,10.554,37.400,75.000,75,306,5.752,1.953,3.798,108.000,86.000
+exploration,"no exploration, pessimistic q_init = -50",15,14,15.067,56.100,73.000,63,257,6.780,1.187,5.593,126.000,86.000
+exploration,"no exploration, pessimistic q_init = -50",15,15,10.642,37.700,62.000,61,263,4.860,1.480,3.380,108.000,86.000
+exploration,"no exploration, pessimistic q_init = -50",15,16,11.706,45.250,61.000,60,289,5.775,1.795,3.980,114.000,86.000
+exploration,"no exploration, pessimistic q_init = -50",15,17,11.854,41.000,66.000,66,295,5.967,1.633,4.333,114.000,86.000
+exploration,"no exploration, pessimistic q_init = -50",15,18,11.253,36.000,58.000,58,288,5.552,1.852,3.700,108.000,86.000
+exploration,"no exploration, pessimistic q_init = -50",15,19,10.527,36.000,66.000,66,278,5.193,1.768,3.425,102.000,86.000
+exploration,"no exploration, pessimistic q_init = -50",16,0,27.927,99.000,155.000,50,262,12.800,11.877,0.923,144.000,96.000
+exploration,"no exploration, pessimistic q_init = -50",16,1,19.824,77.000,117.000,55,280,9.945,8.190,1.755,132.000,96.000
+exploration,"no exploration, pessimistic q_init = -50",16,2,6.232,23.050,36.000,29,273,2.908,1.385,1.523,216.000,96.000
+exploration,"no exploration, pessimistic q_init = -50",16,3,5.826,18.550,48.000,48,262,2.622,1.443,1.178,222.000,96.000
+exploration,"no exploration, pessimistic q_init = -50",16,4,4.764,16.000,19.000,18,265,2.192,0.942,1.250,240.000,96.000
+exploration,"no exploration, pessimistic q_init = -50",16,5,7.830,40.000,71.000,48,248,3.445,2.805,0.640,216.000,96.000
+exploration,"no exploration, pessimistic q_init = -50",16,6,7.541,30.250,51.000,48,273,3.720,2.187,1.533,216.000,96.000
+exploration,"no exploration, pessimistic q_init = -50",16,7,15.993,69.400,93.000,50,262,7.810,6.420,1.390,180.000,96.000
+exploration,"no exploration, pessimistic q_init = -50",16,8,4.322,16.000,21.000,18,258,1.945,0.892,1.053,240.000,96.000
+exploration,"no exploration, pessimistic q_init = -50",16,9,16.037,65.000,89.000,48,278,8.045,7.102,0.943,168.000,96.000
+exploration,"no exploration, pessimistic q_init = -50",16,10,4.816,15.000,24.000,18,255,2.135,1.062,1.073,234.000,96.000
+exploration,"no exploration, pessimistic q_init = -50",16,11,22.513,80.400,114.000,50,242,10.243,9.677,0.567,150.000,96.000
+exploration,"no exploration, pessimistic q_init = -50",16,12,11.362,40.400,59.000,28,282,5.548,0.780,4.768,198.000,96.000
+exploration,"no exploration, pessimistic q_init = -50",16,13,17.664,62.700,90.000,59,300,9.627,4.948,4.678,174.000,96.000
+exploration,"no exploration, pessimistic q_init = -50",16,14,5.533,19.550,47.000,30,263,2.490,0.845,1.645,228.000,96.000
+exploration,"no exploration, pessimistic q_init = -50",16,15,4.825,17.000,29.000,28,264,2.203,0.878,1.325,234.000,96.000
+exploration,"no exploration, pessimistic q_init = -50",16,16,21.392,69.250,94.000,68,275,10.553,9.095,1.458,126.000,96.000
+exploration,"no exploration, pessimistic q_init = -50",16,17,19.474,77.000,106.000,55,269,9.802,9.065,0.737,162.000,96.000
+exploration,"no exploration, pessimistic q_init = -50",16,18,8.709,38.250,64.000,48,284,4.297,2.753,1.543,210.000,96.000
+exploration,"no exploration, pessimistic q_init = -50",16,19,11.912,50.750,86.000,50,269,5.877,4.772,1.105,186.000,96.000
+exploration,"no exploration, pessimistic q_init = -50",17,0,13.840,44.000,56.000,46,264,6.343,1.660,4.683,162.000,84.000
+exploration,"no exploration, pessimistic q_init = -50",17,1,17.189,59.000,84.000,68,279,8.623,5.892,2.732,126.000,84.000
+exploration,"no exploration, pessimistic q_init = -50",17,2,14.146,47.050,70.000,55,269,6.602,5.567,1.035,114.000,84.000
+exploration,"no exploration, pessimistic q_init = -50",17,3,13.233,47.550,64.000,64,255,5.955,4.255,1.700,126.000,84.000
+exploration,"no exploration, pessimistic q_init = -50",17,4,9.931,39.250,59.000,60,256,4.568,3.023,1.545,138.000,84.000
+exploration,"no exploration, pessimistic q_init = -50",17,5,11.705,47.850,60.000,60,246,5.150,3.873,1.277,150.000,84.000
+exploration,"no exploration, pessimistic q_init = -50",17,6,10.709,45.250,80.000,57,273,5.283,1.662,3.622,126.000,84.000
+exploration,"no exploration, pessimistic q_init = -50",17,7,14.198,45.400,59.000,59,276,6.933,5.258,1.675,132.000,84.000
+exploration,"no exploration, pessimistic q_init = -50",17,8,9.004,36.000,62.000,61,257,4.052,1.580,2.472,144.000,84.000
+exploration,"no exploration, pessimistic q_init = -50",17,9,16.093,50.000,72.000,49,283,8.073,4.533,3.540,144.000,84.000
+exploration,"no exploration, pessimistic q_init = -50",17,10,15.541,55.000,86.000,68,248,6.890,5.137,1.753,96.000,84.000
+exploration,"no exploration, pessimistic q_init = -50",17,11,12.941,42.800,66.000,54,262,5.888,4.113,1.775,132.000,84.000
+exploration,"no exploration, pessimistic q_init = -50",17,12,15.474,53.400,75.000,75,281,7.557,3.065,4.492,114.000,84.000
+exploration,"no exploration, pessimistic q_init = -50",17,13,15.312,56.400,78.000,77,306,8.345,6.657,1.688,126.000,84.000
+exploration,"no exploration, pessimistic q_init = -50",17,14,15.696,53.550,70.000,68,261,7.063,2.030,5.033,126.000,84.000
+exploration,"no exploration, pessimistic q_init = -50",17,15,10.511,41.350,75.000,53,264,4.800,3.337,1.463,162.000,84.000
+exploration,"no exploration, pessimistic q_init = -50",17,16,15.213,47.000,66.000,54,276,7.505,5.310,2.195,108.000,84.000
+exploration,"no exploration, pessimistic q_init = -50",17,17,13.371,45.000,56.000,56,293,6.730,4.722,2.008,114.000,84.000
+exploration,"no exploration, pessimistic q_init = -50",17,18,12.953,45.000,66.000,66,290,6.390,4.072,2.318,120.000,84.000
+exploration,"no exploration, pessimistic q_init = -50",17,19,14.348,53.250,65.000,63,284,7.078,5.448,1.630,120.000,84.000
+exploration,"no exploration, pessimistic q_init = -50",18,0,4.465,16.000,19.000,18,269,2.047,1.088,0.958,234.000,66.000
+exploration,"no exploration, pessimistic q_init = -50",18,1,6.794,20.000,40.000,39,280,3.408,1.720,1.688,228.000,66.000
+exploration,"no exploration, pessimistic q_init = -50",18,2,7.282,26.050,40.000,28,272,3.398,1.263,2.135,228.000,66.000
+exploration,"no exploration, pessimistic q_init = -50",18,3,6.400,21.550,40.000,33,259,2.880,0.937,1.943,228.000,66.000
+exploration,"no exploration, pessimistic q_init = -50",18,4,5.366,17.000,24.000,18,263,2.468,1.038,1.430,234.000,66.000
+exploration,"no exploration, pessimistic q_init = -50",18,5,4.595,16.000,27.000,18,259,2.022,1.267,0.755,228.000,66.000
+exploration,"no exploration, pessimistic q_init = -50",18,6,7.274,24.000,44.000,28,278,3.588,1.095,2.493,216.000,66.000
+exploration,"no exploration, pessimistic q_init = -50",18,7,5.785,19.000,38.000,33,280,2.825,1.210,1.615,228.000,66.000
+exploration,"no exploration, pessimistic q_init = -50",18,8,4.415,16.000,21.000,18,258,1.987,1.018,0.968,240.000,66.000
+exploration,"no exploration, pessimistic q_init = -50",18,9,5.688,18.000,26.000,18,285,2.853,1.568,1.285,234.000,66.000
+exploration,"no exploration, pessimistic q_init = -50",18,10,4.665,16.000,20.000,18,255,2.068,1.185,0.883,234.000,66.000
+exploration,"no exploration, pessimistic q_init = -50",18,11,5.168,16.400,24.000,18,264,2.352,1.303,1.048,234.000,66.000
+exploration,"no exploration, pessimistic q_init = -50",18,12,7.785,28.000,47.000,38,283,3.802,1.050,2.752,216.000,66.000
+exploration,"no exploration, pessimistic q_init = -50",18,13,7.193,26.000,43.000,43,304,3.920,1.400,2.520,204.000,66.000
+exploration,"no exploration, pessimistic q_init = -50",18,14,9.404,33.550,46.000,28,264,4.232,0.643,3.588,210.000,66.000
+exploration,"no exploration, pessimistic q_init = -50",18,15,4.420,16.000,19.000,18,265,2.018,0.995,1.023,228.000,66.000
+exploration,"no exploration, pessimistic q_init = -50",18,16,18.753,79.000,110.000,50,272,9.252,0.942,8.310,156.000,66.000
+exploration,"no exploration, pessimistic q_init = -50",18,17,11.099,42.950,67.000,48,284,5.587,1.117,4.470,192.000,66.000
+exploration,"no exploration, pessimistic q_init = -50",18,18,5.811,18.000,38.000,38,290,2.867,1.327,1.540,222.000,66.000
+exploration,"no exploration, pessimistic q_init = -50",18,19,4.757,17.000,20.000,18,285,2.347,1.217,1.130,240.000,66.000
+exploration,"no exploration, pessimistic q_init = -50",19,0,8.487,27.000,44.000,43,268,3.890,1.400,2.490,192.000,60.000
+exploration,"no exploration, pessimistic q_init = -50",19,1,10.086,31.000,66.000,66,284,5.060,2.158,2.902,174.000,60.000
+exploration,"no exploration, pessimistic q_init = -50",19,2,7.671,25.050,38.000,33,271,3.580,1.182,2.398,198.000,60.000
+exploration,"no exploration, pessimistic q_init = -50",19,3,7.263,26.000,35.000,35,259,3.268,0.675,2.593,204.000,60.000
+exploration,"no exploration, pessimistic q_init = -50",19,4,6.946,24.000,35.000,30,264,3.195,0.632,2.563,216.000,60.000
+exploration,"no exploration, pessimistic q_init = -50",19,5,7.633,31.850,49.000,48,252,3.358,1.247,2.112,174.000,60.000
+exploration,"no exploration, pessimistic q_init = -50",19,6,7.838,30.000,49.000,43,280,3.867,1.508,2.358,192.000,60.000
+exploration,"no exploration, pessimistic q_init = -50",19,7,9.061,32.400,57.000,43,278,4.425,2.615,1.810,186.000,60.000
+exploration,"no exploration, pessimistic q_init = -50",19,8,6.356,25.000,38.000,38,255,2.860,0.667,2.193,198.000,60.000
+exploration,"no exploration, pessimistic q_init = -50",19,9,6.924,24.000,43.000,43,286,3.473,1.193,2.280,198.000,60.000
+exploration,"no exploration, pessimistic q_init = -50",19,10,6.793,24.000,36.000,33,252,3.012,0.852,2.160,204.000,60.000
+exploration,"no exploration, pessimistic q_init = -50",19,11,7.780,26.000,51.000,43,264,3.540,1.235,2.305,192.000,60.000
+exploration,"no exploration, pessimistic q_init = -50",19,12,8.539,29.000,74.000,68,278,4.170,0.727,3.443,192.000,60.000
+exploration,"no exploration, pessimistic q_init = -50",19,13,9.040,28.700,44.000,33,304,4.927,3.018,1.908,192.000,60.000
+exploration,"no exploration, pessimistic q_init = -50",19,14,6.648,22.000,36.000,36,266,2.992,0.660,2.332,204.000,60.000
+exploration,"no exploration, pessimistic q_init = -50",19,15,6.825,23.000,38.000,38,259,3.117,0.852,2.265,210.000,60.000
+exploration,"no exploration, pessimistic q_init = -50",19,16,7.524,26.000,38.000,38,287,3.712,0.985,2.727,204.000,60.000
+exploration,"no exploration, pessimistic q_init = -50",19,17,7.189,25.000,39.000,38,299,3.618,1.128,2.490,192.000,60.000
+exploration,"no exploration, pessimistic q_init = -50",19,18,8.084,27.250,43.000,43,290,3.988,2.072,1.917,180.000,60.000
+exploration,"no exploration, pessimistic q_init = -50",19,19,8.047,28.250,54.000,43,287,3.970,1.528,2.442,180.000,60.000
+exploration,Fixed-time,-1,0,8.825,32.300,36.000,38,269,4.045,2.245,1.800,102.000,
+exploration,Fixed-time,-1,1,8.571,34.000,45.000,38,281,4.300,2.370,1.930,102.000,
+exploration,Fixed-time,-1,2,7.539,31.000,36.000,36,273,3.518,1.775,1.743,102.000,
+exploration,Fixed-time,-1,3,8.433,30.000,37.000,36,260,3.795,1.948,1.847,102.000,
+exploration,Fixed-time,-1,4,8.420,31.000,36.000,36,262,3.873,1.680,2.193,102.000,
+exploration,Fixed-time,-1,5,8.913,31.850,37.000,36,258,3.922,2.175,1.747,102.000,
+exploration,Fixed-time,-1,6,9.571,32.250,37.000,36,280,4.722,2.412,2.310,102.000,
+exploration,Fixed-time,-1,7,8.908,33.000,37.000,36,282,4.350,2.362,1.988,102.000,
+exploration,Fixed-time,-1,8,7.967,30.550,37.000,39,256,3.585,1.612,1.973,102.000,
+exploration,Fixed-time,-1,9,8.528,32.000,39.000,38,287,4.278,2.245,2.033,102.000,
+exploration,Fixed-time,-1,10,8.350,32.000,36.000,36,253,3.702,1.852,1.850,102.000,
+exploration,Fixed-time,-1,11,8.678,34.000,39.000,37,263,3.948,2.240,1.708,102.000,
+exploration,Fixed-time,-1,12,7.700,30.400,37.000,36,282,3.760,2.217,1.543,102.000,
+exploration,Fixed-time,-1,13,9.067,31.000,39.000,38,306,4.942,2.740,2.202,102.000,
+exploration,Fixed-time,-1,14,9.107,31.000,39.000,37,263,4.098,2.050,2.048,102.000,
+exploration,Fixed-time,-1,15,8.409,33.000,37.000,37,261,3.840,2.057,1.783,102.000,
+exploration,Fixed-time,-1,16,9.105,33.000,39.000,38,288,4.492,2.297,2.195,102.000,
+exploration,Fixed-time,-1,17,7.811,30.950,36.000,36,295,3.932,1.828,2.103,102.000,
+exploration,Fixed-time,-1,18,8.747,32.000,36.000,39,290,4.315,2.520,1.795,102.000,
+exploration,Fixed-time,-1,19,9.311,33.250,36.000,37,286,4.593,2.512,2.082,102.000,
 exploration,Queue-based,-1,0,5.196,16.300,20.000,18,268,2.382,1.242,1.140,234.000,
 exploration,Queue-based,-1,1,6.229,18.000,30.000,25,283,3.125,1.773,1.352,228.000,
 exploration,Queue-based,-1,2,4.971,16.000,25.000,18,272,2.320,1.325,0.995,228.000,
@@ -539,3 +2039,43 @@ exploration,Queue-based,-1,16,6.176,18.000,27.000,18,293,3.047,1.703,1.343,234.0
 exploration,Queue-based,-1,17,5.179,16.000,25.000,18,298,2.607,1.495,1.112,228.000,
 exploration,Queue-based,-1,18,6.277,18.000,25.000,19,293,3.097,1.825,1.272,228.000,
 exploration,Queue-based,-1,19,4.544,16.250,24.000,23,288,2.242,1.277,0.965,228.000,
+exploration,Fixed-time (Webster),-1,0,5.735,20.000,22.000,22,270,2.628,1.347,1.282,180.000,
+exploration,Fixed-time (Webster),-1,1,5.532,19.000,27.000,22,288,2.775,1.490,1.285,180.000,
+exploration,Fixed-time (Webster),-1,2,5.779,20.000,22.000,22,273,2.697,1.398,1.298,180.000,
+exploration,Fixed-time (Webster),-1,3,5.874,19.000,23.000,22,263,2.643,1.198,1.445,180.000,
+exploration,Fixed-time (Webster),-1,4,4.938,20.000,22.000,22,265,2.272,0.983,1.288,180.000,
+exploration,Fixed-time (Webster),-1,5,6.053,19.850,23.000,22,258,2.663,1.590,1.073,180.000,
+exploration,Fixed-time (Webster),-1,6,4.966,19.000,26.000,22,283,2.450,1.292,1.158,180.000,
+exploration,Fixed-time (Webster),-1,7,5.072,19.000,21.000,21,284,2.477,1.277,1.200,180.000,
+exploration,Fixed-time (Webster),-1,8,5.644,20.000,22.000,24,260,2.540,1.210,1.330,180.000,
+exploration,Fixed-time (Webster),-1,9,5.289,20.000,23.000,22,288,2.653,1.622,1.032,180.000,
+exploration,Fixed-time (Webster),-1,10,4.962,19.750,21.000,21,257,2.200,1.108,1.092,180.000,
+exploration,Fixed-time (Webster),-1,11,5.403,20.000,25.000,22,264,2.458,1.327,1.132,180.000,
+exploration,Fixed-time (Webster),-1,12,5.147,19.400,23.000,22,283,2.513,1.195,1.318,180.000,
+exploration,Fixed-time (Webster),-1,13,5.914,20.000,28.000,22,306,3.223,2.145,1.078,180.000,
+exploration,Fixed-time (Webster),-1,14,5.470,20.000,23.000,22,266,2.462,1.265,1.197,180.000,
+exploration,Fixed-time (Webster),-1,15,5.299,19.350,22.000,22,264,2.420,1.245,1.175,180.000,
+exploration,Fixed-time (Webster),-1,16,6.088,21.000,25.000,22,291,3.003,1.675,1.328,180.000,
+exploration,Fixed-time (Webster),-1,17,5.685,20.000,23.000,22,299,2.862,1.455,1.407,180.000,
+exploration,Fixed-time (Webster),-1,18,5.655,20.000,23.000,22,293,2.790,1.678,1.112,180.000,
+exploration,Fixed-time (Webster),-1,19,5.307,20.000,23.000,22,288,2.618,1.413,1.205,180.000,
+exploration,Max-pressure,-1,0,3.884,17.300,33.000,33,271,1.780,0.928,0.852,186.000,
+exploration,Max-pressure,-1,1,5.176,20.000,36.000,35,289,2.597,1.187,1.410,192.000,
+exploration,Max-pressure,-1,2,4.057,18.000,28.000,28,273,1.893,0.963,0.930,204.000,
+exploration,Max-pressure,-1,3,4.544,17.550,29.000,29,262,2.045,1.075,0.970,204.000,
+exploration,Max-pressure,-1,4,3.935,17.000,37.000,37,265,1.810,1.000,0.810,204.000,
+exploration,Max-pressure,-1,5,4.117,18.000,38.000,38,259,1.812,0.743,1.068,174.000,
+exploration,Max-pressure,-1,6,4.557,19.000,32.000,32,283,2.248,1.210,1.038,192.000,
+exploration,Max-pressure,-1,7,4.420,17.400,29.000,29,282,2.158,1.018,1.140,204.000,
+exploration,Max-pressure,-1,8,4.215,17.000,27.000,27,260,1.897,0.827,1.070,216.000,
+exploration,Max-pressure,-1,9,4.163,16.000,27.000,27,291,2.088,1.080,1.008,210.000,
+exploration,Max-pressure,-1,10,5.053,18.000,29.000,29,255,2.240,1.010,1.230,198.000,
+exploration,Max-pressure,-1,11,5.048,19.000,39.000,39,263,2.297,1.110,1.187,186.000,
+exploration,Max-pressure,-1,12,3.792,17.000,28.000,28,285,1.852,0.968,0.883,186.000,
+exploration,Max-pressure,-1,13,4.226,18.000,35.000,33,308,2.303,1.242,1.062,192.000,
+exploration,Max-pressure,-1,14,4.263,16.000,35.000,35,265,1.918,0.828,1.090,198.000,
+exploration,Max-pressure,-1,15,4.361,16.000,29.000,29,262,1.992,0.912,1.080,210.000,
+exploration,Max-pressure,-1,16,5.264,18.250,31.000,27,289,2.597,1.243,1.353,210.000,
+exploration,Max-pressure,-1,17,4.864,19.000,35.000,35,298,2.448,1.163,1.285,192.000,
+exploration,Max-pressure,-1,18,4.956,18.000,34.000,33,293,2.445,1.285,1.160,204.000,
+exploration,Max-pressure,-1,19,4.601,17.000,32.000,32,285,2.270,1.158,1.112,216.000,

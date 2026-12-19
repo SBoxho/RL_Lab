@@ -2,7 +2,7 @@
 
 Every number in docs/RESULTS.md comes from this script. It trains Q-learning agents on
 several training seeds, evaluates each greedily (no exploration, no learning) on the same
-held-out traffic as the fixed-time and queue-based baselines, and writes:
+held-out traffic as the rule-based baselines, and writes:
 
     docs/results/<experiment>.csv      one row per (variant, training seed, eval episode)
     docs/results/summary.md            the aggregated tables
@@ -25,7 +25,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from rl_traffic_lab.agents.baselines import FixedTimeController, QueueBasedController
+from rl_traffic_lab.agents.baselines import make_baselines, webster_greens
 from rl_traffic_lab.config import ExperimentConfig
 from rl_traffic_lab.evaluation import ci95, evaluate
 from rl_traffic_lab.training import train
@@ -134,10 +134,7 @@ def run_q(job: tuple[Variant, int, int, int]) -> list[dict]:
 def run_baselines(experiment: str, eval_episodes: int) -> list[dict]:
     cfg = ExperimentConfig().with_updates(**BASELINE_SCENARIOS[experiment])
     rows = []
-    for label, ctrl in (
-        ("Fixed-time (30 s)", FixedTimeController()),
-        ("Queue-based", QueueBasedController()),
-    ):
+    for label, ctrl in make_baselines(cfg).items():
         rows += _rows(experiment, label, -1, evaluate(ctrl, cfg, eval_episodes, seed=EVAL_SEED))
     return rows
 
@@ -177,7 +174,7 @@ def to_markdown(summary: pd.DataFrame, experiment: str, cols: list[str]) -> str:
 
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    p.add_argument("--seeds", type=int, default=5, help="training seeds per variant")
+    p.add_argument("--seeds", type=int, default=20, help="training seeds per variant")
     p.add_argument("--train-episodes", type=int, default=300)
     p.add_argument("--episodes", type=int, default=20, help="evaluation episodes")
     p.add_argument("--workers", type=int, default=None)
@@ -235,6 +232,10 @@ def main() -> None:
         "seeds. Baseline rows: mean ± 95 % CI across evaluation episodes. CIs use Student-t."
         " Metric names are defined in docs/RESULTS.md.",
     ]
+    md += ["", "Green times of the Webster plan (NS / EW, s), from the true average demand:", ""]
+    for exp in ("balanced", "uneven_rewards", "rush_hour"):
+        ns, ew = webster_greens(ExperimentConfig().with_updates(**BASELINE_SCENARIOS[exp]))
+        md.append(f"- {exp}: {ns} / {ew}")
     for title, exp, cols in sections:
         md += ["", f"## {title}", "", to_markdown(summary, exp, cols)]
     expl = summary[summary["experiment"] == "exploration"]
