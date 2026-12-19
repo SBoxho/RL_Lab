@@ -10,7 +10,7 @@ import pytest
 
 from rl_traffic_lab.agents.baselines import FixedTimeController, QueueBasedController
 from rl_traffic_lab.config import ExperimentConfig
-from rl_traffic_lab.evaluation import compare, evaluate, summarize
+from rl_traffic_lab.evaluation import compare, evaluate, summarize, t_critical_95
 from rl_traffic_lab.sim.arrivals import Stream, generate_arrivals, make_rng
 from rl_traffic_lab.training import (
     DoneEvent,
@@ -150,3 +150,11 @@ def test_summarize_statistics(small_cfg):
     assert s["mean_wait"]["std"] == pytest.approx(waits.std(ddof=1))
     assert s["mean_wait"]["ci95"] == pytest.approx(3.182 * waits.std(ddof=1) / 2)  # t, df=3
     assert s["mean_wait"]["n"] == 4
+
+
+@pytest.mark.parametrize(
+    ("n", "expected"),
+    [(1, 0.0), (5, 2.776), (31, 2.042), (32, 2.0395), (41, 2.0211), (121, 1.9799)],
+)
+def test_t_critical_values(n, expected):
+    assert t_critical_95(n) == pytest.approx(expected, abs=5e-4)

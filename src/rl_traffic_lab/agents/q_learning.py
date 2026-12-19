@@ -11,6 +11,9 @@ Q(s,a) ← Q(s,a) + α[r + γ·max_a' Q(s',a') − Q(s,a)].
 
 Episodes end by a *time limit*, which is a truncation, not a terminal state.
 Truncated transitions therefore still bootstrap (Pardo et al., 2018).
+The limit can fall between two decision points (during yellow, for example). The last
+update then bootstraps from a state in which no choice was available. This is an
+approximation that affects at most one update per episode.
 """
 
 from __future__ import annotations
@@ -190,6 +193,8 @@ class QLearningAgent:
                         "updates": snap["updates"],
                         "num_episodes": self.num_episodes,
                         "agent_config": self.cfg.model_dump(mode="json"),
+                        # Python ints have no size limit, so the 128-bit state survives JSON.
+                        "rng_state": snap["rng_state"],
                     }
                 )
             ),
@@ -212,6 +217,8 @@ class QLearningAgent:
                     "epsilon": meta["epsilon"],
                     "episodes_trained": meta["episodes_trained"],
                     "updates": meta["updates"],
+                    # Absent in older files. A caller's own generator is left alone.
+                    "rng_state": meta.get("rng_state") if rng is None else None,
                 }
             )
         return agent

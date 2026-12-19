@@ -4,7 +4,7 @@ Model summary (see docs/ARCHITECTURE.md for the rationale):
 
 * Four single-lane approaches N, S, E, W; vehicles drive straight through.
 * Each lane has its own 1-D coordinate ``s`` measured at the front bumper:
-  0 = entry, ``stop_line`` = 150 m, conflict box up to 170 m, removal at 250 m.
+  0 = entry, ``stop_line`` = 100 m, conflict box up to 120 m, removal at 220 m.
 * Every second each vehicle picks the largest speed allowed by
   (1) its acceleration limit and maximum speed,
   (2) a constant-time-gap rule behind its leader (collision-free by construction),
@@ -70,7 +70,7 @@ class TickStats:
     departures_by_approach: tuple[int, int, int, int]
     exits: int  # vehicles that left the simulated area
     queues: tuple[int, int, int, int]  # halted vehicles before the line + backlog
-    max_waits: tuple[float, float, float, float]  # longest current wait per approach
+    max_waits: tuple[float, float, float, float]  # longest wait so far per approach
     lights: tuple[Light, Light, Light, Light]  # lights in force during this second
     phase_after: Phase
 

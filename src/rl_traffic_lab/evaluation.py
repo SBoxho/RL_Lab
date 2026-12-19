@@ -32,7 +32,10 @@ def t_critical_95(n: int) -> float:
     if n < 2:
         return 0.0
     df = n - 1
-    return _T95[df - 1] if df <= len(_T95) else 1.96
+    if df <= len(_T95):
+        return _T95[df - 1]
+    z = 1.959964  # Cornish-Fisher expansion around the normal quantile (error < 1e-4 here)
+    return z + (z**3 + z) / (4 * df) + (5 * z**5 + 16 * z**3 + 3 * z) / (96 * df**2)
 
 
 def ci95(std: float, n: int) -> float:

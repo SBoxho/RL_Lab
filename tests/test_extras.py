@@ -31,10 +31,28 @@ def test_gym_adapter_follows_the_gymnasium_api():
         assert info["elapsed"] >= 1
     assert truncated and steps > 5
 
-    # Same seed and same actions -> same trajectory.
-    a, _ = env.reset(seed=3, options={"episode": 0})
-    b, _ = env.reset(seed=3, options={"episode": 0})
-    assert (a == b).all()
+
+def test_gym_adapter_seeding():
+    """Compares whole episodes: the first observation is always an empty junction."""
+    pytest.importorskip("gymnasium")
+    from rl_traffic_lab.gym_env import TrafficGymEnv
+
+    env = TrafficGymEnv(ExperimentConfig().with_updates(sim={"episode_duration": 120}))
+
+    def play(**reset) -> list[list[float]]:
+        trace = [env.reset(**reset)[0].tolist()]
+        truncated = False
+        while not truncated:
+            obs, _, _, truncated, _ = env.step(len(trace) % 2)
+            trace.append(obs.tolist())
+        return trace
+
+    first, second = play(seed=3), play()
+    assert first != second  # unseeded resets move on through the sequence ...
+    assert play(seed=3) == first  # ... which a seed restarts
+    assert play() == second
+    assert play(seed=4) != first
+    assert play(seed=3, options={"episode": 1}) == second
 
 
 @pytest.mark.slow

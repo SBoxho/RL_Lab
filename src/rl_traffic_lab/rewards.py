@@ -6,7 +6,8 @@ and the agent discounts them (see ``agents/q_learning.py``).
 Notation:
     q      total number of queued vehicles (all approaches)
     d      vehicles that crossed the stop line during this second
-    w_max  longest current waiting time of any queued vehicle (s)
+    w_max  longest time any vehicle still before the stop line has spent halted (s).
+           A car that is rolling again keeps its accumulated wait until it crosses.
     sw     1 if the signal switched at this decision, else 0
 
 A — congestion   r = −w_q·q/Q_N − c_sw·sw

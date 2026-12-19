@@ -33,16 +33,24 @@ class TrafficGymEnv(gym.Env):
         self.gamma = self.config.agent.discount_factor
         self.action_space = gym.spaces.Discrete(2)
         self.observation_space = gym.spaces.Box(0.0, np.inf, shape=(11,), dtype=np.float32)
+        self._seed = self.config.train.seed
         self._episode = 0
 
     def reset(
         self, *, seed: int | None = None, options: dict[str, Any] | None = None
     ) -> tuple[np.ndarray, dict]:
+        """Start an episode.
+
+        Passing ``seed`` restarts the traffic sequence, so the same seed always gives the
+        same episode. Later calls without a seed move on to the next episodes of that
+        sequence. ``options={"episode": i}`` jumps to episode ``i``.
+        """
         super().reset(seed=seed)
-        base = self.config.train.seed if seed is None else seed
+        if seed is not None:
+            self._seed, self._episode = seed, 0
         index = (options or {}).get("episode", self._episode)
         self._episode = index + 1
-        obs, info = self.env.reset(make_rng(base, Stream.TRAIN, index))
+        obs, info = self.env.reset(make_rng(self._seed, Stream.TRAIN, index))
         return obs.to_array(), info
 
     def step(self, action: int) -> tuple[np.ndarray, float, bool, bool, dict]:
