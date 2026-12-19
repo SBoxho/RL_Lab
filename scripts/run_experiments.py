@@ -53,6 +53,16 @@ class Variant:
     updates: dict
 
 
+SCENARIOS = ("balanced", "uneven", "rush_hour")
+_SHRINKING = {"learning_rate": 0.5, "learning_rate_schedule": "visits"}
+SIGHT_VARIANTS = {
+    "halted cars, constant alpha (default)": {},
+    "halted cars, shrinking alpha": _SHRINKING,
+    "all cars, constant alpha": {"sees": "all_cars"},
+    "all cars, shrinking alpha": {"sees": "all_cars"} | _SHRINKING,
+}
+
+
 def variants() -> list[Variant]:
     v: list[Variant] = []
     # 1. Default setting: balanced traffic, congestion reward.
@@ -98,6 +108,14 @@ def variants() -> list[Variant]:
             {"agent": {"epsilon_start": 0.0, "epsilon_min": 0.0, "q_init": -50.0}},
         )
     )
+    # 5. What the agent can see, with a constant and a shrinking learning rate.
+    for scenario in SCENARIOS:
+        for label, agent in SIGHT_VARIANTS.items():
+            v.append(
+                Variant(
+                    f"sight_{scenario}", label, {"traffic": {"scenario": scenario}, "agent": agent}
+                )
+            )
     return v
 
 
@@ -106,7 +124,7 @@ BASELINE_SCENARIOS = {
     "uneven_rewards": {"traffic": {"scenario": "uneven"}},
     "rush_hour": {"traffic": {"scenario": "rush_hour"}},
     "exploration": {},
-}
+} | {f"sight_{s}": {"traffic": {"scenario": s}} for s in SCENARIOS}
 
 
 def _rows(experiment, label, seed, metrics_list, extra=None) -> list[dict]:
@@ -222,6 +240,7 @@ def main() -> None:
         ("Uneven traffic: reward design", "uneven_rewards", cols_uneven),
         ("Rush hour", "rush_hour", cols_main),
         ("Exploration schedules (balanced traffic)", "exploration", cols_main),
+        *((f"What the agent sees ({s})", f"sight_{s}", cols_main) for s in SCENARIOS),
     ]
     md = [
         "# Generated results",

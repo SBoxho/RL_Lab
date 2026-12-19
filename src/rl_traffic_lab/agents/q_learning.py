@@ -6,6 +6,9 @@ Update rule for the semi-MDP (decisions are τ simulated seconds apart):
     target  = G + γ^τ · max_a' Q(s', a')        (no bootstrap if terminated)
     Q(s,a) ← Q(s,a) + α · (target − Q(s,a))
 
+α is constant, or shrinks as 1 / n^ω with the n-th update of the same (s, a). A shrinking α
+first learns fast and then averages over many noisy outcomes instead of chasing the last few.
+
 With τ = 1 this is exactly the textbook update
 Q(s,a) ← Q(s,a) + α[r + γ·max_a' Q(s',a') − Q(s,a)].
 
@@ -25,7 +28,7 @@ import numpy as np
 
 from rl_traffic_lab.agents.base import Decision, DecisionRecord
 from rl_traffic_lab.agents.encoders import TabularEncoder
-from rl_traffic_lab.config import AgentConfig, EpsilonSchedule
+from rl_traffic_lab.config import AgentConfig, EpsilonSchedule, LearningRateSchedule, Sight
 from rl_traffic_lab.sim.env import Action, Observation, StepResult
 
 N_ACTIONS = len(Action)
@@ -68,6 +71,10 @@ class QLearningAgent:
         # that evaluation stays reproducible and never consumes the exploration stream.
         self._tie_rng = np.random.default_rng(0)
 
+    @property
+    def sees(self) -> Sight:
+        return self.cfg.sees
+
     # ------------------------------------------------------------------ acting
     def begin_episode(self, episode: int | None = None) -> None:
         """Called before every episode: reseeds the evaluation tie-breaker."""
@@ -103,10 +110,19 @@ class QLearningAgent:
         gamma = self.cfg.discount_factor
         return float(sum(r * gamma**k for k, r in enumerate(rewards)))
 
+    def learning_rate(self, state: int, action: int) -> float:
+        """α for the next update of Q(state, action)."""
+        c = self.cfg
+        if c.learning_rate_schedule is LearningRateSchedule.CONSTANT:
+            return c.learning_rate
+        n = int(self.visits[state, action]) + 1
+        return max(c.learning_rate_min, min(c.learning_rate, n**-c.learning_rate_decay))
+
     def learn(self, obs: Observation, decision: Decision, result: StepResult) -> DecisionRecord:
-        alpha, gamma = self.cfg.learning_rate, self.cfg.discount_factor
+        gamma = self.cfg.discount_factor
         s = decision.state if decision.state is not None else self.encoder.encode(obs)
         a = int(decision.action)
+        alpha = self.learning_rate(s, a)
         s_next = self.encoder.encode(result.obs)
         tau = result.elapsed
 
@@ -123,7 +139,8 @@ class QLearningAgent:
             time=obs.time,
             state=s,
             state_label=self.encoder.describe(s),
-            queues=obs.queues,
+            sees=self.sees,
+            counts=self.encoder.counts(obs),
             q_before=q_before,
             action=a,
             explored=decision.explored,

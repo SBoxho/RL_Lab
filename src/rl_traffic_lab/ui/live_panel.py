@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 
 from nicegui import ui
 
+from rl_traffic_lab.config import Sight
 from rl_traffic_lab.sim.signal import Phase
 from rl_traffic_lab.ui.components import (
     PHASE_TEXT,
@@ -37,6 +38,7 @@ class LivePanel:
         self._acc = 0.0
         self._last_seq = -1
         self._pause_left = 0.0
+        self._show_sight = False
         self._build()
         self.push_frame(reset=True)
 
@@ -49,6 +51,13 @@ class LivePanel:
                     self.view = IntersectionView(s.config.sim).style(
                         "max-width: 760px;margin: 0 auto"
                     )
+                    with ui.row().classes("items-center gap-x-3 gap-y-0 w-full"):
+                        ui.switch(
+                            "Show what the controller sees",
+                            value=False,
+                            on_change=self._on_show_sight,
+                        )
+                        self.sight_help = ui.label().classes("lab-help")
                 with card().classes("p-3"):
                     with ui.row().classes("items-center gap-2 w-full"):
                         self.play_btn = ui.button(
@@ -116,7 +125,7 @@ class LivePanel:
                         self.how_badge = ui.badge("").props("outline").classes("text-sm")
                     self.state_label = ui.label().classes("lab-help")
                     self.q_bars = ui.html("", sanitize=False)
-                    ui.label("Queues (halted + waiting at entry)").classes("lab-kpi-label mt-2")
+                    self.queues_label = ui.label().classes("lab-kpi-label mt-2")
                     self.queues = ui.html("", sanitize=False)
                 with card(
                     "Last Q-learning update",
@@ -177,6 +186,10 @@ class LivePanel:
         self.session.live.set_mode(mode)
         self.push_frame(reset=True)
         self.ctx.refresh_all()
+
+    def _on_show_sight(self, e) -> None:
+        self._show_sight = bool(e.value)
+        self.refresh_side()
 
     def sync_mode(self) -> None:
         """Reflect a mode change made elsewhere (e.g. fast training forced GREEDY)."""
@@ -251,7 +264,16 @@ class LivePanel:
         self.kpi_wait.text = f"{m.mean_wait:.1f} s"
         self.kpi_through.text = str(m.throughput)
         self.kpi_switch.text = str(m.switches)
-        self.queues.content = queues_html(frame["queues"])
+        sees = live.controller.sees
+        self.view.show_sight(self._show_sight, sees)
+        self.sight_help.text = SIGHT_HELP[sees] if self._show_sight else ""
+        all_cars = sees is Sight.ALL_CARS
+        self.queues_label.text = (
+            "Cars seen (moving + halted + waiting at entry)"
+            if all_cars
+            else "Queues (halted + waiting at entry)"
+        )
+        self.queues.content = queues_html(frame["on_road" if all_cars else "queues"])
 
         d = live.current_decision
         if d is None:
@@ -292,6 +314,12 @@ class LivePanel:
         )
 
 
+SIGHT_HELP = {
+    Sight.HALTED: "It only counts halted cars. Faded cars are invisible to it.",
+    Sight.ALL_CARS: "It counts every car before the stop line, moving or not.",
+    None: "It sees no cars at all, only the clock.",
+}
+
 MODE_HELP = {
     Mode.LEARN: "The visible episode is a real training episode: every decision is chosen "
     "ε-greedily and immediately updates the Q-table (identical to fast training). Leaving "
@@ -302,7 +330,8 @@ MODE_HELP = {
     Mode.WEBSTER: "Baseline: fixed green times from Webster's formula, the textbook method. "
     "They are computed from the true average demand, which the agent is never told.",
     Mode.PRESSURE: "Baseline: switch when more cars are approaching or waiting on the red axis "
-    "than on the green one (by more than 1). It also sees moving cars, unlike the agent.",
+    "than on the green one (by more than 1). It counts moving cars too, which the agent only "
+    "does if you allow it in the Experiment Lab.",
     Mode.QUEUE: "Baseline: switch when the waiting axis has more than 2 vehicles more than "
     "the served axis (or the served axis is empty); max green 60 s.",
     Mode.RANDOM: "Baseline: switch with probability 0.5 at every decision point.",

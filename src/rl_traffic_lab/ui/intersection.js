@@ -34,6 +34,7 @@ export default {
     </div>`,
   props: {
     geometry: Object, // {approach, box, exit, vehicle_length, max_wait_color}
+    sight: String, // cars drawn normally: everything | halted | all_cars | nothing
   },
   mounted() {
     this.prev = new Map();
@@ -255,6 +256,13 @@ export default {
       return `rgb(${mix(r0, r1)},${mix(g0, g1)},${mix(b0, b1)})`;
     },
 
+    // Can the controller count this car? Mirrors Intersection.queues() and on_road().
+    isSeen(car, g) {
+      if (!this.sight || this.sight === "everything") return true;
+      if (this.sight === "nothing" || car.s > g.approach) return false;
+      return this.sight === "all_cars" || !!car.halted;
+    },
+
     drawCar(ctx, w, car) {
       const { kA, g, lane } = w;
       const p = this.place(car.a, car.s, w);
@@ -263,7 +271,7 @@ export default {
       const fade = car.s > g.approach + g.box + g.exit - 12
         ? Math.max(0, (g.approach + g.box + g.exit - car.s) / 12) : 1;
       ctx.save();
-      ctx.globalAlpha = Math.max(0, Math.min(1, (car.fade ?? 1) * fade));
+      ctx.globalAlpha = Math.max(0, Math.min(1, (car.fade ?? 1) * fade)) * (this.isSeen(car, g) ? 1 : 0.22);
       ctx.translate(p.x, p.y);
       ctx.rotate(Math.atan2(p.dy, p.dx));
       // body: from rear (-len) to front (0) along the heading

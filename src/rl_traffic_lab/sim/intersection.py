@@ -313,5 +313,6 @@ class Intersection:
                 for veh in self.vehicles()
             ],
             "queues": list(self.queues()),
+            "on_road": list(self.on_road()),
             "backlog": [len(b) for b in self.backlog],
         }

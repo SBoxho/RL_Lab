@@ -167,10 +167,38 @@ class EpsilonSchedule(StrEnum):
     EXPONENTIAL = "exponential"  # epsilon *= epsilon_decay after every episode
 
 
+class LearningRateSchedule(StrEnum):
+    CONSTANT = "constant"  # the same α for every update
+    VISITS = "visits"  # α shrinks with the number of updates of that state-action pair
+
+
+class Sight(StrEnum):
+    """Which cars a controller can count. Everything else is invisible to it."""
+
+    HALTED = "halted"  # only cars standing before the stop line or waiting at the entry
+    ALL_CARS = "all_cars"  # also the cars that are still driving towards the stop line
+
+
 class AgentConfig(_Frozen):
+    sees: Sight = Field(
+        Sight.HALTED, description="Which cars are counted in the state (what the agent can see)."
+    )
     # Defaults chosen by a sweep over α ∈ {0.1, 0.2, 0.3} × γ ∈ {0.95, 0.97, 0.98} on 4 seeds
     # (see docs/RESULTS.md): γ = 0.95 / α = 0.2 gave the most stable greedy policies.
-    learning_rate: float = Field(0.2, gt=0.0, le=1.0, description="α in the Q-learning update.")
+    learning_rate: float = Field(
+        0.2,
+        gt=0.0,
+        le=1.0,
+        description="α in the Q-learning update (VISITS: the largest α, used at first).",
+    )
+    learning_rate_schedule: LearningRateSchedule = LearningRateSchedule.CONSTANT
+    learning_rate_decay: float = Field(
+        0.8,
+        gt=0.0,
+        le=1.0,
+        description="VISITS: ω in α = 1 / n^ω for the n-th update of a state-action pair.",
+    )
+    learning_rate_min: float = Field(0.01, gt=0.0, le=1.0, description="VISITS: the smallest α.")
     discount_factor: float = Field(
         0.95,
         gt=0.0,
@@ -190,7 +218,7 @@ class AgentConfig(_Frozen):
     q_init: float = Field(0.0, description="Initial Q-value for every state-action pair.")
     queue_bins: tuple[int, ...] = Field(
         (0, 1, 3, 6, 10, 15),
-        description="Lower edges of the queue-length bins (vehicles per axis). "
+        description="Lower edges of the car-count bins (vehicles per axis). "
         "(0,1,3,6,10,15) -> bins 0 | 1-2 | 3-5 | 6-9 | 10-14 | 15+.",
     )
     green_age_bins: tuple[int, ...] = Field(
@@ -202,6 +230,11 @@ class AgentConfig(_Frozen):
     def _check(self) -> Self:
         if self.epsilon_min > self.epsilon_start:
             raise ValueError("epsilon_min must be <= epsilon_start")
+        if (
+            self.learning_rate_schedule is LearningRateSchedule.VISITS
+            and self.learning_rate_min > self.learning_rate
+        ):
+            raise ValueError("learning_rate_min must be <= learning_rate")
         for name in ("queue_bins", "green_age_bins"):
             edges = getattr(self, name)
             if len(edges) < 1 or edges[0] != 0 or list(edges) != sorted(set(edges)):

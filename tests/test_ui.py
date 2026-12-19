@@ -149,3 +149,48 @@ async def test_loading_a_run_shows_greedy_mode(contexts):
             ctx.compare.load_into_session()
         assert ctx.session.live.mode.value == ctx.live.mode_select.value == "greedy"
         assert ctx.session.agent.episodes_trained == 1
+
+
+async def test_view_can_show_what_the_controller_sees(contexts, small_cfg):
+    async with user_simulation(root=app_module.build_page) as user:
+        await user.open("/")
+        ctx = contexts[0]
+        live = ctx.live
+
+        def sight() -> str:
+            return live.view._props["sight"]
+
+        assert sight() == "everything"
+        user.find(kind=ui.switch, content="Show what the controller sees").click()
+        assert sight() == "halted"
+        for mode, expected in (
+            ("pressure", "all_cars"),
+            ("webster", "nothing"),
+            ("queue", "halted"),
+        ):
+            live.mode_select.set_value(mode)
+            assert sight() == expected
+        live.mode_select.set_value("greedy")
+        ctx.session.apply_config(small_cfg.with_updates(agent={"sees": "all_cars"}))
+        ctx.on_config_applied()
+        assert sight() == "all_cars"
+        assert live.queues_label.text.startswith("Cars seen")
+        assert ctx.policy.chart.options["xAxis"]["name"] == "East–West cars seen"
+
+
+async def test_presets_for_the_agents_sight(contexts):
+    async with user_simulation(root=app_module.build_page) as user:
+        await user.open("/")
+        ctx = contexts[0]
+        ctx.lab.preset.set_value("Agent sees all cars + shrinking α (strongest agent)")
+        with ctx.lab.table:
+            ctx.lab.apply()
+        agent = ctx.session.agent
+        assert agent.sees == "all_cars" and agent.learning_rate(0, 0) == 0.5
+        assert "sees all cars" in ctx.header_info.text
+        # The name field shows the preset's name, the same one that is used for saving.
+        assert ctx.lab.name.value == ctx.session.config.name == "agent-sees-all-cars-shrinking"
+        ctx.lab.preset.set_value("Slow learning (α = 0.03)")
+        assert ctx.lab.name.value == "slow-learning"
+        ctx.lab.revert()
+        assert ctx.lab.name.value == "agent-sees-all-cars-shrinking"

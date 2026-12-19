@@ -37,8 +37,8 @@ class PolicyPanel:
         with ui.element("div").classes("lab-grid lab-grid-side"):
             with card(
                 "Learned policy",
-                "Each cell is one discrete state: North–South queue (rows) × East–West "
-                "queue (columns), for the chosen green axis and green age. Grey = never "
+                "Each cell is one discrete state: the cars the agent sees North–South (rows) × "
+                "East–West (columns), for the chosen green axis and green age. Grey = never "
                 "visited; faded = few visits (low confidence).",
             ):
                 with ui.row().classes("items-center gap-4"):
@@ -224,7 +224,7 @@ class PolicyPanel:
                 self._show_controls()
         if obs.green_axis != self.axis or enc.age_bin(obs.green_age) != self.age_bin:
             return None
-        return enc.queue_bin(obs.ns_queue), enc.queue_bin(obs.ew_queue)
+        return enc.count_bins(obs)
 
     def refresh(self, force: bool = False) -> None:
         s = self.session

@@ -7,6 +7,7 @@ import html
 from nicegui import ui
 
 from rl_traffic_lab.agents.base import DecisionRecord
+from rl_traffic_lab.config import Sight
 from rl_traffic_lab.sim.signal import APPROACHES, Phase
 from rl_traffic_lab.ui.theme import INK_2, KEEP_COLOR, LIGHT_COLORS, NEUTRAL, SWITCH_COLOR
 
@@ -140,7 +141,8 @@ def td_update_text(rec: DecisionRecord) -> str:
     max_next = max(rec.next_q) if rec.next_q else 0.0
     lines = [
         f"State s     : {rec.state_label}",
-        f"Queues      : N {rec.queues[0]}  S {rec.queues[1]}  E {rec.queues[2]}  W {rec.queues[3]}",
+        f"{'Queues     ' if rec.sees is Sight.HALTED else 'Cars seen  '} : "
+        + "  ".join(f"{a} {n}" for a, n in zip(APPROACHES, rec.counts, strict=True)),
         f"Q(s,·) before: KEEP {rec.q_before[0]:+.3f}   SWITCH {rec.q_before[1]:+.3f}",
         f"Choice      : {a_name}  via {how}, ε = {rec.epsilon:.3f}",
         "",
@@ -153,7 +155,7 @@ def td_update_text(rec: DecisionRecord) -> str:
         f"TD error δ  = target − Q(s,a) = {rec.td_target:+.3f} − ({rec.q_before[rec.action]:+.3f})"
         f" = {rec.td_error:+.3f}",
         f"Q(s,{a_name}) ← {rec.q_before[rec.action]:+.3f} + α·δ = {rec.q_before[rec.action]:+.3f}"
-        f" + {rec.learning_rate:g}·({rec.td_error:+.3f}) = {rec.q_after[rec.action]:+.3f}",
+        f" + {rec.learning_rate:.3g}·({rec.td_error:+.3f}) = {rec.q_after[rec.action]:+.3f}",
     ]
     if rec.truncated:
         lines.append("Episode ended by time limit (truncation): still bootstrapped.")

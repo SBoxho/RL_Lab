@@ -18,7 +18,7 @@ from rl_traffic_lab.agents.baselines import (
 )
 from rl_traffic_lab.agents.encoders import StateComponents, TabularEncoder
 from rl_traffic_lab.agents.q_learning import UNVISITED, QLearningAgent, epsilon_for_episode
-from rl_traffic_lab.config import AgentConfig, EpsilonSchedule, ExperimentConfig
+from rl_traffic_lab.config import AgentConfig, EpsilonSchedule, ExperimentConfig, Sight
 from rl_traffic_lab.sim.env import Action, Observation, StepResult
 from rl_traffic_lab.sim.signal import Phase
 
@@ -244,3 +244,58 @@ def test_queue_based_rules():
     assert c.act(obs(ns=0, ew=0)).action == Action.KEEP  # nobody waiting
     assert c.act(obs(ns=9, ew=1, elapsed=60)).action == Action.SWITCH  # max green
     assert c.act(obs(ns=1, ew=6, axis=1)).action == Action.KEEP  # serving EW already
+
+
+# ----------------------------------------------------------------- what the agent sees
+def test_sight_decides_which_cars_are_in_the_state():
+    """One halted car on NS plus four moving ones; on EW only moving cars."""
+    o = obs(ns=1, moving=(4, 2))
+    halted = TabularEncoder(AgentConfig())
+    everything = TabularEncoder(AgentConfig(sees=Sight.ALL_CARS))
+    assert halted.count_bins(o) == (1, 0)  # 1 car | 0 cars: EW looks empty
+    assert everything.count_bins(o) == (2, 1)  # 5 cars | 2 cars
+    assert halted.n_states == everything.n_states == 216
+    assert halted.describe(halted.encode(o)).startswith("NS queue 1–2 · EW queue 0")
+    assert everything.describe(everything.encode(o)).startswith("NS cars 3–5 · EW cars 1–2")
+
+
+def test_update_record_shows_what_the_agent_saw():
+    agent = QLearningAgent(AgentConfig(sees="all_cars"))
+    o = obs(ns=1, moving=(4, 2))
+    rec = agent.learn(o, agent.act(o), result(obs(), [-0.1] * 5))
+    assert rec.sees is agent.sees is Sight.ALL_CARS
+    assert rec.counts == (5, 0, 2, 0)
+
+
+def test_learning_rate_shrinks_with_visits():
+    cfg = AgentConfig(learning_rate=0.5, learning_rate_schedule="visits")
+    agent = QLearningAgent(cfg)
+    o = obs(ns=2, ew=3)
+    decision = Decision(Action.KEEP, state=agent.encoder.encode(o))
+    used = [agent.learn(o, decision, result(obs(), [-1.0])).learning_rate for _ in range(4)]
+    assert used == pytest.approx([0.5, 0.5, 3**-0.8, 4**-0.8])  # 1 and 2^-0.8 are capped
+    assert agent.learning_rate(decision.state, Action.SWITCH) == 0.5  # counted per action
+    agent.visits[:] = 100_000
+    assert agent.learning_rate(decision.state, Action.KEEP) == cfg.learning_rate_min
+    assert QLearningAgent(AgentConfig()).learning_rate(0, 0) == 0.2  # constant by default
+
+
+def test_learning_rate_bounds_are_checked():
+    with pytest.raises(ValueError, match="learning_rate_min"):
+        AgentConfig(learning_rate=0.005, learning_rate_schedule="visits")
+    AgentConfig(learning_rate=0.005)  # the minimum is irrelevant for a constant rate
+
+
+def test_configs_from_before_these_settings_mean_the_same_agent():
+    data = AgentConfig().model_dump(mode="json")
+    for key in list(data):
+        if key == "sees" or key.startswith("learning_rate_"):
+            del data[key]
+    assert AgentConfig.model_validate(data) == AgentConfig()
+
+
+def test_agent_that_sees_all_cars_survives_saving(tmp_path):
+    cfg = AgentConfig(sees="all_cars", learning_rate=0.5, learning_rate_schedule="visits")
+    agent = QLearningAgent(cfg)
+    loaded = QLearningAgent.load(agent.save(tmp_path / "agent.npz"))
+    assert loaded.cfg == cfg and loaded.encoder.sees is Sight.ALL_CARS

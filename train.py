@@ -19,7 +19,9 @@ RANDOM_SEED = 42
 
 # Reinforcement learning
 NUM_EPISODES = 300
-LEARNING_RATE = 0.2  # α
+AGENT_SEES = "halted"  # "halted" (only standing cars) or "all_cars" (also moving ones)
+LEARNING_RATE = 0.2  # α (with the "visits" schedule: the largest α, 0.5 works well)
+LEARNING_RATE_SCHEDULE = "constant"  # "constant" or "visits" (shrinks as a state is revisited)
 DISCOUNT_FACTOR = 0.95  # γ per simulated second (≈ 0.77 per 5 s decision)
 EPSILON_START = 1.0
 EPSILON_MIN = 0.05
@@ -75,7 +77,9 @@ def build_config() -> ExperimentConfig:
                 "switch_penalty": SWITCH_PENALTY,
             },
             "agent": {
+                "sees": AGENT_SEES,
                 "learning_rate": LEARNING_RATE,
+                "learning_rate_schedule": LEARNING_RATE_SCHEDULE,
                 "discount_factor": DISCOUNT_FACTOR,
                 "epsilon_start": EPSILON_START,
                 "epsilon_min": EPSILON_MIN,

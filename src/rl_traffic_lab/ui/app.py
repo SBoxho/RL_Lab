@@ -12,6 +12,7 @@ from collections.abc import Callable
 
 from nicegui import app, ui
 
+from rl_traffic_lab.config import Sight
 from rl_traffic_lab.ui.compare_panel import ComparePanel
 from rl_traffic_lab.ui.lab_panel import LabPanel
 from rl_traffic_lab.ui.live_panel import FRAME_INTERVAL, LivePanel
@@ -66,7 +67,9 @@ class PageContext:
         self.header_badge.props(f"color={'accent' if s.training else 'primary'}")
         self.header_info.text = (
             f"{cfg.name} · {cfg.traffic.scenario.value.replace('_', ' ')} traffic · reward "
-            f"{cfg.reward.kind.value} · {s.agent.episodes_trained} episodes trained · "
+            f"{cfg.reward.kind.value} · "
+            + ("sees all cars · " if cfg.agent.sees is Sight.ALL_CARS else "")
+            + f"{s.agent.episodes_trained} episodes trained · "
             f"ε = {s.agent.epsilon:.2f}"
         )
 

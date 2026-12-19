@@ -228,7 +228,7 @@ def policy_heatmap(
     highlight: tuple[int, int] | None = None,
     selected: tuple[int, int] | None = None,
 ) -> dict:
-    """6×6 heat map: x = East–West queue bin, y = North–South queue bin."""
+    """6×6 heat map: x = East–West count bin, y = North–South count bin."""
     enc = agent.encoder
     grid = policy_grid(agent, axis, age_bin, view)
     labels = enc.queue_labels
@@ -328,7 +328,8 @@ def policy_heatmap(
         "xAxis": {
             "type": "category",
             "data": labels,
-            "name": "East–West queue (vehicles)",
+            "name": f"East–West {enc.count_name}"
+            + (" (vehicles)" if enc.count_name == "queue" else " seen"),
             "nameLocation": "middle",
             "nameGap": 28,
             "axisLabel": {"color": INK_2},
@@ -338,7 +339,8 @@ def policy_heatmap(
         "yAxis": {
             "type": "category",
             "data": labels,
-            "name": "North–South queue",
+            "name": f"North–South {enc.count_name}"
+            + ("" if enc.count_name == "queue" else " seen"),
             "nameLocation": "middle",
             "nameGap": 46,
             "axisLabel": {"color": INK_2},

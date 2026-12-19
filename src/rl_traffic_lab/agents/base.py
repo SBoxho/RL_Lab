@@ -11,6 +11,7 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass
 from typing import Protocol, runtime_checkable
 
+from rl_traffic_lab.config import Sight
 from rl_traffic_lab.sim.env import Action, Observation, StepResult
 
 
@@ -40,7 +41,8 @@ class DecisionRecord:
     time: int
     state: int
     state_label: str
-    queues: tuple[int, int, int, int]
+    sees: Sight
+    counts: tuple[int, int, int, int]  # N, S, E, W: the cars the agent could see
     q_before: tuple[float, ...]
     action: int
     explored: bool
@@ -67,6 +69,7 @@ class DecisionRecord:
 @runtime_checkable
 class Controller(Protocol):
     name: str
+    sees: Sight | None  # which cars it reacts to; None = it ignores traffic
 
     def act(self, obs: Observation, explore: bool = True) -> Decision: ...
 

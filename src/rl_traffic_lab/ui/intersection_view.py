@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from nicegui import ui
 
-from rl_traffic_lab.config import SimConfig
+from rl_traffic_lab.config import Sight, SimConfig
 
 
 class IntersectionView(ui.element, component="intersection.js"):
@@ -13,6 +13,7 @@ class IntersectionView(ui.element, component="intersection.js"):
     def __init__(self, sim: SimConfig) -> None:
         super().__init__()
         self.set_geometry(sim)
+        self.show_sight(False, None)
         self.classes("w-full")
 
     def set_geometry(self, sim: SimConfig) -> None:
@@ -23,6 +24,13 @@ class IntersectionView(ui.element, component="intersection.js"):
             "vehicle_length": sim.vehicle_length,
         }
         self.update()
+
+    def show_sight(self, enabled: bool, sees: Sight | None) -> None:
+        """If enabled, dim every car that a controller with this sight cannot count."""
+        value = "everything" if not enabled else ("nothing" if sees is None else str(sees))
+        if self._props.get("sight") != value:
+            self._props["sight"] = value
+            self.update()
 
     def push(
         self, frame: dict, duration_ms: float, sim_seconds: int = 1, event: dict | None = None

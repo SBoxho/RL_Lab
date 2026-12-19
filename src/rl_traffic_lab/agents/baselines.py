@@ -9,13 +9,15 @@ from __future__ import annotations
 import numpy as np
 
 from rl_traffic_lab.agents.base import Controller, Decision
-from rl_traffic_lab.config import ExperimentConfig
+from rl_traffic_lab.config import ExperimentConfig, Sight
 from rl_traffic_lab.sim.arrivals import arrival_rates
 from rl_traffic_lab.sim.env import Action, Observation
 
 
 class FixedTimeController:
     """Classic pre-timed signal. ``green_time`` (s) is one value, or one per axis (NS, EW)."""
+
+    sees = None
 
     def __init__(self, green_time: int | tuple[int, int] = 30, name: str = "Fixed-time") -> None:
         self.greens = (green_time, green_time) if isinstance(green_time, int) else green_time
@@ -71,6 +73,7 @@ class QueueBasedController:
     """
 
     name = "Queue-based"
+    sees = Sight.HALTED
 
     def __init__(self, threshold: int = 2, max_green: int = 60) -> None:
         self.threshold = threshold
@@ -96,10 +99,11 @@ class MaxPressureController:
     "Pressure" is the number of cars before the stop line, moving ones included. (The full
     max-pressure rule subtracts the cars beyond the junction; here the exits are always
     free.) ``margin`` avoids switching for a one-car difference. It sees more than the
-    Q-learning agent does, whose state only counts halted cars.
+    default Q-learning agent, whose state only counts halted cars.
     """
 
     name = "Max-pressure"
+    sees = Sight.ALL_CARS
 
     def __init__(self, margin: int = 1) -> None:
         self.margin = margin
@@ -118,6 +122,7 @@ class RandomController:
     """Switches with probability ``p_switch`` at every decision point (a floor)."""
 
     name = "Random"
+    sees = None
 
     def __init__(self, p_switch: float = 0.5, seed: int = 0) -> None:
         self.p_switch = p_switch

@@ -17,7 +17,13 @@ from pathlib import Path
 import pandas as pd
 
 from rl_traffic_lab.agents.baselines import make_baselines
-from rl_traffic_lab.config import ExperimentConfig, RewardKind, Scenario
+from rl_traffic_lab.config import (
+    ExperimentConfig,
+    LearningRateSchedule,
+    RewardKind,
+    Scenario,
+    Sight,
+)
 from rl_traffic_lab.evaluation import METRIC_LABELS, compare
 from rl_traffic_lab.experiments import (
     DEFAULT_ROOT,
@@ -125,6 +131,8 @@ def _config_from_args(args: argparse.Namespace) -> ExperimentConfig:
         "intensity": ("traffic", "intensity"),
         "reward": ("reward", "kind"),
         "lr": ("agent", "learning_rate"),
+        "lr_schedule": ("agent", "learning_rate_schedule"),
+        "sees": ("agent", "sees"),
         "gamma": ("agent", "discount_factor"),
         "epsilon_min": ("agent", "epsilon_min"),
         "episodes": ("train", "num_episodes"),
@@ -156,6 +164,16 @@ def main(argv: list[str] | None = None) -> int:
     p_train.add_argument("--intensity", type=float, help="veh/s per approach")
     p_train.add_argument("--reward", choices=[r.value for r in RewardKind])
     p_train.add_argument("--lr", type=float, help="learning rate (alpha)")
+    p_train.add_argument(
+        "--lr-schedule",
+        choices=[s.value for s in LearningRateSchedule],
+        help="keep alpha constant, or shrink it with the visits of each state-action pair",
+    )
+    p_train.add_argument(
+        "--sees",
+        choices=[s.value for s in Sight],
+        help="which cars the agent can count: only halted ones, or all cars on the road",
+    )
     p_train.add_argument("--gamma", type=float, help="discount factor (gamma) per second")
     p_train.add_argument("--epsilon-min", type=float)
     p_train.add_argument("--eval-episodes", type=int)

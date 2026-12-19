@@ -42,8 +42,8 @@ ACTION_NAMES = ("KEEP", "SWITCH")
 class Observation:
     """Everything a controller may look at. Tabular agents discretise it further.
 
-    ``on_road`` is what the max-pressure baseline uses. The Q-learning agent does not
-    look at it: its state only contains ``queues``, the halted cars.
+    ``queues`` only counts halted cars, ``on_road`` also the moving ones. The max-pressure
+    baseline uses the latter, the Q-learning agent whichever ``AgentConfig.sees`` selects.
     """
 
     time: int

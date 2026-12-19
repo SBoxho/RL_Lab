@@ -68,7 +68,7 @@ def collect_meta() -> dict:
     }
 
 
-def _slug(text: str) -> str:
+def slug(text: str) -> str:
     return re.sub(r"[^a-zA-Z0-9]+", "-", text).strip("-").lower() or "run"
 
 
@@ -85,7 +85,7 @@ def save_run(
 ) -> Path:
     """Write a run to ``root/<timestamp>_<name>_s<seed>/`` and return the folder."""
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
-    base = Path(root) / f"{stamp}_{_slug(cfg.name)}_s{cfg.train.seed}"
+    base = Path(root) / f"{stamp}_{slug(cfg.name)}_s{cfg.train.seed}"
     path, k = base, 1
     while path.exists():
         k += 1
@@ -178,7 +178,9 @@ def run_overview(run: LoadedRun) -> dict:
         "scenario": str(cfg.traffic.scenario),
         "intensity": cfg.traffic.intensity,
         "reward": str(cfg.reward.kind),
+        "sees": str(cfg.agent.sees),
         "alpha": cfg.agent.learning_rate,
+        "alpha_schedule": str(cfg.agent.learning_rate_schedule),
         "gamma": cfg.agent.discount_factor,
         "eps_min": cfg.agent.epsilon_min,
         "episodes": len(run.episodes),

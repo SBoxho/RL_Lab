@@ -12,12 +12,14 @@ from pydantic import ValidationError
 from rl_traffic_lab.config import (
     EpsilonSchedule,
     ExperimentConfig,
+    LearningRateSchedule,
     RewardConfig,
     RewardKind,
     Scenario,
+    Sight,
 )
 from rl_traffic_lab.evaluation import METRIC_LABELS
-from rl_traffic_lab.experiments import comparison_summary
+from rl_traffic_lab.experiments import comparison_summary, slug
 from rl_traffic_lab.rewards import REWARD_LABELS, RewardFunction
 from rl_traffic_lab.ui import charts
 from rl_traffic_lab.ui.components import card, set_echart
@@ -29,6 +31,14 @@ if TYPE_CHECKING:
 # top of the default configuration.
 PRESETS: dict[str, dict[str, dict[str, Any]]] = {
     "Default · balanced traffic, congestion reward": {},
+    "Agent sees all cars, moving ones too": {"agent": {"sees": "all_cars"}},
+    "Agent sees all cars + shrinking α (strongest agent)": {
+        "agent": {
+            "sees": "all_cars",
+            "learning_rate": 0.5,
+            "learning_rate_schedule": "visits",
+        }
+    },
     "High exploration (ε never below 0.3)": {"agent": {"epsilon_min": 0.3}},
     "Low exploration (ε from 0.2 down to 0.01)": {
         "agent": {"epsilon_start": 0.2, "epsilon_min": 0.01}
@@ -85,11 +95,12 @@ class LabPanel:
                         self.revert_btn = ui.button(
                             "Revert", icon="undo", on_click=self.revert
                         ).props("flat no-caps")
-                    ui.input(
+                    self.name = ui.input(
                         "Experiment name",
                         value=self.draft["name"],
                         on_change=lambda e: self._set("", "name", e.value),
                     ).classes("w-full")
+                self._section_sight()
                 self._section_rl()
                 self._section_reward()
                 self._section_traffic()
@@ -143,6 +154,16 @@ class LabPanel:
             .style("grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr))")
         )
 
+    def _section_sight(self) -> None:
+        with card(
+            "What can the agent see?",
+            "The agent only knows how many cars it counts on each road. If it counts halted "
+            "cars only, a road full of moving cars looks empty, and it may switch just before "
+            "they arrive. Train one agent with each setting, save both, and compare them in the "
+            "Compare tab.",
+        ):
+            self._select("agent", "sees", "The agent counts", SIGHT_LABELS)
+
     def _section_rl(self) -> None:
         with card("Reinforcement learning"), self._grid():
             self._number(
@@ -152,7 +173,26 @@ class LabPanel:
                 step=0.01,
                 minimum=0.001,
                 maximum=1,
-                help_text="Step size of each Q-update",
+                help_text="Step size of each Q-update. With the shrinking schedule: the largest "
+                "α, used for the first updates (0.5 works well)",
+            )
+            self._select("agent", "learning_rate_schedule", "α schedule", LR_LABELS)
+            self._number(
+                "agent",
+                "learning_rate_decay",
+                "Shrinking α: exponent ω",
+                step=0.05,
+                minimum=0.01,
+                maximum=1,
+                help_text="α = 1 / n^ω for the n-th update of the same state and action",
+            )
+            self._number(
+                "agent",
+                "learning_rate_min",
+                "Shrinking α: minimum",
+                step=0.005,
+                minimum=0.0001,
+                maximum=1,
             )
             self._number(
                 "agent",
@@ -283,8 +323,8 @@ class LabPanel:
             "Evaluate against the baselines",
             "Greedy evaluation (exploration off, no learning) of the current agent and four "
             "rule-based controllers on identical held-out traffic. The Webster plan is timed "
-            "with the true average demand, and max-pressure also counts moving cars. The "
-            "agent knows neither.",
+            "with the true average demand, and max-pressure also counts moving cars. By "
+            "default, the agent knows neither.",
         ):
             with ui.row().classes("items-center gap-2"):
                 self.eval_episodes = ui.number(
@@ -362,6 +402,7 @@ class LabPanel:
         self.draft = copy.deepcopy(data)
         for (section, key), el in self.inputs.items():
             el.set_value(self.draft[section][key])
+        self.name.set_value(self.draft["name"])
         self.update_pending()
 
     def _on_preset(self, e) -> None:
@@ -369,7 +410,7 @@ class LabPanel:
             return
         cfg = ExperimentConfig().with_updates(**PRESETS[e.value])
         data = cfg.model_dump(mode="json")
-        data["name"] = e.value.split(" (")[0].split(" ·")[0].lower().replace(" ", "-")[:40]
+        data["name"] = slug(e.value.split(" (")[0].split(" ·")[0])[:40]
         seed = self.draft["train"]["seed"]
         data["train"]["seed"] = self.session.config.train.seed if seed is None else seed
         self._load_draft(data)
@@ -485,6 +526,16 @@ class LabPanel:
         ui.notify(f"Saved to {path}", type="positive")
         self.ctx.compare.refresh_runs()
 
+
+SIGHT_LABELS = {
+    Sight.HALTED.value: "Halted cars only",
+    Sight.ALL_CARS.value: "All cars on the road, moving or halted",
+}
+
+LR_LABELS = {
+    LearningRateSchedule.CONSTANT.value: "constant",
+    LearningRateSchedule.VISITS.value: "shrinks with visits",
+}
 
 REWARD_NOTES = {
     RewardKind.CONGESTION: "Penalises every queued vehicle each second. Usually yields short "
