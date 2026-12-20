@@ -7,7 +7,7 @@ held-out traffic as the rule-based baselines, and writes:
     docs/results/<experiment>.csv      one row per (variant, training seed, eval episode)
     docs/results/summary.md            the aggregated tables
 
-Usage (about 18 minutes on a laptop, all cores):
+Usage (about 28 minutes on a laptop, all cores):
 
     uv run python scripts/run_experiments.py
     uv run python scripts/run_experiments.py --seeds 2 --episodes 5   # quick check
@@ -72,6 +72,7 @@ LEFT_VARIANTS = {
 }
 # Chosen among 30, 45, 60 and 90 s on other traffic (seed 777) and other training seeds (100-119).
 MAX_GREEN = {"sim": {"junction": "left_turns", "max_green": 45}}
+T_JUNCTION = {"sim": {"junction": "t_junction"}}
 
 
 def variants() -> list[Variant]:
@@ -148,6 +149,22 @@ def variants() -> list[Variant]:
                         MAX_GREEN | {"traffic": {"scenario": scenario}} | updates,
                     )
                 )
+    # 8. The T-junction, without and with the same limit (it was not tuned again).
+    for scenario in SCENARIOS:
+        for label, updates in LEFT_VARIANTS.items():
+            if updates["train"]["num_episodes"] == 1000:
+                for suffix, sim in (("", {}), (", maximum green 45 s", {"max_green": 45})):
+                    v.append(
+                        Variant(
+                            f"t_junction_{scenario}",
+                            label + suffix,
+                            {
+                                "sim": T_JUNCTION["sim"] | sim,
+                                "traffic": {"scenario": scenario},
+                            }
+                            | updates,
+                        )
+                    )
     return v
 
 
@@ -164,6 +181,9 @@ BASELINE_SCENARIOS |= {
 BASELINE_SCENARIOS |= {
     f"max_green_{s}": MAX_GREEN | {"traffic": {"scenario": s}} for s in SCENARIOS
 }
+BASELINE_SCENARIOS |= {
+    f"t_junction_{s}": T_JUNCTION | {"traffic": {"scenario": s}} for s in SCENARIOS
+}
 
 
 def _rows(experiment, label, seed, metrics_list, extra=None) -> list[dict]:
@@ -171,7 +191,7 @@ def _rows(experiment, label, seed, metrics_list, extra=None) -> list[dict]:
     for j, m in enumerate(metrics_list):
         d = m.as_dict()
         row = {"experiment": experiment, "variant": label, "train_seed": seed, "eval_episode": j}
-        row |= {k: d[k] for k in METRICS}
+        row |= {k: d.get(k) for k in METRICS}  # not every junction has an East-West phase
         row |= extra or {}
         rows.append(row)
     return rows
@@ -258,6 +278,7 @@ def main() -> None:
 
     df = pd.DataFrame(rows)
     for exp, g in df.groupby("experiment"):
+        g = g.dropna(axis="columns", how="all")
         g.to_csv(OUT / f"{exp}.csv", index=False, float_format="%.3f")
     summary = summarise(df)
 
@@ -288,6 +309,7 @@ def main() -> None:
             (f"Left-turn lanes, maximum green 45 s ({s})", f"max_green_{s}", cols_main)
             for s in SCENARIOS
         ),
+        *((f"T-junction ({s})", f"t_junction_{s}", cols_main) for s in SCENARIOS),
     ]
     md = [
         "# Generated results",
@@ -300,16 +322,21 @@ def main() -> None:
     ]
     md += [
         "",
-        "Green times of the Webster plan (NS / EW or NS / NS left / EW, s), from the true average "
-        "demand:",
+        "Green times of the Webster plan (in the order of the light phases, s), from the true "
+        "average demand:",
         "",
     ]
-    for exp in ("balanced", "uneven_rewards", "rush_hour", *(f"left_turns_{s}" for s in SCENARIOS)):
+    three_phases = [f"{j}_{s}" for j in ("left_turns", "t_junction") for s in SCENARIOS]
+    for exp in ("balanced", "uneven_rewards", "rush_hour", *three_phases):
         greens = webster_greens(ExperimentConfig().with_updates(**BASELINE_SCENARIOS[exp]))
         md.append(f"- {exp}: {' / '.join(map(str, greens))}")
     for title, exp, cols in sections:
         md += ["", f"## {title}", "", to_markdown(summary, exp, cols)]
-    for exp, n_states in (("exploration", 216), ("left_turns_balanced", 1944)):
+    for exp, n_states in (
+        ("exploration", 216),
+        ("left_turns_balanced", 1944),
+        ("t_junction_balanced", 1944),
+    ):
         expl = summary[summary["experiment"] == exp]
         md += ["", f"States visited during training ({exp}, of {n_states}):", ""]
         md += [

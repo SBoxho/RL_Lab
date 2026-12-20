@@ -6,7 +6,7 @@ Every number on this page was produced by
 uv run python scripts/run_experiments.py
 ```
 
-The script runs in about 18 minutes on a laptop with all cores. Raw per-episode results are in
+The script runs in about 28 minutes on a laptop with all cores. Raw per-episode results are in
 [`docs/results/*.csv`](results/), and the generated tables are in
 [`docs/results/summary.md`](results/summary.md). Nothing here is estimated or hand-edited.
 
@@ -16,7 +16,7 @@ The script runs in about 18 minutes on a laptop with all cores. Raw per-episode 
   using the default hyperparameters (α = 0.2, γ = 0.95 per second, ε linear 1.0 → 0.05 over
   60 % of training) unless stated otherwise.
 * **Junction.** Sections 1 to 6 use the plain crossroads, sections 7 and 8 the one with
-  left-turn lanes.
+  left-turn lanes, section 9 the T-junction.
 * **Evaluation.**
   * Every trained agent is evaluated **greedily** (ε = 0, no learning) on **20 held-out
     traffic episodes**.
@@ -325,12 +325,52 @@ Mean wait (s), 1,000 episodes, 20 training seeds each, with the worst seed in br
 * **Lesson:** a learned controller does not have to handle every rare situation itself. A
   simple rule around it can limit the damage.
 
+## 9. A T-junction
+
+A side road from the East ends at the main road. Cars turn left and right, and the light has
+three phases: North–South (with the right turn from the South), the left turn from the North,
+and the side road. Each arm is as busy as at the crossroads, so a quarter fewer cars arrive in
+total.
+
+![The T-junction: two lanes per arm, and arrow lights for the turns](images/t-junction.jpg)
+
+Mean wait (s), 1,000 episodes, 20 training seeds each, with the worst seed in brackets. The
+45 s limit is the one from section 8; it was not tuned again for this junction:
+
+| Controller | Balanced | Uneven | Rush hour |
+|---|---:|---:|---:|
+| Default agent | 12.6 ± 0.9 (18.6) | 10.3 ± 0.2 (11.1) | 15.7 ± 1.4 (27.0) |
+| Default agent, 45 s limit | 11.9 ± 0.2 (12.9) | 10.2 ± 0.1 (10.6) | 15.0 ± 0.5 (17.6) |
+| Strongest agent | 11.6 ± 0.7 (15.2) | 9.5 ± 0.1 (10.3) | 14.2 ± 0.5 (15.7) |
+| Strongest agent, 45 s limit | 10.6 ± 0.1 (11.2) | 9.2 ± 0.1 (9.6) | 13.4 ± 0.2 (14.7) |
+| *Max-pressure* | ***10.0*** | ***8.6*** | ***11.6*** |
+| *Fixed-time (Webster)* | *11.2* | *10.7* | *14.6* |
+| *Queue-based* | *12.1* | *13.8* | *18.1* |
+| *Fixed-time (30 s)* | *23.2* | *24.9* | *37.4* |
+
+The rules run without the limit here. At the left-turn junction it changed their results by
+0.1 s at most.
+
+* **Max-pressure wins everywhere.** Not one of the 240 trained agents beats it. The best agent
+  comes within 6–16 % of it.
+* **The strongest agent with the limit beats Webster's plan** in all 20 seeds on balanced and
+  uneven traffic, and in 19 of 20 at rush hour.
+* **The stuck episodes come back without the limit.** The default agent has three episodes
+  with a mean wait of more than 100 s (the worst 253 s). With the limit, the worst episode of
+  any agent is 42 s.
+* **The limit helps a little, even where nothing gets stuck.** Seed by seed, it lowers the
+  strongest agent's mean wait by 1.0 ± 0.6 s on balanced traffic, 0.3 ± 0.2 s on uneven
+  traffic and 0.8 ± 0.5 s at rush hour.
+* **Why max-pressure does so well here is not established.** One guess: it counts cars
+  exactly, while the agent sees bins such as "3–5", and with fewer cars per phase than at the
+  crossroads, those bins hide more of the difference between two roads. This was not tested.
+
 ## Limitations
 
 * **Simulator.**
-  * At most one lane per direction. Left turns exist only on one road of the second junction,
-    and turning cars do not slow down.
-  * No right turns, pedestrians or vehicle types.
+  * At most one lane per direction, and turning cars do not slow down.
+  * Every lane has green in only one phase, and no phase can be skipped.
+  * No pedestrians or vehicle types.
   * Bernoulli arrivals with no platoons.
   * The car-following model is a simple constant-time-gap model chosen for transparency, not
     a calibrated one such as IDM or Krauss.
