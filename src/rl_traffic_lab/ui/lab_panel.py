@@ -159,8 +159,8 @@ class LabPanel:
             "What can the agent see?",
             "The agent only knows how many cars it counts on each road. If it counts halted "
             "cars only, a road full of moving cars looks empty, and it may switch just before "
-            "they arrive. Train one agent with each setting, save both, and compare them in the "
-            "Compare tab.",
+            "they arrive. Train one agent with each setting, save both, and compare them in "
+            "Compare runs, or watch them on the same traffic in Side by side.",
         ):
             self._select("agent", "sees", "The agent counts", SIGHT_LABELS)
 

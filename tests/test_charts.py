@@ -14,6 +14,7 @@ from rl_traffic_lab.ui.charts import (
     metric_chart,
     moving_average,
     overlay_chart,
+    paired_chart,
     policy_grid,
     policy_heatmap,
 )
@@ -108,3 +109,14 @@ def test_q_bar_points_to_the_better_action():
     assert "KEEP looks better by 3.000" in keep_better
     assert "left:50%;top:0" in q_bars_html((-4.0, -1.0), None)
     assert "never updated" in q_bars_html((0.0, 0.0), None)
+
+
+def test_paired_chart_keeps_the_last_second_and_a_fixed_time_axis():
+    values = (list(range(0, 1001)), list(range(0, 2002, 2)))
+    opt = paired_chart(values, ["Left: a", "Right: b"], 1500, "Minutes", scale=0.5, digits=1)
+    assert (opt["xAxis"]["min"], opt["xAxis"]["max"]) == (0, 1500)
+    assert [s["name"] for s in opt["series"]] == ["Left: a", "Right: b"]
+    assert [s["data"][-1] for s in opt["series"]] == [[1000, 500.0], [1000, 1000.0]]
+    assert all(len(s["data"]) < 220 for s in opt["series"])
+    start = paired_chart(([0], [0]), ["a", "b"], 600, "Cars")
+    assert [s["data"] for s in start["series"]] == [[[0, 0.0]]] * 2

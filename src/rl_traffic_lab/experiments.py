@@ -128,7 +128,10 @@ def load_run(path: str | Path) -> LoadedRun:
 
     def csv(name: str) -> pd.DataFrame:
         f = path / name
-        return pd.read_csv(f) if f.exists() else pd.DataFrame()
+        try:
+            return pd.read_csv(f) if f.exists() else pd.DataFrame()
+        except pd.errors.EmptyDataError:  # saved before the first training episode
+            return pd.DataFrame()
 
     return LoadedRun(
         path=path,

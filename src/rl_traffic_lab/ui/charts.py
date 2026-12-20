@@ -27,6 +27,7 @@ from rl_traffic_lab.ui.theme import (
     KEEP_COLOR,
     NEUTRAL,
     SERIES,
+    SIDE_COLORS,
     SWITCH_COLOR,
 )
 
@@ -180,6 +181,29 @@ def exploration_chart(history: list[dict]) -> dict:
             opacity=0.8,
         ),
     ]
+    return opt
+
+
+def paired_chart(
+    values: tuple[list[int], list[int]],
+    names: list[str],
+    duration: int,
+    y_name: str,
+    *,
+    scale: float = 1.0,
+    digits: int = 0,
+) -> dict:
+    """One value per simulated second for each side, on a fixed time axis."""
+    opt = _base(y_name, "Time (s)")
+    opt["xAxis"] |= {"min": 0, "max": duration}
+    opt["yAxis"] |= {"min": 0, "scale": False, "minInterval": 0 if digits else 1}
+    opt["legend"] |= {"left": 8, "type": "scroll"}
+    opt["grid"]["top"] = 56
+    step = max(1, duration // 200)  # 200 points are enough for the width of the chart
+    for name, side, color in zip(names, values, SIDE_COLORS, strict=True):
+        xs = sorted({*range(0, len(side), step), len(side) - 1})
+        ys = [round(side[x] * scale, digits) for x in xs]
+        opt["series"].append(_line(name, xs, ys, color))
     return opt
 
 

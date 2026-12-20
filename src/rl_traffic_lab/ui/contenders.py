@@ -1,0 +1,83 @@
+"""Who can be put on either side of the side-by-side view.
+
+Plain Python, no NiceGUI. Every call to :func:`make_contender` returns a fresh controller, so
+the visible episode can never change the agent being trained.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+from rl_traffic_lab.agents.base import Controller
+from rl_traffic_lab.agents.baselines import make_baselines
+from rl_traffic_lab.agents.q_learning import QLearningAgent
+from rl_traffic_lab.config import Scenario, Sight
+from rl_traffic_lab.experiments import list_runs, load_run
+from rl_traffic_lab.training import make_agent
+from rl_traffic_lab.ui.session import LabSession
+
+UNTRAINED = "untrained"
+AGENT = "agent"
+RULE = "rule:"
+RUN = "run:"
+
+RULE_NOTES = {
+    "Fixed-time": "30 s of green for each axis, whatever the traffic.",
+    "Queue-based": "Switches when clearly more halted cars wait on the red axis.",
+    "Fixed-time (Webster)": "Green times from a textbook formula and the true average demand.",
+    "Max-pressure": "Switches when more cars, moving or halted, are on the red axis.",
+}
+
+
+@dataclass(frozen=True)
+class Contender:
+    key: str
+    label: str
+    note: str
+    controller: Controller
+    episodes: int | None = None  # training episodes behind a Q-learning agent
+
+
+def contender_options(session: LabSession) -> dict[str, str]:
+    """Key -> label of everything that can be chosen, saved runs last (newest first)."""
+    options = {UNTRAINED: "Untrained agent", AGENT: "Your agent"}
+    options |= {RULE + name: name for name in make_baselines(session.config)}
+    return options | {RUN + p.name: f"Saved run · {p.name}" for p in list_runs(session.root)}
+
+
+def make_contender(session: LabSession, key: str) -> Contender:
+    """Build the controller for ``key``. Raises ValueError if that is no longer possible."""
+    if key == UNTRAINED:
+        note = "Its Q-table is still empty, so it picks KEEP or SWITCH at random."
+        if session.config.traffic.scenario is Scenario.BALANCED:
+            # See "Before and after training" in docs/RESULTS.md.
+            note += (
+                " With balanced traffic, that already works fairly well. Uneven traffic shows "
+                "what learning is worth."
+            )
+        return Contender(key, "Untrained agent", note, make_agent(session.config), episodes=0)
+    if key == AGENT:
+        agent = session.agent_copy()
+        return Contender(key, "Your agent", _agent_note(agent), agent, agent.episodes_trained)
+    if key.startswith(RULE):
+        name = key.removeprefix(RULE)
+        return Contender(key, name, RULE_NOTES[name], make_baselines(session.config)[name])
+    if key.startswith(RUN):
+        name = key.removeprefix(RUN)
+        try:
+            run = load_run(session.root / name)
+            agent = run.load_agent()
+        except Exception as err:  # a deleted, half-written or incompatible folder
+            raise ValueError(f"Cannot load the saved run {name}: {err}") from err
+        traffic = ""
+        if run.config.traffic != session.config.traffic:
+            traffic = f" Trained on {run.config.traffic.scenario.value.replace('_', ' ')} traffic"
+            traffic += f" ({run.config.traffic.intensity:g} cars/s per road)."
+        return Contender(key, name, _agent_note(agent) + traffic, agent, agent.episodes_trained)
+    raise ValueError(f"Unknown controller {key!r}")
+
+
+def _agent_note(agent: QLearningAgent) -> str:
+    sees = "all cars" if agent.sees is Sight.ALL_CARS else "halted cars only"
+    n = agent.episodes_trained
+    return f"Trained for {n} episode{'' if n == 1 else 's'}, sees {sees}."

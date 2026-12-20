@@ -14,6 +14,7 @@ from nicegui import app, ui
 
 from rl_traffic_lab.config import Sight
 from rl_traffic_lab.ui.compare_panel import ComparePanel
+from rl_traffic_lab.ui.duel_panel import DuelPanel
 from rl_traffic_lab.ui.lab_panel import LabPanel
 from rl_traffic_lab.ui.live_panel import FRAME_INTERVAL, LivePanel
 from rl_traffic_lab.ui.policy_panel import PolicyPanel
@@ -34,6 +35,7 @@ class PageContext:
     def __init__(self, session: LabSession) -> None:
         self.session = session
         self.live: LivePanel
+        self.duel: DuelPanel
         self.training: TrainingPanel
         self.policy: PolicyPanel
         self.lab: LabPanel
@@ -44,6 +46,7 @@ class PageContext:
         self.policy.refresh(force=True)
         self.lab.refresh_results()
         self.live.refresh_side()
+        self.duel.sync()
         self.refresh_header()
 
     def on_config_applied(self) -> None:
@@ -114,6 +117,7 @@ def build_page(
             .props("align=left dense no-caps active-color=primary indicator-color=primary") as tabs
         ):
             ui.tab("live", label="Live Lab", icon="traffic")
+            ui.tab("duel", label="Side by side", icon="splitscreen")
             ui.tab("training", label="Training", icon="show_chart")
             ui.tab("policy", label="Policy & decisions", icon="grid_view")
             ui.tab("lab", label="Experiment Lab", icon="science")
@@ -121,6 +125,8 @@ def build_page(
         with ui.tab_panels(tabs, value="live", animated=False).classes("w-full"):
             with ui.tab_panel("live").classes("p-0"):
                 ctx.live = LivePanel(ctx)
+            with ui.tab_panel("duel").classes("p-0"):
+                ctx.duel = DuelPanel(ctx)
             with ui.tab_panel("training").classes("p-0"):
                 ctx.training = TrainingPanel(ctx)
             with ui.tab_panel("policy").classes("p-0"):
@@ -135,6 +141,8 @@ def build_page(
     def animate() -> None:
         if is_current():
             ctx.live.on_timer()
+            if tabs.value == "duel":  # paused while nobody is looking
+                ctx.duel.on_timer()
 
     def poll() -> None:
         if not is_current():
@@ -142,9 +150,12 @@ def build_page(
         ctx.training.on_poll()
         if tabs.value == "policy":
             ctx.policy.refresh()
+        elif tabs.value == "duel":
+            ctx.duel.sync()
         ctx.lab.refresh_if_stale()
         ctx.refresh_header()
 
+    tabs.on_value_change(lambda e: ctx.duel.on_show() if e.value == "duel" else None)
     ui.timer(FRAME_INTERVAL, animate)
     ui.timer(POLL_INTERVAL, poll)
 

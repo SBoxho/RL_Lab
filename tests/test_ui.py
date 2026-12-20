@@ -50,7 +50,14 @@ async def test_page_renders_all_tabs(sessions):
     async with user_simulation(root=app_module.build_page) as user:
         await user.open("/")
         await user.should_see("RL Traffic Lab")
-        for tab in ("Live Lab", "Training", "Policy & decisions", "Experiment Lab", "Compare runs"):
+        for tab in (
+            "Live Lab",
+            "Side by side",
+            "Training",
+            "Policy & decisions",
+            "Experiment Lab",
+            "Compare runs",
+        ):
             await user.should_see(tab)
         await user.should_see("waiting for first decision")
     assert len(sessions) == 1
@@ -194,3 +201,73 @@ async def test_presets_for_the_agents_sight(contexts):
         assert ctx.lab.name.value == "slow-learning"
         ctx.lab.revert()
         assert ctx.lab.name.value == "agent-sees-all-cars-shrinking"
+
+
+async def test_side_by_side_plays_both_and_never_trains(contexts):
+    async with user_simulation(root=app_module.build_page) as user:
+        await user.open("/")
+        ctx = contexts[0]
+        duel, session = ctx.duel, ctx.session
+        assert "not been trained yet" in duel.hint.text
+        user.find("Side by side").click()
+        duel.toggle_play()
+        for _ in range(5):
+            duel.on_timer()
+        assert duel.pair.time > 0
+        assert duel.kpis[0]["mean"].text.endswith(" s")
+        duel.finish()
+        assert duel.pair.done and not duel.playing
+        assert "finished" in duel.episode_label.text
+        assert len(duel.c_waited.options["series"]) == 2
+        assert session.agent.updates == 0 and session.agent.episodes_trained == 0
+
+
+async def test_side_by_side_follows_the_sessions_agent(contexts, small_cfg):
+    async with user_simulation(root=app_module.build_page) as user:
+        await user.open("/")
+        ctx = contexts[0]
+        duel, session = ctx.duel, ctx.session
+
+        def train_one_episode() -> None:
+            while session.live.tick() is not None:
+                pass
+
+        train_one_episode()
+        duel.sync()  # not started yet: take the newest agent
+        assert duel.contenders[1].episodes == 1 and duel.hint.text == ""
+        duel.pair.tick()
+        session.live.reset_episode()
+        train_one_episode()
+        duel.sync()  # running: keep the agent it started with, but say so
+        assert duel.contenders[1].episodes == 1 and "has 2 now" in duel.hint.text
+        duel.restart()
+        assert duel.contenders[1].episodes == 2
+        duel.pair.tick()
+        session.apply_config(small_cfg.with_updates(traffic={"scenario": "uneven"}))
+        ctx.on_config_applied()  # another experiment: start over
+        assert duel.pair.time == 0 and duel.contenders[1].episodes == 0
+
+
+async def test_side_by_side_choices(contexts):
+    async with user_simulation(root=app_module.build_page) as user:
+        await user.open("/")
+        ctx = contexts[0]
+        duel = ctx.duel
+        path = ctx.session.save("demo")
+        ctx.compare.refresh_runs()  # also lists runs saved before any training
+        assert [r["run"] for r in ctx.compare.table.rows] == [path.name]
+        duel.on_show()  # a run saved meanwhile can be chosen
+        duel.selects[0].set_value(f"run:{path.name}")
+        duel.selects[1].set_value("rule:Max-pressure")
+        assert [c.label for c in duel.contenders] == [path.name, "Max-pressure"]
+        user.find(kind=ui.switch, content="Show what each controller sees").click()
+        assert [v._props["sight"] for v in duel.views] == ["halted", "all_cars"]
+        first = duel.pair.sides[0].env.sim.arrivals
+        duel.next_traffic()
+        assert duel.pair.traffic == 1
+        assert (duel.pair.sides[0].env.sim.arrivals != first).any()
+        for f in path.iterdir():
+            f.unlink()
+        with duel.hint:
+            duel.restart()  # the run is gone: fall back instead of breaking the page
+        assert duel.selects[0].value == "untrained"

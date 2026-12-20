@@ -7,6 +7,7 @@ Colours are assigned by *meaning* and never cycled:
 * KEEP is always blue, SWITCH is always orange (actions);
 * Q-learning and the baselines use the first five categorical slots, in the order in
   which they are always listed;
+* the two sides of the side-by-side view have their own pair;
 * traffic lights use the status colours (good / warning / critical).
 """
 
@@ -33,6 +34,10 @@ CONTROLLER_COLORS = {
     "Max-pressure": SERIES[4],
     "Random": INK_2,
 }
+
+# Left and right in the side-by-side view. Any controller can be on either side, so these
+# are the colours that no controller uses.
+SIDE_COLORS = (SERIES[6], SERIES[7])
 
 # Sequential blue ramp, dark → light (for a dark surface the bright end means "more").
 BLUE_RAMP = ["#0e3d7e", "#1757ac", "#2370cd", "#338ced", "#6aabf1", "#9dc8f7", "#cce3fd"]
@@ -63,6 +68,9 @@ body {{ background: {PAGE}; font-family: {FONT}; }}
   .lab-grid-side {{ grid-template-columns: minmax(0, 1fr) 410px; }}
   .lab-grid-half {{ grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }}
 }}
+.lab-kpis {{ display: grid; gap: 0.5rem; width: 100%;
+             grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); }}
+.lab-kpis > * {{ min-width: 0; }}
 .q-btn-toggle {{ flex-wrap: wrap; }}
 .q-tab-panels {{ background: transparent !important; }}
 .nicegui-echart {{ height: 260px; }}
