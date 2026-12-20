@@ -125,7 +125,7 @@ class LivePanel:
                     self.state_label = ui.label().classes("lab-help")
                     self.q_bars = ui.html("", sanitize=False)
                     self.queues_label = ui.label().classes("lab-kpi-label mt-2")
-                    self.queues = ui.html("", sanitize=False)
+                    self.queues = ui.html("", sanitize=False).classes("w-full")
                 with card(
                     "Last Q-learning update",
                     "Computed by the agent from the decision that just finished.",
@@ -327,13 +327,13 @@ MODE_HELP = {
     "an episode before it ends undoes what it taught.",
     Mode.GREEDY: "The agent acts greedily on its current Q-table, without exploring or "
     "learning. Traffic replays the held-out evaluation seeds.",
-    Mode.FIXED: "Baseline: each axis gets 30 s of green, regardless of traffic.",
+    Mode.FIXED: "Baseline: each phase gets 30 s of green, regardless of traffic.",
     Mode.WEBSTER: "Baseline: fixed green times from Webster's formula, the textbook method. "
     "They are computed from the true average demand, which the agent is never told.",
-    Mode.PRESSURE: "Baseline: switch when more cars are approaching or waiting on the red axis "
-    "than on the green one (by more than 1). It counts moving cars too, which the agent only "
+    Mode.PRESSURE: "Baseline: switch when more cars are approaching or waiting at a red light "
+    "than at the green one (by more than 1). It counts moving cars too, which the agent only "
     "does if you allow it in the Experiment Lab.",
-    Mode.QUEUE: "Baseline: switch when the waiting axis has more than 2 vehicles more than "
-    "the served axis (or the served axis is empty); max green 60 s.",
+    Mode.QUEUE: "Baseline: switch when a red light has more than 2 halted cars more than the "
+    "green one (or nobody waits at the green one); max green 60 s.",
     Mode.RANDOM: "Baseline: switch with probability 0.5 at every decision point.",
 }

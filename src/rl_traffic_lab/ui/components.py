@@ -119,11 +119,12 @@ def lights_html(names: tuple[str, ...], lights: list[str]) -> str:
 
 def queues_html(names: tuple[str, ...], queues: list[int], scale: int = 15) -> str:
     rows = []
+    chars = max(len(name) for name in names)
     for name, q in zip(names, queues, strict=True):
         width = min(100.0, 100.0 * q / scale)
         rows.append(
             f'<div style="display:flex;align-items:center;gap:8px;margin:3px 0">'
-            f'<span style="width:16px;color:{INK_2}">{name}</span>'
+            f'<span style="min-width:max(16px,{chars}ch);color:{INK_2}">{name}</span>'
             f'<span style="flex:1;background:#111;border-radius:5px;height:10px">'
             f'<span style="display:block;height:10px;width:{width:.0f}%;border-radius:5px;'
             f'background:#e76624"></span></span>'
