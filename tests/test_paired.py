@@ -158,3 +158,13 @@ def test_verdict_names_the_side_that_waited_less(cfg):
     text = verdict(pair, labels)
     assert text.startswith("Left (Max-pressure) did better: its cars waited")
     assert f"{100 * (right - left) / right:.0f} % less" in text
+
+
+def test_a_run_from_another_junction_cannot_take_part(cfg, tmp_path):
+    session = LabSession(cfg, root=tmp_path, job_backend="thread")
+    path = session.save("plain")
+    balanced = {"scenario": "balanced"}
+    session.apply_config(cfg.with_updates(sim={"junction": "left_turns"}, traffic=balanced))
+    assert "already works" not in contender(session, UNTRAINED).note
+    with pytest.raises(ValueError, match="another junction"):
+        contender(session, RUN + path.name)

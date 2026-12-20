@@ -7,6 +7,7 @@ import pytest
 
 from rl_traffic_lab.agents.q_learning import QLearningAgent
 from rl_traffic_lab.config import AgentConfig
+from rl_traffic_lab.junction import LEFT_TURNS
 from rl_traffic_lab.ui.charts import (
     POLICY_VIEWS,
     comparison_bars,
@@ -120,3 +121,17 @@ def test_paired_chart_keeps_the_last_second_and_a_fixed_time_axis():
     assert all(len(s["data"]) < 220 for s in opt["series"])
     start = paired_chart(([0], [0]), ["a", "b"], 600, "Cars")
     assert [s["data"] for s in start["series"]] == [[[0, 0.0]]] * 2
+
+
+def test_policy_map_of_three_phases_shows_one_slice():
+    agent = QLearningAgent(AgentConfig(), np.random.default_rng(0), junction=LEFT_TURNS)
+    state = agent.encoder.index((3, 2, 1), 0, 0)  # NS 3, left turn 2, EW 1
+    agent.q[state] = [-5.0, -1.0]
+    agent.visits[state] = [2, 3]
+    assert policy_grid(agent, 0, 0, "policy", others=(2,))[3, 1] == 1
+    assert np.isnan(policy_grid(agent, 0, 0, "policy", others=(0,))).all()
+    opt = policy_heatmap(agent, 0, 0, others=(2,))
+    assert opt["xAxis"]["name"].startswith("East–West")
+    assert opt["yAxis"]["name"].startswith("North–South")
+    with pytest.raises(ValueError, match="other phases"):
+        policy_grid(agent, 0, 0, "policy")

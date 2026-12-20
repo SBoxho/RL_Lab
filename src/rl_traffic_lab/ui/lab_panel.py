@@ -20,6 +20,7 @@ from rl_traffic_lab.config import (
 )
 from rl_traffic_lab.evaluation import METRIC_LABELS
 from rl_traffic_lab.experiments import comparison_summary, slug
+from rl_traffic_lab.junction import JUNCTIONS
 from rl_traffic_lab.rewards import REWARD_LABELS, RewardFunction
 from rl_traffic_lab.ui import charts
 from rl_traffic_lab.ui.components import card, set_echart
@@ -38,6 +39,15 @@ PRESETS: dict[str, dict[str, dict[str, Any]]] = {
             "learning_rate": 0.5,
             "learning_rate_schedule": "visits",
         }
+    },
+    "Left-turn lanes + strongest agent (1,000 episodes)": {
+        "sim": {"junction": "left_turns"},
+        "agent": {
+            "sees": "all_cars",
+            "learning_rate": 0.5,
+            "learning_rate_schedule": "visits",
+        },
+        "train": {"num_episodes": 1000},
     },
     "High exploration (ε never below 0.3)": {"agent": {"epsilon_min": 0.3}},
     "Low exploration (ε from 0.2 down to 0.01)": {
@@ -100,6 +110,7 @@ class LabPanel:
                         value=self.draft["name"],
                         on_change=lambda e: self._set("", "name", e.value),
                     ).classes("w-full")
+                self._section_junction()
                 self._section_sight()
                 self._section_rl()
                 self._section_reward()
@@ -153,6 +164,16 @@ class LabPanel:
             .classes("w-full grid gap-x-4 gap-y-1")
             .style("grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr))")
         )
+
+    def _section_junction(self) -> None:
+        with card(
+            "Junction",
+            "With left-turn lanes, one in four cars on the North–South road turns left and waits "
+            "for its own green arrow. The light then has three phases in a fixed order, and "
+            "SWITCH means the next one. The agent has 1,944 states instead of 216, so give it "
+            "about 1,000 training episodes.",
+        ):
+            self._select("sim", "junction", "Layout", {j.name: j.title for j in JUNCTIONS.values()})
 
     def _section_sight(self) -> None:
         with card(

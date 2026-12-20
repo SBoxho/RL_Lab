@@ -33,11 +33,12 @@ def make_rng(seed: int, stream: Stream, index: int = 0) -> np.random.Generator:
 def arrival_rates(traffic: TrafficConfig, duration: int, junction: Junction) -> np.ndarray:
     """Expected arrivals per second for every second and lane, shape (duration, lanes)."""
     base = traffic.intensity
+    share = np.array([lane.share for lane in junction.lanes])
     main = np.array([lane.main for lane in junction.lanes])
     rates = np.full((duration, len(junction.lanes)), base, dtype=float)
     if traffic.scenario is Scenario.UNEVEN:
         r = traffic.uneven_ratio
-        # One main and one side lane together get 2 * base, as in the balanced case.
+        # One main and one side arm together get 2 * base, as in the balanced case.
         rates[:, main] = base * 2.0 * r / (1.0 + r)
         rates[:, ~main] = base * 2.0 / (1.0 + r)
     elif traffic.scenario is Scenario.RUSH_HOUR:
@@ -45,7 +46,7 @@ def arrival_rates(traffic: TrafficConfig, duration: int, junction: Junction) -> 
         centre, width = duration / 2.0, traffic.rush_peak_width * duration
         peak = np.exp(-0.5 * ((t - centre) / width) ** 2)
         rates[:, main] = base * (1.0 + (traffic.rush_peak_multiplier - 1.0) * peak)[:, None]
-    return np.clip(rates, 0.0, 1.0)
+    return np.clip(rates * share, 0.0, 1.0)
 
 
 def generate_arrivals(

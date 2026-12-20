@@ -1,8 +1,9 @@
-"""The junction description, and proof that nothing else assumes four lanes and two phases."""
+"""The junction descriptions, and the left-turn junction from simulator to trained agent."""
 
 from __future__ import annotations
 
 import json
+from dataclasses import replace
 
 import numpy as np
 import pytest
@@ -10,46 +11,27 @@ from pydantic import ValidationError
 
 from rl_traffic_lab.agents.baselines import make_baselines, webster_greens
 from rl_traffic_lab.agents.q_learning import QLearningAgent
-from rl_traffic_lab.config import ExperimentConfig, SimConfig
+from rl_traffic_lab.config import ExperimentConfig, Scenario, SimConfig, TrafficConfig
 from rl_traffic_lab.evaluation import evaluate
 from rl_traffic_lab.gym_env import TrafficGymEnv
 from rl_traffic_lab.junction import (
     CROSSROADS,
-    JUNCTIONS,
+    LEFT_TURNS,
     GreenPhase,
     Junction,
     Lane,
     paths_conflict,
 )
-from rl_traffic_lab.sim.arrivals import generate_arrivals
+from rl_traffic_lab.sim.arrivals import arrival_rates, generate_arrivals
 from rl_traffic_lab.sim.intersection import Intersection
 from rl_traffic_lab.sim.signal import Light, SignalController, Stage
 from rl_traffic_lab.training import train
 
-# Six lanes and three phases: the main road has its own left-turn lanes and green arrow.
-SIX_LANES = Junction(
-    name="test-six-lanes",
-    lanes=(
-        Lane("N", "N", "S", main=True),
-        Lane("N left", "N", "E", main=True),
-        Lane("S", "S", "N", main=True),
-        Lane("S left", "S", "W", main=True),
-        Lane("E", "E", "W", main=False),
-        Lane("W", "W", "E", main=False),
-    ),
-    phases=(
-        GreenPhase("North–South", "NS", (0, 2)),
-        GreenPhase("North–South left", "NSL", (1, 3)),
-        GreenPhase("East–West", "EW", (4, 5)),
-    ),
-)
-
 
 @pytest.fixture
-def six_lanes(monkeypatch) -> ExperimentConfig:
-    monkeypatch.setitem(JUNCTIONS, SIX_LANES.name, SIX_LANES)
+def left_turns() -> ExperimentConfig:
     return ExperimentConfig().with_updates(
-        sim={"junction": SIX_LANES.name, "episode_duration": 300},
+        sim={"junction": "left_turns", "episode_duration": 300},
         traffic={"intensity": 0.06},
         train={"num_episodes": 4, "eval_every": 2, "eval_episodes_during_training": 1},
     )
@@ -84,20 +66,40 @@ def test_paths_conflict(a, b, conflict):
 def test_unsafe_or_incomplete_junctions_are_rejected():
     lanes = CROSSROADS.lanes
     with pytest.raises(ValueError, match="paths conflict"):
-        Junction("bad", lanes, (GreenPhase("a", "A", (0, 2)), GreenPhase("b", "B", (1, 3))))
+        Junction("bad", "Bad", lanes, (GreenPhase("a", "A", (0, 2)), GreenPhase("b", "B", (1, 3))))
     with pytest.raises(ValueError, match="every lane needs a green"):
-        Junction("bad", lanes, (GreenPhase("a", "A", (0, 1)), GreenPhase("b", "B", (2,))))
+        Junction("bad", "Bad", lanes, (GreenPhase("a", "A", (0, 1)), GreenPhase("b", "B", (2,))))
     with pytest.raises(ValueError, match="at least two"):
-        Junction("bad", lanes[:2], (GreenPhase("a", "A", (0, 1)),))
+        Junction("bad", "Bad", lanes[:2], (GreenPhase("a", "A", (0, 1)),))
     with pytest.raises(ValueError, match="two different arms"):
         Lane("N", "N", "N", main=True)
+    with pytest.raises(ValueError, match="add up to 1"):
+        half = (replace(lanes[0], share=0.5), *lanes[1:])
+        Junction("bad", "Bad", half, CROSSROADS.phases)
     with pytest.raises(ValidationError, match="unknown junction"):
         SimConfig(junction="roundabout")
 
 
-# ----------------------------------------------------------------- another junction, end to end
-def test_signal_serves_every_phase_in_order(six_lanes):
-    sig = SignalController(six_lanes.sim)
+# ----------------------------------------------------------------- left turns, end to end
+def test_lanes_know_their_turn_and_position():
+    assert [lane.turn for lane in LEFT_TURNS.lanes] == ["straight", "left"] * 2 + ["straight"] * 2
+    # The left-turn lane is the one next to the centre line.
+    assert [LEFT_TURNS.slot(i) for i in range(6)] == [1, 0, 1, 0, 0, 0]
+    assert Lane("x", "N", "W", main=True).turn == "right"
+
+
+@pytest.mark.parametrize("scenario", list(Scenario))
+def test_left_turns_get_a_quarter_of_the_same_demand(scenario):
+    traffic = TrafficConfig(scenario=scenario)
+    simple = arrival_rates(traffic, 600, CROSSROADS)
+    rates = arrival_rates(traffic, 600, LEFT_TURNS)
+    assert np.allclose(rates[:, 0] + rates[:, 1], simple[:, 0])
+    assert np.allclose(rates[:, 1], simple[:, 0] / 4)
+    assert np.allclose(rates[:, 4:], simple[:, 2:])
+
+
+def test_signal_serves_every_phase_in_order(left_turns):
+    sig = SignalController(left_turns.sim)
     served = []
     for _ in range(4):
         served.append((sig.served, "".join(sig.lights)))
@@ -107,11 +109,11 @@ def test_signal_serves_every_phase_in_order(six_lanes):
     assert served == [(0, "GRGRRR"), (1, "RGRGRR"), (2, "RRRRGG"), (0, "GRGRRR")]
 
 
-def test_only_one_phase_moves_and_the_box_is_clear_at_green(six_lanes):
-    cfg = six_lanes.sim
+def test_only_one_phase_moves_and_the_box_is_clear_at_green(left_turns):
+    cfg = left_turns.sim
     rng = np.random.default_rng(3)
-    sim = Intersection(cfg, generate_arrivals(six_lanes.traffic, 900, rng, cfg.layout))
-    phase_of_lane = {lane: p for p, ph in enumerate(SIX_LANES.phases) for lane in ph.lanes}
+    sim = Intersection(cfg, generate_arrivals(left_turns.traffic, 900, rng, cfg.layout))
+    phase_of_lane = {lane: p for p, ph in enumerate(LEFT_TURNS.phases) for lane in ph.lanes}
     for _ in range(900):
         if rng.random() < 0.25:
             sim.request_switch()
@@ -127,31 +129,31 @@ def test_only_one_phase_moves_and_the_box_is_clear_at_green(six_lanes):
     assert sim.n_exited > 100
 
 
-def test_agent_rules_and_metrics_run_on_another_junction(six_lanes, tmp_path):
-    agent = train(six_lanes).agent
+def test_agent_rules_and_metrics_run_on_another_junction(left_turns, tmp_path):
+    agent = train(left_turns).agent
     enc = agent.encoder
     assert enc.n_states == 6**3 * 3 * 3
     assert len({enc.index(*_parts(enc.decode(s))) for s in range(enc.n_states)}) == enc.n_states
-    assert "NSL queue 0" in enc.describe(0)
-    assert len(webster_greens(six_lanes)) == 3
+    assert "NS left queue 0" in enc.describe(0)
+    assert len(webster_greens(left_turns)) == 3
 
-    for controller in (agent, *make_baselines(six_lanes).values()):
-        (metrics,) = evaluate(controller, six_lanes, 1)
+    for controller in (agent, *make_baselines(left_turns).values()):
+        (metrics,) = evaluate(controller, left_turns, 1)
         assert metrics.throughput > 0 and metrics.switches > 0
         row = metrics.as_dict()
-        assert {"mean_queue_ns", "mean_queue_nsl", "mean_queue_ew"} <= row.keys()
+        assert {"mean_queue_ns", "mean_queue_ns_left", "mean_queue_ew"} <= row.keys()
         by_phase = sum(v for k, v in row.items() if k in _QUEUES)
         assert by_phase == pytest.approx(metrics.mean_queue)
 
     loaded = QLearningAgent.load(agent.save(tmp_path / "agent.npz"))
-    assert loaded.junction is SIX_LANES
+    assert loaded.junction is LEFT_TURNS
     assert np.array_equal(loaded.q, agent.q)
 
-    obs, _ = TrafficGymEnv(six_lanes).reset(seed=0)
+    obs, _ = TrafficGymEnv(left_turns).reset(seed=0)
     assert obs.shape == (15,)
 
 
-_QUEUES = ("mean_queue_ns", "mean_queue_nsl", "mean_queue_ew")
+_QUEUES = ("mean_queue_ns", "mean_queue_ns_left", "mean_queue_ew")
 
 
 def _parts(c):

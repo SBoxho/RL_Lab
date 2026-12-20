@@ -34,6 +34,7 @@ from rl_traffic_lab.experiments import (
     run_overview,
     save_run,
 )
+from rl_traffic_lab.junction import JUNCTIONS
 from rl_traffic_lab.training import DoneEvent, EpisodeEvent, EvalEvent, iter_training, make_agent
 
 
@@ -125,8 +126,9 @@ def _config_from_args(args: argparse.Namespace) -> ExperimentConfig:
         if args.config
         else ExperimentConfig()
     )
-    updates: dict[str, dict] = {"traffic": {}, "reward": {}, "agent": {}, "train": {}}
+    updates: dict[str, dict] = {"sim": {}, "traffic": {}, "reward": {}, "agent": {}, "train": {}}
     mapping = {
+        "junction": ("sim", "junction"),
         "scenario": ("traffic", "scenario"),
         "intensity": ("traffic", "intensity"),
         "reward": ("reward", "kind"),
@@ -160,6 +162,7 @@ def main(argv: list[str] | None = None) -> int:
     p_train.add_argument("--name")
     p_train.add_argument("--episodes", type=int)
     p_train.add_argument("--seed", type=int)
+    p_train.add_argument("--junction", choices=list(JUNCTIONS))
     p_train.add_argument("--scenario", choices=[s.value for s in Scenario])
     p_train.add_argument("--intensity", type=float, help="veh/s per approach")
     p_train.add_argument("--reward", choices=[r.value for r in RewardKind])

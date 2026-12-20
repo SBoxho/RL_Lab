@@ -22,7 +22,16 @@ class IntersectionView(ui.element, component="intersection.js"):
             "box": sim.box_length,
             "exit": sim.exit_length,
             "vehicle_length": sim.vehicle_length,
-            "lanes": [{"name": lane.name, "start": lane.start} for lane in sim.layout.lanes],
+            "lanes": [
+                {
+                    "name": lane.name,
+                    "start": lane.start,
+                    "end": lane.end,
+                    "turn": lane.turn,
+                    "slot": sim.layout.slot(i),
+                }
+                for i, lane in enumerate(sim.layout.lanes)
+            ],
         }
         self.update()
 

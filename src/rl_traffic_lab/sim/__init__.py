@@ -1,1 +1,1 @@
-"""Discrete-time traffic simulator for a single four-way intersection."""
+"""Discrete-time traffic simulator for a single signal-controlled junction."""

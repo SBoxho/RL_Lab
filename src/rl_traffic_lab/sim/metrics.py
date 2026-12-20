@@ -110,7 +110,7 @@ class MetricsTracker:
             mean_queue=self._queue_sum / ticks,
             max_queue=self._max_queue,
             mean_queue_by_phase={
-                phase.short.lower(): q / ticks
+                phase.short.lower().replace(" ", "_"): q / ticks
                 for phase, q in zip(
                     self._junction.phases,
                     self._junction.per_phase(self._queue_sum_by),

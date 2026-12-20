@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 from dataclasses import dataclass
+from math import isclose
 
 ARMS = ("N", "E", "S", "W")  # clockwise
 
@@ -25,10 +26,17 @@ class Lane:
     start: str  # the arm the cars come from
     end: str  # the arm they leave by
     main: bool  # part of the main road, which is the busy one in uneven and rush-hour traffic
+    share: float = 1.0  # part of its arm's traffic that uses this lane
 
     def __post_init__(self) -> None:
         if self.start not in ARMS or self.end not in ARMS or self.start == self.end:
             raise ValueError(f"lane {self.name!r} must connect two different arms of {ARMS}")
+
+    @property
+    def turn(self) -> str:
+        """ "left", "straight" or "right", as seen by the driver."""
+        quarter_turns = (ARMS.index(self.end) - ARMS.index(self.start)) % 4
+        return {1: "left", 2: "straight", 3: "right"}[quarter_turns]
 
 
 @dataclass(frozen=True, slots=True)
@@ -56,6 +64,7 @@ def paths_conflict(a: Lane, b: Lane) -> bool:
 @dataclass(frozen=True, slots=True)
 class Junction:
     name: str
+    title: str
     lanes: tuple[Lane, ...]
     phases: tuple[GreenPhase, ...]
 
@@ -72,10 +81,23 @@ class Junction:
                         )
         if {i for phase in self.phases for i in phase.lanes} != set(range(len(self.lanes))):
             raise ValueError("every lane needs a green phase, and every phase existing lanes")
+        for arm in {lane.start for lane in self.lanes}:
+            if not isclose(sum(lane.share for lane in self.lanes if lane.start == arm), 1.0):
+                raise ValueError(f"the traffic shares of the lanes from {arm} must add up to 1")
 
     @property
     def lane_names(self) -> tuple[str, ...]:
         return tuple(lane.name for lane in self.lanes)
+
+    def slot(self, lane: int) -> int:
+        """Position of a lane on its road: 0 is next to the centre line.
+
+        From there outwards: lanes that turn left, go straight and turn right.
+        """
+        order = ("left", "straight", "right")
+        start = self.lanes[lane].start
+        road = [i for i, other in enumerate(self.lanes) if other.start == start]
+        return sorted(road, key=lambda i: order.index(self.lanes[i].turn)).index(lane)
 
     def per_phase(self, values: Sequence[int]) -> tuple[int, ...]:
         """Sum one value per lane over the lanes of each phase."""
@@ -84,6 +106,7 @@ class Junction:
 
 CROSSROADS = Junction(
     name="crossroads",
+    title="Crossroads, straight traffic only",
     lanes=(
         Lane("N", start="N", end="S", main=True),
         Lane("S", start="S", end="N", main=True),
@@ -96,4 +119,25 @@ CROSSROADS = Junction(
     ),
 )
 
-JUNCTIONS: dict[str, Junction] = {CROSSROADS.name: CROSSROADS}
+# The main road gets a lane for left turns. They would cross the oncoming cars, so they have
+# their own green arrow. As many cars arrive as at the crossroads, and one in four of those on
+# the main road turns left.
+LEFT_TURNS = Junction(
+    name="left_turns",
+    title="Crossroads with left-turn lanes",
+    lanes=(
+        Lane("N", start="N", end="S", main=True, share=0.75),
+        Lane("N left", start="N", end="E", main=True, share=0.25),
+        Lane("S", start="S", end="N", main=True, share=0.75),
+        Lane("S left", start="S", end="W", main=True, share=0.25),
+        Lane("E", start="E", end="W", main=False),
+        Lane("W", start="W", end="E", main=False),
+    ),
+    phases=(
+        GreenPhase("North–South", "NS", lanes=(0, 2)),
+        GreenPhase("North–South left turn", "NS left", lanes=(1, 3)),
+        GreenPhase("East–West", "EW", lanes=(4, 5)),
+    ),
+)
+
+JUNCTIONS: dict[str, Junction] = {j.name: j for j in (CROSSROADS, LEFT_TURNS)}

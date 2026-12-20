@@ -13,6 +13,7 @@ from rl_traffic_lab.agents.baselines import make_baselines
 from rl_traffic_lab.agents.q_learning import QLearningAgent
 from rl_traffic_lab.config import Scenario, Sight
 from rl_traffic_lab.experiments import list_runs, load_run
+from rl_traffic_lab.junction import CROSSROADS
 from rl_traffic_lab.training import make_agent
 from rl_traffic_lab.ui.session import LabSession
 
@@ -22,10 +23,10 @@ RULE = "rule:"
 RUN = "run:"
 
 RULE_NOTES = {
-    "Fixed-time": "30 s of green for each axis, whatever the traffic.",
-    "Queue-based": "Switches when clearly more halted cars wait on the red axis.",
+    "Fixed-time": "30 s of green for each phase, whatever the traffic.",
+    "Queue-based": "Switches when clearly more halted cars wait at a red light.",
     "Fixed-time (Webster)": "Green times from a textbook formula and the true average demand.",
-    "Max-pressure": "Switches when more cars, moving or halted, are on the red axis.",
+    "Max-pressure": "Switches when more cars, moving or halted, are at a red light.",
 }
 
 
@@ -49,7 +50,8 @@ def make_contender(session: LabSession, key: str) -> Contender:
     """Build the controller for ``key``. Raises ValueError if that is no longer possible."""
     if key == UNTRAINED:
         note = "Its Q-table is still empty, so it picks KEEP or SWITCH at random."
-        if session.config.traffic.scenario is Scenario.BALANCED:
+        cfg = session.config
+        if cfg.traffic.scenario is Scenario.BALANCED and cfg.sim.layout is CROSSROADS:
             # See "Before and after training" in docs/RESULTS.md.
             note += (
                 " With balanced traffic, that already works fairly well. Uneven traffic shows "
@@ -69,6 +71,11 @@ def make_contender(session: LabSession, key: str) -> Contender:
             agent = run.load_agent()
         except Exception as err:  # a deleted, half-written or incompatible folder
             raise ValueError(f"Cannot load the saved run {name}: {err}") from err
+        if agent.junction != session.config.sim.layout:
+            raise ValueError(
+                f"{name} was trained on another junction ({agent.junction.title}), so it cannot "
+                "run this one."
+            )
         traffic = ""
         if run.config.traffic != session.config.traffic:
             traffic = f" Trained on {run.config.traffic.scenario.value.replace('_', ' ')} traffic"

@@ -27,6 +27,7 @@ class PolicyPanel:
         self.session = ctx.session
         self.phase = 0
         self.age_bin = 0
+        self.others = self._no_others()
         self.view = "policy"
         self.follow = True
         self._syncing = False  # True while the code, not the user, moves the toggles
@@ -42,7 +43,7 @@ class PolicyPanel:
             with card(
                 "Learned policy",
                 "Each cell is one discrete state: the cars the agent sees North–South (rows) × "
-                "East–West (columns), for the chosen green axis and green age. Grey = never "
+                "East–West (columns), for the chosen green phase and green age. Grey = never "
                 "visited; faded = few visits (low confidence).",
             ):
                 with ui.row().classes("items-center gap-4"):
@@ -56,7 +57,9 @@ class PolicyPanel:
                     ).props("dense unelevated no-caps toggle-color=primary")
                     self.follow_switch = ui.switch(
                         "Follow live state", value=True, on_change=self._on_follow
-                    ).tooltip("Show the axis/age of the state the live agent is in (white border)")
+                    ).tooltip("Show the phase/age of the state the live agent is in (white border)")
+                self.others_row = ui.row().classes("items-center gap-x-4 gap-y-1")
+                self._build_others()
                 self.view_toggle = ui.toggle(
                     charts.POLICY_VIEWS, value="policy", on_change=self._on_view
                 ).props("dense unelevated no-caps toggle-color=primary")
@@ -117,12 +120,37 @@ class PolicyPanel:
                     self.detail.set_visibility(False)
         self._table_seq = -1
 
+    def _no_others(self) -> tuple[int, ...]:
+        """The map shows the first and the last phase. The others start at an empty queue."""
+        return (0,) * (self.session.agent.encoder.n_phases - 2)
+
+    def _build_others(self) -> None:
+        """One toggle for every phase that is neither a row nor a column of the map."""
+        enc = self.session.agent.encoder
+        self.others_row.clear()
+        self.other_toggles = []
+        with self.others_row:
+            for phase in enc.junction.phases[1:-1]:
+                ui.label(f"{phase.name} {enc.count_name}:").classes("lab-help")
+                self.other_toggles.append(
+                    ui.toggle(
+                        dict(enumerate(enc.queue_labels)), value=0, on_change=self._on_controls
+                    ).props("dense unelevated no-caps toggle-color=primary")
+                )
+        self.others_row.set_visibility(bool(self.other_toggles))
+
     def _make_chart(self) -> None:
         self.chart_box.clear()
         with self.chart_box:
             self.chart = (
                 ui.echart(
-                    charts.policy_heatmap(self.session.agent, self.phase, self.age_bin, self.view),
+                    charts.policy_heatmap(
+                        self.session.agent,
+                        self.phase,
+                        self.age_bin,
+                        self.view,
+                        others=self.others,
+                    ),
                     on_point_click=self._on_click,
                 )
                 .classes("w-full")
@@ -137,6 +165,7 @@ class PolicyPanel:
             self.follow_switch.set_value(False)  # or the next refresh would undo the choice
         self.phase = int(self.phase_toggle.value)
         self.age_bin = int(self.age_toggle.value)
+        self.others = tuple(int(t.value) for t in self.other_toggles)
         self.refresh(force=True)
 
     def _on_follow(self, e) -> None:
@@ -197,6 +226,8 @@ class PolicyPanel:
         try:
             self.phase_toggle.set_value(self.phase)
             self.age_toggle.set_value(self.age_bin)
+            for toggle, value in zip(self.other_toggles, self.others, strict=True):
+                toggle.set_value(value)
         finally:
             self._syncing = False
 
@@ -204,6 +235,8 @@ class PolicyPanel:
         """The agent was replaced, possibly by one with other queue or age bins."""
         enc = self.session.agent.encoder
         self.phase = self.age_bin = 0
+        self.others = self._no_others()
+        self._build_others()
         self.selected = None
         self.inspect_title.text = "No state selected"
         self.inspect_q.content = self.inspect_text.text = ""
@@ -224,20 +257,24 @@ class PolicyPanel:
         if obs is None:
             return None
         enc = self.session.agent.encoder
-        if self.follow:
-            phase, age = obs.phase, enc.age_bin(obs.green_age)
-            if (phase, age) != (self.phase, self.age_bin):
-                self.phase, self.age_bin = phase, age
-                self._show_controls()
-        if obs.phase != self.phase or enc.age_bin(obs.green_age) != self.age_bin:
-            return None
-        return enc.count_bins(obs)
+        row, *others, col = enc.count_bins(obs)
+        shown = (obs.phase, enc.age_bin(obs.green_age), tuple(others))
+        if shown != (self.phase, self.age_bin, self.others):
+            if not self.follow:
+                return None
+            self.phase, self.age_bin, self.others = shown
+            self._show_controls()
+        return row, col
 
     def refresh(self, force: bool = False) -> None:
         s = self.session
         now = time.perf_counter()
         cell = self.live_cell()
-        key = (s.agent_version, cell, (self.phase, self.age_bin, self.view, self.selected))
+        key = (
+            s.agent_version,
+            cell,
+            (self.phase, self.age_bin, self.others, self.view, self.selected),
+        )
         if not force and (key == self._seen or now - self._last < REFRESH_S):
             self._refresh_table()
             return
@@ -246,13 +283,20 @@ class PolicyPanel:
         set_echart(
             self.chart,
             charts.policy_heatmap(
-                agent, self.phase, self.age_bin, self.view, highlight=cell, selected=self.selected
+                agent,
+                self.phase,
+                self.age_bin,
+                self.view,
+                highlight=cell,
+                selected=self.selected,
+                others=self.others,
             ),
         )
         self.legend.content = LEGENDS[self.view]
         if self.selected is not None:
             enc = agent.encoder
-            state = enc.index(self.selected, self.phase, self.age_bin)
+            row, col = self.selected
+            state = enc.index((row, *self.others, col), self.phase, self.age_bin)
             q = agent.q[state]
             visits = agent.visits[state]
             self.inspect_title.text = enc.describe(state)

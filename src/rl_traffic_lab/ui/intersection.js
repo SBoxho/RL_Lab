@@ -25,13 +25,22 @@ const COLORS = {
   housing: "#0e0e0e",
 };
 
+// For each arm: the heading of cars that drive in (dx, dy) and the side to their right (rx, ry).
+// Traffic drives on the right, so cars from the North keep to the West half of their road.
+const ARMS = {
+  N: { dx: 0, dy: 1, rx: -1, ry: 0 },
+  S: { dx: 0, dy: -1, rx: 1, ry: 0 },
+  E: { dx: -1, dy: 0, rx: 0, ry: -1 },
+  W: { dx: 1, dy: 0, rx: 0, ry: 1 },
+};
+
 export default {
   template: `
     <div style="position:relative;width:100%;aspect-ratio:1/1;">
       <canvas ref="canvas" style="width:100%;height:100%;display:block;border-radius:14px;"></canvas>
     </div>`,
   props: {
-    geometry: Object, // {approach, box, exit, vehicle_length, lanes: [{name, start}, ...]}
+    geometry: Object, // {approach, box, exit, vehicle_length, lanes: [{name, start, end, turn, slot}]}
     sight: String, // cars drawn normally: everything | halted | all_cars | nothing
   },
   mounted() {
@@ -110,34 +119,86 @@ export default {
     world() {
       const g = this.geometry || { approach: 100, box: 20, exit: 100, vehicle_length: 5, lanes: [] };
       const c = this.size / 2;
+      // Lanes next to each other on each road (slot 0 is the one next to the centre line).
+      const count = (arms) =>
+        Math.max(1, ...g.lanes.filter((l) => arms.includes(l.start)).map((l) => l.slot + 1));
+      const nNS = count("NS");
+      const nEW = count("EW");
       // The physical road (20 m wide) would be a thin strip at this scale, so the box is
       // drawn wider and each segment (approach / box / exit) gets its own pixel scale.
       // The stop line therefore still sits exactly at the box edge.
       const k0 = this.size / (2 * g.approach + g.box);
-      const half = Math.max((g.box / 2) * k0, this.size * 0.085);
-      const approachPx = c - half;
-      const kA = approachPx / g.approach; // px per metre on the approach
-      const kB = (2 * half) / g.box; // px per metre inside the box
-      const kX = (this.size - c - half) / g.exit; // px per metre on the exit
-      const lane = half / 2; // lane centre offset from the road centre line
-      return { g, c, half, lane, approachPx, kA, kB, kX };
+      const width = Math.max((g.box / 2) * k0, (this.size * 0.17) / (1 + Math.max(nNS, nEW)));
+      const halfX = width * nNS; // half width of the North-South road
+      const halfY = width * nEW; // half width of the East-West road
+      const kCar = (c - Math.max(halfX, halfY)) / g.approach; // px per metre for car lengths
+      return { g, c, width, lane: width / 2, halfX, halfY, nNS, nEW, kCar };
     },
-    dist(s, w) {
-      const { g, approachPx, half, kA, kB, kX } = w;
-      if (s <= g.approach) return s * kA;
-      if (s <= g.approach + g.box) return approachPx + (s - g.approach) * kB;
-      return approachPx + 2 * half + (s - g.approach - g.box) * kX;
+    // One arm of the junction. `edge` is the distance from the centre to its stop line.
+    arm(name, w) {
+      const ns = name === "N" || name === "S";
+      return { ...ARMS[name], ns, edge: ns ? w.halfY : w.halfX, slots: ns ? w.nNS : w.nEW };
     },
-    // Front-bumper position s (m) on a lane from arm `start` -> point + heading unit vector.
-    place(start, s, w) {
-      const { c, lane } = w;
-      const d = this.dist(s, w);
-      switch (start) {
-        case "N": return { x: c - lane, y: d, dx: 0, dy: 1 }; // heading south
-        case "S": return { x: c + lane, y: this.size - d, dx: 0, dy: -1 };
-        case "E": return { x: this.size - d, y: c - lane, dx: -1, dy: 0 };
-        default: return { x: d, y: c + lane, dx: 1, dy: 0 }; // "W"
+    // Front-bumper position s (m) on a lane -> point + heading unit vector.
+    place(l, s, w) {
+      const { g, c } = w;
+      const from = this.arm(l.start, w);
+      const to = this.arm(l.end, w);
+      const side = w.lane + l.slot * w.width; // from the centre line of the road to the lane
+      const boxEnd = g.approach + g.box;
+      // Distance along the incoming road, measured from the edge of the picture.
+      const straight = (d) => ({
+        x: from.dx ? (from.dx > 0 ? d : this.size - d) : c + from.rx * side,
+        y: from.dy ? (from.dy > 0 ? d : this.size - d) : c + from.ry * side,
+        dx: from.dx,
+        dy: from.dy,
+      });
+      const start = c - from.edge;
+      if (s <= g.approach) return straight(s * (start / g.approach));
+      const exitScale = (c - to.edge) / g.exit;
+      if (l.turn === "straight") {
+        if (s <= boxEnd) return straight(start + (s - g.approach) * ((2 * from.edge) / g.box));
+        return straight(start + 2 * from.edge + (s - boxEnd) * exitScale);
       }
+      // A turn: leave on the right half of the other road. Left turns use its inner lane and
+      // right turns its outer lane.
+      const outSide = w.lane + (l.turn === "left" ? 0 : to.slots - 1) * w.width;
+      const p0 = straight(start);
+      const p3 = {
+        x: c - to.dx * to.edge - to.rx * outSide,
+        y: c - to.dy * to.edge - to.ry * outSide,
+      };
+      if (s > boxEnd) {
+        const d = (s - boxEnd) * exitScale;
+        return { x: p3.x - to.dx * d, y: p3.y - to.dy * d, dx: -to.dx, dy: -to.dy };
+      }
+      return this.onCurve(p0, p3, from, to, (s - g.approach) / g.box);
+    },
+    // Point at the given fraction of the length of the curve through the box. It stays flat
+    // enough for two opposite left turns to pass each other.
+    onCurve(p0, p3, from, to, fraction) {
+      const along = Math.abs((p3.x - p0.x) * from.dx + (p3.y - p0.y) * from.dy) / 3;
+      const across = Math.abs((p3.x - p0.x) * to.dx + (p3.y - p0.y) * to.dy) * 0.4;
+      const p1 = { x: p0.x + from.dx * along, y: p0.y + from.dy * along };
+      const p2 = { x: p3.x + to.dx * across, y: p3.y + to.dy * across };
+      const at = (t) => {
+        const u = 1 - t;
+        const mix = (k) =>
+          u * u * u * p0[k] + 3 * u * u * t * p1[k] + 3 * u * t * t * p2[k] + t * t * t * p3[k];
+        return { x: mix("x"), y: mix("y") };
+      };
+      const n = 24;
+      const points = Array.from({ length: n + 1 }, (_, i) => at(i / n));
+      const lengths = [];
+      for (let i = 0; i < n; i++) {
+        lengths.push(Math.hypot(points[i + 1].x - points[i].x, points[i + 1].y - points[i].y));
+      }
+      let rest = fraction * lengths.reduce((a, b) => a + b, 0);
+      let i = 0;
+      while (i < n - 1 && rest > lengths[i]) rest -= lengths[i++];
+      const dx = (points[i + 1].x - points[i].x) / lengths[i];
+      const dy = (points[i + 1].y - points[i].y) / lengths[i];
+      return { x: points[i].x + dx * rest, y: points[i].y + dy * rest, dx, dy };
     },
 
     // ------------------------------------------------------------ drawing
@@ -161,7 +222,7 @@ export default {
     },
 
     drawGround(ctx, w) {
-      const { c, half, approachPx } = w;
+      const { c, halfX, halfY } = w;
       const S = this.size;
       ctx.fillStyle = COLORS.ground;
       ctx.fillRect(0, 0, S, S);
@@ -169,8 +230,9 @@ export default {
       ctx.fillStyle = COLORS.block;
       const r = 18;
       const blocks = [
-        [0, 0, c - half, c - half], [c + half, 0, S - c - half, c - half],
-        [0, c + half, c - half, S - c - half], [c + half, c + half, S - c - half, S - c - half],
+        [0, 0, c - halfX, c - halfY], [c + halfX, 0, S - c - halfX, c - halfY],
+        [0, c + halfY, c - halfX, S - c - halfY],
+        [c + halfX, c + halfY, S - c - halfX, S - c - halfY],
       ];
       for (const [x, y, bw, bh] of blocks) {
         ctx.beginPath();
@@ -179,55 +241,121 @@ export default {
       }
       // Roads
       ctx.fillStyle = COLORS.road;
-      ctx.fillRect(c - half, 0, 2 * half, S);
-      ctx.fillRect(0, c - half, S, 2 * half);
+      ctx.fillRect(c - halfX, 0, 2 * halfX, S);
+      ctx.fillRect(0, c - halfY, S, 2 * halfY);
       ctx.fillStyle = COLORS.box;
-      ctx.fillRect(c - half, c - half, 2 * half, 2 * half);
+      ctx.fillRect(c - halfX, c - halfY, 2 * halfX, 2 * halfY);
       // Centre lines (dashed) outside the box
       ctx.strokeStyle = COLORS.marking;
       ctx.lineWidth = 1.5;
       ctx.setLineDash([10, 10]);
       ctx.beginPath();
-      ctx.moveTo(c, 0); ctx.lineTo(c, c - half);
-      ctx.moveTo(c, c + half); ctx.lineTo(c, S);
-      ctx.moveTo(0, c); ctx.lineTo(c - half, c);
-      ctx.moveTo(c + half, c); ctx.lineTo(S, c);
+      ctx.moveTo(c, 0); ctx.lineTo(c, c - halfY);
+      ctx.moveTo(c, c + halfY); ctx.lineTo(c, S);
+      ctx.moveTo(0, c); ctx.lineTo(c - halfX, c);
+      ctx.moveTo(c + halfX, c); ctx.lineTo(S, c);
       ctx.stroke();
       ctx.setLineDash([]);
+      for (const name of "NSEW") {
+        if (this.arm(name, w).slots > 1) this.drawWideArm(ctx, w, name);
+      }
       // Stop line of every lane, from its left to its right end
       ctx.strokeStyle = COLORS.stopLine;
       ctx.lineWidth = 3;
-      const stop = approachPx;
-      const lines = {
-        N: [c - half, stop, c, stop],
-        S: [c, S - stop, c + half, S - stop],
-        E: [S - stop, c - half, S - stop, c],
-        W: [stop, c, stop, c + half],
-      };
       ctx.beginPath();
-      for (const { start } of w.g.lanes) {
-        const [x0, y0, x1, y1] = lines[start];
-        ctx.moveTo(x0, y0); ctx.lineTo(x1, y1);
+      for (const l of w.g.lanes) {
+        const a = this.arm(l.start, w);
+        const p = this.onArm(a, w, a.edge, l.slot * w.width);
+        const q = this.onArm(a, w, a.edge, (l.slot + 1) * w.width);
+        ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y);
       }
       ctx.stroke();
     },
+    // Point on an arm: `out` px from the centre of the junction, `side` px to the right of the
+    // centre line as seen by a driver coming in (negative = the outgoing half).
+    onArm(a, w, out, side) {
+      return { x: w.c - a.dx * out + a.rx * side, y: w.c - a.dy * out + a.ry * side };
+    },
+    // Several incoming lanes: a line between them, painted arrows, and an island on the
+    // outgoing half, where the extra lane has no counterpart.
+    drawWideArm(ctx, w, name) {
+      const a = this.arm(name, w);
+      const far = w.c;
+      ctx.strokeStyle = COLORS.marking;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      for (let i = 1; i < a.slots; i++) {
+        const p = this.onArm(a, w, a.edge, i * w.width);
+        const q = this.onArm(a, w, far, i * w.width);
+        ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y);
+      }
+      const inner = (a.slots - 1) * w.width;
+      const corner = this.onArm(a, w, a.edge, -inner);
+      const end = this.onArm(a, w, far, -inner);
+      const mid = this.onArm(a, w, a.edge, 0);
+      ctx.moveTo(mid.x, mid.y); ctx.lineTo(corner.x, corner.y); ctx.lineTo(end.x, end.y);
+      for (let d = a.edge; d < far; d += 14) {
+        const p = this.onArm(a, w, d, 0);
+        const q = this.onArm(a, w, d + inner * 0.6, -inner);
+        ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y);
+      }
+      ctx.stroke();
+      for (const l of w.g.lanes) {
+        if (l.start !== name) continue;
+        const p = this.onArm(a, w, a.edge + w.width * 1.1, w.lane + l.slot * w.width);
+        this.drawTurnArrow(ctx, p, a, l.turn, w.width * 0.8, COLORS.marking);
+      }
+    },
+    // An arrow for drivers that come in on arm `a`, pointing where the lane goes.
+    drawTurnArrow(ctx, p, a, turn, length, color) {
+      const h = length / 2;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(Math.atan2(a.dy, a.dx)); // x = ahead, y = to the right
+      ctx.strokeStyle = color;
+      ctx.lineWidth = Math.max(1.5, length / 9);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      const tip = length * 0.22;
+      ctx.beginPath();
+      ctx.moveTo(-h, 0);
+      if (turn === "straight") {
+        ctx.lineTo(h, 0);
+        ctx.moveTo(h - tip, -tip); ctx.lineTo(h, 0); ctx.lineTo(h - tip, tip);
+      } else {
+        const y = turn === "left" ? -1 : 1;
+        const bend = h * 0.3;
+        ctx.lineTo(bend, 0); ctx.lineTo(bend, y * h * 0.8);
+        ctx.moveTo(bend - tip, y * (h * 0.8 - tip));
+        ctx.lineTo(bend, y * h * 0.8);
+        ctx.lineTo(bend + tip, y * (h * 0.8 - tip));
+      }
+      ctx.stroke();
+      ctx.restore();
+    },
 
     drawLights(ctx, w) {
-      const { c, half, approachPx } = w;
+      const { c, halfX, halfY } = w;
       const S = this.size;
-      const stop = approachPx;
       const r = Math.max(4, this.size / 110);
       const gap = r * 2.4;
       // Signal heads sit on the curb to the driver's right, just before the stop line.
       const heads = {
-        N: { x: c - half - gap * 1.3, y: stop - gap * 3.4, vertical: true },
-        S: { x: c + half + gap * 1.3, y: S - stop + gap * 1.0, vertical: true },
-        E: { x: S - stop + gap * 1.0, y: c - half - gap * 1.3, vertical: false },
-        W: { x: stop - gap * 3.4, y: c + half + gap * 1.3, vertical: false },
+        N: { x: c - halfX - gap * 1.3, y: c - halfY - gap * 3.4, vertical: true },
+        S: { x: c + halfX + gap * 1.3, y: S - (c - halfY) + gap * 1.0, vertical: true },
+        E: { x: S - (c - halfX) + gap * 1.0, y: c - halfY - gap * 1.3, vertical: false },
+        W: { x: c - halfX - gap * 3.4, y: c + halfY + gap * 1.3, vertical: false },
       };
-      w.g.lanes.forEach(({ start }, a) => {
-        const h = heads[start];
-        const state = this.frame.lights[a];
+      w.g.lanes.forEach((l, i) => {
+        const a = this.arm(l.start, w);
+        const h = { ...heads[l.start] };
+        // A left-turn lane has its own head with arrows, on the island to the driver's left.
+        const arrow = l.turn === "left" && a.slots > 1;
+        if (arrow) {
+          if (a.ns) h.x = c - a.rx * w.lane;
+          else h.y = c - a.ry * w.lane;
+        }
+        const state = this.frame.lights[i];
         const order = ["R", "Y", "G"];
         const bw = h.vertical ? gap * 1.2 : gap * 3.3;
         const bh = h.vertical ? gap * 3.3 : gap * 1.2;
@@ -243,10 +371,16 @@ export default {
             ctx.shadowColor = COLORS.lightOn[name];
             ctx.shadowBlur = r * 2.5;
           }
-          ctx.fillStyle = on ? COLORS.lightOn[name] : COLORS.lightOff;
-          ctx.beginPath();
-          ctx.arc(x, y, r, 0, Math.PI * 2);
-          ctx.fill();
+          const color = on ? COLORS.lightOn[name] : COLORS.lightOff;
+          if (arrow) {
+            const exit = ARMS[l.end];
+            this.drawTurnArrow(ctx, { x, y }, { dx: -exit.dx, dy: -exit.dy }, "straight", r * 1.9, color);
+          } else {
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.arc(x, y, r, 0, Math.PI * 2);
+            ctx.fill();
+          }
           ctx.shadowBlur = 0;
         });
       });
@@ -269,9 +403,9 @@ export default {
     },
 
     drawCar(ctx, w, car) {
-      const { kA, g, lane } = w;
-      const p = this.place(g.lanes[car.lane].start, car.s, w);
-      const len = g.vehicle_length * kA * 1.25; // slightly exaggerated for legibility
+      const { kCar, g, lane } = w;
+      const p = this.place(g.lanes[car.lane], car.s, w);
+      const len = g.vehicle_length * kCar * 1.25; // slightly exaggerated for legibility
       const wid = Math.min(lane * 1.1, len * 0.58);
       const fade = car.s > g.approach + g.box + g.exit - 12
         ? Math.max(0, (g.approach + g.box + g.exit - car.s) / 12) : 1;
@@ -299,7 +433,7 @@ export default {
     },
 
     drawLabels(ctx, w) {
-      const { c, half } = w;
+      const { c, halfX, halfY } = w;
       const S = this.size;
       const f = this.frame;
       const font = Math.max(11, S / 52);
@@ -307,19 +441,21 @@ export default {
       ctx.textBaseline = "middle";
       const pad = font * 0.9;
       const spots = {
-        N: { x: c - half - pad, y: pad * 1.4, align: "right" },
-        S: { x: c + half + pad, y: S - pad * 1.4, align: "left" },
-        E: { x: S - pad, y: c - half - pad * 1.2, align: "right" },
-        W: { x: pad, y: c + half + pad * 1.2, align: "left" },
+        N: { x: c - halfX - pad, y: pad * 1.4, align: "right", next: 1 },
+        S: { x: c + halfX + pad, y: S - pad * 1.4, align: "left", next: -1 },
+        E: { x: S - pad, y: c - halfY - pad * 1.2, align: "right", next: -1 },
+        W: { x: pad, y: c + halfY + pad * 1.2, align: "left", next: 1 },
       };
+      const lines = {}; // labels already written for each arm
       w.g.lanes.forEach(({ name, start }, a) => {
         const p = spots[start];
+        const line = (lines[start] = (lines[start] ?? -1) + 1);
         const q = f.queues[a];
         const back = f.backlog[a];
         const text = `${name}  ${q} queued` + (back ? `  (+${back} at entry)` : "");
         ctx.textAlign = p.align;
         ctx.fillStyle = q > 0 ? COLORS.ink : COLORS.ink2;
-        ctx.fillText(text, p.x, p.y);
+        ctx.fillText(text, p.x, p.y + p.next * line * font * 1.5);
       });
       // Clock: bottom left, the only corner without a queue label next to it
       ctx.textAlign = "left";

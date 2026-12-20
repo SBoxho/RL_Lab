@@ -271,3 +271,39 @@ async def test_side_by_side_choices(contexts):
         with duel.hint:
             duel.restart()  # the run is gone: fall back instead of breaking the page
         assert duel.selects[0].value == "untrained"
+
+
+async def test_switching_to_the_left_turn_junction(contexts):
+    async with user_simulation(root=app_module.build_page) as user:
+        await user.open("/")
+        ctx = contexts[0]
+        assert not ctx.policy.other_toggles
+        ctx.lab.inputs[("sim", "junction")].set_value("left_turns")
+        assert ctx.lab.apply_btn.enabled
+        with ctx.lab.pending:
+            ctx.lab.apply()
+
+        live, policy = ctx.session.live, ctx.policy
+        assert ctx.session.agent.encoder.n_states == 1944
+        names = [lane["name"] for lane in ctx.live.view._props["geometry"]["lanes"]]
+        assert names == ["N", "N left", "S", "S left", "E", "W"]
+        assert list(policy.phase_toggle.options.values())[1] == "NS left green"
+        for _ in range(100):
+            live.tick()
+            ctx.live.refresh_side()
+            policy.refresh(force=True)
+            assert policy.phase == live._obs.phase  # the map follows the live state
+        assert "N left" in ctx.live.queues.content
+
+        (left_turn,) = policy.other_toggles
+        left_turn.set_value(2)
+        assert policy.others == (2,) and not policy.follow
+        policy._on_click(type("Click", (), {"data": {"value": [1, 3, 0]}}))
+        assert policy.inspect_title.text.startswith(
+            "NS queue 6–9 · NS left queue 3–5 · EW queue 1–2"
+        )
+
+        ctx.lab.inputs[("sim", "junction")].set_value("crossroads")
+        with ctx.lab.pending:
+            ctx.lab.apply()
+        assert policy.others == () and not policy.other_toggles

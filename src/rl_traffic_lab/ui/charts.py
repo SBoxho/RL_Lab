@@ -217,19 +217,22 @@ POLICY_VIEWS = {
 }
 
 
-def policy_grid(agent: QLearningAgent, phase: int, age_bin: int, view: str) -> np.ndarray:
+def policy_grid(
+    agent: QLearningAgent, phase: int, age_bin: int, view: str, others: tuple[int, ...] = ()
+) -> np.ndarray:
     """The requested quantity for every pair of car-count bins (NaN = never visited).
 
-    Rows are the bins of the first phase (North–South), columns those of the second.
+    Rows are the bins of the first phase (North–South), columns those of the last (East–West).
+    ``others`` holds the bins of the phases in between, if there are any.
     """
     enc: TabularEncoder = agent.encoder
-    if enc.n_phases != 2:
-        raise ValueError("the policy grid can only show junctions with two phases")
+    if len(others) != enc.n_phases - 2:
+        raise ValueError(f"expected the bins of {enc.n_phases - 2} other phases, got {others}")
     n = enc.n_queue
     grid = np.full((n, n), np.nan)
     for row in range(n):
         for col in range(n):
-            s = enc.index((row, col), phase, age_bin)
+            s = enc.index((row, *others, col), phase, age_bin)
             visits = int(agent.visits[s].sum())
             q = agent.q[s]
             if view == "visits":
@@ -256,15 +259,16 @@ def policy_heatmap(
     view: str = "policy",
     highlight: tuple[int, int] | None = None,
     selected: tuple[int, int] | None = None,
+    others: tuple[int, ...] = (),
 ) -> dict:
-    """Heat map: x = count bin of the second phase (East–West), y = first (North–South)."""
+    """Heat map: x = count bin of the last phase (East–West), y = first (North–South)."""
     enc = agent.encoder
-    grid = policy_grid(agent, phase, age_bin, view)
+    grid = policy_grid(agent, phase, age_bin, view, others)
     labels = enc.queue_labels
     data = []
     for row in range(enc.n_queue):
         for col in range(enc.n_queue):
-            s = enc.index((row, col), phase, age_bin)
+            s = enc.index((row, *others, col), phase, age_bin)
             visits = int(agent.visits[s].sum())
             v = grid[row, col]
             item: dict = {"value": [col, row, None if math.isnan(v) else round(float(v), 3)]}
@@ -357,7 +361,7 @@ def policy_heatmap(
         "xAxis": {
             "type": "category",
             "data": labels,
-            "name": f"{enc.junction.phases[1].name} {enc.count_name}"
+            "name": f"{enc.junction.phases[-1].name} {enc.count_name}"
             + (" (vehicles)" if enc.count_name == "queue" else " seen"),
             "nameLocation": "middle",
             "nameGap": 28,
