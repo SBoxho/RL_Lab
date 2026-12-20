@@ -110,11 +110,12 @@ def test_learning_beats_untrained_agent():
 
 # ----------------------------------------------------------------- evaluation
 def test_evaluation_uses_eval_stream_not_training_traffic(small_cfg):
+    layout = small_cfg.sim.layout
     env_arrivals = generate_arrivals(
-        small_cfg.traffic, small_cfg.sim.episode_duration, make_rng(42, Stream.EVAL, 0)
+        small_cfg.traffic, small_cfg.sim.episode_duration, make_rng(42, Stream.EVAL, 0), layout
     )
     train_arrivals = generate_arrivals(
-        small_cfg.traffic, small_cfg.sim.episode_duration, make_rng(42, Stream.TRAIN, 0)
+        small_cfg.traffic, small_cfg.sim.episode_duration, make_rng(42, Stream.TRAIN, 0), layout
     )
     assert not np.array_equal(env_arrivals, train_arrivals)
     m1 = evaluate(FixedTimeController(), small_cfg, 1)[0]

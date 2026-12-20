@@ -1,13 +1,16 @@
-"""Traffic-signal phase state machine.
+"""Traffic-signal state machine.
 
 The controller (RL agent or baseline) can never set lights directly. It can only
 *request* a switch. This module turns that request into a safe sequence:
 
-    NS_GREEN ─▶ NS_YELLOW ─▶ ALL_RED_TO_EW ─▶ EW_GREEN ─▶ EW_YELLOW ─▶ ALL_RED_TO_NS ─▶ NS_GREEN
+    green of phase i ─▶ yellow of phase i ─▶ all red ─▶ green of phase i + 1 ─▶ …
+
+The phases come from the junction description (see junction.py). After the last one, the
+first follows again.
 
 Safety rules enforced here:
-* exactly one axis (North–South or East–West) may be non-red at any time;
-* a switch is only accepted during a green phase after ``min_green`` seconds;
+* only the lanes of one phase may be non-red at any time;
+* a switch is only accepted during a green after ``min_green`` seconds;
 * yellow lasts exactly ``yellow`` seconds;
 * all-red lasts at least ``all_red`` seconds and is extended until the
   intersection reports that the conflict area is clear.
@@ -15,23 +18,15 @@ Safety rules enforced here:
 
 from __future__ import annotations
 
-from enum import IntEnum, StrEnum
+from enum import StrEnum
 
 from rl_traffic_lab.config import SimConfig
 
-APPROACHES: tuple[str, ...] = ("N", "S", "E", "W")
-NS, EW = 0, 1
-AXIS_NAMES: tuple[str, str] = ("North–South", "East–West")
-AXIS_OF_APPROACH: tuple[int, int, int, int] = (NS, NS, EW, EW)
 
-
-class Phase(IntEnum):
-    NS_GREEN = 0
-    NS_YELLOW = 1
-    ALL_RED_TO_EW = 2
-    EW_GREEN = 3
-    EW_YELLOW = 4
-    ALL_RED_TO_NS = 5
+class Stage(StrEnum):
+    GREEN = "green"
+    YELLOW = "yellow"
+    ALL_RED = "all_red"
 
 
 class Light(StrEnum):
@@ -40,79 +35,45 @@ class Light(StrEnum):
     RED = "R"
 
 
-GREEN_PHASES = (Phase.NS_GREEN, Phase.EW_GREEN)
-YELLOW_PHASES = (Phase.NS_YELLOW, Phase.EW_YELLOW)
-ALL_RED_PHASES = (Phase.ALL_RED_TO_EW, Phase.ALL_RED_TO_NS)
-
-_NEXT = {
-    Phase.NS_GREEN: Phase.NS_YELLOW,
-    Phase.NS_YELLOW: Phase.ALL_RED_TO_EW,
-    Phase.ALL_RED_TO_EW: Phase.EW_GREEN,
-    Phase.EW_GREEN: Phase.EW_YELLOW,
-    Phase.EW_YELLOW: Phase.ALL_RED_TO_NS,
-    Phase.ALL_RED_TO_NS: Phase.NS_GREEN,
-}
-
-# Which axis has right of way (green or yellow) in each phase; None during all-red.
-_ACTIVE_AXIS = {
-    Phase.NS_GREEN: NS,
-    Phase.NS_YELLOW: NS,
-    Phase.ALL_RED_TO_EW: None,
-    Phase.EW_GREEN: EW,
-    Phase.EW_YELLOW: EW,
-    Phase.ALL_RED_TO_NS: None,
-}
-
-# Axis that is served by the current phase or will be served next (useful for display).
-_SERVED_AXIS = {
-    Phase.NS_GREEN: NS,
-    Phase.NS_YELLOW: NS,
-    Phase.ALL_RED_TO_EW: EW,
-    Phase.EW_GREEN: EW,
-    Phase.EW_YELLOW: EW,
-    Phase.ALL_RED_TO_NS: NS,
-}
+_LIGHT = {Stage.GREEN: Light.GREEN, Stage.YELLOW: Light.YELLOW, Stage.ALL_RED: Light.RED}
 
 
 class SignalController:
     """Phase timer plus safety logic. Time advances in whole seconds."""
 
-    __slots__ = ("_cfg", "elapsed", "phase", "switches")
+    __slots__ = ("_cfg", "_lights", "_n_phases", "elapsed", "served", "stage", "switches")
 
     def __init__(self, cfg: SimConfig) -> None:
         self._cfg = cfg
+        junction = cfg.layout
+        self._n_phases = len(junction.phases)
+        self._lights = {
+            (stage, p): tuple(
+                _LIGHT[stage] if lane in phase.lanes else Light.RED
+                for lane in range(len(junction.lanes))
+            )
+            for stage in Stage
+            for p, phase in enumerate(junction.phases)
+        }
         self.reset()
 
-    def reset(self, phase: Phase = Phase.NS_GREEN, elapsed: int | None = None) -> None:
-        """Start in ``phase``. By default the green has already run ``min_green`` seconds,
-        so the controller gets its first decision at t = 0."""
-        self.phase = phase
+    def reset(self, served: int = 0, elapsed: int | None = None) -> None:
+        """Start with phase ``served`` on green. By default the green has already run
+        ``min_green`` seconds, so the controller gets its first decision at t = 0."""
+        self.stage = Stage.GREEN
+        self.served = served  # phase that is served now, or next during all-red
         self.elapsed = self._cfg.min_green if elapsed is None else elapsed
         self.switches = 0
 
     # ------------------------------------------------------------------ queries
     @property
     def is_green(self) -> bool:
-        return self.phase in GREEN_PHASES
+        return self.stage is Stage.GREEN
 
     @property
-    def active_axis(self) -> int | None:
-        """Axis with right of way (green or yellow), ``None`` during all-red."""
-        return _ACTIVE_AXIS[self.phase]
-
-    @property
-    def served_axis(self) -> int:
-        """Axis currently served, or about to be served after the transition."""
-        return _SERVED_AXIS[self.phase]
-
-    def light(self, approach: int) -> Light:
-        axis = AXIS_OF_APPROACH[approach]
-        if _ACTIVE_AXIS[self.phase] != axis:
-            return Light.RED
-        return Light.GREEN if self.phase in GREEN_PHASES else Light.YELLOW
-
-    def lights(self) -> tuple[Light, Light, Light, Light]:
-        return tuple(self.light(a) for a in range(4))  # type: ignore[return-value]
+    def lights(self) -> tuple[Light, ...]:
+        """The light of every lane."""
+        return self._lights[self.stage, self.served]
 
     @property
     def can_switch(self) -> bool:
@@ -132,32 +93,29 @@ class SignalController:
         """Begin the green → yellow transition if allowed. Returns True if accepted."""
         if not self.can_switch:
             return False
-        self.phase = _NEXT[self.phase]
-        self.elapsed = 0
+        self.stage, self.elapsed = Stage.YELLOW, 0
         self.switches += 1
         return True
 
-    def advance(self, conflict_area_clear: bool) -> Phase | None:
+    def advance(self, conflict_area_clear: bool) -> Stage | None:
         """Advance the timer by one second.
 
         ``conflict_area_clear`` must be True only when no vehicle is in the box
-        and no committed vehicle still has to cross. Returns the new phase if a
+        and no committed vehicle still has to cross. Returns the new stage if a
         transition happened, else None.
         """
         self.elapsed += 1
-        changed: Phase | None = None
-        # A loop so that zero-length phases (all_red = 0) are handled correctly.
-        while True:
-            if self.phase in YELLOW_PHASES and self.elapsed >= self._cfg.yellow:
-                self.phase, self.elapsed = _NEXT[self.phase], 0
-                changed = self.phase
-                continue
-            if (
-                self.phase in ALL_RED_PHASES
-                and self.elapsed >= self._cfg.all_red
-                and conflict_area_clear
-            ):
-                self.phase, self.elapsed = _NEXT[self.phase], 0
-                changed = self.phase
-            break
+        changed: Stage | None = None
+        # Two separate checks, so that a zero-length all-red is passed within one second.
+        if self.stage is Stage.YELLOW and self.elapsed >= self._cfg.yellow:
+            self.served = (self.served + 1) % self._n_phases
+            self.stage, self.elapsed = Stage.ALL_RED, 0
+            changed = self.stage
+        if (
+            self.stage is Stage.ALL_RED
+            and self.elapsed >= self._cfg.all_red
+            and conflict_area_clear
+        ):
+            self.stage, self.elapsed = Stage.GREEN, 0
+            changed = self.stage
         return changed

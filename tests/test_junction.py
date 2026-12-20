@@ -1,0 +1,173 @@
+"""The junction description, and proof that nothing else assumes four lanes and two phases."""
+
+from __future__ import annotations
+
+import json
+
+import numpy as np
+import pytest
+from pydantic import ValidationError
+
+from rl_traffic_lab.agents.baselines import make_baselines, webster_greens
+from rl_traffic_lab.agents.q_learning import QLearningAgent
+from rl_traffic_lab.config import ExperimentConfig, SimConfig
+from rl_traffic_lab.evaluation import evaluate
+from rl_traffic_lab.gym_env import TrafficGymEnv
+from rl_traffic_lab.junction import (
+    CROSSROADS,
+    JUNCTIONS,
+    GreenPhase,
+    Junction,
+    Lane,
+    paths_conflict,
+)
+from rl_traffic_lab.sim.arrivals import generate_arrivals
+from rl_traffic_lab.sim.intersection import Intersection
+from rl_traffic_lab.sim.signal import Light, SignalController, Stage
+from rl_traffic_lab.training import train
+
+# Six lanes and three phases: the main road has its own left-turn lanes and green arrow.
+SIX_LANES = Junction(
+    name="test-six-lanes",
+    lanes=(
+        Lane("N", "N", "S", main=True),
+        Lane("N left", "N", "E", main=True),
+        Lane("S", "S", "N", main=True),
+        Lane("S left", "S", "W", main=True),
+        Lane("E", "E", "W", main=False),
+        Lane("W", "W", "E", main=False),
+    ),
+    phases=(
+        GreenPhase("North–South", "NS", (0, 2)),
+        GreenPhase("North–South left", "NSL", (1, 3)),
+        GreenPhase("East–West", "EW", (4, 5)),
+    ),
+)
+
+
+@pytest.fixture
+def six_lanes(monkeypatch) -> ExperimentConfig:
+    monkeypatch.setitem(JUNCTIONS, SIX_LANES.name, SIX_LANES)
+    return ExperimentConfig().with_updates(
+        sim={"junction": SIX_LANES.name, "episode_duration": 300},
+        traffic={"intensity": 0.06},
+        train={"num_episodes": 4, "eval_every": 2, "eval_episodes_during_training": 1},
+    )
+
+
+# ----------------------------------------------------------------- the description
+def test_default_junction_is_the_published_crossroads():
+    assert SimConfig().layout is CROSSROADS
+    assert CROSSROADS.lane_names == ("N", "S", "E", "W")
+    assert [p.lanes for p in CROSSROADS.phases] == [(0, 1), (2, 3)]
+    assert CROSSROADS.per_phase((1, 2, 3, 4)) == (3, 7)
+
+
+@pytest.mark.parametrize(
+    ("a", "b", "conflict"),
+    [
+        ("NS", "SN", False),  # opposite directions on one road
+        ("NS", "EW", True),  # crossing roads
+        ("NE", "SN", True),  # left turn across oncoming cars
+        ("NE", "SW", False),  # two opposite left turns
+        ("NW", "SN", False),  # right turn
+        ("NW", "EW", True),  # right turn into a busy lane
+        ("NS", "NE", False),  # neighbouring lanes of one road
+    ],
+)
+def test_paths_conflict(a, b, conflict):
+    first, second = (Lane(x, x[0], x[1], main=True) for x in (a, b))
+    assert paths_conflict(first, second) is conflict
+    assert paths_conflict(second, first) is conflict
+
+
+def test_unsafe_or_incomplete_junctions_are_rejected():
+    lanes = CROSSROADS.lanes
+    with pytest.raises(ValueError, match="paths conflict"):
+        Junction("bad", lanes, (GreenPhase("a", "A", (0, 2)), GreenPhase("b", "B", (1, 3))))
+    with pytest.raises(ValueError, match="every lane needs a green"):
+        Junction("bad", lanes, (GreenPhase("a", "A", (0, 1)), GreenPhase("b", "B", (2,))))
+    with pytest.raises(ValueError, match="at least two"):
+        Junction("bad", lanes[:2], (GreenPhase("a", "A", (0, 1)),))
+    with pytest.raises(ValueError, match="two different arms"):
+        Lane("N", "N", "N", main=True)
+    with pytest.raises(ValidationError, match="unknown junction"):
+        SimConfig(junction="roundabout")
+
+
+# ----------------------------------------------------------------- another junction, end to end
+def test_signal_serves_every_phase_in_order(six_lanes):
+    sig = SignalController(six_lanes.sim)
+    served = []
+    for _ in range(4):
+        served.append((sig.served, "".join(sig.lights)))
+        assert sig.request_switch()
+        while sig.stage is not Stage.GREEN or not sig.can_switch:
+            sig.advance(True)
+    assert served == [(0, "GRGRRR"), (1, "RGRGRR"), (2, "RRRRGG"), (0, "GRGRRR")]
+
+
+def test_only_one_phase_moves_and_the_box_is_clear_at_green(six_lanes):
+    cfg = six_lanes.sim
+    rng = np.random.default_rng(3)
+    sim = Intersection(cfg, generate_arrivals(six_lanes.traffic, 900, rng, cfg.layout))
+    phase_of_lane = {lane: p for p, ph in enumerate(SIX_LANES.phases) for lane in ph.lanes}
+    for _ in range(900):
+        if rng.random() < 0.25:
+            sim.request_switch()
+        stats = sim.tick()
+        moving = {phase_of_lane[i] for i, x in enumerate(stats.lights) if x is not Light.RED}
+        assert len(moving) <= 1
+        in_box = {
+            phase_of_lane[v.lane]
+            for v in sim.vehicles()
+            if v.crossed and v.s - cfg.vehicle_length < cfg.box_end
+        }
+        assert len(in_box) <= 1
+    assert sim.n_exited > 100
+
+
+def test_agent_rules_and_metrics_run_on_another_junction(six_lanes, tmp_path):
+    agent = train(six_lanes).agent
+    enc = agent.encoder
+    assert enc.n_states == 6**3 * 3 * 3
+    assert len({enc.index(*_parts(enc.decode(s))) for s in range(enc.n_states)}) == enc.n_states
+    assert "NSL queue 0" in enc.describe(0)
+    assert len(webster_greens(six_lanes)) == 3
+
+    for controller in (agent, *make_baselines(six_lanes).values()):
+        (metrics,) = evaluate(controller, six_lanes, 1)
+        assert metrics.throughput > 0 and metrics.switches > 0
+        row = metrics.as_dict()
+        assert {"mean_queue_ns", "mean_queue_nsl", "mean_queue_ew"} <= row.keys()
+        by_phase = sum(v for k, v in row.items() if k in _QUEUES)
+        assert by_phase == pytest.approx(metrics.mean_queue)
+
+    loaded = QLearningAgent.load(agent.save(tmp_path / "agent.npz"))
+    assert loaded.junction is SIX_LANES
+    assert np.array_equal(loaded.q, agent.q)
+
+    obs, _ = TrafficGymEnv(six_lanes).reset(seed=0)
+    assert obs.shape == (15,)
+
+
+_QUEUES = ("mean_queue_ns", "mean_queue_nsl", "mean_queue_ew")
+
+
+def _parts(c):
+    return c.bins, c.phase, c.age_bin
+
+
+# ----------------------------------------------------------------- older files
+def test_files_from_before_the_junction_setting_still_load(tmp_path):
+    config = ExperimentConfig().model_dump(mode="json")
+    del config["sim"]["junction"]
+    assert ExperimentConfig.model_validate(config) == ExperimentConfig()
+
+    path = QLearningAgent(ExperimentConfig().agent).save(tmp_path / "agent.npz")
+    with np.load(path) as data:
+        arrays = dict(data)
+    meta = json.loads(str(arrays["meta"]))
+    del meta["junction"]
+    np.savez_compressed(path, **arrays | {"meta": np.array(json.dumps(meta))})
+    assert QLearningAgent.load(path).junction is CROSSROADS

@@ -29,6 +29,7 @@ import numpy as np
 from rl_traffic_lab.agents.base import Decision, DecisionRecord
 from rl_traffic_lab.agents.encoders import TabularEncoder
 from rl_traffic_lab.config import AgentConfig, EpsilonSchedule, LearningRateSchedule, Sight
+from rl_traffic_lab.junction import CROSSROADS, JUNCTIONS, Junction
 from rl_traffic_lab.sim.env import Action, Observation, StepResult
 
 N_ACTIONS = len(Action)
@@ -56,9 +57,11 @@ class QLearningAgent:
         cfg: AgentConfig,
         rng: np.random.Generator | None = None,
         num_episodes: int = 300,
+        junction: Junction = CROSSROADS,
     ) -> None:
         self.cfg = cfg
-        self.encoder = TabularEncoder(cfg)
+        self.junction = junction
+        self.encoder = TabularEncoder(cfg, junction)
         self.rng = rng if rng is not None else np.random.default_rng()
         self.num_episodes = num_episodes
         self.q = np.full((self.encoder.n_states, N_ACTIONS), cfg.q_init, dtype=float)
@@ -209,6 +212,7 @@ class QLearningAgent:
                         "episodes_trained": snap["episodes_trained"],
                         "updates": snap["updates"],
                         "num_episodes": self.num_episodes,
+                        "junction": self.junction.name,
                         "agent_config": self.cfg.model_dump(mode="json"),
                         # Python ints have no size limit, so the 128-bit state survives JSON.
                         "rng_state": snap["rng_state"],
@@ -226,6 +230,8 @@ class QLearningAgent:
                 AgentConfig.model_validate(meta["agent_config"]),
                 rng=rng,
                 num_episodes=meta["num_episodes"],
+                # Files from before there was a choice do not name their junction.
+                junction=JUNCTIONS[meta.get("junction", CROSSROADS.name)],
             )
             agent.load_snapshot(
                 {

@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 
 from nicegui import ui
 
-from rl_traffic_lab.sim.signal import AXIS_NAMES
+from rl_traffic_lab.agents.encoders import TabularEncoder
 from rl_traffic_lab.ui import charts
 from rl_traffic_lab.ui.components import card, q_bars_html, set_echart, td_update_text
 
@@ -17,11 +17,15 @@ if TYPE_CHECKING:
 REFRESH_S = 0.5
 
 
+def phase_options(enc: TabularEncoder) -> dict[int, str]:
+    return {i: f"{phase.short} green" for i, phase in enumerate(enc.junction.phases)}
+
+
 class PolicyPanel:
     def __init__(self, ctx: PageContext) -> None:
         self.ctx = ctx
         self.session = ctx.session
-        self.axis = 0
+        self.phase = 0
         self.age_bin = 0
         self.view = "policy"
         self.follow = True
@@ -42,8 +46,8 @@ class PolicyPanel:
                 "visited; faded = few visits (low confidence).",
             ):
                 with ui.row().classes("items-center gap-4"):
-                    self.axis_toggle = ui.toggle(
-                        {0: "NS green", 1: "EW green"}, value=0, on_change=self._on_controls
+                    self.phase_toggle = ui.toggle(
+                        phase_options(enc), value=0, on_change=self._on_controls
                     ).props("dense unelevated no-caps toggle-color=primary")
                     self.age_toggle = ui.toggle(
                         {i: f"age {label}" for i, label in enumerate(enc.age_labels)},
@@ -118,7 +122,7 @@ class PolicyPanel:
         with self.chart_box:
             self.chart = (
                 ui.echart(
-                    charts.policy_heatmap(self.session.agent, self.axis, self.age_bin, self.view),
+                    charts.policy_heatmap(self.session.agent, self.phase, self.age_bin, self.view),
                     on_point_click=self._on_click,
                 )
                 .classes("w-full")
@@ -131,7 +135,7 @@ class PolicyPanel:
             return
         if self.follow:
             self.follow_switch.set_value(False)  # or the next refresh would undo the choice
-        self.axis = int(self.axis_toggle.value)
+        self.phase = int(self.phase_toggle.value)
         self.age_bin = int(self.age_toggle.value)
         self.refresh(force=True)
 
@@ -167,7 +171,9 @@ class PolicyPanel:
         self.detail_q.content = q_bars_html(decision.q_values, decision.action)
         self.detail.set_visibility(True)
         if decision.record is not None:
-            self.detail.content = td_update_text(decision.record) + (
+            self.detail.content = td_update_text(
+                decision.record, self.session.agent.junction.lane_names
+            ) + (
                 "\nUndone: this training episode was abandoned before it ended."
                 if decision.undone
                 else ""
@@ -189,7 +195,7 @@ class PolicyPanel:
     def _show_controls(self) -> None:
         self._syncing = True
         try:
-            self.axis_toggle.set_value(self.axis)
+            self.phase_toggle.set_value(self.phase)
             self.age_toggle.set_value(self.age_bin)
         finally:
             self._syncing = False
@@ -197,12 +203,13 @@ class PolicyPanel:
     def sync_bins(self) -> None:
         """The agent was replaced, possibly by one with other queue or age bins."""
         enc = self.session.agent.encoder
-        self.axis = self.age_bin = 0
+        self.phase = self.age_bin = 0
         self.selected = None
         self.inspect_title.text = "No state selected"
         self.inspect_q.content = self.inspect_text.text = ""
         self._syncing = True
         try:
+            self.phase_toggle.set_options(phase_options(enc), value=0)
             self.age_toggle.set_options(
                 {i: f"age {label}" for i, label in enumerate(enc.age_labels)}, value=0
             )
@@ -218,11 +225,11 @@ class PolicyPanel:
             return None
         enc = self.session.agent.encoder
         if self.follow:
-            axis, age = obs.green_axis, enc.age_bin(obs.green_age)
-            if (axis, age) != (self.axis, self.age_bin):
-                self.axis, self.age_bin = axis, age
+            phase, age = obs.phase, enc.age_bin(obs.green_age)
+            if (phase, age) != (self.phase, self.age_bin):
+                self.phase, self.age_bin = phase, age
                 self._show_controls()
-        if obs.green_axis != self.axis or enc.age_bin(obs.green_age) != self.age_bin:
+        if obs.phase != self.phase or enc.age_bin(obs.green_age) != self.age_bin:
             return None
         return enc.count_bins(obs)
 
@@ -230,7 +237,7 @@ class PolicyPanel:
         s = self.session
         now = time.perf_counter()
         cell = self.live_cell()
-        key = (s.agent_version, cell, (self.axis, self.age_bin, self.view, self.selected))
+        key = (s.agent_version, cell, (self.phase, self.age_bin, self.view, self.selected))
         if not force and (key == self._seen or now - self._last < REFRESH_S):
             self._refresh_table()
             return
@@ -239,14 +246,13 @@ class PolicyPanel:
         set_echart(
             self.chart,
             charts.policy_heatmap(
-                agent, self.axis, self.age_bin, self.view, highlight=cell, selected=self.selected
+                agent, self.phase, self.age_bin, self.view, highlight=cell, selected=self.selected
             ),
         )
         self.legend.content = LEGENDS[self.view]
         if self.selected is not None:
-            ns, ew = self.selected
             enc = agent.encoder
-            state = enc.index(ns, ew, self.axis, self.age_bin)
+            state = enc.index(self.selected, self.phase, self.age_bin)
             q = agent.q[state]
             visits = agent.visits[state]
             self.inspect_title.text = enc.describe(state)
@@ -255,7 +261,7 @@ class PolicyPanel:
                 self.inspect_text.text = "Never visited: the agent has no information here."
             else:
                 best = "SWITCH" if q[1] > q[0] else "KEEP"
-                served = AXIS_NAMES[self.axis]
+                served = enc.junction.phases[self.phase].name
                 self.inspect_text.text = (
                     f"Visited {int(visits.sum())}× (KEEP {visits[0]}, SWITCH {visits[1]}). "
                     f"With {served} green, the agent prefers {best}: it expects "

@@ -4,7 +4,7 @@ The environment returns the list of per-second rewards between two decisions,
 and the agent discounts them (see ``agents/q_learning.py``).
 
 Notation:
-    q      total number of queued vehicles (all approaches)
+    q      total number of queued vehicles (all lanes)
     d      vehicles that crossed the stop line during this second
     w_max  longest time any vehicle still before the stop line has spent halted (s).
            A car that is rolling again keeps its accumulated wait until it crosses.

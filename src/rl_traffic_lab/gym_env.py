@@ -4,8 +4,9 @@ Wraps :class:`~rl_traffic_lab.sim.env.TrafficEnv` as a standard ``gymnasium.Env`
 other libraries (for example a future DQN or PPO implementation) can train on exactly the
 same simulator. Nothing in this package depends on it, and no such agent is included.
 
-* Observation: ``Observation.to_array()``, an 11-value float32 vector (4 queues, 4 longest
-  waits, green axis, green age, switch allowed).
+* Observation: ``Observation.to_array()``, a float32 vector: one queue and one longest wait
+  per lane, then the green phase, its age and whether a switch is allowed. That is 11 values
+  for the default crossroads.
 * Action: ``Discrete(2)``, where 0 = KEEP and 1 = SWITCH.
 * Reward: the discounted return over the decision interval, Σ_k γ^k r_k, with γ taken from
   the agent configuration. ``info["elapsed"]`` holds τ, the interval length in seconds,
@@ -32,7 +33,8 @@ class TrafficGymEnv(gym.Env):
         self.env = TrafficEnv(self.config)
         self.gamma = self.config.agent.discount_factor
         self.action_space = gym.spaces.Discrete(2)
-        self.observation_space = gym.spaces.Box(0.0, np.inf, shape=(11,), dtype=np.float32)
+        size = 2 * len(self.config.sim.layout.lanes) + 3
+        self.observation_space = gym.spaces.Box(0.0, np.inf, shape=(size,), dtype=np.float32)
         self._seed = self.config.train.seed
         self._episode = 0
 

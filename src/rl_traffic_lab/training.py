@@ -128,6 +128,7 @@ def make_agent(cfg: ExperimentConfig) -> QLearningAgent:
         cfg.agent,
         rng=make_rng(cfg.train.seed, Stream.EXPLORATION),
         num_episodes=cfg.train.num_episodes,
+        junction=cfg.sim.layout,
     )
 
 

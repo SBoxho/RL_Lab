@@ -7,12 +7,11 @@ from typing import TYPE_CHECKING
 from nicegui import ui
 
 from rl_traffic_lab.config import Sight
-from rl_traffic_lab.sim.signal import Phase
 from rl_traffic_lab.ui.components import (
-    PHASE_TEXT,
     card,
     kpi,
     lights_html,
+    phase_text,
     q_bars_html,
     queues_html,
     td_update_text,
@@ -256,9 +255,9 @@ class LivePanel:
             + (" · finished" if live.episode_done else "")
         )
         self.progress.value = frame["t"] / dur
-        phase = Phase(frame["phase"])
-        self.phase_label.text = f"{PHASE_TEXT[phase]} · {frame['phase_elapsed']} s"
-        self.lights.content = lights_html(frame["lights"])
+        junction = live.env.config.sim.layout
+        self.phase_label.text = f"{phase_text(junction, frame)} · {frame['phase_elapsed']} s"
+        self.lights.content = lights_html(junction.lane_names, frame["lights"])
         self.kpi_reward.text = f"{live.progress.reward:.1f}"
         m = live.env.episode_metrics()
         self.kpi_wait.text = f"{m.mean_wait:.1f} s"
@@ -273,7 +272,9 @@ class LivePanel:
             if all_cars
             else "Queues (halted + waiting at entry)"
         )
-        self.queues.content = queues_html(frame["on_road" if all_cars else "queues"])
+        self.queues.content = queues_html(
+            junction.lane_names, frame["on_road" if all_cars else "queues"]
+        )
 
         d = live.current_decision
         if d is None:
@@ -303,7 +304,7 @@ class LivePanel:
         if show_update:
             rec = live.last_record
             self.update_text.content = (
-                td_update_text(rec)
+                td_update_text(rec, junction.lane_names)
                 if rec is not None
                 else "No update yet: the first decision is still running."
             )

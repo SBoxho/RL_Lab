@@ -19,18 +19,18 @@ from rl_traffic_lab.agents.baselines import (
 from rl_traffic_lab.agents.encoders import StateComponents, TabularEncoder
 from rl_traffic_lab.agents.q_learning import UNVISITED, QLearningAgent, epsilon_for_episode
 from rl_traffic_lab.config import AgentConfig, EpsilonSchedule, ExperimentConfig, Sight
+from rl_traffic_lab.junction import CROSSROADS
 from rl_traffic_lab.sim.env import Action, Observation, StepResult
-from rl_traffic_lab.sim.signal import Phase
 
 
-def obs(ns=0, ew=0, axis=0, age=0, elapsed=None, t=0, moving=(0, 0)) -> Observation:
+def obs(ns=0, ew=0, phase=0, age=0, elapsed=None, t=0, moving=(0, 0)) -> Observation:
     return Observation(
+        junction=CROSSROADS,
         time=t,
         queues=(ns, 0, ew, 0),
         max_waits=(0.0, 0.0, 0.0, 0.0),
-        phase=Phase.NS_GREEN if axis == 0 else Phase.EW_GREEN,
+        phase=phase,
         phase_elapsed=10 + age if elapsed is None else elapsed,
-        green_axis=axis,
         switch_allowed=True,
         green_age=age,
         on_road=(ns + moving[0], 0, ew + moving[1], 0),
@@ -48,10 +48,10 @@ def test_encoder_is_a_bijection():
     seen = set()
     for ns in range(6):
         for ew in range(6):
-            for axis in range(2):
+            for phase in range(2):
                 for age in range(3):
-                    s = enc.index(ns, ew, axis, age)
-                    assert enc.decode(s) == StateComponents(ns, ew, axis, age)
+                    s = enc.index((ns, ew), phase, age)
+                    assert enc.decode(s) == StateComponents((ns, ew), phase, age)
                     seen.add(s)
     assert seen == set(range(enc.n_states))
 
@@ -63,11 +63,11 @@ def test_queue_bins(n, expected):
     assert TabularEncoder(AgentConfig()).queue_bin(n) == expected
 
 
-def test_encode_uses_axis_sums_and_age():
+def test_encode_uses_phase_sums_and_age():
     enc = TabularEncoder(AgentConfig())
-    s = enc.encode(obs(ns=4, ew=12, axis=1, age=35))
+    s = enc.encode(obs(ns=4, ew=12, phase=1, age=35))
     c = enc.decode(s)
-    assert (c.ns_bin, c.ew_bin, c.axis, c.age_bin) == (2, 4, 1, 2)
+    assert (c.bins, c.phase, c.age_bin) == ((2, 4), 1, 2)
     assert "EW queue 10–14" in enc.describe(s)
 
 
@@ -83,7 +83,7 @@ def test_q_table_initialisation():
 def test_q_update_matches_hand_computation():
     cfg = AgentConfig(learning_rate=0.5, discount_factor=0.9)
     agent = QLearningAgent(cfg, rng=np.random.default_rng(0))
-    s_obs, n_obs = obs(ns=3, ew=0), obs(ns=0, ew=7, axis=1)
+    s_obs, n_obs = obs(ns=3, ew=0), obs(ns=0, ew=7, phase=1)
     s, s2 = agent.encoder.encode(s_obs), agent.encoder.encode(n_obs)
     agent.q[s] = [1.0, 2.0]
     agent.q[s2] = [4.0, -3.0]
@@ -205,9 +205,9 @@ def test_fixed_time_switches_after_green_time():
 
 def test_fixed_time_can_use_one_green_time_per_axis():
     c = FixedTimeController((20, 10))
-    assert c.act(obs(axis=0, elapsed=15)).action == Action.KEEP
-    assert c.act(obs(axis=0, elapsed=20)).action == Action.SWITCH
-    assert c.act(obs(axis=1, elapsed=10)).action == Action.SWITCH
+    assert c.act(obs(phase=0, elapsed=15)).action == Action.KEEP
+    assert c.act(obs(phase=0, elapsed=20)).action == Action.SWITCH
+    assert c.act(obs(phase=1, elapsed=10)).action == Action.SWITCH
 
 
 def test_webster_greens():
@@ -231,7 +231,7 @@ def test_max_pressure_counts_moving_cars():
     assert c.act(obs(ew=3)).action == Action.SWITCH
     # Three halted cars on red, but two are still rolling towards the green light.
     assert c.act(obs(ew=3, moving=(2, 0))).action == Action.KEEP
-    assert c.act(obs(ns=2, ew=1, axis=1)).action == Action.KEEP  # within the margin
+    assert c.act(obs(ns=2, ew=1, phase=1)).action == Action.KEEP  # within the margin
     assert c.act(obs(ew=1)).action == Action.SWITCH  # nobody left to serve
     assert c.act(obs()).action == Action.KEEP  # empty junction
 
@@ -243,7 +243,7 @@ def test_queue_based_rules():
     assert c.act(obs(ns=0, ew=1)).action == Action.SWITCH  # served axis empty
     assert c.act(obs(ns=0, ew=0)).action == Action.KEEP  # nobody waiting
     assert c.act(obs(ns=9, ew=1, elapsed=60)).action == Action.SWITCH  # max green
-    assert c.act(obs(ns=1, ew=6, axis=1)).action == Action.KEEP  # serving EW already
+    assert c.act(obs(ns=1, ew=6, phase=1)).action == Action.KEEP  # serving EW already
 
 
 # ----------------------------------------------------------------- what the agent sees

@@ -25,7 +25,9 @@ from __future__ import annotations
 from enum import StrEnum
 from typing import Self
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+
+from rl_traffic_lab.junction import CROSSROADS, JUNCTIONS, Junction
 
 
 class _Frozen(BaseModel):
@@ -37,8 +39,8 @@ class _Frozen(BaseModel):
 # --------------------------------------------------------------------------- #
 class Scenario(StrEnum):
     BALANCED = "balanced"  # same arrival rate on all four approaches
-    UNEVEN = "uneven"  # North-South road carries much more traffic than East-West
-    RUSH_HOUR = "rush_hour"  # North-South demand peaks in the middle of the episode
+    UNEVEN = "uneven"  # the main road (North-South) carries much more traffic
+    RUSH_HOUR = "rush_hour"  # demand on the main road peaks in the middle of the episode
 
 
 class TrafficConfig(_Frozen):
@@ -54,14 +56,14 @@ class TrafficConfig(_Frozen):
         3.0,
         ge=1.0,
         le=10.0,
-        description="UNEVEN only: ratio between North-South and East-West arrival rates. "
+        description="UNEVEN only: ratio between the arrival rates of the main and side roads. "
         "Total demand is preserved.",
     )
     rush_peak_multiplier: float = Field(
         2.2,
         ge=1.0,
         le=4.0,
-        description="RUSH_HOUR only: North-South rate at the peak, as a multiple of intensity.",
+        description="RUSH_HOUR only: main-road rate at the peak, as a multiple of intensity.",
     )
     rush_peak_width: float = Field(
         0.18,
@@ -96,6 +98,9 @@ class SimConfig(_Frozen):
     )
 
     # Road geometry ---------------------------------------------------------
+    junction: str = Field(
+        CROSSROADS.name, description="Lanes and light phases: a name in junction.JUNCTIONS."
+    )
     approach_length: float = Field(
         100.0, ge=50.0, description="Entry point to stop line (m). Holds ~14 queued cars."
     )
@@ -119,6 +124,17 @@ class SimConfig(_Frozen):
     halt_speed: float = Field(
         0.5, gt=0.0, description="Below this speed a vehicle counts as waiting/queued."
     )
+
+    @field_validator("junction")
+    @classmethod
+    def _known_junction(cls, name: str) -> str:
+        if name not in JUNCTIONS:
+            raise ValueError(f"unknown junction {name!r}, choose from {sorted(JUNCTIONS)}")
+        return name
+
+    @property
+    def layout(self) -> Junction:
+        return JUNCTIONS[self.junction]
 
     @property
     def stop_line(self) -> float:
@@ -218,7 +234,7 @@ class AgentConfig(_Frozen):
     q_init: float = Field(0.0, description="Initial Q-value for every state-action pair.")
     queue_bins: tuple[int, ...] = Field(
         (0, 1, 3, 6, 10, 15),
-        description="Lower edges of the car-count bins (vehicles per axis). "
+        description="Lower edges of the car-count bins (vehicles per phase). "
         "(0,1,3,6,10,15) -> bins 0 | 1-2 | 3-5 | 6-9 | 10-14 | 15+.",
     )
     green_age_bins: tuple[int, ...] = Field(

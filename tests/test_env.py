@@ -12,11 +12,12 @@ from rl_traffic_lab.config import (
     Scenario,
     TrafficConfig,
 )
+from rl_traffic_lab.junction import CROSSROADS
 from rl_traffic_lab.rewards import RewardFunction
 from rl_traffic_lab.sim.arrivals import Stream, arrival_rates, generate_arrivals, make_rng
 from rl_traffic_lab.sim.env import Action, TrafficEnv
 from rl_traffic_lab.sim.intersection import TickStats
-from rl_traffic_lab.sim.signal import Light, Phase
+from rl_traffic_lab.sim.signal import Light
 
 
 def rollout(env: TrafficEnv, seed: int, policy) -> list:
@@ -33,9 +34,9 @@ def rollout(env: TrafficEnv, seed: int, policy) -> list:
 # ----------------------------------------------------------------- arrivals
 def test_same_seed_same_arrivals_and_streams_independent():
     traffic = TrafficConfig()
-    a = generate_arrivals(traffic, 600, make_rng(42, Stream.TRAIN, 3))
-    b = generate_arrivals(traffic, 600, make_rng(42, Stream.TRAIN, 3))
-    c = generate_arrivals(traffic, 600, make_rng(42, Stream.EVAL, 3))
+    a = generate_arrivals(traffic, 600, make_rng(42, Stream.TRAIN, 3), CROSSROADS)
+    b = generate_arrivals(traffic, 600, make_rng(42, Stream.TRAIN, 3), CROSSROADS)
+    c = generate_arrivals(traffic, 600, make_rng(42, Stream.EVAL, 3), CROSSROADS)
     assert np.array_equal(a, b)
     assert not np.array_equal(a, c)
 
@@ -44,20 +45,22 @@ def test_same_seed_same_arrivals_and_streams_independent():
 def test_empirical_arrival_rate_matches_target(scenario):
     traffic = TrafficConfig(scenario=scenario)
     duration = 600
-    rates = arrival_rates(traffic, duration)
+    rates = arrival_rates(traffic, duration, CROSSROADS)
     rng = np.random.default_rng(0)
-    counts = sum(generate_arrivals(traffic, duration, rng).sum(axis=0) for _ in range(200))
+    counts = sum(
+        generate_arrivals(traffic, duration, rng, CROSSROADS).sum(axis=0) for _ in range(200)
+    )
     expected = rates.sum(axis=0) * 200
     sigma = np.sqrt(expected)
     assert np.all(np.abs(counts - expected) < 4 * sigma)
 
 
 def test_uneven_preserves_total_demand_and_rush_peaks_in_middle():
-    base = arrival_rates(TrafficConfig(), 600).sum()
-    uneven = arrival_rates(TrafficConfig(scenario=Scenario.UNEVEN), 600)
+    base = arrival_rates(TrafficConfig(), 600, CROSSROADS).sum()
+    uneven = arrival_rates(TrafficConfig(scenario=Scenario.UNEVEN), 600, CROSSROADS)
     assert uneven.sum() == pytest.approx(base)
     assert uneven[0, 0] == pytest.approx(3 * uneven[0, 2])
-    rush = arrival_rates(TrafficConfig(scenario=Scenario.RUSH_HOUR), 600)
+    rush = arrival_rates(TrafficConfig(scenario=Scenario.RUSH_HOUR), 600, CROSSROADS)
     assert int(np.argmax(rush[:, 0])) == 300
     assert np.allclose(rush[:, 2], TrafficConfig().intensity)
 
@@ -91,7 +94,7 @@ def test_decision_timing(cfg):
     assert switch.info["switched"]
     s = cfg.sim
     assert switch.elapsed >= s.yellow + s.all_red + s.min_green
-    assert switch.obs.phase is Phase.EW_GREEN
+    assert switch.obs.phase == 1
     assert switch.obs.switch_allowed and switch.obs.green_age == 0
 
 
@@ -132,12 +135,11 @@ def _stats(queues=(0, 0, 0, 0), departures=0, max_waits=(0.0, 0.0, 0.0, 0.0)) ->
         time=0,
         arrivals=0,
         departures=departures,
-        departures_by_approach=(departures, 0, 0, 0),
+        departures_by_lane=(departures, 0, 0, 0),
         exits=0,
         queues=queues,
         max_waits=max_waits,
         lights=(Light.GREEN, Light.GREEN, Light.RED, Light.RED),
-        phase_after=Phase.NS_GREEN,
     )
 
 
@@ -189,7 +191,7 @@ def test_metrics_on_hand_crafted_episode():
     assert m.max_wait > 90  # the East vehicle
     assert m.median_wait == pytest.approx(m.max_wait / 2)
     assert m.starvation > 90
-    assert m.mean_queue_ns == 0
+    assert m.mean_queue_by_phase["ns"] == 0 and m.as_dict()["mean_queue_ew"] > 0
 
 
 def test_zero_traffic_metrics(cfg):

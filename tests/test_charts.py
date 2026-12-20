@@ -33,7 +33,7 @@ def make_agent() -> QLearningAgent:
 @pytest.mark.parametrize("view", list(POLICY_VIEWS))
 def test_policy_grid_shape_and_unvisited_cells(view):
     agent = make_agent()
-    grid = policy_grid(agent, axis=0, age_bin=1, view=view)
+    grid = policy_grid(agent, phase=0, age_bin=1, view=view)
     n = agent.encoder.n_queue
     assert grid.shape == (n, n)
     if view == "visits":
@@ -46,17 +46,17 @@ def test_policy_grid_shape_and_unvisited_cells(view):
 def test_policy_heatmap_reflects_the_q_table():
     agent = make_agent()
     enc = agent.encoder
-    ns_bin, ew_bin, axis, age_bin = 3, 0, 0, 1
-    state = enc.index(ns_bin, ew_bin, axis, age_bin)
+    ns_bin, ew_bin, phase, age_bin = 3, 0, 0, 1
+    state = enc.index((ns_bin, ew_bin), phase, age_bin)
     agent.q[state] = [-5.0, -1.0]  # SWITCH is better
     agent.visits[state] = [2, 3]
 
-    opt = policy_heatmap(agent, axis, age_bin, view="policy")
+    opt = policy_heatmap(agent, phase, age_bin, view="policy")
     cells = {(d["value"][0], d["value"][1]): d for d in opt["series"][0]["data"]}
     assert len(cells) == enc.n_queue**2
     assert cells[(ew_bin, ns_bin)]["value"][2] == 1  # argmax = SWITCH
 
-    adv = policy_heatmap(agent, axis, age_bin, view="advantage")
+    adv = policy_heatmap(agent, phase, age_bin, view="advantage")
     cells = {(d["value"][0], d["value"][1]): d for d in adv["series"][0]["data"]}
     assert cells[(ew_bin, ns_bin)]["value"][2] == pytest.approx(4.0)
 

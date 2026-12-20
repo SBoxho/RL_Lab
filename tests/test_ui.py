@@ -110,12 +110,12 @@ async def test_choosing_a_policy_slice_stops_following_the_live_state(contexts):
         await user.open("/")
         policy = contexts[0].policy
         assert policy.follow
-        policy.axis_toggle.set_value(1)  # the live state is NS green
+        policy.phase_toggle.set_value(1)  # the live state is NS green
         policy.refresh(force=True)
-        assert policy.axis == 1 and policy.axis_toggle.value == 1
+        assert policy.phase == 1 and policy.phase_toggle.value == 1
         assert not policy.follow and not policy.follow_switch.value
         policy.follow_switch.set_value(True)
-        assert policy.axis == 0 and policy.axis_toggle.value == 0 and policy.follow
+        assert policy.phase == 0 and policy.phase_toggle.value == 0 and policy.follow
 
 
 async def test_policy_view_adapts_to_an_agent_with_other_bins(contexts, small_cfg):

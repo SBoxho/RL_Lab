@@ -61,7 +61,10 @@ class PairedEpisode:
         self.duration = cfg.sim.episode_duration
         self.traffic = traffic
         arrivals = generate_arrivals(
-            cfg.traffic, self.duration, make_rng(cfg.train.seed, Stream.EVAL, traffic)
+            cfg.traffic,
+            self.duration,
+            make_rng(cfg.train.seed, Stream.EVAL, traffic),
+            cfg.sim.layout,
         )
         self.sides = tuple(Side(cfg, c, arrivals, traffic) for c in (left, right))
 

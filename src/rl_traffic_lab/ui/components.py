@@ -8,17 +8,16 @@ from nicegui import ui
 
 from rl_traffic_lab.agents.base import DecisionRecord
 from rl_traffic_lab.config import Sight
-from rl_traffic_lab.sim.signal import APPROACHES, Phase
+from rl_traffic_lab.junction import Junction
+from rl_traffic_lab.sim.signal import Stage
 from rl_traffic_lab.ui.theme import INK_2, KEEP_COLOR, LIGHT_COLORS, NEUTRAL, SWITCH_COLOR
 
-PHASE_TEXT = {
-    Phase.NS_GREEN: "North–South green",
-    Phase.NS_YELLOW: "North–South yellow",
-    Phase.ALL_RED_TO_EW: "All red → East–West",
-    Phase.EW_GREEN: "East–West green",
-    Phase.EW_YELLOW: "East–West yellow",
-    Phase.ALL_RED_TO_NS: "All red → North–South",
-}
+
+def phase_text(junction: Junction, frame: dict) -> str:
+    """What the signal is doing in a simulator frame, e.g. "North–South green"."""
+    name = junction.phases[frame["phase"]].name
+    stage = Stage(frame["stage"])
+    return f"All red → {name}" if stage is Stage.ALL_RED else f"{name} {stage}"
 
 
 def card(title: str | None = None, help_text: str | None = None):
@@ -106,9 +105,9 @@ def q_bars_html(
     )
 
 
-def lights_html(lights: list[str]) -> str:
+def lights_html(names: tuple[str, ...], lights: list[str]) -> str:
     chips = []
-    for name, state in zip(APPROACHES, lights, strict=True):
+    for name, state in zip(names, lights, strict=True):
         color = LIGHT_COLORS.get(state, NEUTRAL)
         chips.append(
             f'<span style="display:inline-flex;align-items:center;gap:5px;margin-right:12px">'
@@ -118,9 +117,9 @@ def lights_html(lights: list[str]) -> str:
     return "".join(chips)
 
 
-def queues_html(queues: list[int] | tuple[int, ...], scale: int = 15) -> str:
+def queues_html(names: tuple[str, ...], queues: list[int], scale: int = 15) -> str:
     rows = []
-    for name, q in zip(APPROACHES, queues, strict=True):
+    for name, q in zip(names, queues, strict=True):
         width = min(100.0, 100.0 * q / scale)
         rows.append(
             f'<div style="display:flex;align-items:center;gap:8px;margin:3px 0">'
@@ -133,8 +132,11 @@ def queues_html(queues: list[int] | tuple[int, ...], scale: int = 15) -> str:
     return "".join(rows)
 
 
-def td_update_text(rec: DecisionRecord) -> str:
-    """The exact Q-learning arithmetic of one update, as monospace text."""
+def td_update_text(rec: DecisionRecord, names: tuple[str, ...]) -> str:
+    """The exact Q-learning arithmetic of one update, as monospace text.
+
+    ``names`` are the names of the lanes, in the order of ``rec.counts``.
+    """
     a_name = ("KEEP", "SWITCH")[rec.action]
     how = "exploration (random action)" if rec.explored else "greedy (argmax Q)"
     gamma_tau = rec.discount_factor**rec.elapsed
@@ -142,7 +144,7 @@ def td_update_text(rec: DecisionRecord) -> str:
     lines = [
         f"State s     : {rec.state_label}",
         f"{'Queues     ' if rec.sees is Sight.HALTED else 'Cars seen  '} : "
-        + "  ".join(f"{a} {n}" for a, n in zip(APPROACHES, rec.counts, strict=True)),
+        + "  ".join(f"{a} {n}" for a, n in zip(names, rec.counts, strict=True)),
         f"Q(s,·) before: KEEP {rec.q_before[0]:+.3f}   SWITCH {rec.q_before[1]:+.3f}",
         f"Choice      : {a_name}  via {how}, ε = {rec.epsilon:.3f}",
         "",

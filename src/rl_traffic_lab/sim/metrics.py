@@ -13,6 +13,7 @@ from dataclasses import asdict, dataclass
 
 import numpy as np
 
+from rl_traffic_lab.junction import Junction
 from rl_traffic_lab.sim.intersection import Intersection, TickStats
 from rl_traffic_lab.sim.signal import Light
 
@@ -28,11 +29,10 @@ class EpisodeMetrics:
     median_wait: float
     p95_wait: float
     max_wait: float
-    mean_queue: float  # vehicles queued (all approaches), averaged over time
+    mean_queue: float  # vehicles queued (all lanes), averaged over time
     max_queue: int
-    mean_queue_ns: float
-    mean_queue_ew: float
-    starvation: int  # longest red seen by an approach with a non-empty queue (s)
+    mean_queue_by_phase: dict[str, float]  # keyed by the short phase name, e.g. "ns"
+    starvation: int  # longest red seen by a lane with a non-empty queue (s)
     switches: int
     switches_per_hour: float
     ignored_switch_requests: int
@@ -40,13 +40,21 @@ class EpisodeMetrics:
     total_reward: float
 
     def as_dict(self) -> dict:
-        return asdict(self)
+        """Flat: ``mean_queue_by_phase`` becomes ``mean_queue_ns``, ``mean_queue_ew``, …"""
+        out = {}
+        for key, value in asdict(self).items():
+            if key == "mean_queue_by_phase":
+                out |= {f"mean_queue_{phase}": q for phase, q in value.items()}
+            else:
+                out[key] = value
+        return out
 
 
 class MetricsTracker:
     """Accumulates per-second statistics during an episode."""
 
     __slots__ = (
+        "_junction",
         "_max_queue",
         "_queue_sum",
         "_queue_sum_by",
@@ -55,19 +63,19 @@ class MetricsTracker:
         "_ticks",
     )
 
-    def __init__(self) -> None:
+    def __init__(self, junction: Junction) -> None:
+        self._junction = junction
         self._ticks = 0
         self._queue_sum = 0
-        self._queue_sum_by = [0, 0, 0, 0]
+        self._queue_sum_by = [0] * len(junction.lanes)
         self._max_queue = 0
-        self._red_streak = [0, 0, 0, 0]
+        self._red_streak = [0] * len(junction.lanes)
         self._starvation = 0
 
     def record(self, stats: TickStats) -> None:
         self._ticks += 1
         total = 0
-        for a in range(4):
-            q = stats.queues[a]
+        for a, q in enumerate(stats.queues):
             total += q
             self._queue_sum_by[a] += q
             if stats.lights[a] is not Light.GREEN and q > 0:
@@ -101,8 +109,14 @@ class MetricsTracker:
             max_wait=float(w.max()),
             mean_queue=self._queue_sum / ticks,
             max_queue=self._max_queue,
-            mean_queue_ns=(self._queue_sum_by[0] + self._queue_sum_by[1]) / ticks,
-            mean_queue_ew=(self._queue_sum_by[2] + self._queue_sum_by[3]) / ticks,
+            mean_queue_by_phase={
+                phase.short.lower(): q / ticks
+                for phase, q in zip(
+                    self._junction.phases,
+                    self._junction.per_phase(self._queue_sum_by),
+                    strict=True,
+                )
+            },
             starvation=self._starvation,
             switches=sim.signal.switches,
             switches_per_hour=sim.signal.switches / hours,

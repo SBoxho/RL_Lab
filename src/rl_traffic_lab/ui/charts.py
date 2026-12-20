@@ -217,28 +217,33 @@ POLICY_VIEWS = {
 }
 
 
-def policy_grid(agent: QLearningAgent, axis: int, age_bin: int, view: str) -> np.ndarray:
-    """Matrix [ns_bin, ew_bin] of the requested quantity (NaN = never visited)."""
+def policy_grid(agent: QLearningAgent, phase: int, age_bin: int, view: str) -> np.ndarray:
+    """The requested quantity for every pair of car-count bins (NaN = never visited).
+
+    Rows are the bins of the first phase (North–South), columns those of the second.
+    """
     enc: TabularEncoder = agent.encoder
+    if enc.n_phases != 2:
+        raise ValueError("the policy grid can only show junctions with two phases")
     n = enc.n_queue
     grid = np.full((n, n), np.nan)
-    for ns in range(n):
-        for ew in range(n):
-            s = enc.index(ns, ew, axis, age_bin)
+    for row in range(n):
+        for col in range(n):
+            s = enc.index((row, col), phase, age_bin)
             visits = int(agent.visits[s].sum())
             q = agent.q[s]
             if view == "visits":
-                grid[ns, ew] = visits
+                grid[row, col] = visits
             elif visits == 0:
                 continue
             elif view == "policy":
-                grid[ns, ew] = float(np.argmax(q))
+                grid[row, col] = float(np.argmax(q))
             elif view == "advantage":
-                grid[ns, ew] = float(q[1] - q[0])
+                grid[row, col] = float(q[1] - q[0])
             elif view == "q_keep":
-                grid[ns, ew] = float(q[0])
+                grid[row, col] = float(q[0])
             elif view == "q_switch":
-                grid[ns, ew] = float(q[1])
+                grid[row, col] = float(q[1])
             else:
                 raise ValueError(view)
     return grid
@@ -246,23 +251,23 @@ def policy_grid(agent: QLearningAgent, axis: int, age_bin: int, view: str) -> np
 
 def policy_heatmap(
     agent: QLearningAgent,
-    axis: int,
+    phase: int,
     age_bin: int,
     view: str = "policy",
     highlight: tuple[int, int] | None = None,
     selected: tuple[int, int] | None = None,
 ) -> dict:
-    """6×6 heat map: x = East–West count bin, y = North–South count bin."""
+    """Heat map: x = count bin of the second phase (East–West), y = first (North–South)."""
     enc = agent.encoder
-    grid = policy_grid(agent, axis, age_bin, view)
+    grid = policy_grid(agent, phase, age_bin, view)
     labels = enc.queue_labels
     data = []
-    for ns in range(enc.n_queue):
-        for ew in range(enc.n_queue):
-            s = enc.index(ns, ew, axis, age_bin)
+    for row in range(enc.n_queue):
+        for col in range(enc.n_queue):
+            s = enc.index((row, col), phase, age_bin)
             visits = int(agent.visits[s].sum())
-            v = grid[ns, ew]
-            item: dict = {"value": [ew, ns, None if math.isnan(v) else round(float(v), 3)]}
+            v = grid[row, col]
+            item: dict = {"value": [col, row, None if math.isnan(v) else round(float(v), 3)]}
             if view == "policy":
                 text = "?" if visits == 0 else ("SWITCH" if v == 1 else "KEEP")
                 conf = (
@@ -280,9 +285,9 @@ def policy_heatmap(
             else:
                 item["label"] = {"formatter": "?" if math.isnan(v) else f"{v:.2f}"}
             border = None
-            if selected == (ns, ew):
+            if selected == (row, col):
                 border = {"borderColor": INK_2, "borderWidth": 3}
-            if highlight == (ns, ew):
+            if highlight == (row, col):
                 border = {"borderColor": "#ffffff", "borderWidth": 4}
             if border:
                 item.setdefault("itemStyle", {}).update(border)
@@ -352,7 +357,7 @@ def policy_heatmap(
         "xAxis": {
             "type": "category",
             "data": labels,
-            "name": f"East–West {enc.count_name}"
+            "name": f"{enc.junction.phases[1].name} {enc.count_name}"
             + (" (vehicles)" if enc.count_name == "queue" else " seen"),
             "nameLocation": "middle",
             "nameGap": 28,
@@ -363,7 +368,7 @@ def policy_heatmap(
         "yAxis": {
             "type": "category",
             "data": labels,
-            "name": f"North–South {enc.count_name}"
+            "name": f"{enc.junction.phases[0].name} {enc.count_name}"
             + ("" if enc.count_name == "queue" else " seen"),
             "nameLocation": "middle",
             "nameGap": 46,

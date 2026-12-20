@@ -20,7 +20,7 @@ def sim_cfg() -> SimConfig:
 def make_intersection(
     sim_cfg: SimConfig, duration: int = 200, arrivals: dict[tuple[int, int], int] | None = None
 ) -> Intersection:
-    """Intersection with hand-placed arrivals: {(second, approach): count}."""
+    """Intersection with hand-placed arrivals: {(second, lane): count}."""
     arr = np.zeros((duration, 4), dtype=np.int8)
     for (t, a), k in (arrivals or {}).items():
         arr[t, a] = k

@@ -65,7 +65,7 @@ class LiveDecision:
     mode: Mode
     episode: int | None  # 0-based training episode; None in the watch modes
     time: int
-    queues: tuple[int, int, int, int]
+    queues: tuple[int, ...]
     state: int | None
     state_label: str
     q_values: tuple[float, ...] | None
@@ -380,7 +380,9 @@ class LabSession:
         It leaves out a training episode that is still in progress, so evaluations and
         saved runs always describe an agent after a whole number of episodes.
         """
-        copy = QLearningAgent(self.agent.cfg, num_episodes=self.agent.num_episodes)
+        copy = QLearningAgent(
+            self.agent.cfg, num_episodes=self.agent.num_episodes, junction=self.agent.junction
+        )
         copy.load_snapshot(self.live.agent_before_episode or self.agent.snapshot())
         return copy
 

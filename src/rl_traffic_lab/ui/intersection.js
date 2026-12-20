@@ -25,15 +25,13 @@ const COLORS = {
   housing: "#0e0e0e",
 };
 
-const APPROACH_NAMES = ["N", "S", "E", "W"];
-
 export default {
   template: `
     <div style="position:relative;width:100%;aspect-ratio:1/1;">
       <canvas ref="canvas" style="width:100%;height:100%;display:block;border-radius:14px;"></canvas>
     </div>`,
   props: {
-    geometry: Object, // {approach, box, exit, vehicle_length, max_wait_color}
+    geometry: Object, // {approach, box, exit, vehicle_length, lanes: [{name, start}, ...]}
     sight: String, // cars drawn normally: everything | halted | all_cars | nothing
   },
   mounted() {
@@ -76,7 +74,7 @@ export default {
       for (const [id, car] of this.next) current.set(id, this.carAt(car, now));
       const next = new Map();
       for (const c of frame.cars) {
-        next.set(c[0], { id: c[0], a: c[1], s: c[2], v: c[3], halted: c[4], wait: c[5] });
+        next.set(c[0], { id: c[0], lane: c[1], s: c[2], v: c[3], halted: c[4], wait: c[5] });
       }
       this.leaving = [];
       for (const [id, car] of current) if (!next.has(id)) this.leaving.push(car);
@@ -110,7 +108,7 @@ export default {
 
     // ------------------------------------------------------------ geometry
     world() {
-      const g = this.geometry || { approach: 100, box: 20, exit: 100, vehicle_length: 5 };
+      const g = this.geometry || { approach: 100, box: 20, exit: 100, vehicle_length: 5, lanes: [] };
       const c = this.size / 2;
       // The physical road (20 m wide) would be a thin strip at this scale, so the box is
       // drawn wider and each segment (approach / box / exit) gets its own pixel scale.
@@ -130,15 +128,15 @@ export default {
       if (s <= g.approach + g.box) return approachPx + (s - g.approach) * kB;
       return approachPx + 2 * half + (s - g.approach - g.box) * kX;
     },
-    // Front-bumper position s (m) on approach a -> point + heading unit vector.
-    place(a, s, w) {
+    // Front-bumper position s (m) on a lane from arm `start` -> point + heading unit vector.
+    place(start, s, w) {
       const { c, lane } = w;
       const d = this.dist(s, w);
-      switch (a) {
-        case 0: return { x: c - lane, y: d, dx: 0, dy: 1 }; // from North, heading south
-        case 1: return { x: c + lane, y: this.size - d, dx: 0, dy: -1 }; // from South
-        case 2: return { x: this.size - d, y: c - lane, dx: -1, dy: 0 }; // from East
-        default: return { x: d, y: c + lane, dx: 1, dy: 0 }; // from West
+      switch (start) {
+        case "N": return { x: c - lane, y: d, dx: 0, dy: 1 }; // heading south
+        case "S": return { x: c + lane, y: this.size - d, dx: 0, dy: -1 };
+        case "E": return { x: this.size - d, y: c - lane, dx: -1, dy: 0 };
+        default: return { x: d, y: c + lane, dx: 1, dy: 0 }; // "W"
       }
     },
 
@@ -196,15 +194,21 @@ export default {
       ctx.moveTo(c + half, c); ctx.lineTo(S, c);
       ctx.stroke();
       ctx.setLineDash([]);
-      // Stop lines (on the incoming lane of each approach)
+      // Stop line of every lane, from its left to its right end
       ctx.strokeStyle = COLORS.stopLine;
       ctx.lineWidth = 3;
       const stop = approachPx;
+      const lines = {
+        N: [c - half, stop, c, stop],
+        S: [c, S - stop, c + half, S - stop],
+        E: [S - stop, c - half, S - stop, c],
+        W: [stop, c, stop, c + half],
+      };
       ctx.beginPath();
-      ctx.moveTo(c - half, stop); ctx.lineTo(c, stop); // N
-      ctx.moveTo(c, S - stop); ctx.lineTo(c + half, S - stop); // S
-      ctx.moveTo(S - stop, c - half); ctx.lineTo(S - stop, c); // E
-      ctx.moveTo(stop, c); ctx.lineTo(stop, c + half); // W
+      for (const { start } of w.g.lanes) {
+        const [x0, y0, x1, y1] = lines[start];
+        ctx.moveTo(x0, y0); ctx.lineTo(x1, y1);
+      }
       ctx.stroke();
     },
 
@@ -215,13 +219,14 @@ export default {
       const r = Math.max(4, this.size / 110);
       const gap = r * 2.4;
       // Signal heads sit on the curb to the driver's right, just before the stop line.
-      const heads = [
-        { x: c - half - gap * 1.3, y: stop - gap * 3.4, vertical: true }, // N
-        { x: c + half + gap * 1.3, y: S - stop + gap * 1.0, vertical: true }, // S
-        { x: S - stop + gap * 1.0, y: c - half - gap * 1.3, vertical: false }, // E
-        { x: stop - gap * 3.4, y: c + half + gap * 1.3, vertical: false }, // W
-      ];
-      heads.forEach((h, a) => {
+      const heads = {
+        N: { x: c - half - gap * 1.3, y: stop - gap * 3.4, vertical: true },
+        S: { x: c + half + gap * 1.3, y: S - stop + gap * 1.0, vertical: true },
+        E: { x: S - stop + gap * 1.0, y: c - half - gap * 1.3, vertical: false },
+        W: { x: stop - gap * 3.4, y: c + half + gap * 1.3, vertical: false },
+      };
+      w.g.lanes.forEach(({ start }, a) => {
+        const h = heads[start];
         const state = this.frame.lights[a];
         const order = ["R", "Y", "G"];
         const bw = h.vertical ? gap * 1.2 : gap * 3.3;
@@ -265,7 +270,7 @@ export default {
 
     drawCar(ctx, w, car) {
       const { kA, g, lane } = w;
-      const p = this.place(car.a, car.s, w);
+      const p = this.place(g.lanes[car.lane].start, car.s, w);
       const len = g.vehicle_length * kA * 1.25; // slightly exaggerated for legibility
       const wid = Math.min(lane * 1.1, len * 0.58);
       const fade = car.s > g.approach + g.box + g.exit - 12
@@ -301,16 +306,17 @@ export default {
       ctx.font = `600 ${font}px system-ui, -apple-system, "Segoe UI", sans-serif`;
       ctx.textBaseline = "middle";
       const pad = font * 0.9;
-      const spots = [
-        { x: c - half - pad, y: pad * 1.4, align: "right" }, // N entry
-        { x: c + half + pad, y: S - pad * 1.4, align: "left" }, // S entry
-        { x: S - pad, y: c - half - pad * 1.2, align: "right" }, // E entry
-        { x: pad, y: c + half + pad * 1.2, align: "left" }, // W entry
-      ];
-      spots.forEach((p, a) => {
+      const spots = {
+        N: { x: c - half - pad, y: pad * 1.4, align: "right" },
+        S: { x: c + half + pad, y: S - pad * 1.4, align: "left" },
+        E: { x: S - pad, y: c - half - pad * 1.2, align: "right" },
+        W: { x: pad, y: c + half + pad * 1.2, align: "left" },
+      };
+      w.g.lanes.forEach(({ name, start }, a) => {
+        const p = spots[start];
         const q = f.queues[a];
         const back = f.backlog[a];
-        const text = `${APPROACH_NAMES[a]}  ${q} queued` + (back ? `  (+${back} at entry)` : "");
+        const text = `${name}  ${q} queued` + (back ? `  (+${back} at entry)` : "");
         ctx.textAlign = p.align;
         ctx.fillStyle = q > 0 ? COLORS.ink : COLORS.ink2;
         ctx.fillText(text, p.x, p.y);

@@ -42,7 +42,7 @@ class DecisionRecord:
     state: int
     state_label: str
     sees: Sight
-    counts: tuple[int, int, int, int]  # N, S, E, W: the cars the agent could see
+    counts: tuple[int, ...]  # per lane: the cars the agent could see
     q_before: tuple[float, ...]
     action: int
     explored: bool

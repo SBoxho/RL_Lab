@@ -23,11 +23,11 @@ from enum import IntEnum
 import numpy as np
 
 from rl_traffic_lab.config import ExperimentConfig
+from rl_traffic_lab.junction import Junction
 from rl_traffic_lab.rewards import RewardFunction
 from rl_traffic_lab.sim.arrivals import generate_arrivals
 from rl_traffic_lab.sim.intersection import Intersection, TickStats
 from rl_traffic_lab.sim.metrics import EpisodeMetrics, MetricsTracker
-from rl_traffic_lab.sim.signal import Phase
 
 
 class Action(IntEnum):
@@ -44,25 +44,19 @@ class Observation:
 
     ``queues`` only counts halted cars, ``on_road`` also the moving ones. The max-pressure
     baseline uses the latter, the Q-learning agent whichever ``AgentConfig.sees`` selects.
+    Both have one value per lane; ``junction.per_phase`` adds them up per green phase.
     """
 
+    junction: Junction
+
     time: int
-    queues: tuple[int, int, int, int]  # N, S, E, W: halted before the line + entry backlog
-    max_waits: tuple[float, float, float, float]
-    phase: Phase
+    queues: tuple[int, ...]  # halted before the line + entry backlog
+    max_waits: tuple[float, ...]
+    phase: int  # index of the green phase that is served now, or next during all-red
     phase_elapsed: int
-    green_axis: int  # 0 = North–South, 1 = East–West (axis served by the current phase)
     switch_allowed: bool
     green_age: int  # seconds since a switch became allowed
-    on_road: tuple[int, int, int, int]  # N, S, E, W: all cars before the line + entry backlog
-
-    @property
-    def ns_queue(self) -> int:
-        return self.queues[0] + self.queues[1]
-
-    @property
-    def ew_queue(self) -> int:
-        return self.queues[2] + self.queues[3]
+    on_road: tuple[int, ...]  # all cars before the line + entry backlog
 
     def to_array(self) -> np.ndarray:
         """Flat float vector for function approximators (future DQN/PPO)."""
@@ -70,7 +64,7 @@ class Observation:
             [
                 *self.queues,
                 *self.max_waits,
-                float(self.green_axis),
+                float(self.phase),
                 float(self.green_age),
                 float(self.switch_allowed),
             ],
@@ -100,7 +94,7 @@ class TrafficEnv:
         self.config = config
         self.reward_fn = RewardFunction(config.reward)
         self.sim: Intersection | None = None
-        self._tracker = MetricsTracker()
+        self._tracker = MetricsTracker(config.sim.layout)
         self._ignored = 0
         self._total_reward = 0.0
         self.last_tick: TickStats | None = None
@@ -110,12 +104,13 @@ class TrafficEnv:
         self, rng: np.random.Generator | int | None = None, *, arrivals: np.ndarray | None = None
     ) -> tuple[Observation, dict]:
         """Start a new episode. Traffic is drawn from ``rng`` (a Generator or an int seed)
-        unless an explicit ``arrivals`` array of shape (duration, 4) is given."""
+        unless an explicit ``arrivals`` array of shape (duration, lanes) is given."""
         if arrivals is None:
             gen = rng if isinstance(rng, np.random.Generator) else np.random.default_rng(rng)
-            arrivals = generate_arrivals(self.config.traffic, self.config.sim.episode_duration, gen)
+            sim = self.config.sim
+            arrivals = generate_arrivals(self.config.traffic, sim.episode_duration, gen, sim.layout)
         self.sim = Intersection(self.config.sim, arrivals)
-        self._tracker = MetricsTracker()
+        self._tracker = MetricsTracker(self.config.sim.layout)
         self._ignored = 0
         self._total_reward = 0.0
         self.last_tick = None
@@ -172,12 +167,12 @@ class TrafficEnv:
         sim = self._require_sim()
         sig = sim.signal
         return Observation(
+            junction=sim.junction,
             time=sim.t,
             queues=sim.queues(),
             max_waits=sim.max_waits(),
-            phase=sig.phase,
+            phase=sig.served,
             phase_elapsed=sig.elapsed,
-            green_axis=sig.served_axis,
             switch_allowed=sig.can_switch,
             green_age=sig.green_age,
             on_road=sim.on_road(),

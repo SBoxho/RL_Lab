@@ -10,11 +10,12 @@ import pytest
 from rl_traffic_lab.config import ExperimentConfig, Scenario, SimConfig
 from rl_traffic_lab.sim.arrivals import generate_arrivals
 from rl_traffic_lab.sim.intersection import Intersection
-from rl_traffic_lab.sim.signal import AXIS_OF_APPROACH, GREEN_PHASES, Light, Phase
+from rl_traffic_lab.sim.signal import Light, Stage
 
 from .conftest import make_intersection
 
 N, S, E, W = 0, 1, 2, 3
+PHASE_OF_LANE = (0, 0, 1, 1)
 
 
 def run(sim: Intersection, ticks: int):
@@ -63,7 +64,7 @@ def test_no_overlap_and_conservation_under_random_control(sim_cfg):
     traffic = ExperimentConfig().traffic.model_copy(update={"intensity": 0.3})
     for seed in range(5):
         rng = np.random.default_rng(seed)
-        sim = Intersection(sim_cfg, generate_arrivals(traffic, 600, rng))
+        sim = Intersection(sim_cfg, generate_arrivals(traffic, 600, rng, sim_cfg.layout))
         for _ in range(600):
             if rng.random() < 0.2:
                 sim.request_switch()
@@ -86,32 +87,31 @@ def test_no_overlap_and_conservation_under_random_control(sim_cfg):
 def test_safety_no_crossing_on_red_and_clear_box_at_green(sim_cfg, scenario):
     traffic = ExperimentConfig().traffic.model_copy(update={"scenario": scenario})
     rng = np.random.default_rng(7)
-    sim = Intersection(sim_cfg, generate_arrivals(traffic, 900, rng))
+    sim = Intersection(sim_cfg, generate_arrivals(traffic, 900, rng, sim_cfg.layout))
     for _ in range(900):
         if rng.random() < 0.25:
             sim.request_switch()
         crossed_before = {v.id for v in sim.vehicles() if v.crossed}
         committed = {v.id for v in sim.vehicles() if v.committed}
-        phase_before = sim.signal.phase
+        stage_before = sim.signal.stage
         stats = sim.tick()
         for veh in sim.vehicles():
             if veh.crossed and veh.id not in crossed_before:
-                light = stats.lights[veh.approach]
+                light = stats.lights[veh.lane]
                 # Crossing is legal on green/yellow, or on red only for committed vehicles.
                 assert light is not Light.RED or veh.id in committed
-        # When a green begins, no vehicle of the other axis may be in the box.
-        if sim.signal.phase in GREEN_PHASES and sim.signal.phase != phase_before:
-            served = 0 if sim.signal.phase is Phase.NS_GREEN else 1
+        # When a green begins, no vehicle of another phase may be in the box.
+        if sim.signal.is_green and stage_before is not Stage.GREEN:
             for veh in sim.vehicles():
                 in_box = veh.crossed and veh.s - sim_cfg.vehicle_length < sim_cfg.box_end
-                assert not (in_box and AXIS_OF_APPROACH[veh.approach] != served)
-        # Vehicles from both axes are never inside the box together.
-        axes_in_box = {
-            AXIS_OF_APPROACH[v.approach]
+                assert not (in_box and PHASE_OF_LANE[veh.lane] != sim.signal.served)
+        # Vehicles from both phases are never inside the box together.
+        phases_in_box = {
+            PHASE_OF_LANE[v.lane]
             for v in sim.vehicles()
             if v.crossed and v.s - sim_cfg.vehicle_length < sim_cfg.box_end
         }
-        assert len(axes_in_box) <= 1
+        assert len(phases_in_box) <= 1
 
 
 def test_committed_vehicle_crosses_on_yellow(sim_cfg):
