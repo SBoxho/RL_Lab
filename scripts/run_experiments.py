@@ -28,7 +28,7 @@ import pandas as pd
 from rl_traffic_lab.agents.baselines import make_baselines, webster_greens
 from rl_traffic_lab.config import ExperimentConfig
 from rl_traffic_lab.evaluation import ci95, evaluate
-from rl_traffic_lab.training import train
+from rl_traffic_lab.training import make_agent, train
 
 OUT = Path(__file__).resolve().parents[1] / "docs" / "results"
 EVAL_SEED = 2026  # held-out traffic, shared by every controller and every training seed
@@ -152,7 +152,11 @@ def run_q(job: tuple[Variant, int, int, int]) -> list[dict]:
 def run_baselines(experiment: str, eval_episodes: int) -> list[dict]:
     cfg = ExperimentConfig().with_updates(**BASELINE_SCENARIOS[experiment])
     rows = []
-    for label, ctrl in make_baselines(cfg).items():
+    controllers = make_baselines(cfg)
+    if not experiment.startswith("sight_"):  # those would repeat the same rows
+        # An empty Q-table: every choice is a tie, which is broken at random.
+        controllers["Q-learning, untrained"] = make_agent(cfg)
+    for label, ctrl in controllers.items():
         rows += _rows(experiment, label, -1, evaluate(ctrl, cfg, eval_episodes, seed=EVAL_SEED))
     return rows
 

@@ -28,6 +28,7 @@ src/rl_traffic_lab/
     q_learning.py    NumPy tabular Q-learning agent
     baselines.py     fixed-time, queue-based, Webster and max-pressure controllers
   training.py        iter_training(): one generator shared by the CLI, notebook and UI
+  paired.py          two controllers on identical traffic, second by second
   evaluation.py      matched-seed, greedy evaluation of any controller
   experiments.py     saving and loading runs (JSON / CSV / NPZ in experiments/)
   cli.py             headless `rl-traffic train | eval | compare | ui`
@@ -180,6 +181,12 @@ change, fast training) is rolled back. Evaluations and saved runs use the agent 
 its last complete episode. Learning live and fast training therefore always give the same
 Q-table for the same configuration.
 
+**Side by side** (`paired.py`) runs two simulators on one array of arrivals, without learning or
+exploring. Each side gets its own copy of its controller, so it cannot affect training. The
+traffic is an evaluation episode, so each side ends with exactly the metrics that `evaluate()`
+reports for it. Its waiting-time curve adds up the cars waiting in each second, which equals the
+sum of all individual waiting times.
+
 ## UI
 
 NiceGUI 4.2 (Quasar + Vue + ECharts) was chosen over Streamlit, Dash, Panel and Gradio.
@@ -223,8 +230,8 @@ of the mean, because the number of episodes or seeds is small.
 * **RL** (`test_agents.py`, `test_training.py`): the Q-update arithmetic, semi-MDP
   discounting, truncation vs. termination, ε schedules, save/load, and a learning test
   (a trained agent beats an untrained one and the fixed-time plan).
-* **Evaluation and persistence** (`test_training.py`, `test_experiments.py`): matched seeds,
-  statistics, and the save → load round trip.
+* **Evaluation and persistence** (`test_training.py`, `test_experiments.py`, `test_paired.py`):
+  matched seeds, statistics, identical traffic side by side, and the save → load round trip.
 * **UI** (`test_session.py`, `test_store.py`, `test_worker.py`, `test_charts.py`, `test_ui.py`):
   * session logic without a browser, including a check that learning live produces exactly
     the same Q-table as headless training;

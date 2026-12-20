@@ -23,10 +23,16 @@ agent learns, why it acts as it does, and how training choices change its behavi
 | Tab | What it shows |
 |---|---|
 | **Live Lab** | Animated intersection with play, pause, single-second and single-decision steps, restart, and ½× to 64× speed. Choose the controller: *learn live* (the episode you watch **is** training), the greedy Q-agent, or one of five rule-based controllers. *Show what the controller sees* fades the cars it cannot count. Side cards show the current state, both Q-values, explore vs. greedy, and the last TD update written out number by number. |
+| **Side by side** | Two junctions with exactly the same cars arriving, each run by a controller of your choice: an untrained agent, your agent, a rule, or any saved run. Queues, waiting times and a running verdict show who copes better. |
 | **Training** | Fast training in a separate process, with pause, resume and stop. Live learning curve with moving average, greedy evaluations on held-out traffic, ε, explored decisions, TD error, policy changes and states visited. |
 | **Policy & decisions** | Heat maps of the greedy action, Q(SWITCH) − Q(KEEP), each Q-value, and visit counts, for every queue combination, green axis and green age. A state inspector, and a decision inspector listing every decision with the arithmetic of its update. |
 | **Experiment Lab** | Choose which cars the agent can see. Edit the hyperparameters, the reward function and its weights (its formula is displayed), the traffic scenario and the signal timing, or load a preset. Evaluate the agent against the baselines on matched seeds, and save the run. |
 | **Compare runs** | Overlay the learning curves and the evaluation results of saved runs. |
+
+![Side by side: after 10 minutes of the same uneven traffic, 34 cars wait at the untrained agent's junction and 1 at the trained agent's](docs/images/side-by-side.jpg)
+
+*The same traffic with an untrained agent (left) and a trained one (right). This is a hard
+day for the untrained agent: on average it makes cars wait 13.7 s instead of 33.5 s.*
 
 ![Training tab: learning curve with greedy evaluations](docs/images/training.jpg)
 
@@ -133,6 +139,10 @@ same 20 held-out 600 s episodes.
 * From delayed rewards alone, the better-sighted agent draws level with the best simple rule.
   It does not clearly beat it on mean wait, but on uneven traffic its longest waits are much
   shorter (34 s against 53 s).
+* **How much training helps depends on the traffic.** It cuts the mean wait of an untrained
+  agent, which switches at random, by 66 % on uneven traffic and 56 % at rush hour. On
+  balanced traffic it is only 22 %, because switching often at random already works fairly
+  well there.
 * The default agent's waits are 37 % lower than with the 30 s plan on balanced traffic, but
   that plan is a weak opponent: a textbook formula closes the gap without any learning.
 
@@ -152,6 +162,7 @@ src/rl_traffic_lab/
   rewards.py       the three reward functions
   agents/          Q-learning, state encoder, rule-based baselines
   training.py      one training generator shared by the CLI, notebook and dashboard
+  paired.py        two controllers on identical traffic, second by second
   evaluation.py    matched-seed greedy evaluation and statistics
   experiments.py   saving and loading runs (JSON / CSV / NPZ)
   cli.py           `rl-traffic` command

@@ -220,6 +220,29 @@ keep their meaning, and because the limitation is instructive. In the dashboard,
 *Experiment Lab* has a setting for it, and *Show what the controller sees* in the Live Lab fades
 the cars a controller cannot count.
 
+## 6. Before and after training
+
+An untrained agent has an empty Q-table. Both actions always look equally good, so it chooses
+KEEP or SWITCH at random at every decision. Mean wait (s), default agent, same 20 episodes:
+
+| | Balanced | Uneven | Rush hour |
+|---|---:|---:|---:|
+| Untrained | 6.9 ± 0.4 | 13.7 ± 3.7 | 22.0 ± 4.4 |
+| After 300 episodes | 5.4 ± 0.1 | 4.7 ± 0.1 | 9.7 ± 0.5 |
+| Change | −22 % | −66 % | −56 % |
+
+* **On balanced traffic, random switching is not bad.** It changes the light every 20 s on
+  average, exactly as often as the well-timed Webster plan (5.5 s), only irregularly. It even
+  beats the 30 s plan (8.6 s).
+* **Training pays off when the roads differ.** Random switching gives both roads the same share
+  of green. On uneven traffic, the busy road then backs up to the edge of the map.
+* **Single episodes vary a lot.** On uneven traffic, the untrained agent's mean wait reaches
+  43 s in the worst of the 20 episodes. On balanced traffic, it even beats a trained agent in
+  5 % of the episodes.
+
+The *Side by side* tab plays any two controllers on the same arrivals. Its first episode of
+uneven traffic, shown in the README, is one of the untrained agent's bad days (33.5 s).
+
 ## Limitations
 
 * **Simulator.**

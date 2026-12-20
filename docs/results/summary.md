@@ -17,6 +17,7 @@ Green times of the Webster plan (NS / EW, s), from the true average demand:
 | Queue-based | 5.2 ± 0.3 | 16.7 ± 0.4 | 23.6 ± 1.5 | 19.5 ± 1.0 | 275.9 ± 7.0 | 229.2 ± 2.0 |
 | Fixed-time (Webster) | 5.5 ± 0.2 | 19.8 ± 0.2 | 23.4 ± 0.9 | 22.0 ± 0.3 | 277.1 ± 6.9 | 180.0 ± 0.0 |
 | Max-pressure | 4.5 ± 0.2 | 17.7 ± 0.5 | 32.1 ± 1.8 | 31.8 ± 1.8 | 276.9 ± 7.1 | 198.9 ± 5.3 |
+| Q-learning, untrained | 6.9 ± 0.4 | 24.8 ± 1.7 | 42.2 ± 4.4 | 41.0 ± 4.1 | 275.6 ± 7.0 | 180.9 ± 4.4 |
 
 ## Uneven traffic: reward design
 
@@ -29,6 +30,7 @@ Green times of the Webster plan (NS / EW, s), from the true average demand:
 | Queue-based | 6.6 ± 0.4 | 29.1 ± 1.9 | 25.6 ± 2.8 | 277.3 ± 8.2 | 2.5 ± 0.2 | 0.6 ± 0.1 |
 | Fixed-time (Webster) | 4.8 ± 0.3 | 27.2 ± 0.6 | 26.8 ± 0.5 | 280.4 ± 7.7 | 1.4 ± 0.2 | 1.0 ± 0.1 |
 | Max-pressure | 4.1 ± 0.2 | 53.5 ± 6.0 | 53.5 ± 5.9 | 281.1 ± 8.6 | 0.8 ± 0.1 | 1.2 ± 0.1 |
+| Q-learning, untrained | 13.7 ± 3.7 | 59.2 ± 11.3 | 42.0 ± 4.3 | 268.1 ± 8.5 | 6.0 ± 1.9 | 0.7 ± 0.1 |
 
 ## Rush hour
 
@@ -39,6 +41,7 @@ Green times of the Webster plan (NS / EW, s), from the true average demand:
 | Queue-based | 10.4 ± 1.0 | 29.2 ± 3.1 | 48.5 ± 5.0 | 40.9 ± 3.7 | 350.6 ± 6.7 | 212.7 ± 4.0 |
 | Fixed-time (Webster) | 8.5 ± 0.9 | 29.0 ± 3.0 | 41.9 ± 4.7 | 32.3 ± 0.5 | 355.6 ± 7.8 | 144.0 ± 0.0 |
 | Max-pressure | 7.6 ± 0.9 | 25.1 ± 2.3 | 47.1 ± 4.0 | 41.4 ± 2.9 | 354.4 ± 7.3 | 190.8 ± 5.3 |
+| Q-learning, untrained | 22.0 ± 4.4 | 77.8 ± 16.6 | 99.8 ± 17.3 | 44.4 ± 3.9 | 337.1 ± 9.4 | 180.9 ± 4.4 |
 
 ## Exploration schedules (balanced traffic)
 
@@ -53,6 +56,7 @@ Green times of the Webster plan (NS / EW, s), from the true average demand:
 | Queue-based | 5.2 ± 0.3 | 16.7 ± 0.4 | 23.6 ± 1.5 | 19.5 ± 1.0 | 275.9 ± 7.0 | 229.2 ± 2.0 |
 | Fixed-time (Webster) | 5.5 ± 0.2 | 19.8 ± 0.2 | 23.4 ± 0.9 | 22.0 ± 0.3 | 277.1 ± 6.9 | 180.0 ± 0.0 |
 | Max-pressure | 4.5 ± 0.2 | 17.7 ± 0.5 | 32.1 ± 1.8 | 31.8 ± 1.8 | 276.9 ± 7.1 | 198.9 ± 5.3 |
+| Q-learning, untrained | 6.9 ± 0.4 | 24.8 ± 1.7 | 42.2 ± 4.4 | 41.0 ± 4.1 | 275.6 ± 7.0 | 180.9 ± 4.4 |
 
 ## What the agent sees (balanced)
 
