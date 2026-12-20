@@ -43,8 +43,9 @@ without the UI, from the notebook, the CLI or tests.
 
 `junction.py` is the only place that knows how many lanes and light phases there are.
 
-* A **lane** has a name, the arm its cars come from, the arm they leave by, and whether it
-  belongs to the main road (the busy one in uneven and rush-hour traffic).
+* A **lane** has a name, the arm its cars come from, the arm they leave by, its share of that
+  arm's traffic, and whether it belongs to the main road (the busy one in uneven and rush-hour
+  traffic).
 * A **green phase** has a name and the lanes that get green together. The signal serves the
   phases in order, and SWITCH means "go to the next phase".
 
@@ -53,16 +54,28 @@ bin per phase in the agent's state, the Webster plan, the queue and pressure rul
 metrics and the labels on screen. A phase whose lanes would cross or merge is refused when the
 junction is built, so a conflicting green cannot be described, let alone shown.
 
-`SimConfig.junction` selects a junction by name. Only `crossroads` exists today: four straight
-lanes and two phases. `tests/test_junction.py` runs the whole chain, from simulator to trained
-agent, on a junction with six lanes and three phases.
+`SimConfig.junction` selects a junction by name:
 
-**Not general yet:**
+| Name | Lanes | Phases | States |
+|---|---|---|---:|
+| `crossroads` (default) | N, S, E, W, all straight on | North–South · East–West | 216 |
+| `left_turns` | the same, plus a left-turn lane from N and from S | North–South · North–South left turn · East–West | 1,944 |
 
-* Every lane is drawn from its own arm straight across, over four roads. Turning cars, several
-  lanes per arm and missing arms still need drawing code.
-* The policy map shows two count bins, so it only works with two phases.
-* All lanes have the same length, speed and conflict box.
+With `left_turns`, as many cars arrive as at the crossroads, and one in four of those on the
+North–South road turns left. A left turn crosses the oncoming lane, so it has its own green
+arrow (a *protected* left turn).
+
+The policy map can only show two counts at a time. Its rows are the first phase and its columns
+the last one. Buttons choose the count of any phase in between, and they follow the live state.
+
+**Simplifications:**
+
+* The phases have a fixed order and none can be skipped, so the arrow also comes when nobody
+  wants to turn left. Each phase costs at least 15 s (10 s green, 3 s yellow, 2 s all red).
+* Turning cars drive as fast as the others, and every path through the junction is 20 m long.
+* Only left turns from the main road exist. Cars never turn right, and cars from the side road
+  go straight on.
+* All four roads are always drawn. A junction with a missing arm still needs drawing code.
 
 ## Simulation model (custom, pure Python)
 
@@ -118,7 +131,7 @@ Here γ is per simulated second, default 0.95 (see *Default hyperparameters* bel
 by **time-limit truncation**, which is not a true terminal state, so the last update still
 bootstraps.
 
-## State representation (216 states)
+## State representation (216 states at the crossroads)
 
 | Component | Values |
 |---|---|
@@ -242,7 +255,8 @@ of the mean, because the number of episodes or seeds is small.
 * **Observation.** It carries raw features, with `to_array()` for function approximators.
 * **Controller protocol.** Agents implement `act(obs, explore)`, and learning agents add
   `learn(obs, decision, result)`, which returns a `DecisionRecord`. SARSA, DQN and PPO become new classes behind the same training loop.
-* **Other junctions.** Add a `Junction` to `junction.JUNCTIONS` (see *Junction description*).
+* **Other junctions.** Add a `Junction` to `junction.JUNCTIONS` (see *Junction description*). It
+  then appears in the Experiment Lab and in `rl-traffic train --junction`.
 * **Multiple intersections.** These would wrap several `Intersection` objects behind a
   multi-agent env.
 
@@ -254,8 +268,8 @@ of the mean, because the number of episodes or seeds is small.
   * car following never produces overlaps;
   * saturation headway is about 2 s;
   * demand is conserved and runs are reproducible from seeds.
-* **Junction description** (`test_junction.py`): unsafe junctions are refused, another junction
-  works end to end, and files saved before the setting existed still load.
+* **Junction description** (`test_junction.py`): unsafe junctions are refused, the left-turn
+  junction works end to end, and files saved before the setting existed still load.
 * **RL** (`test_agents.py`, `test_training.py`): the Q-update arithmetic, semi-MDP
   discounting, truncation vs. termination, ε schedules, save/load, and a learning test
   (a trained agent beats an untrained one and the fixed-time plan).

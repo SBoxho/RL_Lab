@@ -6,7 +6,7 @@ Every number on this page was produced by
 uv run python scripts/run_experiments.py
 ```
 
-The script runs in about 5 minutes on a laptop with all cores. Raw per-episode results are in
+The script runs in about 12 minutes on a laptop with all cores. Raw per-episode results are in
 [`docs/results/*.csv`](results/), and the generated tables are in
 [`docs/results/summary.md`](results/summary.md). Nothing here is estimated or hand-edited.
 
@@ -15,6 +15,7 @@ The script runs in about 5 minutes on a laptop with all cores. Raw per-episode r
 * **Training.** 20 training seeds (0–19) × 300 episodes × 600 simulated seconds per variant,
   using the default hyperparameters (α = 0.2, γ = 0.95 per second, ε linear 1.0 → 0.05 over
   60 % of training) unless stated otherwise.
+* **Junction.** Sections 1 to 6 use the plain crossroads, section 7 the one with left-turn lanes.
 * **Evaluation.**
   * Every trained agent is evaluated **greedily** (ε = 0, no learning) on **20 held-out
     traffic episodes**.
@@ -44,7 +45,7 @@ The script runs in about 5 minutes on a laptop with all cores. Raw per-episode r
 | `p95_wait`, `max_wait` | 95th percentile and maximum of the same per-vehicle waits (s). |
 | `starvation` | Longest time any approach stayed red while it had a queue (s). |
 | `throughput` | Vehicles that crossed the stop line in the 600 s episode. |
-| `mean_queue_ns`, `mean_queue_ew` | Mean number of halted vehicles on each axis. |
+| `mean_queue_ns`, `mean_queue_ew` | Mean number of halted vehicles on each road. |
 | `switches_per_hour` | Phase changes per simulated hour. |
 
 ## 1. Balanced traffic (congestion reward)
@@ -243,11 +244,55 @@ KEEP or SWITCH at random at every decision. Mean wait (s), default agent, same 2
 The *Side by side* tab plays any two controllers on the same arrivals. Its first episode of
 uneven traffic, shown in the README, is one of the untrained agent's bad days (33.5 s).
 
+## 7. Left-turn lanes and a third phase
+
+The second junction has left-turn lanes on the North–South road, with their own green arrow. As
+many cars arrive as before, and one in four of those on that road turns left. The agent now
+needs one car count per phase, so it has 1,944 states instead of 216.
+
+![The junction with left-turn lanes during the green arrow](images/left-turns.jpg)
+
+Mean wait (s), 20 training seeds each, with the worst seed in brackets. "Strongest" is the agent
+from section 5 that sees all cars and has a shrinking learning rate:
+
+| Controller | Balanced | Uneven | Rush hour |
+|---|---:|---:|---:|
+| Default agent, 300 episodes | 18.5 ± 2.5 (32.0) | 17.0 ± 3.0 (42.1) | 31.4 ± 4.4 (64.8) |
+| Default agent, 1,000 episodes | 16.8 ± 2.7 (39.9) | 14.0 ± 1.0 (19.2) | 25.9 ± 0.7 (29.4) |
+| Strongest agent, 300 episodes | 16.6 ± 1.8 (27.3) | 15.0 ± 1.4 (24.0) | 26.0 ± 1.7 (35.1) |
+| Strongest agent, 1,000 episodes | 14.3 ± 1.9 (27.0) | 11.8 ± 0.3 (13.2) | 21.7 ± 1.4 (33.5) |
+| *Fixed-time (Webster)* | ***13.4*** | *12.8* | ***20.9*** |
+| *Max-pressure* | *14.3* | ***11.0*** | *29.4* |
+| *Queue-based* | *21.6* | *18.0* | *38.7* |
+| *Fixed-time (30 s)* | *26.6* | *29.0* | *37.2* |
+| *Untrained agent* | *23.4* | *32.4* | *41.2* |
+
+* **No controller wins everywhere.** The strongest agent is second on uneven traffic and at rush
+  hour, and level with max-pressure for second place on balanced traffic. Webster's fixed plan
+  leads twice, but it is told the true demand.
+* **More states need more training.** Going from 300 to 1,000 episodes lowers the strongest
+  agent's mean wait by 13–22 %. It visits about 720 of the 1,944 states on balanced traffic.
+* **A typical run is better than the average, because a few runs fail badly.** On balanced
+  traffic, the strongest agent's median seed is 12.7 s, and 12 of 20 seeds beat Webster. Three
+  seeds each contain one episode with a mean wait of more than 100 s. At rush hour there is one
+  such episode, on uneven traffic none. None of the rules ever exceeds 70 s.
+* **Why it fails: the agent gets stuck.** Replaying all four failed episodes shows the same thing: it keeps the
+  left-turn arrow green for minutes with few or no cars in that lane, while both roads are
+  full. It had made only 5 to 25 decisions in such a jam during training, so its Q-values there are
+  unreliable. Once the counts of both roads read "15+", the state hardly changes, and neither
+  does the greedy choice.
+* **Lesson:** a good average can hide rare, severe failures. Real signals have a maximum green
+  time for this reason. This one has none, apart from the queue-based rule, which brings its own.
+* **A third phase is expensive.** Waits are roughly two to four times as long as at the crossroads for
+  the same number of cars. Each phase costs at least 15 s, and it cannot be skipped when nobody
+  wants to turn left.
+
 ## Limitations
 
 * **Simulator.**
-  * Single lane per approach, straight-through traffic only.
-  * No turning movements, pedestrians or vehicle types.
+  * At most one lane per direction. Left turns exist only on one road of the second junction,
+    and turning cars do not slow down.
+  * No right turns, pedestrians or vehicle types.
   * Bernoulli arrivals with no platoons.
   * The car-following model is a simple constant-time-gap model chosen for transparency, not
     a calibrated one such as IDM or Krauss.
