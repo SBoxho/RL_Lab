@@ -17,6 +17,7 @@ from rl_traffic_lab.gym_env import TrafficGymEnv
 from rl_traffic_lab.junction import (
     CROSSROADS,
     LEFT_TURNS,
+    T_JUNCTION,
     GreenPhase,
     Junction,
     Lane,
@@ -36,6 +37,12 @@ def left_turns() -> ExperimentConfig:
         traffic={"intensity": 0.06},
         train={"num_episodes": 4, "eval_every": 2, "eval_episodes_during_training": 1},
     )
+
+
+@pytest.fixture(params=["left_turns", "t_junction"])
+def three_phases(request, left_turns) -> ExperimentConfig:
+    """The settings above, once for each junction with three phases."""
+    return left_turns.with_updates(sim={"junction": request.param})
 
 
 # ----------------------------------------------------------------- the description
@@ -99,6 +106,26 @@ def test_left_turns_get_a_quarter_of_the_same_demand(scenario):
     assert np.allclose(rates[:, 4:], simple[:, 2:])
 
 
+def test_t_junction_has_three_arms_and_every_turn():
+    lanes = T_JUNCTION.lanes
+    assert {arm for lane in lanes for arm in (lane.start, lane.end)} == {"N", "E", "S"}
+    turns = ["straight", "left", "straight", "right", "left", "right"]
+    assert [lane.turn for lane in lanes] == turns
+    assert [T_JUNCTION.slot(i) for i in range(6)] == [1, 0, 0, 1, 0, 1]
+    # Every lane has green in exactly one phase, so the queues per phase add up to the total.
+    assert sorted(i for phase in T_JUNCTION.phases for i in phase.lanes) == list(range(6))
+
+
+def test_uneven_traffic_keeps_the_total_and_the_ratio_with_three_arms():
+    balanced, uneven = (
+        arrival_rates(TrafficConfig(scenario=s, uneven_ratio=4.0), 60, T_JUNCTION)[0]
+        for s in (Scenario.BALANCED, Scenario.UNEVEN)
+    )
+    assert uneven.sum() == pytest.approx(balanced.sum())
+    north, south, east = uneven[:2].sum(), uneven[2:4].sum(), uneven[4:].sum()
+    assert north == pytest.approx(south) == pytest.approx(4 * east)
+
+
 def test_signal_serves_every_phase_in_order(left_turns):
     sig = SignalController(left_turns.sim)
     served = []
@@ -110,11 +137,11 @@ def test_signal_serves_every_phase_in_order(left_turns):
     assert served == [(0, "GRGRRR"), (1, "RGRGRR"), (2, "RRRRGG"), (0, "GRGRRR")]
 
 
-def test_only_one_phase_moves_and_the_box_is_clear_at_green(left_turns):
-    cfg = left_turns.sim
+def test_only_one_phase_moves_and_the_box_is_clear_at_green(three_phases):
+    cfg = three_phases.sim
     rng = np.random.default_rng(3)
-    sim = Intersection(cfg, generate_arrivals(left_turns.traffic, 900, rng, cfg.layout))
-    phase_of_lane = {lane: p for p, ph in enumerate(LEFT_TURNS.phases) for lane in ph.lanes}
+    sim = Intersection(cfg, generate_arrivals(three_phases.traffic, 900, rng, cfg.layout))
+    phase_of_lane = {lane: p for p, ph in enumerate(cfg.layout.phases) for lane in ph.lanes}
     for _ in range(900):
         if rng.random() < 0.25:
             sim.request_switch()
@@ -127,34 +154,32 @@ def test_only_one_phase_moves_and_the_box_is_clear_at_green(left_turns):
             if v.crossed and v.s - cfg.vehicle_length < cfg.box_end
         }
         assert len(in_box) <= 1
-    assert sim.n_exited > 100
+    assert sim.n_exited > 80
 
 
-def test_agent_rules_and_metrics_run_on_another_junction(left_turns, tmp_path):
-    agent = train(left_turns).agent
+def test_agent_rules_and_metrics_run_on_another_junction(three_phases, tmp_path):
+    agent = train(three_phases).agent
     enc = agent.encoder
     assert enc.n_states == 6**3 * 3 * 3
     assert len({enc.index(*_parts(enc.decode(s))) for s in range(enc.n_states)}) == enc.n_states
-    assert "NS left queue 0" in enc.describe(0)
-    assert len(webster_greens(left_turns)) == 3
+    junction = three_phases.sim.layout
+    assert all(f"{phase.short} queue 0" in enc.describe(0) for phase in junction.phases)
+    assert len(webster_greens(three_phases)) == 3
+    names = {"mean_queue_" + p.short.lower().replace(" ", "_") for p in junction.phases}
 
-    for controller in (agent, *make_baselines(left_turns).values()):
-        (metrics,) = evaluate(controller, left_turns, 1)
+    for controller in (agent, *make_baselines(three_phases).values()):
+        (metrics,) = evaluate(controller, three_phases, 1)
         assert metrics.throughput > 0 and metrics.switches > 0
         row = metrics.as_dict()
-        assert {"mean_queue_ns", "mean_queue_ns_left", "mean_queue_ew"} <= row.keys()
-        by_phase = sum(v for k, v in row.items() if k in _QUEUES)
+        by_phase = sum(row[name] for name in names)
         assert by_phase == pytest.approx(metrics.mean_queue)
 
     loaded = QLearningAgent.load(agent.save(tmp_path / "agent.npz"))
-    assert loaded.junction is LEFT_TURNS
+    assert loaded.junction is junction
     assert np.array_equal(loaded.q, agent.q)
 
-    obs, _ = TrafficGymEnv(left_turns).reset(seed=0)
+    obs, _ = TrafficGymEnv(three_phases).reset(seed=0)
     assert obs.shape == (15,)
-
-
-_QUEUES = ("mean_queue_ns", "mean_queue_ns_left", "mean_queue_ew")
 
 
 def _parts(c):

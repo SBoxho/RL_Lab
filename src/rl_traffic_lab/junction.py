@@ -140,4 +140,25 @@ LEFT_TURNS = Junction(
     ),
 )
 
-JUNCTIONS: dict[str, Junction] = {j.name: j for j in (CROSSROADS, LEFT_TURNS)}
+# A side road from the East ends at the main road, so nobody can come from or leave to the West.
+# Every arm has two lanes, one for each direction its cars can take. Cars that turn right go
+# together with the cars next to them, and the left turn from the North has its own arrow.
+T_JUNCTION = Junction(
+    name="t_junction",
+    title="T-junction with a side road",
+    lanes=(
+        Lane("N", start="N", end="S", main=True, share=0.75),
+        Lane("N left", start="N", end="E", main=True, share=0.25),
+        Lane("S", start="S", end="N", main=True, share=0.75),
+        Lane("S right", start="S", end="E", main=True, share=0.25),
+        Lane("E left", start="E", end="S", main=False, share=0.5),
+        Lane("E right", start="E", end="N", main=False, share=0.5),
+    ),
+    phases=(
+        GreenPhase("North–South", "NS", lanes=(0, 2, 3)),
+        GreenPhase("North left turn", "N left", lanes=(1,)),
+        GreenPhase("East", "E", lanes=(4, 5)),
+    ),
+)
+
+JUNCTIONS: dict[str, Junction] = {j.name: j for j in (CROSSROADS, LEFT_TURNS, T_JUNCTION)}

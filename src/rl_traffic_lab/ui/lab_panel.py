@@ -49,6 +49,15 @@ PRESETS: dict[str, dict[str, dict[str, Any]]] = {
         },
         "train": {"num_episodes": 1000},
     },
+    "T-junction + strongest agent, maximum green 45 s (1,000 episodes)": {
+        "sim": {"junction": "t_junction", "max_green": 45},
+        "agent": {
+            "sees": "all_cars",
+            "learning_rate": 0.5,
+            "learning_rate_schedule": "visits",
+        },
+        "train": {"num_episodes": 1000},
+    },
     "High exploration (ε never below 0.3)": {"agent": {"epsilon_min": 0.3}},
     "Low exploration (ε from 0.2 down to 0.01)": {
         "agent": {"epsilon_start": 0.2, "epsilon_min": 0.01}
@@ -169,9 +178,10 @@ class LabPanel:
         with card(
             "Junction",
             "With left-turn lanes, one in four cars on the North–South road turns left and waits "
-            "for its own green arrow. The light then has three phases in a fixed order, and "
-            "SWITCH means the next one. The agent has 1,944 states instead of 216, so give it "
-            "about 1,000 training episodes.",
+            "for its own green arrow. At the T-junction, a side road from the East ends at the "
+            "main road, and cars also turn right. Both have three light phases in a fixed order, "
+            "and SWITCH means the next one. The agent then has 1,944 states instead of 216, so "
+            "give it about 1,000 training episodes.",
         ):
             self._select("sim", "junction", "Layout", {j.name: j.title for j in JUNCTIONS.values()})
 
@@ -309,7 +319,12 @@ class LabPanel:
                 maximum=0.5,
             )
             self._number(
-                "traffic", "uneven_ratio", "Uneven: NS/EW ratio", step=0.5, minimum=1, maximum=10
+                "traffic",
+                "uneven_ratio",
+                "Uneven: main/side ratio",
+                step=0.5,
+                minimum=1,
+                maximum=10,
             )
             self._number(
                 "traffic",

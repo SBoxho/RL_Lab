@@ -38,9 +38,12 @@ def arrival_rates(traffic: TrafficConfig, duration: int, junction: Junction) -> 
     rates = np.full((duration, len(junction.lanes)), base, dtype=float)
     if traffic.scenario is Scenario.UNEVEN:
         r = traffic.uneven_ratio
-        # One main and one side arm together get 2 * base, as in the balanced case.
-        rates[:, main] = base * 2.0 * r / (1.0 + r)
-        rates[:, ~main] = base * 2.0 / (1.0 + r)
+        # All arms together get as much traffic as in the balanced case.
+        n_main = len({lane.start for lane in junction.lanes if lane.main})
+        n_side = len({lane.start for lane in junction.lanes if not lane.main})
+        side = base * (n_main + n_side) / (n_main * r + n_side)
+        rates[:, main] = side * r
+        rates[:, ~main] = side
     elif traffic.scenario is Scenario.RUSH_HOUR:
         t = np.arange(duration, dtype=float)
         centre, width = duration / 2.0, traffic.rush_peak_width * duration
