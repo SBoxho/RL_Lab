@@ -15,6 +15,7 @@ behaviour?"* Every design choice below favours transparency over sophistication.
 ```
 src/rl_traffic_lab/
   config.py          every tunable number (pydantic, frozen, JSON round-trip)
+  junction.py        what a junction looks like: its lanes and green phases, as plain data
   sim/
     signal.py        phase state machine: green → yellow → all-red → green (safety rules)
     arrivals.py      reproducible arrival schedules for the traffic scenarios
@@ -38,13 +39,38 @@ src/rl_traffic_lab/
 The simulator and agent depend only on NumPy and pydantic. Both can be used
 without the UI, from the notebook, the CLI or tests.
 
+## Junction description
+
+`junction.py` is the only place that knows how many lanes and light phases there are.
+
+* A **lane** has a name, the arm its cars come from, the arm they leave by, and whether it
+  belongs to the main road (the busy one in uneven and rush-hour traffic).
+* A **green phase** has a name and the lanes that get green together. The signal serves the
+  phases in order, and SWITCH means "go to the next phase".
+
+Everything else follows from these two lists: the lights, the traffic columns, one car-count
+bin per phase in the agent's state, the Webster plan, the queue and pressure rules, the queue
+metrics and the labels on screen. A phase whose lanes would cross or merge is refused when the
+junction is built, so a conflicting green cannot be described, let alone shown.
+
+`SimConfig.junction` selects a junction by name. Only `crossroads` exists today: four straight
+lanes and two phases. `tests/test_junction.py` runs the whole chain, from simulator to trained
+agent, on a junction with six lanes and three phases.
+
+**Not general yet:**
+
+* Every lane is drawn from its own arm straight across, over four roads. Turning cars, several
+  lanes per arm and missing arms still need drawing code.
+* The policy map shows two count bins, so it only works with two phases.
+* All lanes have the same length, speed and conflict box.
+
 ## Simulation model (custom, pure Python)
 
 SUMO/TraCI was rejected: there is a socket round-trip per call, the car model is a black box, and the install is heavy. CityFlow was rejected because it has no Windows wheels.
 A purpose-built simulator is small, fully testable, and renders exactly what it computes.
 
 * **Time.** Discrete steps of 1 s.
-* **Geometry.** Four single-lane approaches (N, S, E, W), straight-through only. Each lane has a
+* **Geometry.** By default four single lanes (N, S, E, W), straight-through only. Each lane has a
   1-D coordinate `s`:
   * entry at 0
   * stop line at 100 m (room for about 14 queued cars)
@@ -62,7 +88,7 @@ A purpose-built simulator is small, fully testable, and renders exactly what it 
   are marked *committed* and proceed. All others stop.
 * **All-red clearance.** All-red lasts at least `all_red` seconds and continues until the
   conflict box is empty. A conflicting green can never start with a vehicle in the box.
-* **Arrivals.** Bernoulli per second and per approach, drawn from a per-episode
+* **Arrivals.** Bernoulli per second and per lane, drawn from a per-episode
   `numpy.random.Generator`. They are pre-generated for the whole episode, so traffic is identical
   regardless of the controller. When the lane entry is occupied, vehicles wait in an entry
   backlog: demand is conserved and their waiting time counts.
@@ -101,7 +127,7 @@ bootstraps.
 | Current green axis | NS / EW |
 | Green age beyond `min_green` | 0–9 s · 10–29 s · 30 s+ |
 
-This gives 6 × 6 × 2 × 3 = 216 states × 2 actions = 432 Q-values, few enough that the user can
+At the crossroads this gives 6 × 6 × 2 × 3 = 216 states × 2 actions = 432 Q-values, few enough that the user can
 watch every one of them.
 
 **What the agent can see** is a setting (`AgentConfig.sees`). `halted`, the default, counts the
@@ -193,7 +219,7 @@ NiceGUI 4.2 (Quasar + Vue + ECharts) was chosen over Streamlit, Dash, Panel and 
 Streamlit's rerun model is the wrong fit for continuous animation and a background training process.
 
 * **Intersection.** A custom canvas component. Python sends a compact frame (`t`, lights,
-  cars as `[id, approach, s, v, halted, wait]`), and the browser tweens car positions between
+  cars as `[id, lane, s, v, halted, wait]`), and the browser tweens car positions between
   1-second frames with `requestAnimationFrame`. The simulator stays authoritative: the browser
   only interpolates.
 * **Charts.** `ui.echart` with the canvas renderer. Charts are updated in batches at ≤ 2 Hz.
@@ -216,6 +242,7 @@ of the mean, because the number of episodes or seeds is small.
 * **Observation.** It carries raw features, with `to_array()` for function approximators.
 * **Controller protocol.** Agents implement `act(obs, explore)`, and learning agents add
   `learn(obs, decision, result)`, which returns a `DecisionRecord`. SARSA, DQN and PPO become new classes behind the same training loop.
+* **Other junctions.** Add a `Junction` to `junction.JUNCTIONS` (see *Junction description*).
 * **Multiple intersections.** These would wrap several `Intersection` objects behind a
   multi-agent env.
 
@@ -227,6 +254,8 @@ of the mean, because the number of episodes or seeds is small.
   * car following never produces overlaps;
   * saturation headway is about 2 s;
   * demand is conserved and runs are reproducible from seeds.
+* **Junction description** (`test_junction.py`): unsafe junctions are refused, another junction
+  works end to end, and files saved before the setting existed still load.
 * **RL** (`test_agents.py`, `test_training.py`): the Q-update arithmetic, semi-MDP
   discounting, truncation vs. termination, ε schedules, save/load, and a learning test
   (a trained agent beats an untrained one and the fixed-time plan).

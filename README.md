@@ -158,6 +158,7 @@ same 20 held-out 600 s episodes.
 ```
 src/rl_traffic_lab/
   config.py        every tunable value (validated with pydantic)
+  junction.py      the lanes and green phases, as data that every other part reads
   sim/             signal state machine, arrivals, intersection, metrics, decision-level env
   rewards.py       the three reward functions
   agents/          Q-learning, state encoder, rule-based baselines
@@ -191,10 +192,12 @@ is needed. The simulator and agent depend only on NumPy and pydantic.
   function approximators.
 * **Gymnasium.** `uv sync --extra gym` adds `rl_traffic_lab.gym_env.TrafficGymEnv`, a
   standard `gymnasium.Env` around the same simulator, for use with external RL libraries.
+* **Other junctions.** Lanes and green phases are data in `junction.py`. The simulator, agent,
+  rules and metrics work with any number of them, and the tests run a junction with six lanes
+  and three phases. Only the four-way crossroads is included so far. The dashboard cannot yet
+  draw turning cars, missing roads or a policy for more than two phases.
 * **Multiple intersections.** These would wrap several `Intersection` objects behind a
-  multi-agent environment.
-
-Neither is implemented here, by design.
+  multi-agent environment. This is not implemented.
 
 ## Limitations
 
