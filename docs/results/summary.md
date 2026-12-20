@@ -142,6 +142,42 @@ Green times of the Webster plan (NS / EW or NS / NS left / EW, s), from the true
 | Max-pressure | 29.4 ± 3.9 | 76.6 ± 9.6 | 110.1 ± 11.9 | 48.0 ± 2.1 | 327.8 ± 5.3 | 214.5 ± 2.6 |
 | Q-learning, untrained | 41.2 ± 5.5 | 121.7 ± 19.4 | 155.3 ± 21.8 | 65.7 ± 3.6 | 317.7 ± 7.4 | 180.9 ± 4.4 |
 
+## Left-turn lanes, maximum green 45 s (balanced)
+
+| Controller | mean_wait | p95_wait | max_wait | starvation | throughput | switches_per_hour |
+|---|---:|---:|---:|---:|---:|---:|
+| default agent, 1000 episodes | 15.2 ± 0.3 | 41.5 ± 0.7 | 60.6 ± 1.7 | 51.2 ± 1.4 | 273.4 ± 0.4 | 188.2 ± 4.3 |
+| strongest agent, 1000 episodes | 12.2 ± 0.1 | 36.8 ± 0.3 | 54.5 ± 1.0 | 52.8 ± 1.0 | 276.2 ± 0.3 | 196.1 ± 1.4 |
+| Fixed-time | 26.6 ± 2.2 | 69.6 ± 5.0 | 89.8 ± 11.2 | 73.2 ± 0.5 | 264.8 ± 7.5 | 102.0 ± 0.0 |
+| Queue-based | 21.6 ± 2.2 | 54.7 ± 4.3 | 77.2 ± 7.6 | 38.8 ± 2.5 | 267.4 ± 7.6 | 229.2 ± 2.7 |
+| Fixed-time (Webster) | 13.4 ± 0.6 | 37.5 ± 0.6 | 47.1 ± 2.4 | 45.0 ± 0.9 | 277.7 ± 8.4 | 180.0 ± 0.0 |
+| Max-pressure | 14.3 ± 1.7 | 38.7 ± 4.0 | 56.6 ± 6.0 | 43.2 ± 1.9 | 273.4 ± 8.3 | 214.2 ± 3.8 |
+| Q-learning, untrained | 23.5 ± 2.7 | 63.2 ± 6.7 | 90.5 ± 9.0 | 63.1 ± 3.1 | 264.8 ± 7.9 | 181.2 ± 4.3 |
+
+## Left-turn lanes, maximum green 45 s (uneven)
+
+| Controller | mean_wait | p95_wait | max_wait | starvation | throughput | switches_per_hour |
+|---|---:|---:|---:|---:|---:|---:|
+| default agent, 1000 episodes | 12.7 ± 0.2 | 38.0 ± 0.8 | 57.3 ± 1.7 | 52.6 ± 1.5 | 271.5 ± 0.3 | 185.3 ± 3.2 |
+| strongest agent, 1000 episodes | 11.6 ± 0.2 | 37.0 ± 0.7 | 58.9 ± 1.3 | 55.4 ± 1.1 | 272.1 ± 0.3 | 191.2 ± 1.1 |
+| Fixed-time | 29.0 ± 1.7 | 74.0 ± 4.8 | 103.5 ± 11.9 | 73.8 ± 0.8 | 259.6 ± 6.7 | 102.0 ± 0.0 |
+| Queue-based | 18.1 ± 1.0 | 46.5 ± 2.6 | 65.5 ± 4.9 | 41.8 ± 2.9 | 265.6 ± 8.8 | 222.9 ± 3.1 |
+| Fixed-time (Webster) | 12.8 ± 0.8 | 36.5 ± 1.3 | 51.0 ± 4.3 | 42.8 ± 0.3 | 272.3 ± 8.4 | 198.0 ± 0.0 |
+| Max-pressure | 11.0 ± 0.5 | 33.4 ± 0.9 | 51.9 ± 3.9 | 50.6 ± 3.4 | 272.4 ± 8.7 | 198.6 ± 4.5 |
+| Q-learning, untrained | 31.7 ± 6.5 | 88.9 ± 19.4 | 120.2 ± 21.9 | 63.6 ± 3.6 | 249.4 ± 6.7 | 181.2 ± 4.3 |
+
+## Left-turn lanes, maximum green 45 s (rush_hour)
+
+| Controller | mean_wait | p95_wait | max_wait | starvation | throughput | switches_per_hour |
+|---|---:|---:|---:|---:|---:|---:|
+| default agent, 1000 episodes | 24.8 ± 0.7 | 66.4 ± 2.2 | 97.7 ± 2.9 | 64.9 ± 1.2 | 344.1 ± 1.0 | 180.3 ± 3.9 |
+| strongest agent, 1000 episodes | 20.8 ± 0.4 | 62.9 ± 1.8 | 99.2 ± 2.0 | 67.5 ± 1.2 | 350.5 ± 0.7 | 172.3 ± 2.2 |
+| Fixed-time | 37.2 ± 2.8 | 95.0 ± 8.9 | 135.8 ± 11.9 | 74.8 ± 0.3 | 330.6 ± 5.7 | 102.0 ± 0.0 |
+| Queue-based | 38.7 ± 5.0 | 92.8 ± 11.9 | 123.0 ± 13.7 | 44.6 ± 2.8 | 314.4 ± 5.8 | 227.7 ± 2.1 |
+| Fixed-time (Webster) | 20.9 ± 1.9 | 55.9 ± 5.6 | 94.3 ± 10.7 | 58.1 ± 0.4 | 348.8 ± 7.5 | 156.0 ± 0.0 |
+| Max-pressure | 29.4 ± 3.9 | 76.6 ± 9.6 | 110.1 ± 11.9 | 48.0 ± 2.1 | 327.8 ± 5.3 | 214.5 ± 2.6 |
+| Q-learning, untrained | 41.2 ± 5.4 | 122.0 ± 19.4 | 156.6 ± 21.2 | 65.4 ± 3.5 | 315.9 ± 8.3 | 181.2 ± 4.3 |
+
 States visited during training (exploration, of 216):
 
 - linear decay over 60 % (default): 60

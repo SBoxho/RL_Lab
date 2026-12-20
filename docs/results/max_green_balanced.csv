@@ -1,0 +1,901 @@
+experiment,variant,train_seed,eval_episode,mean_wait,p95_wait,max_wait,starvation,throughput,mean_queue,mean_queue_ns,mean_queue_ew,switches_per_hour,states_visited
+max_green_balanced,"default agent, 1000 episodes",0,0,14.415,41.600,61.000,46,271,6.943,3.520,2.468,198.000,389.000
+max_green_balanced,"default agent, 1000 episodes",0,1,21.902,56.600,85.000,50,288,11.572,5.047,5.417,204.000,389.000
+max_green_balanced,"default agent, 1000 episodes",0,2,14.562,37.000,53.000,48,259,6.650,2.588,3.367,198.000,389.000
+max_green_balanced,"default agent, 1000 episodes",0,3,11.796,38.000,49.000,49,250,5.210,1.985,2.040,186.000,389.000
+max_green_balanced,"default agent, 1000 episodes",0,4,13.606,34.000,53.000,43,271,6.553,3.127,2.782,216.000,389.000
+max_green_balanced,"default agent, 1000 episodes",0,5,14.926,36.000,53.000,47,250,6.742,2.912,3.210,210.000,389.000
+max_green_balanced,"default agent, 1000 episodes",0,6,19.725,45.150,66.000,51,273,9.797,3.558,5.085,210.000,389.000
+max_green_balanced,"default agent, 1000 episodes",0,7,15.010,39.000,57.000,48,280,7.305,3.027,3.417,216.000,389.000
+max_green_balanced,"default agent, 1000 episodes",0,8,11.620,35.000,43.000,43,263,5.345,2.083,2.367,198.000,389.000
+max_green_balanced,"default agent, 1000 episodes",0,9,21.291,48.900,57.000,43,296,11.462,5.068,5.675,228.000,389.000
+max_green_balanced,"default agent, 1000 episodes",0,10,12.813,37.400,49.000,49,260,5.830,2.330,2.527,192.000,389.000
+max_green_balanced,"default agent, 1000 episodes",0,11,17.127,43.000,66.000,59,274,8.563,3.132,4.080,210.000,389.000
+max_green_balanced,"default agent, 1000 episodes",0,12,19.233,50.000,74.000,53,302,9.905,3.618,5.530,216.000,389.000
+max_green_balanced,"default agent, 1000 episodes",0,13,19.921,57.000,99.000,68,300,10.492,3.338,6.075,192.000,389.000
+max_green_balanced,"default agent, 1000 episodes",0,14,10.075,33.000,44.000,44,251,4.500,1.842,1.932,204.000,389.000
+max_green_balanced,"default agent, 1000 episodes",0,15,13.382,37.900,56.000,44,253,6.067,2.483,2.977,204.000,389.000
+max_green_balanced,"default agent, 1000 episodes",0,16,12.725,34.000,52.000,52,258,5.705,2.383,2.693,198.000,389.000
+max_green_balanced,"default agent, 1000 episodes",0,17,19.606,48.000,66.000,43,287,9.542,4.863,4.118,222.000,389.000
+max_green_balanced,"default agent, 1000 episodes",0,18,14.692,38.000,55.000,43,276,7.077,2.707,3.572,210.000,389.000
+max_green_balanced,"default agent, 1000 episodes",0,19,16.969,43.650,57.000,43,280,8.145,3.282,4.282,216.000,389.000
+max_green_balanced,"default agent, 1000 episodes",1,0,13.464,39.000,63.000,49,275,6.485,2.943,2.390,180.000,412.000
+max_green_balanced,"default agent, 1000 episodes",1,1,21.132,50.200,68.000,43,286,11.165,3.855,6.345,192.000,412.000
+max_green_balanced,"default agent, 1000 episodes",1,2,14.923,39.000,59.000,56,257,6.815,2.217,3.718,174.000,412.000
+max_green_balanced,"default agent, 1000 episodes",1,3,14.166,38.800,49.000,49,253,6.257,1.963,3.375,174.000,412.000
+max_green_balanced,"default agent, 1000 episodes",1,4,12.903,36.600,51.000,51,270,6.215,2.535,2.538,174.000,412.000
+max_green_balanced,"default agent, 1000 episodes",1,5,13.181,38.500,49.000,49,253,5.953,2.297,2.653,174.000,412.000
+max_green_balanced,"default agent, 1000 episodes",1,6,13.658,39.000,48.000,48,284,6.783,2.337,3.050,180.000,412.000
+max_green_balanced,"default agent, 1000 episodes",1,7,15.151,41.000,68.000,51,283,7.373,3.772,2.427,198.000,412.000
+max_green_balanced,"default agent, 1000 episodes",1,8,11.630,37.000,62.000,62,267,5.350,2.050,2.172,174.000,412.000
+max_green_balanced,"default agent, 1000 episodes",1,9,14.096,38.000,47.000,47,306,7.588,3.922,2.812,174.000,412.000
+max_green_balanced,"default agent, 1000 episodes",1,10,12.799,38.000,51.000,51,258,5.823,2.288,2.450,174.000,412.000
+max_green_balanced,"default agent, 1000 episodes",1,11,13.140,39.000,56.000,48,287,6.570,2.343,3.107,174.000,412.000
+max_green_balanced,"default agent, 1000 episodes",1,12,17.479,41.600,71.000,48,303,9.002,3.048,5.177,180.000,412.000
+max_green_balanced,"default agent, 1000 episodes",1,13,17.791,45.250,61.000,45,302,9.370,3.718,4.835,192.000,412.000
+max_green_balanced,"default agent, 1000 episodes",1,14,13.619,41.000,71.000,50,252,6.083,2.618,2.405,174.000,412.000
+max_green_balanced,"default agent, 1000 episodes",1,15,13.445,39.000,51.000,51,259,6.095,2.788,2.422,174.000,412.000
+max_green_balanced,"default agent, 1000 episodes",1,16,12.955,38.600,57.000,45,259,5.808,2.208,2.737,180.000,412.000
+max_green_balanced,"default agent, 1000 episodes",1,17,20.914,50.000,74.000,63,289,10.178,3.787,5.165,180.000,412.000
+max_green_balanced,"default agent, 1000 episodes",1,18,13.142,36.600,47.000,47,274,6.330,2.418,2.943,174.000,412.000
+max_green_balanced,"default agent, 1000 episodes",1,19,15.958,39.650,55.000,49,271,7.660,3.168,3.352,192.000,412.000
+max_green_balanced,"default agent, 1000 episodes",2,0,14.782,41.000,66.000,54,266,7.120,2.422,3.757,192.000,424.000
+max_green_balanced,"default agent, 1000 episodes",2,1,16.877,47.000,72.000,50,299,8.917,3.873,4.235,180.000,424.000
+max_green_balanced,"default agent, 1000 episodes",2,2,13.792,40.000,64.000,44,259,6.298,2.208,3.460,192.000,424.000
+max_green_balanced,"default agent, 1000 episodes",2,3,12.894,40.000,54.000,54,253,5.695,1.825,2.907,162.000,424.000
+max_green_balanced,"default agent, 1000 episodes",2,4,12.706,38.600,46.000,46,268,6.120,2.293,2.750,186.000,424.000
+max_green_balanced,"default agent, 1000 episodes",2,5,11.683,33.500,47.000,47,255,5.277,2.080,2.512,192.000,424.000
+max_green_balanced,"default agent, 1000 episodes",2,6,17.262,47.000,68.000,55,280,8.573,2.710,4.567,180.000,424.000
+max_green_balanced,"default agent, 1000 episodes",2,7,15.572,39.450,53.000,53,281,7.578,3.303,3.290,204.000,424.000
+max_green_balanced,"default agent, 1000 episodes",2,8,15.199,38.250,53.000,49,263,6.992,2.133,3.770,192.000,424.000
+max_green_balanced,"default agent, 1000 episodes",2,9,17.728,41.900,57.000,46,298,9.543,2.795,5.843,192.000,424.000
+max_green_balanced,"default agent, 1000 episodes",2,10,13.901,40.000,61.000,50,253,6.325,1.992,3.312,186.000,424.000
+max_green_balanced,"default agent, 1000 episodes",2,11,14.297,39.000,49.000,49,285,7.148,2.365,3.523,192.000,424.000
+max_green_balanced,"default agent, 1000 episodes",2,12,16.602,44.600,76.000,53,296,8.550,2.432,4.980,192.000,424.000
+max_green_balanced,"default agent, 1000 episodes",2,13,15.386,41.000,55.000,55,308,8.103,2.388,4.802,180.000,424.000
+max_green_balanced,"default agent, 1000 episodes",2,14,14.772,39.000,56.000,48,252,6.598,2.482,3.062,198.000,424.000
+max_green_balanced,"default agent, 1000 episodes",2,15,13.162,35.450,50.000,50,255,5.967,2.228,2.885,186.000,424.000
+max_green_balanced,"default agent, 1000 episodes",2,16,12.595,35.000,42.000,42,255,5.647,2.183,2.767,204.000,424.000
+max_green_balanced,"default agent, 1000 episodes",2,17,17.685,43.000,53.000,48,285,8.607,3.090,4.590,198.000,424.000
+max_green_balanced,"default agent, 1000 episodes",2,18,13.388,38.000,51.000,51,274,6.448,2.345,2.960,186.000,424.000
+max_green_balanced,"default agent, 1000 episodes",2,19,16.396,45.650,70.000,59,275,7.870,2.683,4.103,192.000,424.000
+max_green_balanced,"default agent, 1000 episodes",3,0,14.277,39.600,53.000,53,277,6.877,2.118,3.538,186.000,418.000
+max_green_balanced,"default agent, 1000 episodes",3,1,20.959,58.200,86.000,58,285,11.073,4.815,5.130,192.000,418.000
+max_green_balanced,"default agent, 1000 episodes",3,2,14.609,43.000,75.000,54,252,6.672,2.020,3.845,174.000,418.000
+max_green_balanced,"default agent, 1000 episodes",3,3,13.566,39.000,45.000,45,254,5.992,1.722,3.327,180.000,418.000
+max_green_balanced,"default agent, 1000 episodes",3,4,14.997,39.000,68.000,45,267,7.223,2.338,3.807,186.000,418.000
+max_green_balanced,"default agent, 1000 episodes",3,5,11.701,38.000,45.000,45,258,5.285,1.835,2.628,174.000,418.000
+max_green_balanced,"default agent, 1000 episodes",3,6,18.527,48.000,65.000,61,279,9.202,2.628,5.395,186.000,418.000
+max_green_balanced,"default agent, 1000 episodes",3,7,13.651,39.000,56.000,49,286,6.643,2.200,3.323,192.000,418.000
+max_green_balanced,"default agent, 1000 episodes",3,8,14.428,37.000,48.000,48,268,6.637,1.887,3.738,180.000,418.000
+max_green_balanced,"default agent, 1000 episodes",3,9,16.068,42.900,62.000,46,300,8.650,2.403,5.340,204.000,418.000
+max_green_balanced,"default agent, 1000 episodes",3,10,12.560,36.800,50.000,50,260,5.715,2.093,2.543,174.000,418.000
+max_green_balanced,"default agent, 1000 episodes",3,11,14.173,40.000,54.000,47,281,7.087,2.075,3.845,186.000,418.000
+max_green_balanced,"default agent, 1000 episodes",3,12,16.735,43.600,60.000,53,296,8.618,2.818,4.445,186.000,418.000
+max_green_balanced,"default agent, 1000 episodes",3,13,31.016,86.000,119.000,70,296,16.335,4.780,10.415,180.000,418.000
+max_green_balanced,"default agent, 1000 episodes",3,14,15.201,41.650,65.000,51,252,6.790,1.917,3.683,180.000,418.000
+max_green_balanced,"default agent, 1000 episodes",3,15,13.577,38.450,50.000,50,261,6.155,2.710,2.520,180.000,418.000
+max_green_balanced,"default agent, 1000 episodes",3,16,16.695,42.000,60.000,43,257,7.485,2.000,4.672,192.000,418.000
+max_green_balanced,"default agent, 1000 episodes",3,17,17.284,43.000,58.000,50,285,8.412,2.438,4.768,192.000,418.000
+max_green_balanced,"default agent, 1000 episodes",3,18,14.204,36.000,63.000,51,274,6.842,2.333,3.463,198.000,418.000
+max_green_balanced,"default agent, 1000 episodes",3,19,17.302,41.650,66.000,51,276,8.305,3.040,4.330,192.000,418.000
+max_green_balanced,"default agent, 1000 episodes",4,0,15.744,40.000,55.000,46,273,7.583,2.667,3.797,186.000,414.000
+max_green_balanced,"default agent, 1000 episodes",4,1,18.158,43.400,67.000,43,293,9.593,3.603,5.417,192.000,414.000
+max_green_balanced,"default agent, 1000 episodes",4,2,14.701,42.000,54.000,54,255,6.713,2.093,3.813,174.000,414.000
+max_green_balanced,"default agent, 1000 episodes",4,3,13.804,39.800,54.000,48,254,6.097,2.177,3.052,180.000,414.000
+max_green_balanced,"default agent, 1000 episodes",4,4,16.284,43.600,69.000,48,264,7.843,3.800,2.978,192.000,414.000
+max_green_balanced,"default agent, 1000 episodes",4,5,11.225,38.000,50.000,50,256,5.070,2.077,2.167,168.000,414.000
+max_green_balanced,"default agent, 1000 episodes",4,6,15.268,39.150,56.000,50,282,7.583,2.360,4.183,186.000,414.000
+max_green_balanced,"default agent, 1000 episodes",4,7,13.822,37.000,53.000,43,285,6.727,3.337,2.490,192.000,414.000
+max_green_balanced,"default agent, 1000 episodes",4,8,14.565,37.000,46.000,44,268,6.700,2.340,3.545,180.000,414.000
+max_green_balanced,"default agent, 1000 episodes",4,9,14.582,38.000,60.000,44,307,7.850,2.755,4.290,180.000,414.000
+max_green_balanced,"default agent, 1000 episodes",4,10,13.004,36.400,53.000,43,254,5.917,2.143,2.735,186.000,414.000
+max_green_balanced,"default agent, 1000 episodes",4,11,15.820,50.100,91.000,81,281,7.910,2.015,3.982,168.000,414.000
+max_green_balanced,"default agent, 1000 episodes",4,12,15.149,38.000,63.000,58,289,7.802,2.792,3.760,180.000,414.000
+max_green_balanced,"default agent, 1000 episodes",4,13,20.256,50.000,78.000,60,307,10.668,3.540,6.183,180.000,414.000
+max_green_balanced,"default agent, 1000 episodes",4,14,13.769,39.650,62.000,43,254,6.150,2.258,3.037,186.000,414.000
+max_green_balanced,"default agent, 1000 episodes",4,15,13.250,39.000,49.000,48,258,6.007,2.557,2.623,180.000,414.000
+max_green_balanced,"default agent, 1000 episodes",4,16,12.814,38.000,51.000,51,259,5.745,1.953,2.993,174.000,414.000
+max_green_balanced,"default agent, 1000 episodes",4,17,17.860,43.000,75.000,43,285,8.692,3.263,4.547,192.000,414.000
+max_green_balanced,"default agent, 1000 episodes",4,18,15.467,39.600,53.000,51,274,7.450,2.620,3.985,180.000,414.000
+max_green_balanced,"default agent, 1000 episodes",4,19,14.392,39.650,65.000,43,273,6.908,2.175,3.893,180.000,414.000
+max_green_balanced,"default agent, 1000 episodes",5,0,13.986,39.000,56.000,46,267,6.737,3.068,2.828,198.000,442.000
+max_green_balanced,"default agent, 1000 episodes",5,1,19.833,48.000,64.000,54,284,10.478,3.647,5.840,210.000,442.000
+max_green_balanced,"default agent, 1000 episodes",5,2,17.978,43.350,76.000,48,257,8.210,2.578,4.908,198.000,442.000
+max_green_balanced,"default agent, 1000 episodes",5,3,13.536,38.000,53.000,53,251,5.978,1.943,3.148,192.000,442.000
+max_green_balanced,"default agent, 1000 episodes",5,4,15.353,41.000,58.000,58,258,7.395,2.340,4.322,204.000,442.000
+max_green_balanced,"default agent, 1000 episodes",5,5,13.712,36.000,49.000,43,256,6.193,2.887,2.707,204.000,442.000
+max_green_balanced,"default agent, 1000 episodes",5,6,16.195,39.000,67.000,51,283,8.043,3.040,3.927,198.000,442.000
+max_green_balanced,"default agent, 1000 episodes",5,7,15.726,41.450,64.000,51,285,7.653,2.505,4.050,210.000,442.000
+max_green_balanced,"default agent, 1000 episodes",5,8,14.380,39.000,63.000,63,263,6.615,2.347,3.340,192.000,442.000
+max_green_balanced,"default agent, 1000 episodes",5,9,17.189,44.800,76.000,48,302,9.253,2.900,5.510,198.000,442.000
+max_green_balanced,"default agent, 1000 episodes",5,10,16.604,43.800,73.000,43,255,7.555,2.412,4.338,222.000,442.000
+max_green_balanced,"default agent, 1000 episodes",5,11,12.590,38.000,56.000,46,281,6.295,2.477,2.813,192.000,442.000
+max_green_balanced,"default agent, 1000 episodes",5,12,19.621,51.600,87.000,76,305,10.105,3.588,5.550,198.000,442.000
+max_green_balanced,"default agent, 1000 episodes",5,13,19.434,52.250,78.000,65,300,10.235,4.502,4.457,198.000,442.000
+max_green_balanced,"default agent, 1000 episodes",5,14,17.313,44.000,55.000,55,251,7.733,2.680,3.995,186.000,442.000
+max_green_balanced,"default agent, 1000 episodes",5,15,14.143,37.450,57.000,42,250,6.412,2.428,3.373,210.000,442.000
+max_green_balanced,"default agent, 1000 episodes",5,16,14.963,40.000,56.000,52,256,6.708,2.038,4.203,198.000,442.000
+max_green_balanced,"default agent, 1000 episodes",5,17,15.548,40.000,60.000,48,288,7.567,2.797,3.648,192.000,442.000
+max_green_balanced,"default agent, 1000 episodes",5,18,14.723,39.600,56.000,53,272,7.092,2.542,3.682,192.000,442.000
+max_green_balanced,"default agent, 1000 episodes",5,19,16.622,40.650,61.000,43,277,7.978,2.910,4.417,210.000,442.000
+max_green_balanced,"default agent, 1000 episodes",6,0,14.073,38.600,51.000,51,275,6.778,2.502,3.012,186.000,417.000
+max_green_balanced,"default agent, 1000 episodes",6,1,18.785,43.000,59.000,46,292,9.925,3.630,5.658,192.000,417.000
+max_green_balanced,"default agent, 1000 episodes",6,2,13.062,38.350,61.000,61,255,5.965,1.897,3.137,168.000,417.000
+max_green_balanced,"default agent, 1000 episodes",6,3,14.226,41.000,65.000,65,252,6.283,2.405,2.877,156.000,417.000
+max_green_balanced,"default agent, 1000 episodes",6,4,13.384,40.000,49.000,49,268,6.447,2.967,2.635,180.000,417.000
+max_green_balanced,"default agent, 1000 episodes",6,5,13.229,39.000,65.000,65,258,5.975,2.268,2.783,174.000,417.000
+max_green_balanced,"default agent, 1000 episodes",6,6,14.664,38.000,48.000,47,281,7.283,2.707,3.492,186.000,417.000
+max_green_balanced,"default agent, 1000 episodes",6,7,14.366,39.450,58.000,58,281,6.992,3.088,2.895,186.000,417.000
+max_green_balanced,"default agent, 1000 episodes",6,8,13.953,38.000,48.000,48,266,6.418,2.188,3.285,180.000,417.000
+max_green_balanced,"default agent, 1000 episodes",6,9,13.347,39.000,61.000,52,307,7.185,2.868,3.298,180.000,417.000
+max_green_balanced,"default agent, 1000 episodes",6,10,14.212,39.400,65.000,65,262,6.467,2.345,2.950,180.000,417.000
+max_green_balanced,"default agent, 1000 episodes",6,11,19.437,57.000,86.000,64,285,9.718,4.323,4.223,180.000,417.000
+max_green_balanced,"default agent, 1000 episodes",6,12,14.307,40.000,58.000,55,304,7.368,2.722,3.657,174.000,417.000
+max_green_balanced,"default agent, 1000 episodes",6,13,16.756,40.250,60.000,50,302,8.825,2.847,4.675,186.000,417.000
+max_green_balanced,"default agent, 1000 episodes",6,14,12.608,38.000,56.000,56,249,5.632,2.075,2.325,180.000,417.000
+max_green_balanced,"default agent, 1000 episodes",6,15,11.963,38.450,51.000,51,255,5.423,2.400,2.252,174.000,417.000
+max_green_balanced,"default agent, 1000 episodes",6,16,14.435,41.000,65.000,54,257,6.472,2.048,3.562,174.000,417.000
+max_green_balanced,"default agent, 1000 episodes",6,17,14.911,38.450,49.000,46,288,7.257,3.103,3.112,192.000,417.000
+max_green_balanced,"default agent, 1000 episodes",6,18,14.467,40.000,71.000,48,275,6.968,2.628,3.265,192.000,417.000
+max_green_balanced,"default agent, 1000 episodes",6,19,16.750,43.650,62.000,47,274,8.040,2.688,4.495,192.000,417.000
+max_green_balanced,"default agent, 1000 episodes",7,0,14.696,39.000,53.000,53,265,7.078,2.728,3.220,192.000,421.000
+max_green_balanced,"default agent, 1000 episodes",7,1,20.394,51.200,74.000,49,286,10.775,3.733,6.280,198.000,421.000
+max_green_balanced,"default agent, 1000 episodes",7,2,14.569,40.350,66.000,48,259,6.653,2.573,3.368,186.000,421.000
+max_green_balanced,"default agent, 1000 episodes",7,3,12.509,36.000,51.000,51,255,5.525,1.892,2.590,180.000,421.000
+max_green_balanced,"default agent, 1000 episodes",7,4,12.353,37.000,50.000,50,269,5.950,2.387,2.557,186.000,421.000
+max_green_balanced,"default agent, 1000 episodes",7,5,12.952,35.000,51.000,43,256,5.850,2.308,2.773,186.000,421.000
+max_green_balanced,"default agent, 1000 episodes",7,6,15.346,39.150,56.000,46,274,7.622,2.965,3.353,192.000,421.000
+max_green_balanced,"default agent, 1000 episodes",7,7,15.418,39.450,49.000,46,286,7.503,2.420,3.707,192.000,421.000
+max_green_balanced,"default agent, 1000 episodes",7,8,11.870,36.000,45.000,45,265,5.460,2.310,2.305,180.000,421.000
+max_green_balanced,"default agent, 1000 episodes",7,9,19.384,43.000,56.000,43,296,10.435,4.633,5.253,222.000,421.000
+max_green_balanced,"default agent, 1000 episodes",7,10,13.286,39.000,49.000,49,260,6.045,2.048,2.908,174.000,421.000
+max_green_balanced,"default agent, 1000 episodes",7,11,12.610,35.050,46.000,43,283,6.305,2.400,2.867,192.000,421.000
+max_green_balanced,"default agent, 1000 episodes",7,12,22.939,55.600,79.000,53,292,11.813,5.290,5.642,210.000,421.000
+max_green_balanced,"default agent, 1000 episodes",7,13,19.256,46.250,62.000,48,298,10.142,3.937,5.515,198.000,421.000
+max_green_balanced,"default agent, 1000 episodes",7,14,15.261,41.650,76.000,43,251,6.817,3.455,2.703,204.000,421.000
+max_green_balanced,"default agent, 1000 episodes",7,15,13.298,34.450,63.000,63,255,6.028,2.373,2.948,186.000,421.000
+max_green_balanced,"default agent, 1000 episodes",7,16,13.138,37.000,57.000,43,258,5.890,1.920,3.403,180.000,421.000
+max_green_balanced,"default agent, 1000 episodes",7,17,14.911,39.000,53.000,49,289,7.257,2.870,3.172,186.000,421.000
+max_green_balanced,"default agent, 1000 episodes",7,18,15.280,40.600,66.000,45,274,7.360,3.240,2.955,186.000,421.000
+max_green_balanced,"default agent, 1000 episodes",7,19,14.545,40.000,62.000,50,278,6.982,2.838,3.415,180.000,421.000
+max_green_balanced,"default agent, 1000 episodes",8,0,14.398,40.000,51.000,51,272,6.935,2.623,2.993,174.000,412.000
+max_green_balanced,"default agent, 1000 episodes",8,1,22.259,61.000,77.000,46,288,11.760,4.918,6.208,192.000,412.000
+max_green_balanced,"default agent, 1000 episodes",8,2,12.843,39.000,60.000,53,255,5.865,2.012,3.090,180.000,412.000
+max_green_balanced,"default agent, 1000 episodes",8,3,12.457,38.800,50.000,50,257,5.502,1.762,2.540,180.000,412.000
+max_green_balanced,"default agent, 1000 episodes",8,4,13.654,38.600,56.000,51,270,6.577,2.927,2.780,180.000,412.000
+max_green_balanced,"default agent, 1000 episodes",8,5,13.103,37.000,49.000,48,257,5.918,2.578,2.315,180.000,412.000
+max_green_balanced,"default agent, 1000 episodes",8,6,14.973,40.000,58.000,58,284,7.437,2.003,3.748,174.000,412.000
+max_green_balanced,"default agent, 1000 episodes",8,7,15.267,39.450,51.000,51,281,7.430,2.913,2.872,180.000,412.000
+max_green_balanced,"default agent, 1000 episodes",8,8,15.225,41.000,51.000,51,260,7.003,2.055,3.683,186.000,412.000
+max_green_balanced,"default agent, 1000 episodes",8,9,18.628,47.000,75.000,53,306,10.028,3.550,5.973,198.000,412.000
+max_green_balanced,"default agent, 1000 episodes",8,10,14.652,42.400,52.000,51,258,6.667,2.418,3.032,174.000,412.000
+max_green_balanced,"default agent, 1000 episodes",8,11,14.090,41.050,72.000,59,280,7.045,2.075,3.497,168.000,412.000
+max_green_balanced,"default agent, 1000 episodes",8,12,18.071,42.200,61.000,58,284,9.307,2.985,4.938,180.000,412.000
+max_green_balanced,"default agent, 1000 episodes",8,13,19.551,48.000,67.000,51,299,10.297,4.282,5.225,198.000,412.000
+max_green_balanced,"default agent, 1000 episodes",8,14,14.425,39.000,48.000,48,252,6.443,2.177,3.077,180.000,412.000
+max_green_balanced,"default agent, 1000 episodes",8,15,13.482,39.450,51.000,51,254,6.112,2.335,2.980,186.000,412.000
+max_green_balanced,"default agent, 1000 episodes",8,16,12.862,38.000,49.000,49,257,5.767,1.985,2.965,186.000,412.000
+max_green_balanced,"default agent, 1000 episodes",8,17,14.045,39.000,50.000,50,288,6.835,2.862,2.845,180.000,412.000
+max_green_balanced,"default agent, 1000 episodes",8,18,13.768,39.000,51.000,51,274,6.632,2.510,3.007,186.000,412.000
+max_green_balanced,"default agent, 1000 episodes",8,19,16.111,42.000,71.000,44,278,7.733,2.695,4.208,198.000,412.000
+max_green_balanced,"default agent, 1000 episodes",9,0,17.581,40.000,61.000,54,266,8.468,3.320,4.100,210.000,415.000
+max_green_balanced,"default agent, 1000 episodes",9,1,21.050,53.200,92.000,51,297,11.122,4.572,5.690,198.000,415.000
+max_green_balanced,"default agent, 1000 episodes",9,2,14.237,39.000,56.000,48,257,6.502,2.810,3.147,204.000,415.000
+max_green_balanced,"default agent, 1000 episodes",9,3,12.257,38.000,48.000,48,255,5.413,2.215,2.158,192.000,415.000
+max_green_balanced,"default agent, 1000 episodes",9,4,14.443,38.000,57.000,43,264,6.957,2.795,3.260,210.000,415.000
+max_green_balanced,"default agent, 1000 episodes",9,5,11.923,33.000,51.000,43,258,5.385,2.687,2.092,216.000,415.000
+max_green_balanced,"default agent, 1000 episodes",9,6,18.530,49.300,63.000,51,281,9.203,2.498,5.488,192.000,415.000
+max_green_balanced,"default agent, 1000 episodes",9,7,16.435,42.450,64.000,43,283,7.998,2.870,4.072,210.000,415.000
+max_green_balanced,"default agent, 1000 episodes",9,8,13.301,37.250,56.000,48,266,6.118,2.417,2.588,198.000,415.000
+max_green_balanced,"default agent, 1000 episodes",9,9,18.263,43.700,60.000,51,303,9.832,3.802,5.427,210.000,415.000
+max_green_balanced,"default agent, 1000 episodes",9,10,12.850,38.000,56.000,55,258,5.847,2.150,2.822,192.000,415.000
+max_green_balanced,"default agent, 1000 episodes",9,11,13.397,38.000,47.000,47,279,6.698,2.327,3.130,192.000,415.000
+max_green_balanced,"default agent, 1000 episodes",9,12,18.395,49.000,74.000,66,301,9.473,3.315,5.152,198.000,415.000
+max_green_balanced,"default agent, 1000 episodes",9,13,17.307,44.000,66.000,51,299,9.115,2.963,5.267,198.000,415.000
+max_green_balanced,"default agent, 1000 episodes",9,14,11.940,34.000,45.000,45,252,5.333,2.122,2.595,198.000,415.000
+max_green_balanced,"default agent, 1000 episodes",9,15,11.460,36.450,52.000,52,260,5.195,2.520,1.902,204.000,415.000
+max_green_balanced,"default agent, 1000 episodes",9,16,14.030,33.600,48.000,48,259,6.290,2.497,3.167,210.000,415.000
+max_green_balanced,"default agent, 1000 episodes",9,17,17.791,49.000,67.000,48,287,8.658,3.127,4.638,204.000,415.000
+max_green_balanced,"default agent, 1000 episodes",9,18,14.180,38.000,51.000,51,275,6.830,2.045,3.530,192.000,415.000
+max_green_balanced,"default agent, 1000 episodes",9,19,15.434,38.000,58.000,50,281,7.408,2.710,3.833,216.000,415.000
+max_green_balanced,"default agent, 1000 episodes",10,0,18.920,60.600,96.000,68,268,9.113,5.613,2.345,174.000,413.000
+max_green_balanced,"default agent, 1000 episodes",10,1,19.842,51.600,72.000,58,290,10.483,4.977,4.592,204.000,413.000
+max_green_balanced,"default agent, 1000 episodes",10,2,15.974,40.350,66.000,60,254,7.295,3.377,3.350,198.000,413.000
+max_green_balanced,"default agent, 1000 episodes",10,3,11.464,37.000,60.000,60,250,5.063,1.937,2.177,186.000,413.000
+max_green_balanced,"default agent, 1000 episodes",10,4,15.339,39.000,63.000,63,261,7.388,4.152,2.505,204.000,413.000
+max_green_balanced,"default agent, 1000 episodes",10,5,13.856,40.500,62.000,62,254,6.258,3.830,1.683,186.000,413.000
+max_green_balanced,"default agent, 1000 episodes",10,6,18.386,43.150,60.000,56,280,9.132,3.128,4.845,192.000,413.000
+max_green_balanced,"default agent, 1000 episodes",10,7,18.295,52.000,96.000,53,282,8.903,5.490,2.330,204.000,413.000
+max_green_balanced,"default agent, 1000 episodes",10,8,14.417,51.500,72.000,66,268,6.632,3.373,1.632,162.000,413.000
+max_green_balanced,"default agent, 1000 episodes",10,9,21.910,51.900,65.000,53,301,11.795,6.477,4.357,216.000,413.000
+max_green_balanced,"default agent, 1000 episodes",10,10,15.564,43.800,67.000,46,255,7.082,2.215,4.002,210.000,413.000
+max_green_balanced,"default agent, 1000 episodes",10,11,14.760,44.050,75.000,61,282,7.380,4.253,1.765,192.000,413.000
+max_green_balanced,"default agent, 1000 episodes",10,12,20.699,50.600,81.000,46,291,10.660,4.308,5.523,210.000,413.000
+max_green_balanced,"default agent, 1000 episodes",10,13,18.434,48.000,66.000,56,300,9.708,3.907,4.727,198.000,413.000
+max_green_balanced,"default agent, 1000 episodes",10,14,15.485,43.650,71.000,55,249,6.917,3.533,2.690,198.000,413.000
+max_green_balanced,"default agent, 1000 episodes",10,15,15.287,41.350,74.000,68,255,6.930,3.737,2.368,192.000,413.000
+max_green_balanced,"default agent, 1000 episodes",10,16,13.290,36.600,56.000,48,257,5.958,2.675,2.527,192.000,413.000
+max_green_balanced,"default agent, 1000 episodes",10,17,20.041,49.450,75.000,48,285,9.753,5.288,3.177,210.000,413.000
+max_green_balanced,"default agent, 1000 episodes",10,18,14.339,41.600,59.000,53,276,6.907,3.213,2.767,198.000,413.000
+max_green_balanced,"default agent, 1000 episodes",10,19,18.316,49.650,67.000,43,277,8.792,4.443,3.713,216.000,413.000
+max_green_balanced,"default agent, 1000 episodes",11,0,14.415,37.000,51.000,44,265,6.943,3.265,2.833,210.000,420.000
+max_green_balanced,"default agent, 1000 episodes",11,1,17.136,42.200,65.000,48,296,9.053,3.078,5.475,192.000,420.000
+max_green_balanced,"default agent, 1000 episodes",11,2,12.314,38.000,61.000,50,257,5.623,2.467,2.627,186.000,420.000
+max_green_balanced,"default agent, 1000 episodes",11,3,11.143,36.800,49.000,49,255,4.922,2.117,1.825,192.000,420.000
+max_green_balanced,"default agent, 1000 episodes",11,4,14.948,39.000,59.000,43,265,7.200,3.882,2.535,216.000,420.000
+max_green_balanced,"default agent, 1000 episodes",11,5,13.524,40.000,61.000,60,253,6.108,3.020,2.608,192.000,420.000
+max_green_balanced,"default agent, 1000 episodes",11,6,12.906,37.150,50.000,45,284,6.410,2.287,2.852,198.000,420.000
+max_green_balanced,"default agent, 1000 episodes",11,7,17.503,49.450,63.000,43,284,8.518,3.680,3.642,210.000,420.000
+max_green_balanced,"default agent, 1000 episodes",11,8,11.909,35.250,48.000,48,261,5.478,2.233,2.282,204.000,420.000
+max_green_balanced,"default agent, 1000 episodes",11,9,16.204,38.000,57.000,43,301,8.723,3.463,4.590,210.000,420.000
+max_green_balanced,"default agent, 1000 episodes",11,10,12.524,40.000,49.000,48,260,5.698,2.427,2.505,192.000,420.000
+max_green_balanced,"default agent, 1000 episodes",11,11,13.300,38.000,66.000,43,278,6.650,2.962,2.668,210.000,420.000
+max_green_balanced,"default agent, 1000 episodes",11,12,17.424,43.600,64.000,53,297,8.973,2.582,5.440,198.000,420.000
+max_green_balanced,"default agent, 1000 episodes",11,13,22.032,57.000,77.000,48,301,11.603,4.488,6.107,198.000,420.000
+max_green_balanced,"default agent, 1000 episodes",11,14,11.649,38.000,66.000,43,251,5.203,2.685,1.660,204.000,420.000
+max_green_balanced,"default agent, 1000 episodes",11,15,13.710,39.000,56.000,56,258,6.215,2.902,2.653,198.000,420.000
+max_green_balanced,"default agent, 1000 episodes",11,16,12.907,36.600,51.000,43,258,5.787,2.842,2.330,192.000,420.000
+max_green_balanced,"default agent, 1000 episodes",11,17,14.421,37.000,53.000,42,287,7.018,3.188,3.118,204.000,420.000
+max_green_balanced,"default agent, 1000 episodes",11,18,12.443,38.600,70.000,43,276,5.993,2.928,2.283,198.000,420.000
+max_green_balanced,"default agent, 1000 episodes",11,19,15.354,40.650,72.000,48,272,7.370,3.740,2.900,210.000,420.000
+max_green_balanced,"default agent, 1000 episodes",12,0,14.571,40.600,55.000,48,276,7.018,3.033,2.907,180.000,440.000
+max_green_balanced,"default agent, 1000 episodes",12,1,20.293,52.000,73.000,43,293,10.722,3.973,6.053,198.000,440.000
+max_green_balanced,"default agent, 1000 episodes",12,2,14.668,38.350,53.000,48,259,6.698,2.340,3.625,186.000,440.000
+max_green_balanced,"default agent, 1000 episodes",12,3,12.102,36.000,49.000,45,252,5.345,2.005,2.360,180.000,440.000
+max_green_balanced,"default agent, 1000 episodes",12,4,11.761,36.600,50.000,50,268,5.665,2.247,2.437,186.000,440.000
+max_green_balanced,"default agent, 1000 episodes",12,5,12.815,34.000,51.000,43,255,5.788,2.630,2.407,192.000,440.000
+max_green_balanced,"default agent, 1000 episodes",12,6,16.188,42.000,52.000,49,281,8.040,2.608,4.125,180.000,440.000
+max_green_balanced,"default agent, 1000 episodes",12,7,17.973,48.450,86.000,63,282,8.747,4.543,3.453,186.000,440.000
+max_green_balanced,"default agent, 1000 episodes",12,8,13.333,37.000,54.000,43,265,6.133,2.643,2.498,186.000,440.000
+max_green_balanced,"default agent, 1000 episodes",12,9,19.619,50.000,72.000,43,299,10.562,6.152,3.760,204.000,440.000
+max_green_balanced,"default agent, 1000 episodes",12,10,13.546,38.000,65.000,43,258,6.163,2.220,2.807,192.000,440.000
+max_green_balanced,"default agent, 1000 episodes",12,11,15.110,39.050,54.000,46,288,7.555,2.927,3.463,180.000,440.000
+max_green_balanced,"default agent, 1000 episodes",12,12,18.812,47.200,73.000,49,293,9.688,3.962,4.548,186.000,440.000
+max_green_balanced,"default agent, 1000 episodes",12,13,21.880,56.250,94.000,64,299,11.523,3.017,7.667,180.000,440.000
+max_green_balanced,"default agent, 1000 episodes",12,14,13.213,35.650,43.000,43,254,5.902,2.127,2.997,186.000,440.000
+max_green_balanced,"default agent, 1000 episodes",12,15,12.213,37.000,59.000,45,259,5.537,2.797,2.110,180.000,440.000
+max_green_balanced,"default agent, 1000 episodes",12,16,14.030,36.600,51.000,48,259,6.290,2.552,2.957,192.000,440.000
+max_green_balanced,"default agent, 1000 episodes",12,17,17.579,47.000,85.000,68,289,8.555,2.623,4.220,174.000,440.000
+max_green_balanced,"default agent, 1000 episodes",12,18,14.657,40.600,52.000,51,276,7.060,1.977,4.027,180.000,440.000
+max_green_balanced,"default agent, 1000 episodes",12,19,14.632,40.000,59.000,50,275,7.023,2.720,3.345,186.000,440.000
+max_green_balanced,"default agent, 1000 episodes",13,0,15.114,41.000,65.000,43,273,7.280,4.307,2.025,198.000,406.000
+max_green_balanced,"default agent, 1000 episodes",13,1,18.609,46.000,67.000,53,293,9.832,3.853,5.022,186.000,406.000
+max_green_balanced,"default agent, 1000 episodes",13,2,11.704,35.000,61.000,43,256,5.345,2.457,2.183,186.000,406.000
+max_green_balanced,"default agent, 1000 episodes",13,3,11.415,39.000,51.000,51,249,5.042,2.150,1.963,186.000,406.000
+max_green_balanced,"default agent, 1000 episodes",13,4,15.824,41.000,57.000,48,260,7.622,4.532,2.228,204.000,406.000
+max_green_balanced,"default agent, 1000 episodes",13,5,13.679,38.500,66.000,58,253,6.178,3.583,2.060,192.000,406.000
+max_green_balanced,"default agent, 1000 episodes",13,6,14.409,41.000,64.000,60,283,7.157,3.765,2.243,192.000,406.000
+max_green_balanced,"default agent, 1000 episodes",13,7,14.205,40.000,49.000,48,282,6.913,3.520,2.233,192.000,406.000
+max_green_balanced,"default agent, 1000 episodes",13,8,13.540,36.000,45.000,43,265,6.228,2.467,2.823,186.000,406.000
+max_green_balanced,"default agent, 1000 episodes",13,9,21.226,53.700,76.000,53,303,11.427,5.263,5.572,204.000,406.000
+max_green_balanced,"default agent, 1000 episodes",13,10,14.634,41.000,70.000,48,260,6.658,3.515,2.195,192.000,406.000
+max_green_balanced,"default agent, 1000 episodes",13,11,15.093,42.050,73.000,44,283,7.547,4.070,2.430,198.000,406.000
+max_green_balanced,"default agent, 1000 episodes",13,12,20.828,51.000,81.000,48,296,10.727,4.933,4.823,204.000,406.000
+max_green_balanced,"default agent, 1000 episodes",13,13,18.190,47.000,71.000,47,299,9.580,3.740,5.203,198.000,406.000
+max_green_balanced,"default agent, 1000 episodes",13,14,12.239,39.000,71.000,48,251,5.467,3.217,1.533,192.000,406.000
+max_green_balanced,"default agent, 1000 episodes",13,15,15.548,40.000,76.000,53,253,7.048,3.777,2.503,192.000,406.000
+max_green_balanced,"default agent, 1000 episodes",13,16,14.108,41.600,71.000,50,257,6.325,3.208,2.473,186.000,406.000
+max_green_balanced,"default agent, 1000 episodes",13,17,21.021,51.450,67.000,52,288,10.230,5.112,4.247,210.000,406.000
+max_green_balanced,"default agent, 1000 episodes",13,18,15.505,43.000,70.000,53,272,7.468,4.127,2.628,192.000,406.000
+max_green_balanced,"default agent, 1000 episodes",13,19,16.795,44.300,74.000,43,277,8.062,4.515,2.497,198.000,406.000
+max_green_balanced,"default agent, 1000 episodes",14,0,12.958,36.600,50.000,50,278,6.242,2.653,2.568,180.000,428.000
+max_green_balanced,"default agent, 1000 episodes",14,1,19.549,45.000,60.000,60,289,10.328,3.508,5.797,192.000,428.000
+max_green_balanced,"default agent, 1000 episodes",14,2,15.142,41.000,65.000,63,254,6.915,2.680,3.320,180.000,428.000
+max_green_balanced,"default agent, 1000 episodes",14,3,13.483,41.800,61.000,61,251,5.955,2.690,2.275,174.000,428.000
+max_green_balanced,"default agent, 1000 episodes",14,4,14.972,43.000,61.000,61,266,7.212,3.892,2.370,198.000,428.000
+max_green_balanced,"default agent, 1000 episodes",14,5,12.952,35.500,60.000,60,256,5.850,2.517,2.440,186.000,428.000
+max_green_balanced,"default agent, 1000 episodes",14,6,14.956,40.000,50.000,50,282,7.428,2.718,3.603,186.000,428.000
+max_green_balanced,"default agent, 1000 episodes",14,7,15.322,41.900,64.000,63,285,7.457,3.942,2.647,192.000,428.000
+max_green_balanced,"default agent, 1000 episodes",14,8,15.062,38.000,52.000,52,265,6.928,2.333,3.613,192.000,428.000
+max_green_balanced,"default agent, 1000 episodes",14,9,17.118,42.900,72.000,49,298,9.215,3.585,4.745,204.000,428.000
+max_green_balanced,"default agent, 1000 episodes",14,10,14.557,47.000,64.000,63,258,6.623,2.637,3.010,174.000,428.000
+max_green_balanced,"default agent, 1000 episodes",14,11,13.700,41.050,62.000,59,288,6.850,2.663,3.128,180.000,428.000
+max_green_balanced,"default agent, 1000 episodes",14,12,16.871,43.600,65.000,58,301,8.688,2.685,5.043,174.000,428.000
+max_green_balanced,"default agent, 1000 episodes",14,13,26.570,79.500,126.000,93,292,13.993,6.603,6.365,174.000,428.000
+max_green_balanced,"default agent, 1000 episodes",14,14,14.649,41.650,61.000,59,252,6.543,2.777,2.980,180.000,428.000
+max_green_balanced,"default agent, 1000 episodes",14,15,12.438,41.450,67.000,67,259,5.638,2.732,1.973,168.000,428.000
+max_green_balanced,"default agent, 1000 episodes",14,16,12.175,37.600,64.000,64,259,5.458,2.260,2.422,174.000,428.000
+max_green_balanced,"default agent, 1000 episodes",14,17,16.240,38.450,47.000,47,288,7.903,3.327,3.528,192.000,428.000
+max_green_balanced,"default agent, 1000 episodes",14,18,14.519,39.000,63.000,63,275,6.993,2.788,3.173,186.000,428.000
+max_green_balanced,"default agent, 1000 episodes",14,19,20.073,54.000,67.000,63,280,9.635,3.903,4.788,180.000,428.000
+max_green_balanced,"default agent, 1000 episodes",15,0,13.862,40.000,54.000,54,269,6.677,2.500,2.998,174.000,402.000
+max_green_balanced,"default agent, 1000 episodes",15,1,16.685,45.000,72.000,67,300,8.815,4.078,4.062,168.000,402.000
+max_green_balanced,"default agent, 1000 episodes",15,2,15.274,40.000,52.000,50,257,6.975,2.398,3.697,174.000,402.000
+max_green_balanced,"default agent, 1000 episodes",15,3,14.438,39.000,48.000,48,254,6.377,1.912,3.417,174.000,402.000
+max_green_balanced,"default agent, 1000 episodes",15,4,13.208,39.600,49.000,49,267,6.362,2.797,2.522,174.000,402.000
+max_green_balanced,"default agent, 1000 episodes",15,5,12.018,37.500,44.000,44,259,5.428,2.120,2.532,174.000,402.000
+max_green_balanced,"default agent, 1000 episodes",15,6,13.956,38.000,48.000,48,286,6.932,2.405,3.192,180.000,402.000
+max_green_balanced,"default agent, 1000 episodes",15,7,14.534,39.000,69.000,44,281,7.073,3.670,2.450,186.000,402.000
+max_green_balanced,"default agent, 1000 episodes",15,8,13.612,39.000,48.000,48,266,6.262,2.090,3.147,180.000,402.000
+max_green_balanced,"default agent, 1000 episodes",15,9,12.734,37.000,51.000,51,306,6.855,3.148,2.740,180.000,402.000
+max_green_balanced,"default agent, 1000 episodes",15,10,16.227,50.000,66.000,63,255,7.383,2.192,4.137,168.000,402.000
+max_green_balanced,"default agent, 1000 episodes",15,11,13.927,41.000,60.000,51,287,6.963,3.240,2.413,180.000,402.000
+max_green_balanced,"default agent, 1000 episodes",15,12,14.217,39.200,55.000,55,303,7.322,2.572,3.707,180.000,402.000
+max_green_balanced,"default agent, 1000 episodes",15,13,19.139,46.250,76.000,51,302,10.080,4.022,5.087,192.000,402.000
+max_green_balanced,"default agent, 1000 episodes",15,14,13.183,38.000,47.000,46,252,5.888,2.180,2.618,174.000,402.000
+max_green_balanced,"default agent, 1000 episodes",15,15,15.033,40.450,51.000,51,253,6.815,2.898,2.967,174.000,402.000
+max_green_balanced,"default agent, 1000 episodes",15,16,13.654,38.000,51.000,51,257,6.122,1.928,3.500,180.000,402.000
+max_green_balanced,"default agent, 1000 episodes",15,17,14.955,38.000,49.000,44,288,7.278,2.732,3.310,186.000,402.000
+max_green_balanced,"default agent, 1000 episodes",15,18,12.910,38.000,51.000,51,274,6.218,2.220,2.948,174.000,402.000
+max_green_balanced,"default agent, 1000 episodes",15,19,13.701,39.650,47.000,47,275,6.577,2.492,3.022,174.000,402.000
+max_green_balanced,"default agent, 1000 episodes",16,0,14.260,40.600,56.000,56,278,6.868,2.357,3.407,162.000,416.000
+max_green_balanced,"default agent, 1000 episodes",16,1,20.640,46.000,60.000,43,288,10.905,3.597,6.368,192.000,416.000
+max_green_balanced,"default agent, 1000 episodes",16,2,15.555,41.350,56.000,56,258,7.103,2.050,4.185,168.000,416.000
+max_green_balanced,"default agent, 1000 episodes",16,3,13.230,40.000,58.000,58,253,5.843,1.555,3.357,162.000,416.000
+max_green_balanced,"default agent, 1000 episodes",16,4,17.052,48.000,74.000,52,269,8.213,2.387,4.897,180.000,416.000
+max_green_balanced,"default agent, 1000 episodes",16,5,12.483,38.500,56.000,55,253,5.638,2.008,2.692,174.000,416.000
+max_green_balanced,"default agent, 1000 episodes",16,6,16.336,43.000,60.000,56,285,8.113,2.257,4.618,162.000,416.000
+max_green_balanced,"default agent, 1000 episodes",16,7,13.832,39.000,54.000,48,279,6.732,3.223,2.505,186.000,416.000
+max_green_balanced,"default agent, 1000 episodes",16,8,15.457,41.250,62.000,51,263,7.110,1.907,4.115,168.000,416.000
+max_green_balanced,"default agent, 1000 episodes",16,9,18.430,49.900,76.000,49,297,9.922,2.813,6.278,174.000,416.000
+max_green_balanced,"default agent, 1000 episodes",16,10,14.696,39.000,60.000,60,253,6.687,1.845,3.703,168.000,416.000
+max_green_balanced,"default agent, 1000 episodes",16,11,14.597,41.000,56.000,47,289,7.298,2.415,3.552,180.000,416.000
+max_green_balanced,"default agent, 1000 episodes",16,12,16.466,41.000,72.000,56,298,8.480,2.640,4.720,174.000,416.000
+max_green_balanced,"default agent, 1000 episodes",16,13,18.978,48.000,63.000,56,302,9.995,3.483,5.687,168.000,416.000
+max_green_balanced,"default agent, 1000 episodes",16,14,14.019,41.000,60.000,60,252,6.262,1.762,3.518,162.000,416.000
+max_green_balanced,"default agent, 1000 episodes",16,15,13.272,39.000,54.000,54,262,6.017,2.160,3.065,162.000,416.000
+max_green_balanced,"default agent, 1000 episodes",16,16,13.613,38.600,52.000,48,259,6.103,2.145,3.175,180.000,416.000
+max_green_balanced,"default agent, 1000 episodes",16,17,16.366,46.000,65.000,48,288,7.965,2.488,4.290,186.000,416.000
+max_green_balanced,"default agent, 1000 episodes",16,18,16.772,43.600,76.000,56,274,8.078,1.895,5.285,174.000,416.000
+max_green_balanced,"default agent, 1000 episodes",16,19,16.132,43.650,63.000,48,275,7.743,2.363,4.332,174.000,416.000
+max_green_balanced,"default agent, 1000 episodes",17,0,14.609,39.000,56.000,56,275,7.037,2.225,3.622,186.000,408.000
+max_green_balanced,"default agent, 1000 episodes",17,1,21.719,51.200,66.000,46,285,11.475,4.232,6.502,192.000,408.000
+max_green_balanced,"default agent, 1000 episodes",17,2,15.398,43.000,73.000,56,255,7.032,1.803,4.347,168.000,408.000
+max_green_balanced,"default agent, 1000 episodes",17,3,14.042,40.000,50.000,50,254,6.202,2.073,3.240,174.000,408.000
+max_green_balanced,"default agent, 1000 episodes",17,4,13.810,40.600,53.000,53,268,6.652,2.877,2.810,180.000,408.000
+max_green_balanced,"default agent, 1000 episodes",17,5,14.255,39.500,65.000,65,258,6.438,2.055,3.417,174.000,408.000
+max_green_balanced,"default agent, 1000 episodes",17,6,14.547,38.000,48.000,47,281,7.225,2.572,3.618,186.000,408.000
+max_green_balanced,"default agent, 1000 episodes",17,7,14.993,41.000,56.000,55,277,7.297,2.675,3.482,186.000,408.000
+max_green_balanced,"default agent, 1000 episodes",17,8,13.496,39.500,54.000,49,263,6.208,2.183,2.952,180.000,408.000
+max_green_balanced,"default agent, 1000 episodes",17,9,13.347,39.000,61.000,52,307,7.185,2.868,3.298,180.000,408.000
+max_green_balanced,"default agent, 1000 episodes",17,10,13.853,39.000,65.000,65,265,6.303,1.930,3.200,180.000,408.000
+max_green_balanced,"default agent, 1000 episodes",17,11,17.887,49.000,70.000,59,280,8.943,3.505,4.347,186.000,408.000
+max_green_balanced,"default agent, 1000 episodes",17,12,16.181,42.000,58.000,55,302,8.333,2.618,4.637,174.000,408.000
+max_green_balanced,"default agent, 1000 episodes",17,13,18.801,46.000,73.000,48,302,9.902,3.110,5.753,192.000,408.000
+max_green_balanced,"default agent, 1000 episodes",17,14,12.474,37.000,46.000,46,251,5.572,1.933,2.532,186.000,408.000
+max_green_balanced,"default agent, 1000 episodes",17,15,15.136,43.000,72.000,49,249,6.862,2.140,3.980,174.000,408.000
+max_green_balanced,"default agent, 1000 episodes",17,16,15.822,42.000,66.000,66,260,7.093,1.845,4.608,174.000,408.000
+max_green_balanced,"default agent, 1000 episodes",17,17,16.832,43.450,83.000,58,286,8.192,3.045,4.163,192.000,408.000
+max_green_balanced,"default agent, 1000 episodes",17,18,14.682,39.200,55.000,47,275,7.072,2.378,3.635,192.000,408.000
+max_green_balanced,"default agent, 1000 episodes",17,19,16.663,44.650,69.000,57,271,7.998,3.313,3.655,192.000,408.000
+max_green_balanced,"default agent, 1000 episodes",18,0,15.325,38.600,55.000,51,267,7.382,3.197,3.138,192.000,421.000
+max_green_balanced,"default agent, 1000 episodes",18,1,19.763,50.200,68.000,68,294,10.442,4.157,5.508,192.000,421.000
+max_green_balanced,"default agent, 1000 episodes",18,2,12.883,38.350,61.000,49,259,5.883,2.623,2.488,192.000,421.000
+max_green_balanced,"default agent, 1000 episodes",18,3,11.713,38.800,52.000,52,252,5.173,1.825,2.087,180.000,421.000
+max_green_balanced,"default agent, 1000 episodes",18,4,12.979,39.000,57.000,46,266,6.252,3.197,2.017,186.000,421.000
+max_green_balanced,"default agent, 1000 episodes",18,5,13.646,39.000,66.000,53,254,6.163,2.913,2.415,186.000,421.000
+max_green_balanced,"default agent, 1000 episodes",18,6,14.987,39.150,51.000,51,284,7.443,3.162,3.102,192.000,421.000
+max_green_balanced,"default agent, 1000 episodes",18,7,13.425,38.000,56.000,47,282,6.533,3.503,2.172,198.000,421.000
+max_green_balanced,"default agent, 1000 episodes",18,8,12.775,39.000,55.000,55,265,5.877,2.575,2.110,186.000,421.000
+max_green_balanced,"default agent, 1000 episodes",18,9,14.402,38.000,51.000,46,303,7.753,3.963,2.995,192.000,421.000
+max_green_balanced,"default agent, 1000 episodes",18,10,13.022,38.000,50.000,50,264,5.925,2.422,2.403,180.000,421.000
+max_green_balanced,"default agent, 1000 episodes",18,11,14.127,40.000,70.000,47,275,7.063,3.627,2.533,192.000,421.000
+max_green_balanced,"default agent, 1000 episodes",18,12,15.929,40.600,55.000,48,300,8.203,3.022,3.995,186.000,421.000
+max_green_balanced,"default agent, 1000 episodes",18,13,17.209,40.250,67.000,48,302,9.063,4.187,3.770,198.000,421.000
+max_green_balanced,"default agent, 1000 episodes",18,14,11.310,36.000,44.000,43,254,5.052,1.963,2.205,186.000,421.000
+max_green_balanced,"default agent, 1000 episodes",18,15,12.368,39.000,59.000,51,259,5.607,2.845,2.005,180.000,421.000
+max_green_balanced,"default agent, 1000 episodes",18,16,12.647,36.000,62.000,43,259,5.670,2.605,2.308,192.000,421.000
+max_green_balanced,"default agent, 1000 episodes",18,17,14.798,38.450,48.000,47,285,7.202,3.747,2.473,192.000,421.000
+max_green_balanced,"default agent, 1000 episodes",18,18,13.522,39.000,76.000,43,274,6.513,2.972,2.393,192.000,421.000
+max_green_balanced,"default agent, 1000 episodes",18,19,17.236,43.000,76.000,43,278,8.273,4.220,3.313,198.000,421.000
+max_green_balanced,"default agent, 1000 episodes",19,0,12.913,38.600,50.000,50,275,6.220,2.467,2.725,180.000,412.000
+max_green_balanced,"default agent, 1000 episodes",19,1,18.293,48.200,87.000,68,290,9.665,4.905,3.770,180.000,412.000
+max_green_balanced,"default agent, 1000 episodes",19,2,13.679,39.000,61.000,61,255,6.247,2.013,3.318,168.000,412.000
+max_green_balanced,"default agent, 1000 episodes",19,3,14.230,39.000,59.000,44,253,6.285,2.220,3.175,180.000,412.000
+max_green_balanced,"default agent, 1000 episodes",19,4,12.900,39.000,57.000,51,272,6.213,2.947,2.197,180.000,412.000
+max_green_balanced,"default agent, 1000 episodes",19,5,12.613,39.000,54.000,44,261,5.697,2.648,2.290,174.000,412.000
+max_green_balanced,"default agent, 1000 episodes",19,6,13.913,37.150,47.000,47,284,6.910,2.855,2.987,186.000,412.000
+max_green_balanced,"default agent, 1000 episodes",19,7,14.750,40.000,55.000,55,283,7.178,3.535,2.692,192.000,412.000
+max_green_balanced,"default agent, 1000 episodes",19,8,14.420,40.250,49.000,49,269,6.633,2.747,2.788,180.000,412.000
+max_green_balanced,"default agent, 1000 episodes",19,9,12.718,37.900,52.000,51,309,6.847,3.253,2.643,180.000,412.000
+max_green_balanced,"default agent, 1000 episodes",19,10,12.996,38.400,52.000,50,264,5.913,2.512,2.373,180.000,412.000
+max_green_balanced,"default agent, 1000 episodes",19,11,13.003,37.000,51.000,51,281,6.502,2.587,2.787,186.000,412.000
+max_green_balanced,"default agent, 1000 episodes",19,12,15.162,41.000,59.000,46,303,7.808,2.727,4.198,180.000,412.000
+max_green_balanced,"default agent, 1000 episodes",19,13,22.313,53.000,83.000,58,299,11.752,4.712,6.013,198.000,412.000
+max_green_balanced,"default agent, 1000 episodes",19,14,13.567,40.000,62.000,43,254,6.060,2.357,2.882,186.000,412.000
+max_green_balanced,"default agent, 1000 episodes",19,15,12.180,38.000,50.000,50,265,5.522,2.468,2.052,180.000,412.000
+max_green_balanced,"default agent, 1000 episodes",19,16,12.264,37.000,51.000,51,257,5.498,1.950,2.805,174.000,412.000
+max_green_balanced,"default agent, 1000 episodes",19,17,17.795,48.000,88.000,63,283,8.660,4.878,2.810,192.000,412.000
+max_green_balanced,"default agent, 1000 episodes",19,18,13.516,39.000,50.000,46,273,6.510,2.522,3.177,174.000,412.000
+max_green_balanced,"default agent, 1000 episodes",19,19,16.556,40.650,52.000,45,271,7.947,3.405,3.503,192.000,412.000
+max_green_balanced,"strongest agent, 1000 episodes",0,0,10.713,33.000,41.000,41,274,5.160,2.352,1.967,198.000,698.000
+max_green_balanced,"strongest agent, 1000 episodes",0,1,15.905,47.200,62.000,61,305,8.403,2.673,4.682,174.000,698.000
+max_green_balanced,"strongest agent, 1000 episodes",0,2,10.869,33.000,46.000,43,255,4.963,2.183,2.205,210.000,698.000
+max_green_balanced,"strongest agent, 1000 episodes",0,3,9.551,32.000,59.000,59,253,4.218,1.593,1.773,204.000,698.000
+max_green_balanced,"strongest agent, 1000 episodes",0,4,11.048,37.200,49.000,49,275,5.322,2.538,2.073,180.000,698.000
+max_green_balanced,"strongest agent, 1000 episodes",0,5,11.325,33.500,41.000,41,256,5.115,2.050,2.447,204.000,698.000
+max_green_balanced,"strongest agent, 1000 episodes",0,6,13.423,37.000,45.000,45,282,6.667,2.353,3.092,204.000,698.000
+max_green_balanced,"strongest agent, 1000 episodes",0,7,11.908,35.000,51.000,51,280,5.795,2.292,2.290,210.000,698.000
+max_green_balanced,"strongest agent, 1000 episodes",0,8,12.819,38.000,61.000,61,268,5.897,1.970,2.708,186.000,698.000
+max_green_balanced,"strongest agent, 1000 episodes",0,9,13.272,38.000,54.000,54,304,7.145,2.905,3.417,192.000,698.000
+max_green_balanced,"strongest agent, 1000 episodes",0,10,11.308,36.400,46.000,46,264,5.145,2.125,2.033,198.000,698.000
+max_green_balanced,"strongest agent, 1000 episodes",0,11,11.130,36.100,54.000,54,289,5.565,2.285,2.163,198.000,698.000
+max_green_balanced,"strongest agent, 1000 episodes",0,12,14.424,40.600,72.000,71,293,7.428,2.722,3.120,186.000,698.000
+max_green_balanced,"strongest agent, 1000 episodes",0,13,14.199,41.000,55.000,55,310,7.478,2.870,3.512,180.000,698.000
+max_green_balanced,"strongest agent, 1000 episodes",0,14,9.026,31.000,43.000,43,254,4.032,1.532,1.850,204.000,698.000
+max_green_balanced,"strongest agent, 1000 episodes",0,15,11.051,36.450,48.000,44,262,5.010,2.533,1.783,198.000,698.000
+max_green_balanced,"strongest agent, 1000 episodes",0,16,11.472,34.600,43.000,43,259,5.143,2.032,2.363,198.000,698.000
+max_green_balanced,"strongest agent, 1000 episodes",0,17,13.870,41.450,62.000,62,291,6.750,2.863,2.530,198.000,698.000
+max_green_balanced,"strongest agent, 1000 episodes",0,18,12.242,37.600,63.000,48,275,5.897,2.453,2.437,204.000,698.000
+max_green_balanced,"strongest agent, 1000 episodes",0,19,12.455,35.650,49.000,47,272,5.978,2.408,2.813,210.000,698.000
+max_green_balanced,"strongest agent, 1000 episodes",1,0,10.813,33.600,51.000,40,276,5.208,2.190,2.102,198.000,693.000
+max_green_balanced,"strongest agent, 1000 episodes",1,1,15.205,42.000,59.000,59,299,8.033,3.102,3.962,186.000,693.000
+max_green_balanced,"strongest agent, 1000 episodes",1,2,12.628,39.000,60.000,60,259,5.767,2.515,2.328,180.000,693.000
+max_green_balanced,"strongest agent, 1000 episodes",1,3,9.615,31.000,59.000,59,252,4.247,1.600,1.855,210.000,693.000
+max_green_balanced,"strongest agent, 1000 episodes",1,4,12.408,39.000,49.000,49,273,5.977,2.593,2.727,180.000,693.000
+max_green_balanced,"strongest agent, 1000 episodes",1,5,11.410,36.000,59.000,59,256,5.153,1.830,2.703,204.000,693.000
+max_green_balanced,"strongest agent, 1000 episodes",1,6,13.205,37.000,53.000,53,289,6.558,2.388,2.787,198.000,693.000
+max_green_balanced,"strongest agent, 1000 episodes",1,7,11.493,38.000,56.000,56,285,5.593,2.000,2.677,192.000,693.000
+max_green_balanced,"strongest agent, 1000 episodes",1,8,11.529,37.000,61.000,61,268,5.303,1.847,2.155,186.000,693.000
+max_green_balanced,"strongest agent, 1000 episodes",1,9,12.724,38.000,51.000,51,308,6.850,2.520,3.360,186.000,693.000
+max_green_balanced,"strongest agent, 1000 episodes",1,10,11.604,38.000,46.000,46,264,5.280,2.158,2.110,198.000,693.000
+max_green_balanced,"strongest agent, 1000 episodes",1,11,11.610,39.000,61.000,61,283,5.805,2.318,2.210,192.000,693.000
+max_green_balanced,"strongest agent, 1000 episodes",1,12,12.359,38.600,63.000,62,303,6.365,2.115,3.160,180.000,693.000
+max_green_balanced,"strongest agent, 1000 episodes",1,13,12.079,38.250,52.000,52,307,6.362,2.462,3.345,186.000,693.000
+max_green_balanced,"strongest agent, 1000 episodes",1,14,9.216,31.000,43.000,43,254,4.117,1.532,1.912,204.000,693.000
+max_green_balanced,"strongest agent, 1000 episodes",1,15,11.544,36.000,65.000,65,255,5.233,2.073,2.728,192.000,693.000
+max_green_balanced,"strongest agent, 1000 episodes",1,16,11.498,35.000,51.000,51,259,5.155,1.948,2.537,192.000,693.000
+max_green_balanced,"strongest agent, 1000 episodes",1,17,13.545,38.000,69.000,67,288,6.592,2.460,3.147,192.000,693.000
+max_green_balanced,"strongest agent, 1000 episodes",1,18,11.232,34.600,46.000,46,275,5.410,1.965,2.437,204.000,693.000
+max_green_balanced,"strongest agent, 1000 episodes",1,19,13.365,36.650,47.000,47,274,6.415,2.400,3.023,204.000,693.000
+max_green_balanced,"strongest agent, 1000 episodes",2,0,11.927,35.000,45.000,45,277,5.745,2.133,2.757,198.000,681.000
+max_green_balanced,"strongest agent, 1000 episodes",2,1,13.770,41.200,57.000,57,303,7.275,2.073,4.525,192.000,681.000
+max_green_balanced,"strongest agent, 1000 episodes",2,2,12.252,37.350,52.000,52,258,5.595,2.093,2.822,192.000,681.000
+max_green_balanced,"strongest agent, 1000 episodes",2,3,10.408,33.800,59.000,59,255,4.597,1.878,1.842,198.000,681.000
+max_green_balanced,"strongest agent, 1000 episodes",2,4,12.595,33.600,47.000,47,269,6.067,2.283,3.077,210.000,681.000
+max_green_balanced,"strongest agent, 1000 episodes",2,5,12.188,34.000,51.000,43,258,5.505,2.378,2.462,216.000,681.000
+max_green_balanced,"strongest agent, 1000 episodes",2,6,13.091,37.000,45.000,45,288,6.502,2.492,2.967,198.000,681.000
+max_green_balanced,"strongest agent, 1000 episodes",2,7,11.880,38.450,51.000,51,288,5.782,2.023,2.758,198.000,681.000
+max_green_balanced,"strongest agent, 1000 episodes",2,8,11.279,34.000,41.000,41,269,5.188,1.872,2.430,198.000,681.000
+max_green_balanced,"strongest agent, 1000 episodes",2,9,13.529,38.000,55.000,55,306,7.283,2.938,3.383,192.000,681.000
+max_green_balanced,"strongest agent, 1000 episodes",2,10,12.150,34.400,49.000,41,260,5.528,1.800,2.817,210.000,681.000
+max_green_balanced,"strongest agent, 1000 episodes",2,11,10.740,34.000,43.000,43,290,5.370,2.183,2.218,198.000,681.000
+max_green_balanced,"strongest agent, 1000 episodes",2,12,14.489,37.600,53.000,53,301,7.462,2.532,3.820,192.000,681.000
+max_green_balanced,"strongest agent, 1000 episodes",2,13,14.551,38.250,53.000,48,304,7.663,2.753,3.817,192.000,681.000
+max_green_balanced,"strongest agent, 1000 episodes",2,14,9.679,34.000,56.000,48,254,4.323,1.398,2.318,204.000,681.000
+max_green_balanced,"strongest agent, 1000 episodes",2,15,11.857,37.000,62.000,62,259,5.375,2.187,2.453,192.000,681.000
+max_green_balanced,"strongest agent, 1000 episodes",2,16,11.558,37.200,52.000,52,253,5.182,1.863,2.670,198.000,681.000
+max_green_balanced,"strongest agent, 1000 episodes",2,17,12.175,34.000,49.000,41,290,5.925,2.712,2.563,204.000,681.000
+max_green_balanced,"strongest agent, 1000 episodes",2,18,11.851,36.000,51.000,51,274,5.708,2.047,2.645,204.000,681.000
+max_green_balanced,"strongest agent, 1000 episodes",2,19,13.125,36.000,47.000,47,279,6.300,2.315,3.108,192.000,681.000
+max_green_balanced,"strongest agent, 1000 episodes",3,0,11.630,35.000,47.000,47,277,5.602,2.382,2.217,198.000,668.000
+max_green_balanced,"strongest agent, 1000 episodes",3,1,15.502,45.000,63.000,62,301,8.190,3.337,4.102,168.000,668.000
+max_green_balanced,"strongest agent, 1000 episodes",3,2,11.467,33.350,46.000,43,255,5.237,2.253,2.317,210.000,668.000
+max_green_balanced,"strongest agent, 1000 episodes",3,3,11.694,39.000,59.000,59,252,5.165,1.680,2.542,186.000,668.000
+max_green_balanced,"strongest agent, 1000 episodes",3,4,12.730,33.600,60.000,43,267,6.132,2.760,2.573,210.000,668.000
+max_green_balanced,"strongest agent, 1000 episodes",3,5,11.410,36.000,59.000,59,256,5.153,1.830,2.703,204.000,668.000
+max_green_balanced,"strongest agent, 1000 episodes",3,6,13.826,39.000,56.000,56,284,6.867,2.402,3.145,186.000,668.000
+max_green_balanced,"strongest agent, 1000 episodes",3,7,12.116,35.000,51.000,51,280,5.897,2.458,2.268,210.000,668.000
+max_green_balanced,"strongest agent, 1000 episodes",3,8,13.043,38.000,61.000,61,268,6.000,1.998,2.708,186.000,668.000
+max_green_balanced,"strongest agent, 1000 episodes",3,9,12.944,36.900,55.000,55,305,6.968,2.898,3.222,192.000,668.000
+max_green_balanced,"strongest agent, 1000 episodes",3,10,12.212,37.800,53.000,53,260,5.557,2.193,2.645,198.000,668.000
+max_green_balanced,"strongest agent, 1000 episodes",3,11,11.093,35.050,59.000,59,286,5.547,2.472,1.963,198.000,668.000
+max_green_balanced,"strongest agent, 1000 episodes",3,12,12.291,41.000,63.000,62,303,6.330,2.403,2.932,180.000,668.000
+max_green_balanced,"strongest agent, 1000 episodes",3,13,14.114,41.000,55.000,55,310,7.433,2.832,3.453,180.000,668.000
+max_green_balanced,"strongest agent, 1000 episodes",3,14,8.981,31.650,48.000,48,254,4.012,1.430,1.902,204.000,668.000
+max_green_balanced,"strongest agent, 1000 episodes",3,15,11.364,34.000,53.000,53,255,5.152,1.947,2.618,192.000,668.000
+max_green_balanced,"strongest agent, 1000 episodes",3,16,10.903,34.600,51.000,51,259,4.888,1.948,2.288,192.000,668.000
+max_green_balanced,"strongest agent, 1000 episodes",3,17,14.329,49.450,92.000,92,290,6.973,2.713,2.448,180.000,668.000
+max_green_balanced,"strongest agent, 1000 episodes",3,18,11.813,36.000,53.000,53,276,5.690,2.383,2.300,198.000,668.000
+max_green_balanced,"strongest agent, 1000 episodes",3,19,12.455,35.650,49.000,47,272,5.978,2.408,2.813,210.000,668.000
+max_green_balanced,"strongest agent, 1000 episodes",4,0,11.045,36.000,50.000,50,274,5.320,2.192,2.257,198.000,694.000
+max_green_balanced,"strongest agent, 1000 episodes",4,1,15.899,47.000,74.000,58,305,8.400,2.722,4.832,192.000,694.000
+max_green_balanced,"strongest agent, 1000 episodes",4,2,10.799,33.350,46.000,43,257,4.932,2.120,2.153,204.000,694.000
+max_green_balanced,"strongest agent, 1000 episodes",4,3,12.872,41.800,60.000,60,251,5.685,1.875,2.960,192.000,694.000
+max_green_balanced,"strongest agent, 1000 episodes",4,4,11.028,34.600,48.000,48,273,5.312,2.188,2.503,198.000,694.000
+max_green_balanced,"strongest agent, 1000 episodes",4,5,12.391,38.000,59.000,59,256,5.597,1.733,3.185,204.000,694.000
+max_green_balanced,"strongest agent, 1000 episodes",4,6,13.319,37.000,50.000,50,284,6.615,2.448,2.953,204.000,694.000
+max_green_balanced,"strongest agent, 1000 episodes",4,7,10.955,34.000,54.000,54,285,5.332,2.073,2.118,198.000,694.000
+max_green_balanced,"strongest agent, 1000 episodes",4,8,12.888,38.500,61.000,61,268,5.928,2.095,2.572,186.000,694.000
+max_green_balanced,"strongest agent, 1000 episodes",4,9,12.994,37.900,55.000,55,306,6.995,2.840,3.260,192.000,694.000
+max_green_balanced,"strongest agent, 1000 episodes",4,10,11.077,36.000,46.000,41,264,5.040,1.870,2.230,198.000,694.000
+max_green_balanced,"strongest agent, 1000 episodes",4,11,10.770,37.000,54.000,54,291,5.385,2.245,2.130,198.000,694.000
+max_green_balanced,"strongest agent, 1000 episodes",4,12,14.142,39.000,72.000,68,295,7.283,2.770,2.978,186.000,694.000
+max_green_balanced,"strongest agent, 1000 episodes",4,13,14.684,42.250,69.000,69,305,7.733,2.757,3.780,180.000,694.000
+max_green_balanced,"strongest agent, 1000 episodes",4,14,9.496,31.650,43.000,43,253,4.242,1.687,1.897,204.000,694.000
+max_green_balanced,"strongest agent, 1000 episodes",4,15,11.393,37.000,64.000,64,255,5.165,2.158,2.272,192.000,694.000
+max_green_balanced,"strongest agent, 1000 episodes",4,16,10.900,35.000,51.000,51,259,4.887,1.792,2.410,192.000,694.000
+max_green_balanced,"strongest agent, 1000 episodes",4,17,14.154,40.000,69.000,67,289,6.888,2.563,3.315,192.000,694.000
+max_green_balanced,"strongest agent, 1000 episodes",4,18,11.467,35.000,44.000,43,276,5.523,2.177,2.460,198.000,694.000
+max_green_balanced,"strongest agent, 1000 episodes",4,19,13.003,36.650,47.000,47,278,6.242,2.353,3.098,198.000,694.000
+max_green_balanced,"strongest agent, 1000 episodes",5,0,11.817,36.000,47.000,47,276,5.692,2.572,2.103,198.000,691.000
+max_green_balanced,"strongest agent, 1000 episodes",5,1,17.880,54.000,74.000,66,303,9.447,2.417,5.985,174.000,691.000
+max_green_balanced,"strongest agent, 1000 episodes",5,2,11.343,34.000,46.000,46,262,5.180,2.228,2.087,198.000,691.000
+max_green_balanced,"strongest agent, 1000 episodes",5,3,9.615,31.000,59.000,59,252,4.247,1.600,1.855,210.000,691.000
+max_green_balanced,"strongest agent, 1000 episodes",5,4,11.412,35.200,45.000,46,273,5.497,2.345,2.318,198.000,691.000
+max_green_balanced,"strongest agent, 1000 episodes",5,5,11.601,35.000,64.000,64,256,5.240,1.773,2.890,204.000,691.000
+max_green_balanced,"strongest agent, 1000 episodes",5,6,13.289,37.000,53.000,53,289,6.600,2.455,2.762,198.000,691.000
+max_green_balanced,"strongest agent, 1000 episodes",5,7,10.473,36.900,56.000,56,285,5.097,1.915,2.193,192.000,691.000
+max_green_balanced,"strongest agent, 1000 episodes",5,8,11.351,36.250,51.000,49,268,5.222,1.987,2.173,204.000,691.000
+max_green_balanced,"strongest agent, 1000 episodes",5,9,11.681,36.900,51.000,51,306,6.288,2.530,2.725,192.000,691.000
+max_green_balanced,"strongest agent, 1000 episodes",5,10,11.326,37.000,51.000,51,266,5.153,2.265,1.893,198.000,691.000
+max_green_balanced,"strongest agent, 1000 episodes",5,11,11.643,36.000,51.000,51,288,5.822,2.105,2.355,192.000,691.000
+max_green_balanced,"strongest agent, 1000 episodes",5,12,12.359,38.600,63.000,62,303,6.365,2.115,3.160,180.000,691.000
+max_green_balanced,"strongest agent, 1000 episodes",5,13,14.361,47.250,70.000,65,310,7.563,2.808,3.713,162.000,691.000
+max_green_balanced,"strongest agent, 1000 episodes",5,14,9.026,31.000,43.000,43,254,4.032,1.532,1.850,204.000,691.000
+max_green_balanced,"strongest agent, 1000 episodes",5,15,12.544,39.900,63.000,62,260,5.687,2.235,3.072,198.000,691.000
+max_green_balanced,"strongest agent, 1000 episodes",5,16,11.855,37.000,57.000,51,259,5.315,2.210,2.508,192.000,691.000
+max_green_balanced,"strongest agent, 1000 episodes",5,17,14.942,50.000,87.000,87,290,7.272,3.058,2.487,186.000,691.000
+max_green_balanced,"strongest agent, 1000 episodes",5,18,11.595,35.600,47.000,46,275,5.585,1.933,2.670,204.000,691.000
+max_green_balanced,"strongest agent, 1000 episodes",5,19,13.059,36.000,48.000,48,274,6.268,2.508,2.885,204.000,691.000
+max_green_balanced,"strongest agent, 1000 episodes",6,0,10.862,33.000,51.000,39,276,5.232,2.378,2.025,198.000,683.000
+max_green_balanced,"strongest agent, 1000 episodes",6,1,16.091,43.200,82.000,63,302,8.502,2.807,4.750,162.000,683.000
+max_green_balanced,"strongest agent, 1000 episodes",6,2,11.872,34.350,61.000,53,262,5.422,2.577,2.112,198.000,683.000
+max_green_balanced,"strongest agent, 1000 episodes",6,3,9.362,31.000,44.000,44,253,4.135,1.492,1.962,204.000,683.000
+max_green_balanced,"strongest agent, 1000 episodes",6,4,10.858,33.000,58.000,58,273,5.230,2.310,2.038,198.000,683.000
+max_green_balanced,"strongest agent, 1000 episodes",6,5,11.583,33.000,42.000,41,256,5.232,1.845,2.742,204.000,683.000
+max_green_balanced,"strongest agent, 1000 episodes",6,6,12.517,35.000,51.000,51,289,6.217,2.447,2.743,198.000,683.000
+max_green_balanced,"strongest agent, 1000 episodes",6,7,14.510,39.000,64.000,64,279,7.062,2.075,3.707,192.000,683.000
+max_green_balanced,"strongest agent, 1000 episodes",6,8,10.714,34.000,47.000,47,269,4.928,1.963,2.100,204.000,683.000
+max_green_balanced,"strongest agent, 1000 episodes",6,9,13.276,40.000,57.000,53,304,7.147,2.867,3.347,180.000,683.000
+max_green_balanced,"strongest agent, 1000 episodes",6,10,11.363,35.400,53.000,53,266,5.170,1.788,2.755,198.000,683.000
+max_green_balanced,"strongest agent, 1000 episodes",6,11,12.060,41.050,79.000,76,282,6.030,2.163,2.205,186.000,683.000
+max_green_balanced,"strongest agent, 1000 episodes",6,12,12.091,36.600,55.000,55,303,6.227,2.728,2.575,180.000,683.000
+max_green_balanced,"strongest agent, 1000 episodes",6,13,15.241,49.500,77.000,75,307,8.027,2.682,4.027,168.000,683.000
+max_green_balanced,"strongest agent, 1000 episodes",6,14,8.754,31.000,43.000,43,254,3.910,1.337,1.890,204.000,683.000
+max_green_balanced,"strongest agent, 1000 episodes",6,15,11.051,36.450,48.000,44,262,5.010,2.478,1.830,198.000,683.000
+max_green_balanced,"strongest agent, 1000 episodes",6,16,11.777,36.600,57.000,46,257,5.280,1.987,2.572,192.000,683.000
+max_green_balanced,"strongest agent, 1000 episodes",6,17,11.904,36.000,52.000,51,291,5.793,2.350,2.382,198.000,683.000
+max_green_balanced,"strongest agent, 1000 episodes",6,18,11.806,36.000,43.000,43,275,5.687,2.008,2.827,204.000,683.000
+max_green_balanced,"strongest agent, 1000 episodes",6,19,13.590,36.000,47.000,46,274,6.523,2.678,2.848,204.000,683.000
+max_green_balanced,"strongest agent, 1000 episodes",7,0,10.983,33.600,51.000,40,276,5.290,2.210,2.147,198.000,690.000
+max_green_balanced,"strongest agent, 1000 episodes",7,1,18.748,56.000,79.000,63,304,9.905,2.738,5.895,168.000,690.000
+max_green_balanced,"strongest agent, 1000 episodes",7,2,11.343,34.000,46.000,46,262,5.180,2.228,2.087,198.000,690.000
+max_green_balanced,"strongest agent, 1000 episodes",7,3,10.762,33.000,69.000,69,257,4.753,1.793,2.015,198.000,690.000
+max_green_balanced,"strongest agent, 1000 episodes",7,4,11.789,34.600,44.000,44,270,5.678,2.482,2.263,204.000,690.000
+max_green_balanced,"strongest agent, 1000 episodes",7,5,11.325,33.500,41.000,41,256,5.115,2.050,2.447,204.000,690.000
+max_green_balanced,"strongest agent, 1000 episodes",7,6,12.416,38.150,56.000,56,283,6.167,2.298,2.728,186.000,690.000
+max_green_balanced,"strongest agent, 1000 episodes",7,7,12.250,35.000,51.000,51,280,5.962,2.138,2.555,210.000,690.000
+max_green_balanced,"strongest agent, 1000 episodes",7,8,10.949,35.000,62.000,62,268,5.037,1.678,2.343,198.000,690.000
+max_green_balanced,"strongest agent, 1000 episodes",7,9,12.062,37.000,51.000,51,306,6.493,2.535,2.925,192.000,690.000
+max_green_balanced,"strongest agent, 1000 episodes",7,10,11.791,37.000,53.000,53,266,5.365,1.917,2.755,198.000,690.000
+max_green_balanced,"strongest agent, 1000 episodes",7,11,11.010,37.050,56.000,56,286,5.505,1.883,2.187,192.000,690.000
+max_green_balanced,"strongest agent, 1000 episodes",7,12,14.243,38.000,67.000,66,297,7.335,2.815,3.082,186.000,690.000
+max_green_balanced,"strongest agent, 1000 episodes",7,13,13.301,39.000,55.000,53,307,7.005,2.900,3.173,186.000,690.000
+max_green_balanced,"strongest agent, 1000 episodes",7,14,11.343,33.000,57.000,52,254,5.067,1.563,2.722,204.000,690.000
+max_green_balanced,"strongest agent, 1000 episodes",7,15,11.629,33.000,50.000,50,262,5.272,2.230,2.240,198.000,690.000
+max_green_balanced,"strongest agent, 1000 episodes",7,16,12.067,35.000,49.000,42,259,5.410,2.032,2.612,198.000,690.000
+max_green_balanced,"strongest agent, 1000 episodes",7,17,13.682,41.450,62.000,62,291,6.658,2.792,2.485,198.000,690.000
+max_green_balanced,"strongest agent, 1000 episodes",7,18,10.623,38.600,51.000,51,276,5.117,1.870,1.972,186.000,690.000
+max_green_balanced,"strongest agent, 1000 episodes",7,19,13.365,36.650,47.000,47,274,6.415,2.400,3.023,204.000,690.000
+max_green_balanced,"strongest agent, 1000 episodes",8,0,10.720,32.600,41.000,41,274,5.163,2.293,2.012,198.000,692.000
+max_green_balanced,"strongest agent, 1000 episodes",8,1,15.227,45.200,64.000,62,306,8.045,3.255,4.087,174.000,692.000
+max_green_balanced,"strongest agent, 1000 episodes",8,2,11.467,33.350,46.000,43,255,5.237,2.253,2.317,210.000,692.000
+max_green_balanced,"strongest agent, 1000 episodes",8,3,9.717,33.000,59.000,59,254,4.292,1.632,1.667,198.000,692.000
+max_green_balanced,"strongest agent, 1000 episodes",8,4,12.450,35.200,60.000,43,266,5.997,2.655,2.477,210.000,692.000
+max_green_balanced,"strongest agent, 1000 episodes",8,5,9.937,29.500,41.000,41,256,4.488,1.645,2.327,222.000,692.000
+max_green_balanced,"strongest agent, 1000 episodes",8,6,13.446,40.000,61.000,61,287,6.678,2.643,2.787,186.000,692.000
+max_green_balanced,"strongest agent, 1000 episodes",8,7,11.897,38.000,56.000,56,280,5.790,2.357,2.597,192.000,692.000
+max_green_balanced,"strongest agent, 1000 episodes",8,8,11.543,34.250,44.000,44,268,5.310,1.610,2.580,204.000,692.000
+max_green_balanced,"strongest agent, 1000 episodes",8,9,13.529,38.000,55.000,55,306,7.283,2.938,3.383,192.000,692.000
+max_green_balanced,"strongest agent, 1000 episodes",8,10,11.359,37.000,44.000,44,265,5.168,2.097,2.368,198.000,692.000
+max_green_balanced,"strongest agent, 1000 episodes",8,11,10.723,33.050,59.000,59,286,5.362,2.240,2.070,198.000,692.000
+max_green_balanced,"strongest agent, 1000 episodes",8,12,12.291,41.000,63.000,62,303,6.330,2.403,2.932,180.000,692.000
+max_green_balanced,"strongest agent, 1000 episodes",8,13,13.244,41.000,55.000,55,310,6.975,2.633,3.642,180.000,692.000
+max_green_balanced,"strongest agent, 1000 episodes",8,14,8.821,31.000,43.000,43,254,3.940,1.407,1.850,204.000,692.000
+max_green_balanced,"strongest agent, 1000 episodes",8,15,11.364,34.000,53.000,53,255,5.152,1.947,2.618,192.000,692.000
+max_green_balanced,"strongest agent, 1000 episodes",8,16,10.903,34.600,51.000,51,259,4.888,1.948,2.288,192.000,692.000
+max_green_balanced,"strongest agent, 1000 episodes",8,17,12.873,38.000,59.000,59,288,6.265,2.577,2.793,192.000,692.000
+max_green_balanced,"strongest agent, 1000 episodes",8,18,11.813,36.000,53.000,53,276,5.690,2.383,2.300,198.000,692.000
+max_green_balanced,"strongest agent, 1000 episodes",8,19,13.007,35.650,52.000,51,275,6.243,2.430,2.880,204.000,692.000
+max_green_balanced,"strongest agent, 1000 episodes",9,0,10.889,34.000,51.000,40,276,5.245,2.227,2.102,198.000,680.000
+max_green_balanced,"strongest agent, 1000 episodes",9,1,19.407,52.000,76.000,63,298,10.253,2.947,6.227,174.000,680.000
+max_green_balanced,"strongest agent, 1000 episodes",9,2,12.182,36.350,55.000,55,262,5.563,2.430,2.318,180.000,680.000
+max_green_balanced,"strongest agent, 1000 episodes",9,3,9.615,31.000,59.000,59,252,4.247,1.600,1.855,210.000,680.000
+max_green_balanced,"strongest agent, 1000 episodes",9,4,12.460,35.600,43.000,43,265,6.002,2.627,2.393,210.000,680.000
+max_green_balanced,"strongest agent, 1000 episodes",9,5,9.937,29.500,41.000,41,256,4.488,1.645,2.327,222.000,680.000
+max_green_balanced,"strongest agent, 1000 episodes",9,6,13.070,39.300,58.000,58,282,6.492,2.023,3.118,186.000,680.000
+max_green_balanced,"strongest agent, 1000 episodes",9,7,12.699,35.450,48.000,48,279,6.180,2.358,2.703,210.000,680.000
+max_green_balanced,"strongest agent, 1000 episodes",9,8,11.659,37.250,61.000,61,268,5.363,1.770,2.292,186.000,680.000
+max_green_balanced,"strongest agent, 1000 episodes",9,9,12.254,37.000,54.000,54,306,6.597,2.410,3.288,192.000,680.000
+max_green_balanced,"strongest agent, 1000 episodes",9,10,11.308,36.400,46.000,46,264,5.145,2.125,2.033,198.000,680.000
+max_green_balanced,"strongest agent, 1000 episodes",9,11,11.310,37.050,56.000,56,283,5.655,2.198,2.143,192.000,680.000
+max_green_balanced,"strongest agent, 1000 episodes",9,12,13.392,38.000,67.000,63,297,6.897,2.470,3.027,186.000,680.000
+max_green_balanced,"strongest agent, 1000 episodes",9,13,14.468,49.250,71.000,68,306,7.620,2.510,3.935,168.000,680.000
+max_green_balanced,"strongest agent, 1000 episodes",9,14,9.090,31.650,49.000,43,254,4.060,1.428,1.933,204.000,680.000
+max_green_balanced,"strongest agent, 1000 episodes",9,15,12.324,38.450,67.000,67,254,5.587,2.357,2.537,192.000,680.000
+max_green_balanced,"strongest agent, 1000 episodes",9,16,10.758,35.200,61.000,61,258,4.823,1.808,2.502,198.000,680.000
+max_green_balanced,"strongest agent, 1000 episodes",9,17,13.545,38.000,69.000,67,288,6.592,2.460,3.147,192.000,680.000
+max_green_balanced,"strongest agent, 1000 episodes",9,18,11.329,37.600,56.000,56,276,5.457,1.793,2.412,192.000,680.000
+max_green_balanced,"strongest agent, 1000 episodes",9,19,13.365,36.650,47.000,47,274,6.415,2.400,3.023,204.000,680.000
+max_green_balanced,"strongest agent, 1000 episodes",10,0,10.747,33.600,41.000,41,274,5.177,2.387,1.950,198.000,681.000
+max_green_balanced,"strongest agent, 1000 episodes",10,1,16.934,48.000,68.000,67,298,8.947,3.690,4.553,168.000,681.000
+max_green_balanced,"strongest agent, 1000 episodes",10,2,12.186,34.000,64.000,53,262,5.565,2.392,2.287,180.000,681.000
+max_green_balanced,"strongest agent, 1000 episodes",10,3,10.102,31.000,44.000,44,252,4.462,1.412,2.412,210.000,681.000
+max_green_balanced,"strongest agent, 1000 episodes",10,4,10.446,33.600,46.000,46,269,5.032,1.975,2.267,192.000,681.000
+max_green_balanced,"strongest agent, 1000 episodes",10,5,9.819,29.000,39.000,39,256,4.435,1.730,2.173,222.000,681.000
+max_green_balanced,"strongest agent, 1000 episodes",10,6,12.584,38.000,53.000,47,287,6.250,2.215,3.013,192.000,681.000
+max_green_balanced,"strongest agent, 1000 episodes",10,7,13.079,37.450,59.000,59,283,6.365,1.880,3.273,198.000,681.000
+max_green_balanced,"strongest agent, 1000 episodes",10,8,10.620,33.000,45.000,43,268,4.885,1.963,2.047,204.000,681.000
+max_green_balanced,"strongest agent, 1000 episodes",10,9,14.641,39.000,51.000,51,304,7.882,3.108,3.838,192.000,681.000
+max_green_balanced,"strongest agent, 1000 episodes",10,10,11.593,37.000,53.000,53,265,5.275,1.972,2.698,198.000,681.000
+max_green_balanced,"strongest agent, 1000 episodes",10,11,11.540,40.050,54.000,54,286,5.770,2.413,2.307,180.000,681.000
+max_green_balanced,"strongest agent, 1000 episodes",10,12,13.686,42.600,67.000,63,297,7.048,2.520,3.155,168.000,681.000
+max_green_balanced,"strongest agent, 1000 episodes",10,13,14.807,42.000,62.000,62,310,7.798,3.083,3.498,180.000,681.000
+max_green_balanced,"strongest agent, 1000 episodes",10,14,8.754,31.000,43.000,43,254,3.910,1.337,1.890,204.000,681.000
+max_green_balanced,"strongest agent, 1000 episodes",10,15,11.890,37.000,48.000,48,256,5.390,1.978,2.752,192.000,681.000
+max_green_balanced,"strongest agent, 1000 episodes",10,16,11.844,38.000,53.000,53,259,5.310,1.773,2.798,174.000,681.000
+max_green_balanced,"strongest agent, 1000 episodes",10,17,14.267,38.000,61.000,61,291,6.943,2.565,3.525,198.000,681.000
+max_green_balanced,"strongest agent, 1000 episodes",10,18,11.637,35.000,47.000,46,276,5.605,1.987,2.612,198.000,681.000
+max_green_balanced,"strongest agent, 1000 episodes",10,19,11.545,35.650,44.000,43,272,5.542,2.283,2.480,192.000,681.000
+max_green_balanced,"strongest agent, 1000 episodes",11,0,10.211,33.000,47.000,47,274,4.918,2.363,1.820,198.000,692.000
+max_green_balanced,"strongest agent, 1000 episodes",11,1,15.079,47.200,66.000,66,304,7.967,2.505,4.565,174.000,692.000
+max_green_balanced,"strongest agent, 1000 episodes",11,2,12.774,38.350,60.000,60,262,5.833,2.657,2.337,180.000,692.000
+max_green_balanced,"strongest agent, 1000 episodes",11,3,9.551,32.000,59.000,59,253,4.218,1.593,1.773,204.000,692.000
+max_green_balanced,"strongest agent, 1000 episodes",11,4,12.467,34.600,44.000,43,269,6.005,2.582,2.655,210.000,692.000
+max_green_balanced,"strongest agent, 1000 episodes",11,5,9.937,29.500,41.000,41,256,4.488,1.645,2.327,222.000,692.000
+max_green_balanced,"strongest agent, 1000 episodes",11,6,13.319,37.000,50.000,50,284,6.615,2.448,2.953,204.000,692.000
+max_green_balanced,"strongest agent, 1000 episodes",11,7,12.171,35.000,46.000,46,279,5.923,2.417,2.388,210.000,692.000
+max_green_balanced,"strongest agent, 1000 episodes",11,8,11.438,35.000,61.000,61,268,5.262,2.183,1.955,204.000,692.000
+max_green_balanced,"strongest agent, 1000 episodes",11,9,13.235,38.000,54.000,54,303,7.125,2.907,3.460,192.000,692.000
+max_green_balanced,"strongest agent, 1000 episodes",11,10,11.326,37.000,51.000,51,266,5.153,2.265,1.893,198.000,692.000
+max_green_balanced,"strongest agent, 1000 episodes",11,11,10.770,34.150,54.000,54,291,5.385,2.158,2.113,198.000,692.000
+max_green_balanced,"strongest agent, 1000 episodes",11,12,14.929,41.000,67.000,63,297,7.688,2.737,3.580,186.000,692.000
+max_green_balanced,"strongest agent, 1000 episodes",11,13,14.190,41.250,55.000,55,310,7.473,2.822,3.478,180.000,692.000
+max_green_balanced,"strongest agent, 1000 episodes",11,14,9.026,31.000,43.000,43,254,4.032,1.532,1.850,204.000,692.000
+max_green_balanced,"strongest agent, 1000 episodes",11,15,14.004,45.450,83.000,68,255,6.348,2.572,3.445,198.000,692.000
+max_green_balanced,"strongest agent, 1000 episodes",11,16,11.201,34.600,61.000,61,258,5.022,2.307,2.193,198.000,692.000
+max_green_balanced,"strongest agent, 1000 episodes",11,17,14.808,50.000,87.000,87,290,7.207,3.073,2.452,186.000,692.000
+max_green_balanced,"strongest agent, 1000 episodes",11,18,12.176,36.000,68.000,48,275,5.865,2.460,2.430,204.000,692.000
+max_green_balanced,"strongest agent, 1000 episodes",11,19,13.028,35.650,48.000,48,275,6.253,2.532,2.885,204.000,692.000
+max_green_balanced,"strongest agent, 1000 episodes",12,0,12.062,36.000,43.000,43,274,5.810,2.508,2.418,198.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",12,1,14.382,39.000,54.000,54,298,7.598,2.672,4.098,174.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",12,2,10.496,33.000,51.000,51,255,4.793,1.833,2.385,192.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",12,3,10.068,31.000,44.000,44,254,4.447,1.482,2.348,210.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",12,4,11.606,33.000,52.000,48,267,5.590,2.493,2.370,204.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",12,5,11.358,33.500,44.000,44,256,5.130,1.972,2.533,204.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",12,6,12.869,39.150,58.000,58,289,6.392,2.508,2.637,192.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",12,7,15.565,43.000,64.000,64,283,7.575,2.872,3.328,186.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",12,8,12.304,33.000,49.000,48,265,5.660,2.438,2.358,210.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",12,9,13.632,37.000,53.000,43,308,7.338,2.955,3.500,198.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",12,10,11.553,34.800,53.000,53,265,5.257,1.957,2.650,198.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",12,11,12.420,37.050,57.000,50,288,6.210,2.567,2.818,198.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",12,12,14.081,39.600,58.000,53,300,7.252,3.085,3.153,186.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",12,13,18.165,51.500,83.000,75,310,9.567,3.170,4.865,162.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",12,14,9.060,31.000,43.000,43,254,4.047,1.482,1.890,204.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",12,15,11.386,33.000,53.000,53,256,5.162,2.173,2.633,210.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",12,16,11.112,34.600,42.000,42,259,4.982,1.752,2.597,192.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",12,17,13.178,36.450,48.000,48,290,6.413,2.862,2.660,204.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",12,18,12.799,38.000,56.000,56,273,6.165,2.287,2.993,204.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",12,19,13.726,37.650,50.000,50,275,6.588,2.368,3.313,204.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",13,0,11.325,35.000,47.000,47,277,5.455,2.400,2.175,198.000,664.000
+max_green_balanced,"strongest agent, 1000 episodes",13,1,15.483,41.200,59.000,59,299,8.180,3.375,3.908,192.000,664.000
+max_green_balanced,"strongest agent, 1000 episodes",13,2,10.675,33.350,43.000,43,255,4.875,2.070,2.178,210.000,664.000
+max_green_balanced,"strongest agent, 1000 episodes",13,3,10.351,33.000,49.000,49,252,4.572,1.968,1.825,210.000,664.000
+max_green_balanced,"strongest agent, 1000 episodes",13,4,12.927,34.000,60.000,43,267,6.227,2.767,2.640,210.000,664.000
+max_green_balanced,"strongest agent, 1000 episodes",13,5,10.015,31.500,41.000,41,255,4.523,1.680,2.377,228.000,664.000
+max_green_balanced,"strongest agent, 1000 episodes",13,6,13.319,37.000,50.000,50,284,6.615,2.448,2.953,204.000,664.000
+max_green_balanced,"strongest agent, 1000 episodes",13,7,12.171,35.000,46.000,46,279,5.923,2.417,2.388,210.000,664.000
+max_green_balanced,"strongest agent, 1000 episodes",13,8,10.967,35.250,51.000,44,268,5.045,1.908,2.057,204.000,664.000
+max_green_balanced,"strongest agent, 1000 episodes",13,9,12.604,36.900,55.000,55,307,6.785,3.138,2.675,198.000,664.000
+max_green_balanced,"strongest agent, 1000 episodes",13,10,12.081,36.400,56.000,56,265,5.497,2.218,2.422,198.000,664.000
+max_green_balanced,"strongest agent, 1000 episodes",13,11,10.860,37.000,54.000,54,291,5.430,2.245,2.122,198.000,664.000
+max_green_balanced,"strongest agent, 1000 episodes",13,12,13.576,38.000,53.000,53,300,6.992,2.387,3.550,192.000,664.000
+max_green_balanced,"strongest agent, 1000 episodes",13,13,14.294,41.000,55.000,55,309,7.528,2.870,3.562,180.000,664.000
+max_green_balanced,"strongest agent, 1000 episodes",13,14,9.164,31.000,43.000,43,254,4.093,1.532,1.912,204.000,664.000
+max_green_balanced,"strongest agent, 1000 episodes",13,15,12.618,41.000,62.000,62,261,5.720,2.463,2.925,198.000,664.000
+max_green_balanced,"strongest agent, 1000 episodes",13,16,10.903,34.600,51.000,51,259,4.888,1.948,2.288,192.000,664.000
+max_green_balanced,"strongest agent, 1000 episodes",13,17,13.592,38.000,64.000,62,288,6.615,2.432,3.223,192.000,664.000
+max_green_balanced,"strongest agent, 1000 episodes",13,18,12.242,37.600,63.000,48,275,5.897,2.453,2.437,204.000,664.000
+max_green_balanced,"strongest agent, 1000 episodes",13,19,12.455,35.650,49.000,47,272,5.978,2.408,2.813,210.000,664.000
+max_green_balanced,"strongest agent, 1000 episodes",14,0,10.830,33.600,41.000,41,274,5.217,2.387,1.982,198.000,674.000
+max_green_balanced,"strongest agent, 1000 episodes",14,1,15.776,43.000,76.000,63,301,8.335,3.238,4.528,174.000,674.000
+max_green_balanced,"strongest agent, 1000 episodes",14,2,12.427,35.000,59.000,53,262,5.675,2.363,2.453,180.000,674.000
+max_green_balanced,"strongest agent, 1000 episodes",14,3,10.302,33.000,45.000,45,256,4.550,1.345,2.372,192.000,674.000
+max_green_balanced,"strongest agent, 1000 episodes",14,4,11.865,35.000,49.000,49,269,5.715,2.405,2.418,192.000,674.000
+max_green_balanced,"strongest agent, 1000 episodes",14,5,9.819,29.000,39.000,39,256,4.435,1.730,2.173,222.000,674.000
+max_green_balanced,"strongest agent, 1000 episodes",14,6,12.426,38.000,53.000,47,288,6.172,2.287,2.872,192.000,674.000
+max_green_balanced,"strongest agent, 1000 episodes",14,7,14.428,39.450,64.000,64,280,7.022,2.185,3.465,192.000,674.000
+max_green_balanced,"strongest agent, 1000 episodes",14,8,10.634,33.000,47.000,47,270,4.892,2.045,1.972,198.000,674.000
+max_green_balanced,"strongest agent, 1000 episodes",14,9,13.080,36.000,42.000,42,305,7.042,2.723,3.573,192.000,674.000
+max_green_balanced,"strongest agent, 1000 episodes",14,10,11.352,34.400,53.000,53,266,5.165,1.682,2.888,198.000,674.000
+max_green_balanced,"strongest agent, 1000 episodes",14,11,13.603,43.150,70.000,70,280,6.802,2.493,2.697,168.000,674.000
+max_green_balanced,"strongest agent, 1000 episodes",14,12,12.773,37.000,48.000,48,302,6.578,2.337,3.218,174.000,674.000
+max_green_balanced,"strongest agent, 1000 episodes",14,13,14.095,43.000,60.000,58,310,7.423,3.468,2.822,180.000,674.000
+max_green_balanced,"strongest agent, 1000 episodes",14,14,8.754,31.000,43.000,43,254,3.910,1.337,1.890,204.000,674.000
+max_green_balanced,"strongest agent, 1000 episodes",14,15,11.419,37.000,64.000,64,255,5.177,2.157,2.285,192.000,674.000
+max_green_balanced,"strongest agent, 1000 episodes",14,16,11.926,36.000,57.000,57,259,5.347,2.033,2.655,174.000,674.000
+max_green_balanced,"strongest agent, 1000 episodes",14,17,12.346,39.000,55.000,55,288,6.008,2.330,2.622,186.000,674.000
+max_green_balanced,"strongest agent, 1000 episodes",14,18,11.651,34.000,43.000,42,276,5.612,2.327,2.430,210.000,674.000
+max_green_balanced,"strongest agent, 1000 episodes",14,19,13.500,34.650,48.000,44,278,6.480,2.602,3.237,198.000,674.000
+max_green_balanced,"strongest agent, 1000 episodes",15,0,12.007,36.600,53.000,53,279,5.783,2.462,2.298,198.000,682.000
+max_green_balanced,"strongest agent, 1000 episodes",15,1,17.372,46.200,63.000,62,301,9.178,2.625,5.723,174.000,682.000
+max_green_balanced,"strongest agent, 1000 episodes",15,2,11.416,33.350,53.000,53,259,5.213,2.342,2.230,210.000,682.000
+max_green_balanced,"strongest agent, 1000 episodes",15,3,9.943,31.000,59.000,59,251,4.392,1.778,1.805,210.000,682.000
+max_green_balanced,"strongest agent, 1000 episodes",15,4,12.180,33.000,43.000,43,268,5.867,2.707,2.383,210.000,682.000
+max_green_balanced,"strongest agent, 1000 episodes",15,5,9.937,29.500,41.000,41,256,4.488,1.645,2.327,222.000,682.000
+max_green_balanced,"strongest agent, 1000 episodes",15,6,13.215,37.000,45.000,45,282,6.563,2.300,3.102,204.000,682.000
+max_green_balanced,"strongest agent, 1000 episodes",15,7,12.548,38.000,63.000,63,288,6.107,2.598,2.705,198.000,682.000
+max_green_balanced,"strongest agent, 1000 episodes",15,8,11.674,37.250,61.000,61,270,5.370,1.852,2.217,180.000,682.000
+max_green_balanced,"strongest agent, 1000 episodes",15,9,12.486,36.900,54.000,54,304,6.722,2.598,3.217,192.000,682.000
+max_green_balanced,"strongest agent, 1000 episodes",15,10,11.773,35.400,46.000,46,260,5.357,2.065,2.408,210.000,682.000
+max_green_balanced,"strongest agent, 1000 episodes",15,11,10.100,36.000,48.000,48,286,5.050,1.925,2.212,198.000,682.000
+max_green_balanced,"strongest agent, 1000 episodes",15,12,13.754,38.000,57.000,53,297,7.083,2.415,3.348,192.000,682.000
+max_green_balanced,"strongest agent, 1000 episodes",15,13,13.386,42.250,58.000,58,309,7.050,2.810,3.175,180.000,682.000
+max_green_balanced,"strongest agent, 1000 episodes",15,14,9.310,32.000,53.000,53,254,4.158,1.487,2.065,204.000,682.000
+max_green_balanced,"strongest agent, 1000 episodes",15,15,12.125,41.450,64.000,63,260,5.497,2.160,2.932,198.000,682.000
+max_green_balanced,"strongest agent, 1000 episodes",15,16,11.524,36.000,48.000,48,258,5.167,1.938,2.662,198.000,682.000
+max_green_balanced,"strongest agent, 1000 episodes",15,17,13.449,37.450,64.000,62,287,6.545,2.530,2.920,198.000,682.000
+max_green_balanced,"strongest agent, 1000 episodes",15,18,11.516,34.000,48.000,48,274,5.547,2.063,2.518,204.000,682.000
+max_green_balanced,"strongest agent, 1000 episodes",15,19,13.385,36.000,47.000,47,274,6.425,2.490,2.928,204.000,682.000
+max_green_balanced,"strongest agent, 1000 episodes",16,0,11.619,34.000,53.000,47,277,5.597,2.098,2.623,198.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",16,1,17.618,52.400,79.000,63,301,9.308,2.888,5.468,192.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",16,2,11.474,34.000,46.000,43,255,5.240,2.138,2.502,210.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",16,3,10.000,32.800,69.000,69,253,4.417,1.435,1.960,204.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",16,4,10.630,34.000,48.000,48,273,5.120,2.083,2.220,198.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",16,5,10.273,30.500,41.000,41,256,4.640,1.607,2.553,222.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",16,6,13.319,37.000,50.000,50,284,6.615,2.448,2.953,204.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",16,7,11.935,35.000,46.000,46,279,5.808,2.088,2.537,210.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",16,8,12.304,38.250,61.000,61,268,5.660,2.097,2.332,204.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",16,9,13.207,36.900,55.000,55,308,7.110,2.885,3.357,204.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",16,10,11.498,36.400,46.000,42,264,5.232,1.823,2.368,198.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",16,11,11.450,35.000,54.000,54,277,5.725,2.207,2.565,210.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",16,12,14.589,38.600,63.000,63,296,7.513,2.725,3.490,192.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",16,13,14.532,42.250,60.000,60,310,7.653,2.957,3.563,180.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",16,14,9.332,32.000,43.000,43,254,4.168,1.677,1.850,204.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",16,15,10.739,31.450,53.000,53,255,4.868,1.900,2.607,210.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",16,16,10.721,34.000,61.000,61,258,4.807,1.897,2.400,198.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",16,17,12.140,36.900,53.000,52,288,5.908,2.737,2.548,204.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",16,18,12.329,33.600,43.000,43,276,5.938,2.203,2.840,210.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",16,19,12.719,35.650,47.000,47,275,6.105,2.157,3.252,210.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",17,0,13.135,40.000,73.000,73,275,6.327,3.142,2.403,192.000,671.000
+max_green_balanced,"strongest agent, 1000 episodes",17,1,16.265,46.200,72.000,62,301,8.593,2.915,4.663,192.000,671.000
+max_green_balanced,"strongest agent, 1000 episodes",17,2,10.675,33.350,43.000,43,255,4.875,2.070,2.178,210.000,671.000
+max_green_balanced,"strongest agent, 1000 episodes",17,3,9.717,33.000,59.000,59,254,4.292,1.632,1.667,198.000,671.000
+max_green_balanced,"strongest agent, 1000 episodes",17,4,11.834,33.600,49.000,43,269,5.700,2.613,2.222,210.000,671.000
+max_green_balanced,"strongest agent, 1000 episodes",17,5,9.937,29.500,41.000,41,256,4.488,1.645,2.327,222.000,671.000
+max_green_balanced,"strongest agent, 1000 episodes",17,6,12.171,35.150,45.000,44,288,6.045,2.335,2.600,192.000,671.000
+max_green_balanced,"strongest agent, 1000 episodes",17,7,13.305,37.000,43.000,42,288,6.475,2.725,2.613,198.000,671.000
+max_green_balanced,"strongest agent, 1000 episodes",17,8,13.507,41.000,97.000,97,268,6.213,1.975,2.420,180.000,671.000
+max_green_balanced,"strongest agent, 1000 episodes",17,9,12.502,37.000,45.000,44,307,6.730,3.262,2.557,198.000,671.000
+max_green_balanced,"strongest agent, 1000 episodes",17,10,12.212,37.800,53.000,53,260,5.557,2.193,2.645,198.000,671.000
+max_green_balanced,"strongest agent, 1000 episodes",17,11,11.070,36.000,59.000,59,289,5.535,2.275,2.225,198.000,671.000
+max_green_balanced,"strongest agent, 1000 episodes",17,12,14.239,39.000,67.000,66,297,7.333,2.638,3.160,186.000,671.000
+max_green_balanced,"strongest agent, 1000 episodes",17,13,14.199,41.000,55.000,55,310,7.478,2.870,3.512,180.000,671.000
+max_green_balanced,"strongest agent, 1000 episodes",17,14,9.664,33.650,50.000,48,254,4.317,1.777,1.813,204.000,671.000
+max_green_balanced,"strongest agent, 1000 episodes",17,15,10.342,34.450,44.000,44,262,4.688,2.305,1.798,198.000,671.000
+max_green_balanced,"strongest agent, 1000 episodes",17,16,11.472,34.600,43.000,43,259,5.143,2.032,2.363,198.000,671.000
+max_green_balanced,"strongest agent, 1000 episodes",17,17,14.329,49.450,92.000,92,290,6.973,2.713,2.448,180.000,671.000
+max_green_balanced,"strongest agent, 1000 episodes",17,18,11.941,38.000,63.000,51,276,5.752,2.395,2.370,198.000,671.000
+max_green_balanced,"strongest agent, 1000 episodes",17,19,12.938,36.000,52.000,51,278,6.210,2.412,2.937,198.000,671.000
+max_green_balanced,"strongest agent, 1000 episodes",18,0,10.824,33.000,51.000,40,276,5.213,2.267,2.072,198.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",18,1,18.148,52.200,79.000,63,297,9.588,3.113,5.538,192.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",18,2,11.343,34.000,46.000,46,262,5.180,2.228,2.087,198.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",18,3,9.615,31.000,59.000,59,252,4.247,1.600,1.855,210.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",18,4,12.875,37.600,49.000,48,272,6.202,2.973,2.393,198.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",18,5,9.937,29.500,41.000,41,256,4.488,1.645,2.327,222.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",18,6,13.070,39.300,58.000,58,282,6.492,2.023,3.118,186.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",18,7,11.973,35.000,46.000,46,279,5.827,2.063,2.532,210.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",18,8,10.967,35.250,51.000,44,268,5.045,1.908,2.057,204.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",18,9,12.062,37.000,51.000,51,306,6.493,2.535,2.925,192.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",18,10,11.308,36.400,46.000,46,264,5.145,2.125,2.033,198.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",18,11,11.090,36.000,46.000,46,289,5.545,2.240,2.110,198.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",18,12,14.220,39.000,67.000,63,297,7.323,2.687,3.160,186.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",18,13,13.984,43.250,66.000,63,304,7.365,2.487,4.037,174.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",18,14,9.026,31.000,43.000,43,254,4.032,1.532,1.850,204.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",18,15,10.739,35.000,46.000,46,262,4.868,2.215,2.222,204.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",18,16,11.498,35.000,51.000,51,259,5.155,1.948,2.537,192.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",18,17,12.466,34.450,49.000,49,290,6.067,2.860,2.628,204.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",18,18,11.329,37.600,56.000,56,276,5.457,1.793,2.412,192.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",18,19,13.365,36.650,47.000,47,274,6.415,2.400,3.023,204.000,687.000
+max_green_balanced,"strongest agent, 1000 episodes",19,0,10.851,33.600,45.000,45,274,5.227,2.328,1.973,198.000,700.000
+max_green_balanced,"strongest agent, 1000 episodes",19,1,17.861,51.200,79.000,63,299,9.437,3.573,5.165,174.000,700.000
+max_green_balanced,"strongest agent, 1000 episodes",19,2,11.467,33.350,46.000,43,255,5.237,2.253,2.317,210.000,700.000
+max_green_balanced,"strongest agent, 1000 episodes",19,3,10.434,33.000,59.000,59,257,4.608,1.888,1.827,198.000,700.000
+max_green_balanced,"strongest agent, 1000 episodes",19,4,12.042,34.600,70.000,53,271,5.800,2.628,2.317,204.000,700.000
+max_green_balanced,"strongest agent, 1000 episodes",19,5,11.469,33.500,44.000,44,256,5.180,2.023,2.547,204.000,700.000
+max_green_balanced,"strongest agent, 1000 episodes",19,6,12.567,39.000,58.000,58,287,6.242,2.383,2.525,192.000,700.000
+max_green_balanced,"strongest agent, 1000 episodes",19,7,12.432,36.350,71.000,71,287,6.050,2.522,2.102,198.000,700.000
+max_green_balanced,"strongest agent, 1000 episodes",19,8,13.178,43.250,92.000,92,265,6.062,2.063,2.260,174.000,700.000
+max_green_balanced,"strongest agent, 1000 episodes",19,9,12.994,37.900,55.000,55,306,6.995,2.840,3.260,192.000,700.000
+max_green_balanced,"strongest agent, 1000 episodes",19,10,11.103,36.000,44.000,44,264,5.052,2.162,2.102,198.000,700.000
+max_green_balanced,"strongest agent, 1000 episodes",19,11,11.243,38.000,59.000,59,284,5.622,2.407,2.180,198.000,700.000
+max_green_balanced,"strongest agent, 1000 episodes",19,12,12.608,41.000,61.000,61,303,6.493,2.642,2.720,180.000,700.000
+max_green_balanced,"strongest agent, 1000 episodes",19,13,12.820,39.250,65.000,65,307,6.752,3.065,2.892,180.000,700.000
+max_green_balanced,"strongest agent, 1000 episodes",19,14,8.981,31.650,48.000,48,254,4.012,1.430,1.902,204.000,700.000
+max_green_balanced,"strongest agent, 1000 episodes",19,15,11.515,35.900,56.000,56,262,5.220,2.357,2.238,186.000,700.000
+max_green_balanced,"strongest agent, 1000 episodes",19,16,11.472,34.600,43.000,43,259,5.143,2.032,2.363,198.000,700.000
+max_green_balanced,"strongest agent, 1000 episodes",19,17,12.062,36.000,50.000,50,290,5.870,2.613,2.483,198.000,700.000
+max_green_balanced,"strongest agent, 1000 episodes",19,18,11.924,36.600,73.000,48,275,5.743,2.602,2.223,204.000,700.000
+max_green_balanced,"strongest agent, 1000 episodes",19,19,13.438,36.000,54.000,48,275,6.450,2.613,2.912,204.000,700.000
+max_green_balanced,Fixed-time,-1,0,23.768,64.000,85.000,73,262,11.448,3.797,6.360,102.000,
+max_green_balanced,Fixed-time,-1,1,29.719,73.200,108.000,75,287,15.702,4.678,9.952,102.000,
+max_green_balanced,Fixed-time,-1,2,27.292,76.050,109.000,75,250,12.463,3.710,7.707,102.000,
+max_green_balanced,Fixed-time,-1,3,23.242,62.000,71.000,71,251,10.265,2.987,5.725,102.000,
+max_green_balanced,Fixed-time,-1,4,22.644,65.000,75.000,73,260,10.907,3.963,5.507,102.000,
+max_green_balanced,Fixed-time,-1,5,22.487,63.000,71.000,71,246,10.157,3.613,5.432,102.000,
+max_green_balanced,Fixed-time,-1,6,27.121,68.000,90.000,73,269,13.470,3.320,8.597,102.000,
+max_green_balanced,Fixed-time,-1,7,26.825,68.000,87.000,73,282,13.055,4.995,6.528,102.000,
+max_green_balanced,Fixed-time,-1,8,26.011,64.000,73.000,73,254,11.965,3.682,6.780,102.000,
+max_green_balanced,Fixed-time,-1,9,23.229,65.900,80.000,73,295,12.505,5.040,6.270,102.000,
+max_green_balanced,Fixed-time,-1,10,24.557,66.000,73.000,73,247,11.173,3.670,5.865,102.000,
+max_green_balanced,Fixed-time,-1,11,25.293,65.000,73.000,73,271,12.647,4.225,6.665,102.000,
+max_green_balanced,Fixed-time,-1,12,34.123,82.200,121.000,75,281,17.573,4.605,11.393,102.000,
+max_green_balanced,Fixed-time,-1,13,42.649,110.000,170.000,75,285,22.462,4.868,16.453,102.000,
+max_green_balanced,Fixed-time,-1,14,26.119,64.000,74.000,73,249,11.667,3.548,6.755,102.000,
+max_green_balanced,Fixed-time,-1,15,23.706,64.450,86.000,73,245,10.747,4.082,5.902,102.000,
+max_green_balanced,Fixed-time,-1,16,23.480,67.200,85.000,73,250,10.527,3.192,6.133,102.000,
+max_green_balanced,Fixed-time,-1,17,24.366,68.000,80.000,73,282,11.858,4.858,5.685,102.000,
+max_green_balanced,Fixed-time,-1,18,26.543,66.000,76.000,73,262,12.785,4.347,7.070,102.000,
+max_green_balanced,Fixed-time,-1,19,29.007,70.000,108.000,73,268,13.923,4.895,7.747,102.000,
+max_green_balanced,Queue-based,-1,0,17.021,49.000,70.000,35,260,8.198,3.002,4.657,234.000,
+max_green_balanced,Queue-based,-1,1,34.003,79.000,122.000,40,273,17.965,4.825,12.513,228.000,
+max_green_balanced,Queue-based,-1,2,16.974,48.000,67.000,53,257,7.752,2.110,5.227,216.000,
+max_green_balanced,Queue-based,-1,3,18.921,52.000,68.000,33,242,8.357,1.443,6.265,234.000,
+max_green_balanced,Queue-based,-1,4,16.965,50.600,62.000,37,260,8.172,2.875,4.675,234.000,
+max_green_balanced,Queue-based,-1,5,16.502,42.500,56.000,33,255,7.453,1.803,5.153,234.000,
+max_green_balanced,Queue-based,-1,6,24.396,55.000,69.000,38,274,12.117,2.863,8.472,228.000,
+max_green_balanced,Queue-based,-1,7,20.856,50.450,64.000,35,283,10.150,3.948,5.422,234.000,
+max_green_balanced,Queue-based,-1,8,17.547,45.000,64.000,33,262,8.072,1.785,5.735,234.000,
+max_green_balanced,Queue-based,-1,9,25.604,66.900,87.000,38,290,13.783,4.007,9.160,234.000,
+max_green_balanced,Queue-based,-1,10,17.685,48.400,83.000,43,252,8.047,1.988,5.465,228.000,
+max_green_balanced,Queue-based,-1,11,21.083,51.000,69.000,34,274,10.542,2.488,7.307,228.000,
+max_green_balanced,Queue-based,-1,12,24.809,56.600,82.000,46,300,12.777,3.015,9.108,216.000,
+max_green_balanced,Queue-based,-1,13,29.256,66.250,108.000,48,292,15.408,3.855,10.950,222.000,
+max_green_balanced,Queue-based,-1,14,19.194,50.650,72.000,35,250,8.573,2.318,5.638,234.000,
+max_green_balanced,Queue-based,-1,15,17.963,46.900,71.000,43,248,8.143,2.163,5.417,228.000,
+max_green_balanced,Queue-based,-1,16,25.041,56.000,77.000,37,253,11.227,2.153,8.463,228.000,
+max_green_balanced,Queue-based,-1,17,26.027,70.000,98.000,38,284,12.667,3.642,8.263,228.000,
+max_green_balanced,Queue-based,-1,18,21.810,52.000,72.000,38,266,10.505,2.497,7.108,234.000,
+max_green_balanced,Queue-based,-1,19,20.576,57.000,83.000,38,272,9.877,2.998,6.325,228.000,
+max_green_balanced,Fixed-time (Webster),-1,0,13.304,36.000,51.000,46,276,6.408,2.563,2.552,180.000,
+max_green_balanced,Fixed-time (Webster),-1,1,15.833,38.200,56.000,45,303,8.365,3.897,3.593,180.000,
+max_green_balanced,Fixed-time (Webster),-1,2,14.759,38.000,43.000,43,262,6.740,2.287,3.617,180.000,
+max_green_balanced,Fixed-time (Webster),-1,3,11.906,38.000,45.000,45,254,5.258,1.812,2.263,180.000,
+max_green_balanced,Fixed-time (Webster),-1,4,12.401,36.000,46.000,46,271,5.973,2.670,2.343,180.000,
+max_green_balanced,Fixed-time (Webster),-1,5,11.004,36.000,44.000,44,261,4.970,2.053,2.242,180.000,
+max_green_balanced,Fixed-time (Webster),-1,6,14.332,38.000,44.000,44,285,7.118,2.618,3.192,180.000,
+max_green_balanced,Fixed-time (Webster),-1,7,15.202,40.000,56.000,48,286,7.398,3.545,2.280,180.000,
+max_green_balanced,Fixed-time (Webster),-1,8,13.486,36.250,41.000,41,268,6.203,2.193,3.062,180.000,
+max_green_balanced,Fixed-time (Webster),-1,9,11.941,37.000,43.000,43,309,6.428,3.335,2.262,180.000,
+max_green_balanced,Fixed-time (Webster),-1,10,13.505,37.400,46.000,46,265,6.145,2.348,2.763,180.000,
+max_green_balanced,Fixed-time (Webster),-1,11,13.200,38.050,53.000,48,289,6.600,2.725,2.633,180.000,
+max_green_balanced,Fixed-time (Webster),-1,12,14.777,38.000,48.000,46,303,7.610,2.947,3.697,180.000,
+max_green_balanced,Fixed-time (Webster),-1,13,15.744,38.250,58.000,46,308,8.292,2.320,5.005,180.000,
+max_green_balanced,Fixed-time (Webster),-1,14,12.586,36.000,46.000,46,253,5.622,2.092,2.287,180.000,
+max_green_balanced,Fixed-time (Webster),-1,15,12.202,38.450,43.000,43,264,5.532,2.490,2.082,180.000,
+max_green_balanced,Fixed-time (Webster),-1,16,11.892,36.000,42.000,42,258,5.332,2.073,2.528,180.000,
+max_green_balanced,Fixed-time (Webster),-1,17,12.983,36.450,49.000,48,289,6.318,2.523,2.652,180.000,
+max_green_balanced,Fixed-time (Webster),-1,18,13.208,40.000,46.000,46,276,6.362,2.443,2.763,180.000,
+max_green_balanced,Fixed-time (Webster),-1,19,13.122,38.000,43.000,43,274,6.298,3.102,2.298,180.000,
+max_green_balanced,Max-pressure,-1,0,13.187,34.200,55.000,41,269,6.352,2.568,2.983,210.000,
+max_green_balanced,Max-pressure,-1,1,19.675,56.200,80.000,43,292,10.395,4.620,5.405,210.000,
+max_green_balanced,Max-pressure,-1,2,12.485,33.000,66.000,51,257,5.702,2.343,2.580,198.000,
+max_green_balanced,Max-pressure,-1,3,9.600,31.000,44.000,44,252,4.240,1.160,2.330,204.000,
+max_green_balanced,Max-pressure,-1,4,13.585,33.000,49.000,38,266,6.543,2.357,3.620,222.000,
+max_green_balanced,Max-pressure,-1,5,11.565,33.000,40.000,36,255,5.223,1.690,2.987,228.000,
+max_green_balanced,Max-pressure,-1,6,15.037,39.000,62.000,48,284,7.468,2.813,3.743,216.000,
+max_green_balanced,Max-pressure,-1,7,10.068,31.000,44.000,43,285,4.900,1.748,2.427,216.000,
+max_green_balanced,Max-pressure,-1,8,11.906,33.000,54.000,40,263,5.477,1.733,2.907,210.000,
+max_green_balanced,Max-pressure,-1,9,18.824,48.000,69.000,43,306,10.133,4.183,5.262,222.000,
+max_green_balanced,Max-pressure,-1,10,11.897,33.000,54.000,43,257,5.413,1.997,2.752,216.000,
+max_green_balanced,Max-pressure,-1,11,12.103,33.000,47.000,43,285,6.052,2.022,3.303,210.000,
+max_green_balanced,Max-pressure,-1,12,19.592,51.000,84.000,43,304,10.090,4.063,5.245,210.000,
+max_green_balanced,Max-pressure,-1,13,18.000,51.000,65.000,53,295,9.480,3.952,4.875,210.000,
+max_green_balanced,Max-pressure,-1,14,10.787,33.000,47.000,45,249,4.818,1.643,2.582,210.000,
+max_green_balanced,Max-pressure,-1,15,13.077,33.000,48.000,43,257,5.928,2.193,3.017,210.000,
+max_green_balanced,Max-pressure,-1,16,12.059,33.000,43.000,42,259,5.407,1.965,2.927,210.000,
+max_green_balanced,Max-pressure,-1,17,21.096,51.900,70.000,43,288,10.267,4.190,5.317,228.000,
+max_green_balanced,Max-pressure,-1,18,13.308,36.000,45.000,45,271,6.410,2.302,3.028,216.000,
+max_green_balanced,Max-pressure,-1,19,18.674,47.000,67.000,38,275,8.963,3.827,4.550,228.000,
+max_green_balanced,"Q-learning, untrained",-1,0,22.567,63.600,90.000,69,248,10.870,5.000,4.957,174.000,
+max_green_balanced,"Q-learning, untrained",-1,1,24.240,68.000,112.000,61,285,12.807,6.185,5.807,186.000,
+max_green_balanced,"Q-learning, untrained",-1,2,22.745,68.000,100.000,67,259,10.387,2.343,7.207,180.000,
+max_green_balanced,"Q-learning, untrained",-1,3,19.211,52.200,76.000,63,241,8.485,2.068,5.385,192.000,
+max_green_balanced,"Q-learning, untrained",-1,4,22.668,57.400,79.000,58,256,10.918,3.045,7.025,192.000,
+max_green_balanced,"Q-learning, untrained",-1,5,29.188,81.000,128.000,73,243,13.183,3.358,9.338,180.000,
+max_green_balanced,"Q-learning, untrained",-1,6,20.564,51.000,80.000,63,283,10.213,3.242,5.777,180.000,
+max_green_balanced,"Q-learning, untrained",-1,7,14.490,38.450,63.000,47,287,7.052,2.620,3.602,198.000,
+max_green_balanced,"Q-learning, untrained",-1,8,24.380,61.000,77.000,63,266,11.215,2.798,7.578,174.000,
+max_green_balanced,"Q-learning, untrained",-1,9,34.310,86.900,113.000,63,285,18.470,11.442,6.280,180.000,
+max_green_balanced,"Q-learning, untrained",-1,10,15.934,50.200,66.000,66,251,7.250,2.592,3.768,168.000,
+max_green_balanced,"Q-learning, untrained",-1,11,30.073,76.050,98.000,63,267,15.037,3.067,11.210,192.000,
+max_green_balanced,"Q-learning, untrained",-1,12,37.230,98.000,129.000,75,272,19.173,4.637,13.765,174.000,
+max_green_balanced,"Q-learning, untrained",-1,13,28.430,75.250,107.000,58,290,14.973,3.033,11.107,174.000,
+max_green_balanced,"Q-learning, untrained",-1,14,19.030,54.000,76.000,58,248,8.500,2.317,5.433,186.000,
+max_green_balanced,"Q-learning, untrained",-1,15,21.779,58.450,85.000,55,246,9.873,2.748,6.390,168.000,
+max_green_balanced,"Q-learning, untrained",-1,16,20.349,58.000,93.000,63,247,9.123,4.247,4.030,174.000,
+max_green_balanced,"Q-learning, untrained",-1,17,22.969,55.450,77.000,67,283,11.178,3.242,6.902,174.000,
+max_green_balanced,"Q-learning, untrained",-1,18,21.149,55.000,73.000,73,262,10.187,2.760,6.388,180.000,
+max_green_balanced,"Q-learning, untrained",-1,19,18.545,55.650,88.000,58,277,8.902,3.985,4.035,198.000,

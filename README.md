@@ -98,7 +98,7 @@ comparison and a reward-design experiment.
   * reproducible Bernoulli arrivals for *balanced*, *uneven* and *rush-hour* scenarios.
 * **Safety first:** the agent can only ask to **KEEP** or **SWITCH**. The signal controller
   enforces the minimum green, yellow and all-red times, and two conflicting greens are
-  impossible by construction.
+  impossible by construction. An optional maximum green time ends a green that lasts too long.
 * **Agent:** NumPy tabular Q-learning with ε-greedy exploration (linear or exponential decay)
   and semi-MDP discounting, because one decision spans several seconds. The state is the
   North–South queue × East–West queue × green phase × green age, giving 216 states (1,944 with
@@ -151,6 +151,9 @@ same 20 held-out 600 s episodes.
   the agent has nine times as many states. After 1,000 episodes the better-sighted agent is
   close to the best rules, but 4 of its 60 training runs get stuck in a traffic jam they rarely
   saw in training.
+* **A simple safety rule fixes that.** With a maximum green time of 45 s, no run gets stuck. The
+  agent then beats Webster's plan on balanced and uneven traffic and is level with it at rush
+  hour.
 * The default agent's waits are 37 % lower than with the 30 s plan on balanced traffic, but
   that plan is a weak opponent: a textbook formula closes the gap without any learning.
 
@@ -160,7 +163,8 @@ same 20 held-out 600 s episodes.
 * how the reward choice changes worst-case waits (reward hacking);
 * what happens without exploration;
 * what changes when the agent can also see moving cars;
-* left-turn lanes: a third phase, nine times as many states and a rare, severe failure.
+* left-turn lanes: a third phase, nine times as many states and a rare, severe failure;
+* a maximum green time that prevents this failure.
 
 ## Project layout
 

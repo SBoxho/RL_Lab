@@ -7,7 +7,7 @@ held-out traffic as the rule-based baselines, and writes:
     docs/results/<experiment>.csv      one row per (variant, training seed, eval episode)
     docs/results/summary.md            the aggregated tables
 
-Usage (about 12 minutes on a laptop, all cores):
+Usage (about 18 minutes on a laptop, all cores):
 
     uv run python scripts/run_experiments.py
     uv run python scripts/run_experiments.py --seeds 2 --episodes 5   # quick check
@@ -70,6 +70,8 @@ LEFT_VARIANTS = {
     )
     for episodes in (300, 1000)
 }
+# Chosen among 30, 45, 60 and 90 s on other traffic (seed 777) and other training seeds (100-119).
+MAX_GREEN = {"sim": {"junction": "left_turns", "max_green": 45}}
 
 
 def variants() -> list[Variant]:
@@ -135,6 +137,17 @@ def variants() -> list[Variant]:
                     LEFT_TURNS | {"traffic": {"scenario": scenario}} | updates,
                 )
             )
+    # 7. The same junction, with a signal that ends every green after 45 s.
+    for scenario in SCENARIOS:
+        for label, updates in LEFT_VARIANTS.items():
+            if updates["train"]["num_episodes"] == 1000:
+                v.append(
+                    Variant(
+                        f"max_green_{scenario}",
+                        label,
+                        MAX_GREEN | {"traffic": {"scenario": scenario}} | updates,
+                    )
+                )
     return v
 
 
@@ -147,6 +160,9 @@ BASELINE_SCENARIOS = {
 BASELINE_SCENARIOS |= {f"sight_{s}": {"traffic": {"scenario": s}} for s in SCENARIOS}
 BASELINE_SCENARIOS |= {
     f"left_turns_{s}": LEFT_TURNS | {"traffic": {"scenario": s}} for s in SCENARIOS
+}
+BASELINE_SCENARIOS |= {
+    f"max_green_{s}": MAX_GREEN | {"traffic": {"scenario": s}} for s in SCENARIOS
 }
 
 
@@ -268,6 +284,10 @@ def main() -> None:
         ("Exploration schedules (balanced traffic)", "exploration", cols_main),
         *((f"What the agent sees ({s})", f"sight_{s}", cols_main) for s in SCENARIOS),
         *((f"Left-turn lanes ({s})", f"left_turns_{s}", cols_main) for s in SCENARIOS),
+        *(
+            (f"Left-turn lanes, maximum green 45 s ({s})", f"max_green_{s}", cols_main)
+            for s in SCENARIOS
+        ),
     ]
     md = [
         "# Generated results",

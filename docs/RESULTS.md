@@ -6,7 +6,7 @@ Every number on this page was produced by
 uv run python scripts/run_experiments.py
 ```
 
-The script runs in about 12 minutes on a laptop with all cores. Raw per-episode results are in
+The script runs in about 18 minutes on a laptop with all cores. Raw per-episode results are in
 [`docs/results/*.csv`](results/), and the generated tables are in
 [`docs/results/summary.md`](results/summary.md). Nothing here is estimated or hand-edited.
 
@@ -15,7 +15,8 @@ The script runs in about 12 minutes on a laptop with all cores. Raw per-episode 
 * **Training.** 20 training seeds (0–19) × 300 episodes × 600 simulated seconds per variant,
   using the default hyperparameters (α = 0.2, γ = 0.95 per second, ε linear 1.0 → 0.05 over
   60 % of training) unless stated otherwise.
-* **Junction.** Sections 1 to 6 use the plain crossroads, section 7 the one with left-turn lanes.
+* **Junction.** Sections 1 to 6 use the plain crossroads, sections 7 and 8 the one with
+  left-turn lanes.
 * **Evaluation.**
   * Every trained agent is evaluated **greedily** (ε = 0, no learning) on **20 held-out
     traffic episodes**.
@@ -276,16 +277,53 @@ from section 5 that sees all cars and has a shrinking learning rate:
   traffic, the strongest agent's median seed is 12.7 s, and 12 of 20 seeds beat Webster. Three
   seeds each contain one episode with a mean wait of more than 100 s. At rush hour there is one
   such episode, on uneven traffic none. None of the rules ever exceeds 70 s.
-* **Why it fails: the agent gets stuck.** Replaying all four failed episodes shows the same thing: it keeps the
-  left-turn arrow green for minutes with few or no cars in that lane, while both roads are
-  full. It had made only 5 to 25 decisions in such a jam during training, so its Q-values there are
+* **Why it fails: the agent gets stuck.** Replaying all four failed episodes shows the same
+  thing: it keeps the left-turn arrow green for minutes with few or no cars in that lane, while
+  both roads are full. It had made only 5 to 25 decisions in such a jam during training, so its Q-values there are
   unreliable. Once the counts of both roads read "15+", the state hardly changes, and neither
   does the greedy choice.
 * **Lesson:** a good average can hide rare, severe failures. Real signals have a maximum green
-  time for this reason. This one has none, apart from the queue-based rule, which brings its own.
-* **A third phase is expensive.** Waits are roughly two to four times as long as at the crossroads for
-  the same number of cars. Each phase costs at least 15 s, and it cannot be skipped when nobody
+  time for this reason. This one has none, apart from the queue-based rule, which brings its
+  own. Section 8 adds one.
+* **A third phase is expensive.** Waits are roughly two to four times as long as at the
+  crossroads for the same number of cars. Each phase costs at least 15 s, and it cannot be skipped when nobody
   wants to turn left.
+
+## 8. A maximum green time
+
+Can a simple safety rule prevent the failures of section 7? With `max_green`, the signal switches
+by itself once a green has lasted that long, whichever controller is running. The limit is
+active during training too.
+
+**Choosing the limit.** 30, 45, 60 and 90 s were compared on other traffic (seed 777) and other
+training seeds (100–119). All four prevented the stuck episodes, and 45 s had the lowest mean
+wait over the three scenarios. The table below uses the held-out traffic of the other sections.
+
+Mean wait (s), 1,000 episodes, 20 training seeds each, with the worst seed in brackets:
+
+| Controller | Balanced | Uneven | Rush hour |
+|---|---:|---:|---:|
+| Default agent, no limit | 16.8 ± 2.7 (39.9) | 14.0 ± 1.0 (19.2) | 25.9 ± 0.7 (29.4) |
+| Default agent, 45 s limit | 15.2 ± 0.3 (16.7) | 12.7 ± 0.2 (13.6) | 24.8 ± 0.7 (29.4) |
+| Strongest agent, no limit | 14.3 ± 1.9 (27.0) | 11.8 ± 0.3 (13.2) | 21.7 ± 1.4 (33.5) |
+| Strongest agent, 45 s limit | **12.2 ± 0.1** (12.6) | 11.6 ± 0.2 (12.8) | **20.8 ± 0.4** (23.0) |
+| *Fixed-time (Webster), 45 s limit* | *13.4* | *12.8* | *20.9* |
+| *Max-pressure, 45 s limit* | *14.3* | ***11.0*** | *29.4* |
+
+* **The stuck episodes are gone.** Without the limit, 9 of the 2,400 evaluation episodes had a
+  mean wait of more than 100 s (4 with the strongest agent, 5 with the default one). With the
+  limit there are none, and the worst single episode is 46 s instead of 265 s.
+* **The limit mainly helps the bad runs.** The typical (median) seed of the strongest agent
+  improves by less than 1 s in every scenario. Seed by seed, its mean improvement is
+  2.2 ± 1.9 s on balanced traffic. On uneven traffic (0.2 ± 0.3 s) and at rush hour
+  (0.9 ± 1.3 s) it is within the noise.
+* **The strongest agent now beats Webster's plan in all 20 seeds** on balanced and on uneven
+  traffic. At rush hour the two are level (14 of 20 seeds). Max-pressure stays ahead on uneven
+  traffic, where only 1 of 20 seeds beats it.
+* **The rules hardly notice the limit.** They rarely or never hold a green for 45 s, so their
+  results change by 0.1 s at most.
+* **Lesson:** a learned controller does not have to handle every rare situation itself. A
+  simple rule around it can limit the damage.
 
 ## Limitations
 
