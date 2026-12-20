@@ -17,7 +17,8 @@ def phase_text(junction: Junction, frame: dict) -> str:
     """What the signal is doing in a simulator frame, e.g. "North–South green"."""
     name = junction.phases[frame["phase"]].name
     stage = Stage(frame["stage"])
-    return f"All red → {name}" if stage is Stage.ALL_RED else f"{name} {stage}"
+    text = f"All red → {name}" if stage is Stage.ALL_RED else f"{name} {stage}"
+    return text + (" (maximum green reached)" if frame["forced"] else "")
 
 
 def card(title: str | None = None, help_text: str | None = None):

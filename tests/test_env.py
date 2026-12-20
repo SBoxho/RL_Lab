@@ -98,6 +98,19 @@ def test_decision_timing(cfg):
     assert switch.obs.switch_allowed and switch.obs.green_age == 0
 
 
+def test_keep_runs_into_the_maximum_green(cfg):
+    env = TrafficEnv(cfg.with_updates(sim={"max_green": 20}, reward={"switch_penalty": 5.0}))
+    env.reset(0)
+    assert env.step(Action.KEEP).elapsed == 5
+    forced = env.step(Action.KEEP)  # 15 s of green are over, the limit comes 5 s later
+    s = cfg.sim
+    assert forced.elapsed >= 5 + s.yellow + s.all_red + s.min_green
+    assert forced.obs.phase == 1 and forced.obs.switch_allowed
+    assert not forced.info["switched"]  # not the agent's choice, so it pays no penalty
+    assert min(forced.rewards) > -5
+    assert env.episode_metrics().switches == 1
+
+
 def test_episode_truncates_exactly_at_duration(cfg):
     env = TrafficEnv(cfg)
     trace = rollout(env, 1, lambda obs: Action.KEEP)

@@ -83,6 +83,13 @@ class SimConfig(_Frozen):
 
     # Signal timing (safety rules enforced by the simulator) --------------
     min_green: int = Field(10, ge=1, le=120, description="Minimum green time before a switch.")
+    max_green: int = Field(
+        0,
+        ge=0,
+        le=600,
+        description="After this many seconds of green the signal switches by itself, whatever "
+        "the controller wants. 0 = no limit.",
+    )
     yellow: int = Field(3, ge=1, le=10, description="Yellow (amber) duration in seconds.")
     all_red: int = Field(
         2,
@@ -131,6 +138,12 @@ class SimConfig(_Frozen):
         if name not in JUNCTIONS:
             raise ValueError(f"unknown junction {name!r}, choose from {sorted(JUNCTIONS)}")
         return name
+
+    @model_validator(mode="after")
+    def _green_limits(self) -> SimConfig:
+        if 0 < self.max_green <= self.min_green:
+            raise ValueError("max_green must be 0 (no limit) or longer than min_green")
+        return self
 
     @property
     def layout(self) -> Junction:

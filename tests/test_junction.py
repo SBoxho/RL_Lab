@@ -26,6 +26,7 @@ from rl_traffic_lab.sim.arrivals import arrival_rates, generate_arrivals
 from rl_traffic_lab.sim.intersection import Intersection
 from rl_traffic_lab.sim.signal import Light, SignalController, Stage
 from rl_traffic_lab.training import train
+from rl_traffic_lab.ui.components import phase_text
 
 
 @pytest.fixture
@@ -158,6 +159,21 @@ _QUEUES = ("mean_queue_ns", "mean_queue_ns_left", "mean_queue_ew")
 
 def _parts(c):
     return c.bins, c.phase, c.age_bin
+
+
+def test_phase_text_says_when_the_limit_ended_the_green(left_turns):
+    cfg = left_turns.with_updates(sim={"max_green": 12}).sim
+    sim = Intersection(cfg, np.zeros((60, 6), dtype=np.int8))
+    texts = []
+    for _ in range(2 + cfg.yellow + cfg.all_red):
+        sim.tick()
+        texts.append(phase_text(LEFT_TURNS, sim.snapshot()))
+    assert texts == [
+        "North–South green",
+        *["North–South yellow (maximum green reached)"] * 3,
+        *["All red → North–South left turn (maximum green reached)"] * 2,
+        "North–South left turn green",
+    ]
 
 
 # ----------------------------------------------------------------- older files

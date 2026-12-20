@@ -1,7 +1,8 @@
 """Decision-level environment (a semi-Markov decision process).
 
 The controller is consulted only at *decision points*, when the current green
-has lasted at least ``min_green`` and then every ``decision_interval`` seconds.
+has lasted at least ``min_green`` and then every ``decision_interval`` seconds. If the signal has
+a ``max_green``, a KEEP can run into it: the step then also covers the forced switch.
 ``step(action)`` applies KEEP or SWITCH and runs the simulator, one second at a
 time, until the next decision point or the end of the episode.
 

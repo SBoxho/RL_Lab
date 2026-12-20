@@ -116,6 +116,12 @@ The controller never switches lights directly. It answers **KEEP** or **SWITCH**
 * at least `min_green` seconds have elapsed, then
 * every `decision_interval` (5 s) after that.
 
+If `max_green` is set (it is off by default), the signal also switches by itself once a green
+has lasted that long, whichever controller is running. A KEEP that runs into the limit simply
+takes longer: its step covers the forced switch and ends at the first decision of the next
+green. The agent therefore learns what the limit does without being told about it, and it pays
+no switch penalty for a switch it did not choose.
+
 Yellow, all-red and min-green seconds run automatically. This removes meaningless decisions
 (a switch that would be refused) and keeps every decision visible in the UI.
 

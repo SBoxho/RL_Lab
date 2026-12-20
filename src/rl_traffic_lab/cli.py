@@ -129,6 +129,7 @@ def _config_from_args(args: argparse.Namespace) -> ExperimentConfig:
     updates: dict[str, dict] = {"sim": {}, "traffic": {}, "reward": {}, "agent": {}, "train": {}}
     mapping = {
         "junction": ("sim", "junction"),
+        "max_green": ("sim", "max_green"),
         "scenario": ("traffic", "scenario"),
         "intensity": ("traffic", "intensity"),
         "reward": ("reward", "kind"),
@@ -163,6 +164,9 @@ def main(argv: list[str] | None = None) -> int:
     p_train.add_argument("--episodes", type=int)
     p_train.add_argument("--seed", type=int)
     p_train.add_argument("--junction", choices=list(JUNCTIONS))
+    p_train.add_argument(
+        "--max-green", type=int, help="the signal switches by itself after this many seconds"
+    )
     p_train.add_argument("--scenario", choices=[s.value for s in Scenario])
     p_train.add_argument("--intensity", type=float, help="veh/s per approach")
     p_train.add_argument("--reward", choices=[r.value for r in RewardKind])

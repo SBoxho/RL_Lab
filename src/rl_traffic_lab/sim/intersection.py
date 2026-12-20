@@ -257,6 +257,8 @@ class Intersection:
                 veh.committed = False
         elif changed is Stage.ALL_RED:  # vehicles that can still stop must stop
             self._mark_committed_strict()
+        elif self.signal.limit_reached:
+            self.request_switch()
 
         self.n_departed += sum(departures)
         self.n_exited += exits
@@ -291,6 +293,7 @@ class Intersection:
             "phase": self.signal.served,
             "stage": str(self.signal.stage),
             "phase_elapsed": self.signal.elapsed,
+            "forced": self.signal.forced,
             "lights": [str(light) for light in self.signal.lights],
             "cars": [
                 [

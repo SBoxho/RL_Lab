@@ -329,10 +329,20 @@ class LabPanel:
             )
 
     def _section_sim(self) -> None:
-        with card("Signal timing & episode"), self._grid():
+        with (
+            card(
+                "Signal timing & episode",
+                "With a maximum green time, the signal switches by itself when the time is up, "
+                "whichever controller is running. It keeps an agent from getting stuck on one "
+                "green in a traffic jam it hardly ever met in training. 45 s worked best "
+                "with left-turn lanes.",
+            ),
+            self._grid(),
+        ):
             for key, label in [
                 ("episode_duration", "Episode length (s)"),
                 ("min_green", "Minimum green (s)"),
+                ("max_green", "Maximum green (s), 0 = off"),
                 ("yellow", "Yellow (s)"),
                 ("all_red", "All-red (s)"),
                 ("decision_interval", "Decision interval (s)"),

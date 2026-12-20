@@ -11,6 +11,7 @@ first follows again.
 Safety rules enforced here:
 * only the lanes of one phase may be non-red at any time;
 * a switch is only accepted during a green after ``min_green`` seconds;
+* a green ends by itself after ``max_green`` seconds, if that limit is set;
 * yellow lasts exactly ``yellow`` seconds;
 * all-red lasts at least ``all_red`` seconds and is extended until the
   intersection reports that the conflict area is clear.
@@ -41,7 +42,7 @@ _LIGHT = {Stage.GREEN: Light.GREEN, Stage.YELLOW: Light.YELLOW, Stage.ALL_RED: L
 class SignalController:
     """Phase timer plus safety logic. Time advances in whole seconds."""
 
-    __slots__ = ("_cfg", "_lights", "_n_phases", "elapsed", "served", "stage", "switches")
+    __slots__ = ("_cfg", "_lights", "_n_phases", "elapsed", "forced", "served", "stage", "switches")
 
     def __init__(self, cfg: SimConfig) -> None:
         self._cfg = cfg
@@ -64,6 +65,7 @@ class SignalController:
         self.served = served  # phase that is served now, or next during all-red
         self.elapsed = self._cfg.min_green if elapsed is None else elapsed
         self.switches = 0
+        self.forced = False  # the current yellow or all-red was started by the time limit
 
     # ------------------------------------------------------------------ queries
     @property
@@ -80,6 +82,10 @@ class SignalController:
         return self.is_green and self.elapsed >= self._cfg.min_green
 
     @property
+    def limit_reached(self) -> bool:
+        return self.is_green and 0 < self._cfg.max_green <= self.elapsed
+
+    @property
     def green_age(self) -> int:
         """Seconds since a switch became allowed (0 when not in an allowed green)."""
         return max(0, self.elapsed - self._cfg.min_green) if self.is_green else 0
@@ -93,6 +99,7 @@ class SignalController:
         """Begin the green → yellow transition if allowed. Returns True if accepted."""
         if not self.can_switch:
             return False
+        self.forced = self.limit_reached
         self.stage, self.elapsed = Stage.YELLOW, 0
         self.switches += 1
         return True
@@ -117,5 +124,6 @@ class SignalController:
             and conflict_area_clear
         ):
             self.stage, self.elapsed = Stage.GREEN, 0
+            self.forced = False
             changed = self.stage
         return changed
