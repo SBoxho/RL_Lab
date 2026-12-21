@@ -132,12 +132,21 @@ export default {
       const halfX = width * nNS; // half width of the North-South road
       const halfY = width * nEW; // half width of the East-West road
       const kCar = (c - Math.max(halfX, halfY)) / g.approach; // px per metre for car lengths
-      return { g, c, width, lane: width / 2, halfX, halfY, nNS, nEW, kCar };
+      // Arms that exist. Without lanes (an empty geometry) all four are drawn.
+      const used = new Set(g.lanes.flatMap((l) => [l.start, l.end]));
+      const has = (name) => !used.size || used.has(name);
+      return { g, c, width, lane: width / 2, halfX, halfY, nNS, nEW, kCar, has };
     },
     // One arm of the junction. `edge` is the distance from the centre to its stop line.
     arm(name, w) {
       const ns = name === "N" || name === "S";
       return { ...ARMS[name], ns, edge: ns ? w.halfY : w.halfX, slots: ns ? w.nNS : w.nEW };
+    },
+    // The lane of the outgoing road that cars from lane `l` use (0 = next to the centre line):
+    // left turns take the inner one, right turns the outer one.
+    exitSlot(l, w) {
+      if (l.turn === "straight") return l.slot;
+      return l.turn === "left" ? 0 : this.arm(l.end, w).slots - 1;
     },
     // Front-bumper position s (m) on a lane -> point + heading unit vector.
     place(l, s, w) {
@@ -160,9 +169,8 @@ export default {
         if (s <= boxEnd) return straight(start + (s - g.approach) * ((2 * from.edge) / g.box));
         return straight(start + 2 * from.edge + (s - boxEnd) * exitScale);
       }
-      // A turn: leave on the right half of the other road. Left turns use its inner lane and
-      // right turns its outer lane.
-      const outSide = w.lane + (l.turn === "left" ? 0 : to.slots - 1) * w.width;
+      // A turn: leave on the right half of the other road.
+      const outSide = w.lane + this.exitSlot(l, w) * w.width;
       const p0 = straight(start);
       const p3 = {
         x: c - to.dx * to.edge - to.rx * outSide,
@@ -229,10 +237,23 @@ export default {
       // City blocks (rounded corners give a softer, map-like look)
       ctx.fillStyle = COLORS.block;
       const r = 18;
+      const corners = {
+        NW: [0, 0, c - halfX, c - halfY],
+        NE: [c + halfX, 0, S - c - halfX, c - halfY],
+        SW: [0, c + halfY, c - halfX, S - c - halfY],
+        SE: [c + halfX, c + halfY, S - c - halfX, S - c - halfY],
+      };
+      // Where an arm is missing, one long block replaces the two corners beside it.
+      const sides = {
+        N: [0, 0, S, c - halfY],
+        S: [0, c + halfY, S, S - c - halfY],
+        W: [0, 0, c - halfX, S],
+        E: [c + halfX, 0, S - c - halfX, S],
+      };
+      const missing = Object.keys(sides).filter((name) => !w.has(name));
       const blocks = [
-        [0, 0, c - halfX, c - halfY], [c + halfX, 0, S - c - halfX, c - halfY],
-        [0, c + halfY, c - halfX, S - c - halfY],
-        [c + halfX, c + halfY, S - c - halfX, S - c - halfY],
+        ...Object.keys(corners).filter((k) => !missing.some((m) => k.includes(m))).map((k) => corners[k]),
+        ...missing.map((name) => sides[name]),
       ];
       for (const [x, y, bw, bh] of blocks) {
         ctx.beginPath();
@@ -241,8 +262,10 @@ export default {
       }
       // Roads
       ctx.fillStyle = COLORS.road;
-      ctx.fillRect(c - halfX, 0, 2 * halfX, S);
-      ctx.fillRect(0, c - halfY, S, 2 * halfY);
+      const [top, bottom] = [w.has("N") ? 0 : c, w.has("S") ? S : c];
+      const [left, right] = [w.has("W") ? 0 : c, w.has("E") ? S : c];
+      ctx.fillRect(c - halfX, top, 2 * halfX, bottom - top);
+      ctx.fillRect(left, c - halfY, right - left, 2 * halfY);
       ctx.fillStyle = COLORS.box;
       ctx.fillRect(c - halfX, c - halfY, 2 * halfX, 2 * halfY);
       // Centre lines (dashed) outside the box
@@ -250,14 +273,18 @@ export default {
       ctx.lineWidth = 1.5;
       ctx.setLineDash([10, 10]);
       ctx.beginPath();
-      ctx.moveTo(c, 0); ctx.lineTo(c, c - halfY);
-      ctx.moveTo(c, c + halfY); ctx.lineTo(c, S);
-      ctx.moveTo(0, c); ctx.lineTo(c - halfX, c);
-      ctx.moveTo(c + halfX, c); ctx.lineTo(S, c);
+      const centreLines = {
+        N: [c, 0, c, c - halfY], S: [c, c + halfY, c, S],
+        W: [0, c, c - halfX, c], E: [c + halfX, c, S, c],
+      };
+      for (const [name, [x0, y0, x1, y1]] of Object.entries(centreLines)) {
+        if (!w.has(name)) continue;
+        ctx.moveTo(x0, y0); ctx.lineTo(x1, y1);
+      }
       ctx.stroke();
       ctx.setLineDash([]);
       for (const name of "NSEW") {
-        if (this.arm(name, w).slots > 1) this.drawWideArm(ctx, w, name);
+        if (w.has(name) && this.arm(name, w).slots > 1) this.drawWideArm(ctx, w, name);
       }
       // Stop line of every lane, from its left to its right end
       ctx.strokeStyle = COLORS.stopLine;
@@ -276,8 +303,13 @@ export default {
     onArm(a, w, out, side) {
       return { x: w.c - a.dx * out + a.rx * side, y: w.c - a.dy * out + a.ry * side };
     },
-    // Several incoming lanes: a line between them, painted arrows, and an island on the
-    // outgoing half, where the extra lane has no counterpart.
+    // Does an island fill the inner part of the outgoing half? It does if no car leaves there.
+    hasIsland(name, w) {
+      if (this.arm(name, w).slots < 2) return false;
+      return !w.g.lanes.some((l) => l.end === name && this.exitSlot(l, w) === 0);
+    },
+    // Several incoming lanes: a line between them and painted arrows. The outgoing half has
+    // either as many lanes or an island.
     drawWideArm(ctx, w, name) {
       const a = this.arm(name, w);
       const far = w.c;
@@ -289,15 +321,23 @@ export default {
         const q = this.onArm(a, w, far, i * w.width);
         ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y);
       }
-      const inner = (a.slots - 1) * w.width;
-      const corner = this.onArm(a, w, a.edge, -inner);
-      const end = this.onArm(a, w, far, -inner);
-      const mid = this.onArm(a, w, a.edge, 0);
-      ctx.moveTo(mid.x, mid.y); ctx.lineTo(corner.x, corner.y); ctx.lineTo(end.x, end.y);
-      for (let d = a.edge; d < far; d += 14) {
-        const p = this.onArm(a, w, d, 0);
-        const q = this.onArm(a, w, d + inner * 0.6, -inner);
-        ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y);
+      if (this.hasIsland(name, w)) {
+        const inner = (a.slots - 1) * w.width;
+        const corner = this.onArm(a, w, a.edge, -inner);
+        const end = this.onArm(a, w, far, -inner);
+        const mid = this.onArm(a, w, a.edge, 0);
+        ctx.moveTo(mid.x, mid.y); ctx.lineTo(corner.x, corner.y); ctx.lineTo(end.x, end.y);
+        for (let d = a.edge; d < far; d += 14) {
+          const p = this.onArm(a, w, d, 0);
+          const q = this.onArm(a, w, d + inner * 0.6, -inner);
+          ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y);
+        }
+      } else {
+        for (let i = 1; i < a.slots; i++) {
+          const p = this.onArm(a, w, a.edge, -i * w.width);
+          const q = this.onArm(a, w, far, -i * w.width);
+          ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y);
+        }
       }
       ctx.stroke();
       for (const l of w.g.lanes) {
@@ -349,9 +389,13 @@ export default {
       w.g.lanes.forEach((l, i) => {
         const a = this.arm(l.start, w);
         const h = { ...heads[l.start] };
-        // A left-turn lane has its own head with arrows, on the island to the driver's left.
-        const arrow = l.turn === "left" && a.slots > 1;
-        if (arrow) {
+        // A turn lane has its own head with arrows: on the island to the driver's left, or
+        // without an island next to the other heads on the curb, in the order of the lanes.
+        const arrow = l.turn !== "straight" && a.slots > 1;
+        if (a.slots > 1 && !this.hasIsland(l.start, w)) {
+          h.x += a.rx * l.slot * gap * 1.6;
+          h.y += a.ry * l.slot * gap * 1.6;
+        } else if (arrow) {
           if (a.ns) h.x = c - a.rx * w.lane;
           else h.y = c - a.ry * w.lane;
         }

@@ -42,9 +42,9 @@ class PolicyPanel:
         with ui.element("div").classes("lab-grid lab-grid-side"):
             with card(
                 "Learned policy",
-                "Each cell is one discrete state: the cars the agent sees North–South (rows) × "
-                "East–West (columns), for the chosen green phase and green age. Grey = never "
-                "visited; faded = few visits (low confidence).",
+                "Each cell is one discrete state: the cars the agent sees on the two roads named "
+                "at the axes, for the chosen green phase and green age. Grey = never visited; "
+                "faded = few visits (low confidence).",
             ):
                 with ui.row().classes("items-center gap-4"):
                     self.phase_toggle = ui.toggle(

@@ -60,10 +60,16 @@ junction is built, so a conflicting green cannot be described, let alone shown.
 |---|---|---|---:|
 | `crossroads` (default) | N, S, E, W, all straight on | North–South · East–West | 216 |
 | `left_turns` | the same, plus a left-turn lane from N and from S | North–South · North–South left turn · East–West | 1,944 |
+| `t_junction` | N and S straight on, N left, S right, E left, E right | North–South (with S right) · North left turn · East | 1,944 |
 
 With `left_turns`, as many cars arrive as at the crossroads, and one in four of those on the
 North–South road turns left. A left turn crosses the oncoming lane, so it has its own green
 arrow (a *protected* left turn).
+
+With `t_junction`, a side road from the East ends at the main road, and there is no arm in the
+West. Every arm has two lanes, one for each direction its cars can take. One in four cars on the
+main road turns into the side road, and half of the cars from the side road turn each way. Each
+arm is as busy as at the crossroads, so a quarter fewer cars arrive in total.
 
 The policy map can only show two counts at a time. Its rows are the first phase and its columns
 the last one. Buttons choose the count of any phase in between, and they follow the live state.
@@ -73,9 +79,11 @@ the last one. Buttons choose the count of any phase in between, and they follow 
 * The phases have a fixed order and none can be skipped, so the arrow also comes when nobody
   wants to turn left. Each phase costs at least 15 s (10 s green, 3 s yellow, 2 s all red).
 * Turning cars drive as fast as the others, and every path through the junction is 20 m long.
-* Only left turns from the main road exist. Cars never turn right, and cars from the side road
-  go straight on.
-* All four roads are always drawn. A junction with a missing arm still needs drawing code.
+* At `left_turns`, only cars from the main road turn, and only to the left.
+* Every lane has green in exactly one phase. A real signal would often let cars turn right in a
+  second phase too, for example E right together with N left.
+* A right turn is drawn shorter than the other paths, so the cars seem to slow down in it. In
+  the simulator they keep their speed.
 
 ## Simulation model (custom, pure Python)
 

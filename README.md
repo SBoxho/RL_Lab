@@ -26,7 +26,7 @@ agent learns, why it acts as it does, and how training choices change its behavi
 | **Side by side** | Two junctions with exactly the same cars arriving, each run by a controller of your choice: an untrained agent, your agent, a rule, or any saved run. Queues, waiting times and a running verdict show who copes better. |
 | **Training** | Fast training in a separate process, with pause, resume and stop. Live learning curve with moving average, greedy evaluations on held-out traffic, ε, explored decisions, TD error, policy changes and states visited. |
 | **Policy & decisions** | Heat maps of the greedy action, Q(SWITCH) − Q(KEEP), each Q-value, and visit counts, for every queue combination, green phase and green age. A state inspector, and a decision inspector listing every decision with the arithmetic of its update. |
-| **Experiment Lab** | Choose the junction (plain crossroads, or left-turn lanes with a green arrow) and which cars the agent can see. Edit the hyperparameters, the reward function and its weights (its formula is displayed), the traffic scenario and the signal timing, or load a preset. Evaluate the agent against the baselines on matched seeds, and save the run. |
+| **Experiment Lab** | Choose the junction (plain crossroads, left-turn lanes with a green arrow, or a T-junction) and which cars the agent can see. Edit the hyperparameters, the reward function and its weights (its formula is displayed), the traffic scenario and the signal timing, or load a preset. Evaluate the agent against the baselines on matched seeds, and save the run. |
 | **Compare runs** | Overlay the learning curves and the evaluation results of saved runs. |
 
 ![Side by side: after 10 minutes of the same uneven traffic, 34 cars wait at the untrained agent's junction and 1 at the trained agent's](docs/images/side-by-side.jpg)
@@ -39,6 +39,8 @@ day for the untrained agent: on average it makes cars wait 13.7 s instead of 33.
 ![Policy tab: greedy action per state, faded by visit count](docs/images/policy.jpg)
 
 ![The second junction: left-turn lanes with their own green arrow](docs/images/left-turns.jpg)
+
+![The third junction: a T-junction where cars turn left and right](docs/images/t-junction.jpg)
 
 ## Quick start
 
@@ -63,6 +65,7 @@ uv run python train.py                       # edit the CONFIGURATION block at t
 uv run rl-traffic train --scenario uneven --reward balanced --episodes 300
 uv run rl-traffic train --sees all_cars --lr 0.5 --lr-schedule visits   # the strongest agent
 uv run rl-traffic train --junction left_turns --sees all_cars --lr 0.5 --lr-schedule visits --episodes 1000
+uv run rl-traffic train --junction t_junction --max-green 45 --sees all_cars --lr 0.5 --lr-schedule visits --episodes 1000
 uv run rl-traffic list                       # saved runs in experiments/
 uv run rl-traffic eval  experiments/<run>    # re-evaluate a saved agent vs. the baselines
 uv run rl-traffic compare experiments/<run-a> experiments/<run-b>
@@ -90,8 +93,8 @@ comparison and a reward-design experiment.
 ## How it works
 
 * **Simulator** (pure Python, about 40 000 simulated seconds per second):
-  * a choice of two junctions, with 1 s time steps: four straight lanes, or six lanes with
-    protected left turns;
+  * a choice of three junctions, with 1 s time steps: a crossroads with four straight lanes,
+    one with protected left turns, or a T-junction where a side road ends at the main road;
   * constant-time-gap car following, which gives a saturation flow of about one car every 2 s;
   * a yellow dilemma zone;
   * an all-red phase that lasts until the box is clear;
@@ -101,8 +104,8 @@ comparison and a reward-design experiment.
   impossible by construction. An optional maximum green time ends a green that lasts too long.
 * **Agent:** NumPy tabular Q-learning with ε-greedy exploration (linear or exponential decay)
   and semi-MDP discounting, because one decision spans several seconds. The state is the
-  North–South queue × East–West queue × green phase × green age, giving 216 states (1,944 with
-  left-turn lanes). A setting lets the agent count moving cars as well as halted ones.
+  North–South queue × East–West queue × green phase × green age, giving 216 states (1,944 at
+  the two larger junctions). A setting lets the agent count moving cars as well as halted ones.
 * **Rewards**, per simulated second (the dashboard shows the formula):
 
   | Reward | Formula |
@@ -154,6 +157,9 @@ same 20 held-out 600 s episodes.
 * **A simple safety rule fixes that.** With a maximum green time of 45 s, no run gets stuck. The
   agent then beats Webster's plan on balanced and uneven traffic and is level with it at rush
   hour.
+* **At a T-junction, a rule wins.** Max-pressure has the lowest waits in all three traffic
+  patterns, and none of 240 trained agents beats it. The strongest agent does beat Webster's
+  plan.
 * The default agent's waits are 37 % lower than with the 30 s plan on balanced traffic, but
   that plan is a weak opponent: a textbook formula closes the gap without any learning.
 
@@ -164,7 +170,8 @@ same 20 held-out 600 s episodes.
 * what happens without exploration;
 * what changes when the agent can also see moving cars;
 * left-turn lanes: a third phase, nine times as many states and a rare, severe failure;
-* a maximum green time that prevents this failure.
+* a maximum green time that prevents this failure;
+* a T-junction, where max-pressure beats every trained agent.
 
 ## Project layout
 
@@ -206,14 +213,14 @@ is needed. The simulator and agent depend only on NumPy and pydantic.
 * **Gymnasium.** `uv sync --extra gym` adds `rl_traffic_lab.gym_env.TrafficGymEnv`, a
   standard `gymnasium.Env` around the same simulator, for use with external RL libraries.
 * **Other junctions.** Lanes and green phases are data in `junction.py`. Add a junction there
-  and the simulator, agent, rules, metrics and dashboard can use it. Junctions with fewer than
-  four roads still need drawing code.
+  and the simulator, agent, rules, metrics and dashboard can use it. The drawing supports
+  three or four roads.
 * **Multiple intersections.** These would wrap several `Intersection` objects behind a
   multi-agent environment. This is not implemented.
 
 ## Limitations
 
-* **Toy simulator.** At most one lane per direction, no right turns or pedestrians, and an
+* **Toy simulator.** At most one lane per direction, no pedestrians, and an
   uncalibrated car model. The numbers illustrate the method and do not predict any real junction.
 * **Coarse state.** The tabular state is binned and partially observable, so rarely visited
   states can hold odd actions. The policy view fades cells by visit count for that reason.
