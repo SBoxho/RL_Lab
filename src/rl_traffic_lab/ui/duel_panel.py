@@ -31,7 +31,7 @@ class DuelPanel:
         self._acc = 0.0
         self._frames = 0
         self._show_sight = False
-        self._seen_decisions = [0, 0]
+        self._seen_decisions: list[list[int]] = [[], []]
         self.keys = [UNTRAINED, AGENT]
         self.views: list[IntersectionView] = []
         self.selects: list[ui.select] = []
@@ -172,7 +172,7 @@ class DuelPanel:
         self.pair = PairedEpisode(
             self.session.config, left.controller, right.controller, self.traffic
         )
-        self._seen_decisions = [0, 0]
+        self._seen_decisions = [list(side.decisions) for side in self.pair.sides]
         for label, contender in zip(self.notes, contenders, strict=True):
             label.text = contender.note
         self.show(reset=True)
@@ -226,11 +226,13 @@ class DuelPanel:
                 view.set_geometry(self.session.config.sim)
                 view.clear(frame)
             else:
-                event = None
-                if side.decisions != self._seen_decisions[i] and side.decision is not None:
-                    event = {"action": side.decision.action.name, "explored": False, "hold": 1.2}
-                view.push(frame, duration_ms, sim_seconds, event)
-            self._seen_decisions[i] = side.decisions
+                events = [
+                    {"site": k, "action": decision.action.name, "explored": False, "hold": 1.2}
+                    for k, decision in enumerate(side.decision)
+                    if decision is not None and side.decisions[k] != self._seen_decisions[i][k]
+                ]
+                view.push(frame, duration_ms, sim_seconds, events)
+            self._seen_decisions[i] = list(side.decisions)
             m = side.env.episode_metrics()
             self.kpis[i]["waiting"].text = str(side.waiting[-1])
             self.kpis[i]["mean"].text = f"{m.mean_wait:.1f} s"

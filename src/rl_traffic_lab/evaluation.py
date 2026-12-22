@@ -16,8 +16,8 @@ import numpy as np
 from rl_traffic_lab.agents.base import Controller
 from rl_traffic_lab.config import ExperimentConfig
 from rl_traffic_lab.sim.arrivals import Stream, make_rng
-from rl_traffic_lab.sim.env import TrafficEnv
 from rl_traffic_lab.sim.metrics import EpisodeMetrics
+from rl_traffic_lab.sim.network import RoadNetwork
 
 # Two-sided 95 % Student-t critical values t_{0.975, df} for df = 1..30.
 _T95 = (
@@ -57,10 +57,12 @@ COMPARISON_METRICS: dict[str, str] = {
     "total_reward": "higher",
 }
 
-# Only at junctions with a pedestrian crossing; summaries leave them out elsewhere.
-PEDESTRIAN_METRICS: dict[str, str] = {
+# Only at junctions with a pedestrian crossing (the first two) or with links (the last one).
+# Summaries leave them out elsewhere.
+OPTIONAL_METRICS: dict[str, str] = {
     "pedestrian_mean_wait": "lower",
     "pedestrian_max_wait": "lower",
+    "second_light_wait": "lower",
 }
 
 METRIC_LABELS: dict[str, str] = {
@@ -76,6 +78,7 @@ METRIC_LABELS: dict[str, str] = {
     "total_reward": "Episode reward",
     "pedestrian_mean_wait": "Pedestrians' mean wait (s)",
     "pedestrian_max_wait": "Pedestrians' max wait (s)",
+    "second_light_wait": "Mean wait at the second light (s)",
 }
 
 
@@ -91,7 +94,7 @@ def evaluate(
     from rl_traffic_lab.training import run_episode
 
     base = cfg.train.seed if seed is None else seed
-    env = TrafficEnv(cfg)
+    env = RoadNetwork(cfg)
     results = []
     for j in range(episodes):
         out = run_episode(
@@ -105,8 +108,8 @@ def summarize(results: list[EpisodeMetrics]) -> dict[str, dict[str, float]]:
     """Mean, std, 95 % CI half-width, min and max for each comparison metric."""
     out: dict[str, dict[str, float]] = {}
     n = len(results)
-    walkers = bool(results) and results[0].pedestrian_mean_wait is not None
-    for key in COMPARISON_METRICS | (PEDESTRIAN_METRICS if walkers else {}):
+    optional = [key for key in OPTIONAL_METRICS if results and getattr(results[0], key) is not None]
+    for key in (*COMPARISON_METRICS, *optional):
         values = np.array([getattr(m, key) for m in results], dtype=float)
         std = float(values.std(ddof=1)) if n > 1 else 0.0
         out[key] = {

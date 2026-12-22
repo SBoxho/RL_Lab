@@ -292,7 +292,7 @@ async def test_switching_to_the_left_turn_junction(contexts):
             live.tick()
             ctx.live.refresh_side()
             policy.refresh(force=True)
-            assert policy.phase == live._obs.phase  # the map follows the live state
+            assert policy.phase == live.observation.phase  # the map follows the live state
         assert "N left" in ctx.live.queues.content
 
         (left_turn,) = policy.other_toggles
@@ -307,3 +307,44 @@ async def test_switching_to_the_left_turn_junction(contexts):
         with ctx.lab.pending:
             ctx.lab.apply()
         assert policy.others == () and not policy.other_toggles
+
+
+async def test_switching_to_two_linked_junctions(contexts):
+    async with user_simulation(root=app_module.build_page) as user:
+        await user.open("/")
+        ctx = contexts[0]
+        panel, live = ctx.live, ctx.session.live
+        assert not panel.site_toggle.visible and "green_wave" not in panel.mode_select.options
+
+        ctx.lab.inputs[("sim", "junction")].set_value("linked_crossroads")
+        with ctx.lab.pending:
+            ctx.lab.apply()
+        assert panel.view._props["geometry"]["sites"] == ["West", "East"]
+        assert panel.site_toggle.visible
+        assert panel.site_toggle.options == {0: "West light", 1: "East light"}
+        panel.step_decision()
+        assert "West light" in live.current_decision.episode_label
+        panel.site_toggle.set_value(1)
+        assert live.site == 1
+        assert live.current_decision.state_label in panel.state_label.text
+        assert panel.kpi_second.text.endswith(" s")
+
+        panel.mode_select.set_value("green_wave")
+        panel.finish_episode()
+        assert live.episode_done and live.env.episode_metrics().throughput > 0
+
+        with ctx.duel.hint:
+            ctx.duel.on_show()  # what opening the tab does
+            ctx.duel.selects[0].set_value("rule:Green wave")
+            ctx.duel.finish()
+        assert ctx.duel.pair.done and "did better" in ctx.duel.verdict.text
+
+        # Back to one junction: the second light and its controller are gone.
+        ctx.lab.inputs[("sim", "junction")].set_value("crossroads")
+        with ctx.lab.pending:
+            ctx.lab.apply()
+        assert not panel.site_toggle.visible and live.site == 0
+        assert panel.mode_select.value == "webster"
+        assert "green_wave" not in panel.mode_select.options
+        assert ctx.duel.keys == ["untrained", "agent"]  # no green wave with a single light
+        assert ctx.duel.selects[0].value == "untrained"

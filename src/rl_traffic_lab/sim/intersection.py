@@ -17,6 +17,10 @@ Model summary (see docs/ARCHITECTURE.md for the rationale):
 * Pedestrians wait at a crossing until its light is green. Then they all walk across at
   ``walking_speed``. Nobody starts once the light has left green, and the all-red lasts until
   the last of them has reached the other side.
+* At linked junctions (see network.py), a car drives on into the lane of the next junction as
+  soon as it is out of the box. Its position there starts below 0: the road between the stop
+  lines is longer than the approach. No car enters the box unless the road beyond has room for
+  it, so a queue at one junction can block the other one but never lock it up.
 """
 
 from __future__ import annotations
@@ -24,6 +28,7 @@ from __future__ import annotations
 import math
 from collections import deque
 from dataclasses import dataclass
+from itertools import count
 
 import numpy as np
 
@@ -46,6 +51,7 @@ class Vehicle:
     cross_time: int = -1
     halted: bool = False
     stops: int = 0
+    earlier_wait: float = 0.0  # seconds spent halted at the junctions before this one
 
 
 @dataclass(slots=True)
@@ -68,6 +74,7 @@ class CompletedVehicle:
     wait: float
     travel_time: int
     stops: int
+    earlier_wait: float = 0.0
 
 
 @dataclass(slots=True, frozen=True)
@@ -113,13 +120,20 @@ class Intersection:
         self.lanes: list[list[Vehicle]] = [[] for _ in range(n)]  # front (largest s) first
         self.backlog: list[deque[int]] = [deque() for _ in range(n)]  # arrival times
         self.completed: list[CompletedVehicle] = []
-        self._next_id = 0
+        self.ids = count()  # shared between linked junctions, so that a car keeps its id
         # Running counters (used by conservation tests and metrics)
         self.n_arrived = 0
         self.n_spawned = 0
         self.n_departed = 0
         self.n_exited = 0
         self.n_blocked = 0  # arrivals that could not enter immediately
+        self.n_received = 0  # cars that came from a linked junction
+        # What lies beyond the junction, per lane. Without a link: nothing, and cars leave at the
+        # end of the lane. The network updates the first two before every second.
+        self.next_rear = [math.inf] * n  # rear of the last car on the road ahead
+        self.room = [math.inf] * n  # cars that still fit on the road ahead
+        self._leave_at = [cfg.lane_end] * n
+        self.outbox: list[Vehicle] = []  # left during this second, on their way to the next one
         # Pedestrians, one list per crossing
         self.waiting: list[list[Pedestrian]] = [[] for _ in self.junction.crossings]
         self.walking: list[list[Pedestrian]] = [[] for _ in self.junction.crossings]
@@ -174,9 +188,11 @@ class Intersection:
         )
 
     def on_road(self) -> tuple[int, ...]:
-        """All cars still before the stop line, moving or not, plus the entry backlog."""
+        """All cars still before the stop line, moving or not, plus the entry backlog.
+
+        On a link, moving cars count from the usual entry point on (s = 0)."""
         return tuple(
-            sum(1 for v in lane if not v.crossed) + len(backlog)
+            sum(1 for v in lane if not v.crossed and (v.s >= 0.0 or v.halted)) + len(backlog)
             for lane, backlog in zip(self.lanes, self.backlog, strict=True)
         )
 
@@ -194,6 +210,24 @@ class Intersection:
 
     def in_system(self) -> int:
         return sum(len(lane) for lane in self.lanes) + sum(len(b) for b in self.backlog)
+
+    # ------------------------------------------------------------------ links
+    def connect(self, lane: int) -> None:
+        """Cars on ``lane`` now go to the outbox as soon as their rear has left the box."""
+        self._leave_at[lane] = self.cfg.box_end + self.cfg.vehicle_length
+
+    def receive(self, lane: int, veh: Vehicle) -> None:
+        """A car from a linked junction joins the end of ``lane``."""
+        veh.lane = lane
+        veh.s -= self.cfg.lane_end
+        veh.arrival_time = self.t
+        veh.earlier_wait += veh.wait
+        veh.wait, veh.stops, veh.cross_time = 0.0, 0, -1
+        veh.crossed = veh.committed = veh.halted = False
+        self.lanes[lane].append(veh)
+        self.n_arrived += 1
+        self.n_spawned += 1
+        self.n_received += 1
 
     # ------------------------------------------------------------------ dynamics
     def request_switch(self) -> bool:
@@ -224,35 +258,45 @@ class Intersection:
         departures = [0] * len(self.lanes)
         exits = 0
         for i, lane in enumerate(self.lanes):
-            must_stop = lights[i] is not Light.GREEN
-            leader_rear = math.inf
+            red = lights[i] is not Light.GREEN
+            leader_rear = self.next_rear[i]
             for veh in lane:
+                must_stop = not veh.crossed and ((red and not veh.committed) or self.room[i] <= 0)
                 v = min(veh.v + c.acceleration, c.max_speed)
                 if leader_rear < math.inf:
                     gap = leader_rear - veh.s - c.min_gap
                     v = min(v, max(0.0, gap) / self._headway)
-                if must_stop and not veh.crossed and not veh.committed:
+                if must_stop:
                     d = max(0.0, c.stop_line - veh.s)
                     v = min(v, d, self._sqrt_2b * math.sqrt(d))
                 v = max(0.0, v)
                 veh.s += v
                 veh.v = v
-                if must_stop and not veh.crossed and not veh.committed:
+                if must_stop:
                     veh.s = min(veh.s, c.stop_line)  # guard against float round-off
                 if not veh.crossed and veh.s > c.stop_line + _EPS:
                     veh.crossed = True
                     veh.cross_time = t
                     departures[i] += 1
+                    self.room[i] -= 1
                 leader_rear = veh.s - c.vehicle_length
-            # 2. Remove vehicles that left the simulated area (only the front can).
-            while lane and lane[0].s >= c.lane_end:
+            # 2. Remove vehicles that left this junction (only the front can).
+            linked = self._leave_at[i] < c.lane_end
+            while lane and lane[0].s >= self._leave_at[i]:
                 veh = lane.pop(0)
                 exits += 1
                 self.completed.append(
                     CompletedVehicle(
-                        veh.id, veh.lane, veh.wait, t + 1 - veh.arrival_time, veh.stops
+                        veh.id,
+                        veh.lane,
+                        veh.wait,
+                        t + 1 - veh.arrival_time,
+                        veh.stops,
+                        veh.earlier_wait,
                     )
                 )
+                if linked:
+                    self.outbox.append(veh)
 
         # 3. New arrivals join the entry backlog; spawn while the entry is free.
         n_arrivals = 0
@@ -271,8 +315,9 @@ class Intersection:
                 speed = c.entry_speed
                 if lane:
                     speed = min(speed, max(0.0, last_rear - c.min_gap) / self._headway)
-                lane.append(Vehicle(self._next_id, i, 0.0, speed, arrival, wait=float(t - arrival)))
-                self._next_id += 1
+                lane.append(
+                    Vehicle(next(self.ids), i, 0.0, speed, arrival, wait=float(t - arrival))
+                )
                 self.n_spawned += 1
             # Arrivals of this second that could not enter the lane are "blocked".
             self.n_blocked += sum(1 for arrival in backlog if arrival == t)

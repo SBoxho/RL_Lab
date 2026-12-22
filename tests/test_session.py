@@ -12,7 +12,7 @@ from rl_traffic_lab.config import ExperimentConfig
 from rl_traffic_lab.experiments import load_run
 from rl_traffic_lab.training import EpisodeEvent, iter_training, make_agent, train
 from rl_traffic_lab.ui import session as session_module
-from rl_traffic_lab.ui.session import LabSession, Mode
+from rl_traffic_lab.ui.session import LabSession, Mode, available_modes
 
 
 @pytest.fixture
@@ -82,7 +82,7 @@ def test_decision_records_match_agent_updates(cfg, tmp_path):
 
 def test_watch_modes_do_not_learn(cfg, tmp_path):
     s = LabSession(cfg, root=tmp_path, job_backend="thread")
-    for mode in (m for m in Mode if m is not Mode.LEARN):
+    for mode in (m for m in available_modes(s.config) if m is not Mode.LEARN):
         s.live.set_mode(mode)
         q = s.agent.q.copy()
         play_episode(s)

@@ -10,44 +10,40 @@ has exactly the metrics that :func:`rl_traffic_lab.evaluation.evaluate` reports 
 
 from __future__ import annotations
 
-from collections.abc import Generator
-
 from rl_traffic_lab.agents.base import Controller, Decision
 from rl_traffic_lab.config import ExperimentConfig
-from rl_traffic_lab.sim.arrivals import Stream, generate_arrivals, make_rng
-from rl_traffic_lab.sim.env import Observation, StepResult, TrafficEnv
-from rl_traffic_lab.sim.intersection import TickStats
+from rl_traffic_lab.sim.arrivals import Stream, make_rng
+from rl_traffic_lab.sim.network import Arrivals, RoadNetwork, draw_arrivals
 
 
 class Side:
-    """One controller running one junction."""
+    """One controller running one junction, or all the linked junctions of a layout."""
 
-    def __init__(self, cfg: ExperimentConfig, controller: Controller, arrivals, episode: int):
+    def __init__(
+        self, cfg: ExperimentConfig, controller: Controller, arrivals: Arrivals, episode: int
+    ) -> None:
         self.controller = controller
-        self.env = TrafficEnv(cfg)
-        self._obs: Observation = self.env.reset(arrivals=arrivals)[0]
-        self._frames: Generator[TickStats, None, StepResult] | None = None
+        self.env = RoadNetwork(cfg)
+        self._obs = list(self.env.reset(arrivals=arrivals)[0])
         controller.begin_episode(episode)
-        self.decision: Decision | None = None
-        self.decisions = 0
+        # Per junction: the decision in progress and how many there have been.
+        self.decision: list[Decision | None] = [None for _ in self._obs]
+        self.decisions = [0 for _ in self._obs]
         self.waiting = [0]  # cars waiting after each simulated second
         self.waited = [0]  # total waiting time of all cars so far (car-seconds)
 
     def tick(self) -> None:
         """Simulate one second."""
-        if self._frames is None:
-            self.decision = self.controller.act(self._obs, explore=False)
-            self.decisions += 1
-            self._frames = self.env.step_frames(self.decision.action)
-        waiting = sum(next(self._frames).queues)
+        for site in self.env.undecided():
+            decision = self.decision[site] = self.controller.act(self._obs[site], explore=False)
+            self.decisions[site] += 1
+            self.env.act(site, decision.action)
+        tick = self.env.tick()
+        waiting = tick.queue_total
         self.waiting.append(waiting)
         self.waited.append(self.waited[-1] + waiting)  # each waiting car waits one second more
-        if self.env.done or self.env.sim.signal.is_decision_point():
-            try:
-                next(self._frames)
-            except StopIteration as stop:
-                self._obs = stop.value.obs
-            self._frames = None
+        for site, result in tick.results.items():
+            self._obs[site] = result.obs
 
 
 class PairedEpisode:
@@ -60,12 +56,7 @@ class PairedEpisode:
             raise ValueError("each side needs its own controller object")
         self.duration = cfg.sim.episode_duration
         self.traffic = traffic
-        arrivals = generate_arrivals(
-            cfg.traffic,
-            self.duration,
-            make_rng(cfg.train.seed, Stream.EVAL, traffic),
-            cfg.sim.layout,
-        )
+        arrivals = draw_arrivals(cfg, make_rng(cfg.train.seed, Stream.EVAL, traffic))
         self.sides = tuple(Side(cfg, c, arrivals, traffic) for c in (left, right))
 
     @property

@@ -27,6 +27,7 @@ RULE_NOTES = {
     "Queue-based": "Switches when clearly more halted cars wait at a red light.",
     "Fixed-time (Webster)": "Green times from a textbook formula and the true average demand.",
     "Max-pressure": "Switches when more cars, moving or halted, are at a red light.",
+    "Green wave": "The Webster plan, shifted at the second light so that cars find it green.",
 }
 
 
@@ -63,7 +64,10 @@ def make_contender(session: LabSession, key: str) -> Contender:
         return Contender(key, "Your agent", _agent_note(agent), agent, agent.episodes_trained)
     if key.startswith(RULE):
         name = key.removeprefix(RULE)
-        return Contender(key, name, RULE_NOTES[name], make_baselines(session.config)[name])
+        rules = make_baselines(session.config)
+        if name not in rules:
+            raise ValueError(f"{name} needs linked junctions, so it cannot run this one.")
+        return Contender(key, name, RULE_NOTES[name], rules[name])
     if key.startswith(RUN):
         name = key.removeprefix(RUN)
         try:

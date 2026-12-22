@@ -15,7 +15,6 @@ so the agent only ever keeps whole episodes and a run stays reproducible.
 from __future__ import annotations
 
 from collections import deque
-from collections.abc import Generator
 from dataclasses import dataclass, field
 from enum import StrEnum
 from pathlib import Path
@@ -29,8 +28,8 @@ from rl_traffic_lab.config import ExperimentConfig
 from rl_traffic_lab.evaluation import compare, evaluate, summarize
 from rl_traffic_lab.experiments import DEFAULT_ROOT, LoadedRun, eval_summary_to_row, save_run
 from rl_traffic_lab.sim.arrivals import Stream, make_rng
-from rl_traffic_lab.sim.env import ACTION_NAMES, Observation, StepResult, TrafficEnv
-from rl_traffic_lab.sim.intersection import TickStats
+from rl_traffic_lab.sim.env import ACTION_NAMES, Observation, StepResult
+from rl_traffic_lab.sim.network import NetworkTick, RoadNetwork
 from rl_traffic_lab.training import EpisodeSummary, make_agent
 from rl_traffic_lab.ui.worker import TrainingJob
 
@@ -42,6 +41,7 @@ class Mode(StrEnum):
     QUEUE = "queue"
     WEBSTER = "webster"
     PRESSURE = "pressure"
+    GREEN_WAVE = "green_wave"  # linked junctions only
     RANDOM = "random"
 
 
@@ -52,8 +52,15 @@ MODE_LABELS = {
     Mode.QUEUE: "Queue-based",
     Mode.WEBSTER: "Fixed-time (Webster)",
     Mode.PRESSURE: "Max-pressure",
+    Mode.GREEN_WAVE: "Green wave",
     Mode.RANDOM: "Random",
 }
+
+
+def available_modes(config: ExperimentConfig) -> dict[Mode, str]:
+    """The controllers that can run this layout, with their labels."""
+    linked = bool(config.sim.layout.links)
+    return {m: label for m, label in MODE_LABELS.items() if linked or m is not Mode.GREEN_WAVE}
 
 
 @dataclass
@@ -105,25 +112,29 @@ class EpisodeProgress:
 
 
 class LiveRunner:
-    """Runs the visible episode second by second for one session."""
+    """Runs the visible episode second by second for one session.
+
+    Linked junctions are all run by the same controller. ``site`` selects the junction whose
+    decisions the panels show.
+    """
 
     def __init__(self, session: LabSession) -> None:
         self.session = session
         self.mode: Mode = Mode.LEARN
         self.watch_seed_index = 0  # evaluation-traffic index used by watch modes
-        self.env = TrafficEnv(session.config)
-        self._gen: Generator[TickStats, None, StepResult] | None = None
-        self._obs: Observation | None = None
-        self._decision: Decision | None = None
-        self._current: LiveDecision | None = None
+        self.env = RoadNetwork(session.config)
+        self.site = 0
+        # One entry per junction
+        self._obs: list[Observation] = []
+        self._decisions: list[Decision | None] = []
+        self._current: list[LiveDecision | None] = []
+        self._records: list[DecisionRecord | None] = []
         self._policy_before: np.ndarray | None = None
         # The agent as it was before the training episode in progress (None otherwise).
         self._before_episode: dict | None = None
         self.progress = EpisodeProgress()
         self.episode_done = False
         self.training_episode: int | None = None
-        self.last_record: DecisionRecord | None = None
-        self.last_tick: TickStats | None = None
         self._baselines: dict[str, Controller] = {}
         self.reset_episode()
 
@@ -180,7 +191,7 @@ class LiveRunner:
         """Start (or restart) the visible episode. Unfinished learning is rolled back."""
         self.rollback_episode()
         cfg = self.session.config
-        self.env = TrafficEnv(cfg)
+        self.env = RoadNetwork(cfg)
         if next_traffic and not self.learning:
             self.watch_seed_index += 1
         if self.learning:
@@ -197,106 +208,109 @@ class LiveRunner:
             rng = make_rng(cfg.train.seed, Stream.EVAL, self.watch_seed_index)
             self._policy_before = None
             episode = self.watch_seed_index
-        self._obs, _ = self.env.reset(rng)
+        self._obs = list(self.env.reset(rng)[0])
         self.controller.begin_episode(episode)
-        self._gen = None
-        self._decision = None
-        self._current = None
+        self._decisions = [None for _ in self._obs]
+        self._current = [None for _ in self._obs]
+        self._records = [None for _ in self._obs]
+        self.site = min(self.site, len(self._obs) - 1)
         self.progress = EpisodeProgress()
         self.episode_done = False
-        self.last_tick = None
-        self.last_record = None
 
     # ------------------------------------------------------------------ stepping
     @property
     def time(self) -> int:
-        return self.env.sim.t if self.env.sim else 0
+        return self.env.time
+
+    @property
+    def observation(self) -> Observation:
+        """What the controller saw last at the selected junction."""
+        return self._obs[self.site]
 
     @property
     def current_decision(self) -> LiveDecision | None:
-        return self._current
+        """The latest decision at the selected junction."""
+        return self._current[self.site]
 
-    def _decide(self) -> None:
-        assert self._obs is not None
-        decision = self.controller.act(self._obs, explore=self.learning)
-        self._decision = decision
+    @property
+    def current_decisions(self) -> tuple[LiveDecision | None, ...]:
+        return tuple(self._current)
+
+    @property
+    def last_record(self) -> DecisionRecord | None:
+        return self._records[self.site]
+
+    def _decide(self, site: int) -> None:
+        obs = self._obs[site]
+        decision = self.controller.act(obs, explore=self.learning)
+        self._decisions[site] = decision
         agent = self.session.agent
         is_q = self.mode in (Mode.LEARN, Mode.GREEDY)
-        self._current = LiveDecision(
+        name = self.env.layout.sites[site]
+        self._current[site] = LiveDecision(
             seq=self.session.next_decision_seq(),
-            episode_label=self.episode_label,
+            episode_label=self.episode_label + (f" · {name} light" if name else ""),
             mode=self.mode,
             episode=self.training_episode,
-            time=self._obs.time,
-            queues=self._obs.queues,
-            state=decision.state if is_q else agent.encoder.encode(self._obs),
-            state_label=agent.encoder.describe(agent.encoder.encode(self._obs)),
+            time=obs.time,
+            queues=obs.queues,
+            state=decision.state if is_q else agent.encoder.encode(obs),
+            state_label=agent.encoder.describe(agent.encoder.encode(obs)),
             q_values=decision.q_values if is_q else None,
             action=int(decision.action),
             explored=decision.explored,
             epsilon=decision.epsilon,
         )
-        self.session.decisions.append(self._current)
+        self.session.decisions.append(self._current[site])
         self.progress.decisions += 1
         self.progress.explored += int(decision.explored)
-        self._gen = self.env.step_frames(decision.action)
+        self.env.act(site, decision.action)
 
-    def tick(self) -> TickStats | None:
+    def tick(self) -> NetworkTick | None:
         """Simulate exactly one second. Returns None if the episode is over."""
         if self.episode_done:
             return None
-        if self._gen is None:
-            self._decide()
-        assert self._gen is not None
-        try:
-            stats = next(self._gen)
-        except StopIteration as stop:  # pragma: no cover - generator always yields first
-            self._finish_decision(stop.value)
-            return self.tick()
-        self.last_tick = stats
-        self.progress.departures += stats.departures
-        # Peek: if the decision interval ended with this tick, finish it now so the
-        # next tick starts with a fresh decision (and the UI can show the update).
-        if self.env.done or self.env.sim.signal.is_decision_point():
-            try:
-                next(self._gen)
-            except StopIteration as stop:
-                self._finish_decision(stop.value)
-        return stats
+        for site in self.env.undecided():
+            self._decide(site)
+        tick = self.env.tick()
+        self.progress.departures += tick.departures
+        # A decision that ended with this second is finished now, so that the UI can show the
+        # update and the next second starts with a fresh decision.
+        for site, result in tick.results.items():
+            self._finish_decision(site, result)
+        if self.env.done:
+            self.episode_done = True
+            self._end_episode()
+        return tick
 
     def run_until_decision(self) -> int:
-        """Advance until the next decision has been taken and resolved. Returns #ticks."""
+        """Advance until the next decision at the selected junction has been taken and resolved.
+
+        Returns the number of simulated seconds."""
         ticks = 0
-        if self.episode_done:
-            return ticks
-        if self._gen is None:
-            self.tick()
+        while (tick := self.tick()) is not None:
             ticks += 1
-        while self._gen is not None and not self.episode_done:
-            self.tick()
-            ticks += 1
+            if self.site in tick.results:
+                break
         return ticks
 
-    def _finish_decision(self, result: StepResult) -> None:
-        assert self._obs is not None and self._decision is not None
-        current = self._current
+    def _finish_decision(self, site: int, result: StepResult) -> None:
+        decision = self._decisions[site]
+        assert decision is not None
+        current = self._current[site]
         self.progress.reward += result.reward
         self.progress.switches += int(result.info.get("switched", False))
         if current is not None:
             current.reward_sum = result.reward
             current.elapsed = result.elapsed
         if self.learning:
-            record = self.session.agent.learn(self._obs, self._decision, result)
-            self.last_record = record
+            record = self.session.agent.learn(self._obs[site], decision, result)
+            self._records[site] = record
             self.progress.td_errors.append(record.td_error)
             if current is not None:
                 current.record = record
             self.session.agent_version += 1
-        self._obs = result.obs
-        self._gen = None
-        if result.truncated or result.terminated:
-            self.episode_done = True
-            self._end_episode()
+        self._obs[site] = result.obs
 
     def _end_episode(self) -> None:
         if not self.learning:
@@ -391,6 +405,8 @@ class LabSession:
         """Adopt a new experiment configuration. Always restarts training from scratch."""
         self.stop_training()
         self.config = config
+        if self.live.mode not in available_modes(config):
+            self.live.mode = Mode.WEBSTER  # the same plan for a single light
         self.reset_agent()
 
     def reset_agent(self) -> None:

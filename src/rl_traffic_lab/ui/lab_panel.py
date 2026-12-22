@@ -66,6 +66,14 @@ PRESETS: dict[str, dict[str, dict[str, Any]]] = {
             "learning_rate_schedule": "visits",
         },
     },
+    "Two linked crossroads + strongest agent": {
+        "sim": {"junction": "linked_crossroads"},
+        "agent": {
+            "sees": "all_cars",
+            "learning_rate": 0.5,
+            "learning_rate_schedule": "visits",
+        },
+    },
     "High exploration (ε never below 0.3)": {"agent": {"epsilon_min": 0.3}},
     "Low exploration (ε from 0.2 down to 0.01)": {
         "agent": {"epsilon_start": 0.2, "epsilon_min": 0.01}
@@ -190,7 +198,9 @@ class LabPanel:
             "main road, and cars also turn right. Both have three light phases in a fixed order, "
             "and SWITCH means the next one. The agent then has 1,944 states instead of 216, so "
             "give it about 1,000 training episodes. At the pedestrian crossing, cars and "
-            "pedestrians take turns, and waiting pedestrians count in the reward.",
+            "pedestrians take turns, and waiting pedestrians count in the reward. The linked "
+            "crossroads share a main road, so cars released by one light arrive at the other. "
+            "One agent runs both lights, and each light only sees its own roads.",
         ):
             self._select("sim", "junction", "Layout", {j.name: j.title for j in JUNCTIONS.values()})
 
@@ -385,7 +395,7 @@ class LabPanel:
     def _section_results(self) -> None:
         with card(
             "Evaluate against the baselines",
-            "Greedy evaluation (exploration off, no learning) of the current agent and four "
+            "Greedy evaluation (exploration off, no learning) of the current agent and the "
             "rule-based controllers on identical held-out traffic. The Webster plan is timed "
             "with the true average demand, and max-pressure also counts moving cars. By "
             "default, the agent knows neither.",

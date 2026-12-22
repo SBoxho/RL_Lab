@@ -22,6 +22,7 @@ from rl_traffic_lab.evaluation import evaluate, summarize
 from rl_traffic_lab.sim.arrivals import Stream, make_rng
 from rl_traffic_lab.sim.env import Observation, StepResult, TrafficEnv
 from rl_traffic_lab.sim.metrics import EpisodeMetrics
+from rl_traffic_lab.sim.network import RoadNetwork
 
 
 class _Flag(Protocol):
@@ -90,7 +91,7 @@ class EpisodeOutcome:
 
 
 def run_episode(
-    env: TrafficEnv,
+    env: TrafficEnv | RoadNetwork,
     controller: Controller,
     rng: np.random.Generator | int | None,
     *,
@@ -100,26 +101,33 @@ def run_episode(
     episode: int | None = None,
     on_decision: Callable[[Observation, Decision, StepResult], None] | None = None,
 ) -> EpisodeOutcome:
-    """Play one full episode. If ``learn``, the controller is updated after each decision."""
-    obs, _ = env.reset(rng)
+    """Play one full episode. If ``learn``, the controller is updated after each decision.
+
+    Linked junctions all ask the same controller, each with its own observation. A learning
+    agent therefore collects the experience of every junction in one Q-table.
+    """
+    network = RoadNetwork.around(env)
+    obs = list(network.reset(rng)[0])
+    decisions: list[Decision] = [None] * len(obs)  # type: ignore[list-item]
     controller.begin_episode(episode)
     out = EpisodeOutcome(metrics=None)  # type: ignore[arg-type]
-    while True:
-        decision = controller.act(obs, explore=explore)
-        result = env.step(decision.action)
-        out.decisions += 1
-        out.explored += int(decision.explored)
-        if learn:
-            record = controller.learn(obs, decision, result)  # type: ignore[attr-defined]
-            out.td_errors.append(record.td_error)
-            if keep_records:
-                out.records.append(record)
-        if on_decision is not None:
-            on_decision(obs, decision, result)
-        obs = result.obs
-        if result.terminated or result.truncated:
-            break
-    out.metrics = env.episode_metrics()
+    while not network.done:
+        for site in network.undecided():
+            decision = decisions[site] = controller.act(obs[site], explore=explore)
+            network.act(site, decision.action)
+            out.decisions += 1
+            out.explored += int(decision.explored)
+        for site, result in network.tick().results.items():
+            before, decision = obs[site], decisions[site]
+            if learn:
+                record = controller.learn(before, decision, result)  # type: ignore[attr-defined]
+                out.td_errors.append(record.td_error)
+                if keep_records:
+                    out.records.append(record)
+            if on_decision is not None:
+                on_decision(before, decision, result)
+            obs[site] = result.obs
+    out.metrics = network.episode_metrics()
     return out
 
 
@@ -145,7 +153,7 @@ def iter_training(
     run is reproducible and can be resumed from ``start_episode``.
     """
     agent = agent if agent is not None else make_agent(cfg)
-    env = TrafficEnv(cfg)
+    env = RoadNetwork(cfg)
     n = cfg.train.num_episodes
     first = agent.episodes_trained if start_episode is None else start_episode
     completed = first

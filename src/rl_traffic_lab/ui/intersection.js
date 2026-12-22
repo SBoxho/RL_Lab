@@ -3,6 +3,10 @@
 // Python sends one compact frame per simulated step (see Intersection.snapshot()).
 // This component only *interpolates* between consecutive frames with
 // requestAnimationFrame. It never invents motion: every car position comes from the simulator.
+//
+// Linked junctions ("sites") are drawn side by side, each in its own square of `size` pixels.
+// The frame then holds one frame per junction in `junctions`, and a car keeps its id when it
+// drives on to the next one.
 
 const COLORS = {
   page: "#0b0b0b",
@@ -37,12 +41,12 @@ const ARMS = {
 
 export default {
   template: `
-    <div style="position:relative;width:100%;aspect-ratio:1/1;">
+    <div style="position:relative;width:100%;" :style="{aspectRatio: siteNames().length + ' / 1'}">
       <canvas ref="canvas" style="width:100%;height:100%;display:block;border-radius:14px;"></canvas>
     </div>`,
   props: {
     // {approach, box, exit, vehicle_length, lanes: [{name, start, end, turn, slot}],
-    //  crossings: [{name, arms}]}
+    //  crossings: [{name, arms}], sites: [name], links: [{lane, target_lane}]}
     geometry: Object,
     sight: String, // cars drawn normally: everything | halted | all_cars | nothing
   },
@@ -55,7 +59,7 @@ export default {
     this.t0 = performance.now();
     this.dur = 1000;
     this.simSeconds = 1;
-    this.flash = null;
+    this.flashes = {};
     this.resizeObserver = new ResizeObserver(() => this.fit());
     this.resizeObserver.observe(this.$el);
     this.fit();
@@ -70,35 +74,47 @@ export default {
     this.resizeObserver.disconnect();
   },
   methods: {
+    siteNames() {
+      return (this.geometry && this.geometry.sites) || [""];
+    },
+    // The frame of every junction.
+    parts(frame) {
+      return frame.junctions || [frame];
+    },
     fit() {
       const canvas = this.$refs.canvas;
       const rect = this.$el.getBoundingClientRect();
       const dpr = window.devicePixelRatio || 1;
       canvas.width = Math.max(1, Math.round(rect.width * dpr));
-      canvas.height = Math.max(1, Math.round(rect.width * dpr));
-      this.size = rect.width;
+      this.size = rect.width / this.siteNames().length; // side of the square of one junction
+      canvas.height = Math.max(1, Math.round(this.size * dpr));
       this.dpr = dpr;
     },
 
     // ------------------------------------------------------------ data in
-    pushFrame(frame, durationMs, simSeconds, event) {
+    pushFrame(frame, durationMs, simSeconds, events) {
       const now = performance.now();
       const current = new Map();
       for (const [id, car] of this.next) current.set(id, this.carAt(car, now));
       const next = new Map();
-      for (const c of frame.cars) {
-        next.set(c[0], { id: c[0], lane: c[1], s: c[2], v: c[3], halted: c[4], wait: c[5] });
-      }
+      this.parts(frame).forEach((part, site) => {
+        for (const c of part.cars) {
+          next.set(c[0], { id: c[0], site, lane: c[1], s: c[2], v: c[3], halted: c[4], wait: c[5] });
+        }
+      });
       this.leaving = [];
       for (const [id, car] of current) if (!next.has(id)) this.leaving.push(car);
       // Pedestrians: remember where each one is drawn now, to move on from there.
       const walkers = new Map();
-      if (this.frame && this.frame.pedestrians) {
+      if (this.frame) {
         const a = this.alpha(now);
-        for (const p of this.frame.pedestrians) {
-          const before = this.prevWalkers.get(p[0]);
-          walkers.set(p[0], before !== undefined && p[3] >= 0 ? before + (p[3] - before) * a : p[3]);
-        }
+        this.parts(this.frame).forEach((part, site) => {
+          for (const p of part.pedestrians || []) {
+            const key = `${site}/${p[0]}`;
+            const before = this.prevWalkers.get(key);
+            walkers.set(key, before !== undefined && p[3] >= 0 ? before + (p[3] - before) * a : p[3]);
+          }
+        });
       }
       this.prevWalkers = walkers;
       this.prev = current;
@@ -107,7 +123,7 @@ export default {
       this.t0 = now;
       this.dur = Math.max(16, durationMs);
       this.simSeconds = simSeconds || 1;
-      if (event) this.flash = { ...event, at: now };
+      for (const event of events || []) this.flashes[event.site] = { ...event, at: now };
     },
     clear(frame) {
       this.prev = new Map();
@@ -115,7 +131,7 @@ export default {
       this.leaving = [];
       this.prevWalkers = new Map();
       this.frame = null;
-      this.flash = null;
+      this.flashes = {};
       this.pushFrame(frame, 1, 1, null);
     },
 
@@ -128,7 +144,10 @@ export default {
       const p = this.prev.get(car.id);
       if (!p) return { ...car, fade: Math.min(1, this.alpha(now) * 3) };
       const a = this.alpha(now);
-      return { ...car, s: p.s + (car.s - p.s) * a, fade: 1 };
+      // A car that has just reached the next junction: the same place, seen from there.
+      const g = this.geometry;
+      const from = p.site === car.site ? p.s : p.s - (g.approach + g.box + g.exit);
+      return { ...car, s: from + (car.s - from) * a, fade: 1 };
     },
 
     // ------------------------------------------------------------ geometry
@@ -168,6 +187,14 @@ export default {
     place(l, s, w) {
       const { g, c } = w;
       const from = this.arm(l.start, w);
+      if (s < 0 && g.links && g.links.length) {
+        // On a link, still on the square of the junction before.
+        const link = g.links.find((k) => g.lanes[k.target_lane] === l);
+        if (link) {
+          const p = this.place(g.lanes[link.lane], s + g.approach + g.box + g.exit, w);
+          return { ...p, x: p.x - from.dx * this.size, y: p.y - from.dy * this.size };
+        }
+      }
       const to = this.arm(l.end, w);
       const side = w.lane + l.slot * w.width; // from the centre line of the road to the lane
       const boxEnd = g.approach + g.box;
@@ -226,24 +253,35 @@ export default {
     },
 
     // ------------------------------------------------------------ drawing
+    // Run `paint` with the origin at the top left corner of a junction's square.
+    atSite(ctx, site, paint) {
+      if (!site) return paint();
+      ctx.save();
+      ctx.translate(site * this.size, 0);
+      paint();
+      ctx.restore();
+    },
     draw(now) {
       const canvas = this.$refs.canvas;
       if (!canvas || !this.size) return;
       const ctx = canvas.getContext("2d");
       ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
       const w = this.world();
-      this.drawGround(ctx, w);
+      this.siteNames().forEach((_, k) => this.atSite(ctx, k, () => this.drawGround(ctx, w)));
       if (!this.frame) return;
-      this.drawLights(ctx, w);
+      const parts = this.parts(this.frame);
+      const each = (paint) => parts.forEach((f, k) => this.atSite(ctx, k, () => paint(f, k)));
+      each((f) => this.drawLights(ctx, w, f));
+      const paintCar = (car) => this.atSite(ctx, car.site, () => this.drawCar(ctx, w, car));
       const a = this.alpha(now);
       for (const car of this.leaving) {
         const s = car.s + Math.max(car.v, 6) * this.simSeconds * a;
-        this.drawCar(ctx, w, { ...car, s, fade: 1 - a });
+        paintCar({ ...car, s, fade: 1 - a });
       }
-      for (const car of this.next.values()) this.drawCar(ctx, w, this.carAt(car, now));
-      this.drawPedestrians(ctx, w, now);
-      this.drawLabels(ctx, w);
-      this.drawFlash(ctx, w, now);
+      for (const car of this.next.values()) paintCar(this.carAt(car, now));
+      each((f, k) => this.drawPedestrians(ctx, w, now, f, k));
+      each((f, k) => this.drawLabels(ctx, w, f, k));
+      each((_, k) => this.drawFlash(ctx, w, now, this.flashes[k]));
     },
 
     drawGround(ctx, w) {
@@ -347,8 +385,7 @@ export default {
       }
     },
     // Waiting pedestrians stand on the kerb, in rows; walking ones cross the zebra.
-    drawPedestrians(ctx, w, now) {
-      const f = this.frame;
+    drawPedestrians(ctx, w, now, f, site) {
       if (!f.pedestrians || !f.pedestrians.length) return;
       const r = Math.max(3, this.size / 115);
       const a = this.alpha(now);
@@ -368,7 +405,7 @@ export default {
             ? { x: kerb.x + out, y: kerb.y + down }
             : { x: kerb.x + down, y: kerb.y + out };
         } else {
-          const before = this.prevWalkers.get(id);
+          const before = this.prevWalkers.get(`${site}/${id}`);
           const shown = before === undefined ? progress : before + (progress - before) * a;
           const along = side ? 1 - shown : shown;
           p = this.onCrossing(w, crossing, along, ((id * 7) % 9) / 4 - 1);
@@ -455,7 +492,7 @@ export default {
       ctx.restore();
     },
 
-    drawLights(ctx, w) {
+    drawLights(ctx, w, f) {
       const { c, halfX, halfY } = w;
       const S = this.size;
       const r = Math.max(4, this.size / 110);
@@ -467,7 +504,7 @@ export default {
         E: { x: S - (c - halfX) + gap * 1.0, y: c - halfY - gap * 1.3, vertical: false },
         W: { x: c - halfX - gap * 3.4, y: c + halfY + gap * 1.3, vertical: false },
       };
-      this.drawWalkLights(ctx, w);
+      this.drawWalkLights(ctx, w, f);
       w.g.lanes.forEach((l, i) => {
         const a = this.arm(l.start, w);
         const h = { ...heads[l.start] };
@@ -481,7 +518,7 @@ export default {
           if (a.ns) h.x = c - a.rx * w.lane;
           else h.y = c - a.ry * w.lane;
         }
-        const state = this.frame.lights[i];
+        const state = f.lights[i];
         const order = ["R", "Y", "G"];
         const bw = h.vertical ? gap * 1.2 : gap * 3.3;
         const bh = h.vertical ? gap * 3.3 : gap * 1.2;
@@ -514,12 +551,12 @@ export default {
 
     // Two square lamps per kerb: red = wait, green = walk. Red blinks while the walk light is
     // yellow (do not start to cross).
-    drawWalkLights(ctx, w) {
+    drawWalkLights(ctx, w, f) {
       const r = Math.max(4, this.size / 110);
       const gap = r * 2.4;
       const blink = Math.floor(performance.now() / 400) % 2 === 0;
       for (const crossing of this.crossings(w)) {
-        const state = this.frame.walk ? this.frame.walk[crossing.k] : "R";
+        const state = f.walk ? f.walk[crossing.k] : "R";
         for (const side of [0, 1]) {
           // Beside the zebra, on the kerb: below it on side 0, above it on side 1.
           const kerb = this.onCrossing(w, crossing, side, side ? -1 : 1);
@@ -562,7 +599,7 @@ export default {
     // Can the controller count this car? Mirrors Intersection.queues() and on_road().
     isSeen(car, g) {
       if (!this.sight || this.sight === "everything") return true;
-      if (this.sight === "nothing" || car.s > g.approach) return false;
+      if (this.sight === "nothing" || car.s > g.approach || (car.s < 0 && !car.halted)) return false;
       return this.sight === "all_cars" || !!car.halted;
     },
 
@@ -596,14 +633,14 @@ export default {
       ctx.restore();
     },
 
-    drawLabels(ctx, w) {
+    drawLabels(ctx, w, f, site) {
       const { c, halfX, halfY } = w;
       const S = this.size;
-      const f = this.frame;
       const font = Math.max(11, S / 52);
       ctx.font = `600 ${font}px system-ui, -apple-system, "Segoe UI", sans-serif`;
       ctx.textBaseline = "middle";
       const pad = font * 0.9;
+      const short = S < 240; // two junctions on a phone
       const spots = {
         N: { x: c - halfX - pad, y: pad * 1.4, align: "right", next: 1 },
         S: { x: c + halfX + pad, y: S - pad * 1.4, align: "left", next: -1 },
@@ -616,7 +653,9 @@ export default {
         const line = (lines[start] = (lines[start] ?? -1) + 1);
         const q = f.queues[a];
         const back = f.backlog[a];
-        const text = `${name}  ${q} queued` + (back ? `  (+${back} at entry)` : "");
+        const text = short
+          ? `${name} ${q}` + (back ? ` +${back}` : "")
+          : `${name}  ${q} queued` + (back ? `  (+${back} at entry)` : "");
         ctx.textAlign = p.align;
         ctx.fillStyle = q > 0 ? COLORS.ink : COLORS.ink2;
         ctx.fillText(text, p.x, p.y + p.next * line * font * 1.5);
@@ -627,23 +666,29 @@ export default {
         ctx.fillStyle = q > 0 ? COLORS.ink : COLORS.ink2;
         ctx.fillText(`${crossing.name}  ${q} waiting`, pad, c + (crossing.k + 2) * font * 1.5);
       }
-      // Clock: bottom left, the only corner without a queue label next to it
       ctx.textAlign = "left";
+      const name = this.siteNames()[site];
+      if (name) {
+        ctx.fillStyle = COLORS.ink;
+        ctx.fillText(short ? name : `${name} light`, pad, pad * 1.4);
+      }
+      if (site) return;
+      // Clock: bottom left, the only corner without a queue label next to it
       ctx.fillStyle = COLORS.ink2;
       ctx.font = `500 ${font}px system-ui, -apple-system, "Segoe UI", sans-serif`;
       ctx.fillText(`t = ${f.t} s`, pad, S - pad * 1.4);
     },
 
-    drawFlash(ctx, w, now) {
-      if (!this.flash) return;
-      const age = (now - this.flash.at) / 1000;
-      const life = Math.max(0.8, Math.min(2.0, this.flash.hold || 1.2));
+    drawFlash(ctx, w, now, flash) {
+      if (!flash) return;
+      const age = (now - flash.at) / 1000;
+      const life = Math.max(0.8, Math.min(2.0, flash.hold || 1.2));
       if (age > life) return;
       const { c } = w;
       const a = age < life * 0.7 ? 1 : 1 - (age - life * 0.7) / (life * 0.3);
-      const isSwitch = this.flash.action === "SWITCH";
+      const isSwitch = flash.action === "SWITCH";
       const font = Math.max(12, this.size / 40);
-      const label = this.flash.action + (this.flash.explored ? " · explore" : "");
+      const label = flash.action + (flash.explored ? " · explore" : "");
       ctx.save();
       ctx.globalAlpha = a;
       ctx.font = `700 ${font}px system-ui, -apple-system, "Segoe UI", sans-serif`;

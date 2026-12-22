@@ -252,10 +252,7 @@ class PolicyPanel:
 
     # ------------------------------------------------------------------ refresh
     def live_cell(self) -> tuple[int, int] | None:
-        live = self.session.live
-        obs = live._obs
-        if obs is None:
-            return None
+        obs = self.session.live.observation
         enc = self.session.agent.encoder
         row, *others, col = enc.count_bins(obs)
         shown = (obs.phase, enc.age_bin(obs.green_age), tuple(others))

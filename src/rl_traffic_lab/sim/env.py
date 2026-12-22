@@ -59,6 +59,7 @@ class Observation:
     green_age: int  # seconds since a switch became allowed
     on_road: tuple[int, ...]  # all cars before the line + entry backlog
     waiting: tuple[int, ...] = ()  # pedestrians waiting at each crossing
+    site: int = 0  # which junction this is, where a layout has several
 
     def to_array(self) -> np.ndarray:
         """Flat float vector for function approximators (future DQN/PPO)."""
@@ -91,10 +92,17 @@ class StepResult:
 
 
 class TrafficEnv:
-    """One intersection, one episode at a time."""
+    """One intersection, one episode at a time.
 
-    def __init__(self, config: ExperimentConfig) -> None:
+    A layout with several linked junctions has one of these per ``site``. They must advance
+    together, which :class:`~rl_traffic_lab.sim.network.RoadNetwork` takes care of.
+    """
+
+    def __init__(self, config: ExperimentConfig, site: int | None = None) -> None:
+        if site is None and len(config.sim.layout.sites) > 1:
+            raise ValueError(f"{config.sim.layout.title}: use RoadNetwork for linked junctions")
         self.config = config
+        self.site = site or 0
         self.reward_fn = RewardFunction(
             config.reward, pedestrians=bool(config.sim.layout.crossings)
         )
@@ -182,6 +190,7 @@ class TrafficEnv:
             green_age=sig.green_age,
             on_road=sim.on_road(),
             waiting=sim.pedestrians_waiting(),
+            site=self.site,
         )
 
     def episode_metrics(self) -> EpisodeMetrics:

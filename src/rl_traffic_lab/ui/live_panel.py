@@ -17,7 +17,7 @@ from rl_traffic_lab.ui.components import (
     td_update_text,
 )
 from rl_traffic_lab.ui.intersection_view import IntersectionView
-from rl_traffic_lab.ui.session import MODE_LABELS, Mode
+from rl_traffic_lab.ui.session import MODE_LABELS, Mode, available_modes
 
 if TYPE_CHECKING:
     from rl_traffic_lab.ui.app import PageContext
@@ -35,7 +35,7 @@ class LivePanel:
         self.speed: float = 4
         self.auto_continue = True
         self._acc = 0.0
-        self._last_seq = -1
+        self._last_seq: list[int] = []
         self._pause_left = 0.0
         self._show_sight = False
         self._build()
@@ -96,7 +96,7 @@ class LivePanel:
                         ui.label("Controller").classes("lab-muted")
                         self.mode_select = (
                             ui.select(
-                                {m.value: label for m, label in MODE_LABELS.items()},
+                                self._mode_options(),
                                 value=s.live.mode.value,
                                 on_change=self._on_mode,
                             )
@@ -111,12 +111,17 @@ class LivePanel:
                     self.progress = ui.linear_progress(value=0, show_value=False).props(
                         "rounded color=primary track-color=grey-9"
                     )
+                    self.site_toggle = ui.toggle(
+                        self._site_options(), value=0, on_change=self._on_site
+                    ).props("dense unelevated no-caps toggle-color=primary")
+                    self.site_toggle.tooltip("Which light the cards on this side describe")
                     self.phase_label = ui.label().classes("text-base font-medium")
                     self.lights = ui.html("", sanitize=False)
-                    with ui.row().classes("gap-4 mt-1"):
+                    with ui.row().classes("gap-x-4 gap-y-1 mt-1"):
                         self.kpi_reward = kpi("Reward so far")
                         self.kpi_wait = kpi("Mean wait")
                         self.kpi_walk = kpi("Pedestrians' wait")
+                        self.kpi_second = kpi("At the second light")
                         self.kpi_through = kpi("Departed")
                         self.kpi_switch = kpi("Switches")
                 with card("Current decision"):
@@ -133,6 +138,13 @@ class LivePanel:
                 ) as c:
                     self.update_card = c
                     self.update_text = ui.html("", sanitize=False).classes("lab-formula")
+
+    def _mode_options(self) -> dict[str, str]:
+        return {m.value: label for m, label in available_modes(self.session.config).items()}
+
+    def _site_options(self) -> dict[int, str]:
+        sites = self.session.config.sim.layout.sites
+        return {i: f"{name} light" if name else "Light" for i, name in enumerate(sites)}
 
     # ------------------------------------------------------------------ controls
     def toggle_play(self) -> None:
@@ -187,12 +199,22 @@ class LivePanel:
         self.push_frame(reset=True)
         self.ctx.refresh_all()
 
+    def _on_site(self, e) -> None:
+        if e.value is not None:
+            self.session.live.site = int(e.value)
+            self.refresh_side()
+
     def _on_show_sight(self, e) -> None:
         self._show_sight = bool(e.value)
         self.refresh_side()
 
     def sync_mode(self) -> None:
-        """Reflect a mode change made elsewhere (e.g. fast training forced GREEDY)."""
+        """Reflect a mode change made elsewhere (e.g. fast training forced GREEDY), or a new
+        layout with other controllers or another number of lights."""
+        if self.mode_select.options != self._mode_options():
+            self.mode_select.set_options(self._mode_options(), value=self.session.live.mode.value)
+        if self.site_toggle.options != self._site_options():
+            self.site_toggle.set_options(self._site_options(), value=self.session.live.site)
         if self.mode_select.value != self.session.live.mode.value:
             self.mode_select.set_value(self.session.live.mode.value)
         self.push_frame(reset=True)
@@ -232,16 +254,18 @@ class LivePanel:
     ) -> None:
         live = self.session.live
         frame = live.env.snapshot()
-        decision = live.current_decision
-        event = None
-        if decision is not None and decision.seq != self._last_seq:
-            self._last_seq = decision.seq
-            event = {"action": decision.action_name, "explored": decision.explored, "hold": 1.2}
+        seen = self._last_seq
+        self._last_seq = [-1 if d is None else d.seq for d in live.current_decisions]
+        events = [
+            {"site": k, "action": d.action_name, "explored": d.explored, "hold": 1.2}
+            for k, d in enumerate(live.current_decisions)
+            if d is not None and d.seq not in seen
+        ]
         if reset:
             self.view.set_geometry(self.session.config.sim)
             self.view.clear(frame)
         else:
-            self.view.push(frame, duration_ms, sim_seconds, event)
+            self.view.push(frame, duration_ms, sim_seconds, events)
         self.refresh_side(frame)
 
     # ------------------------------------------------------------------ side panel
@@ -249,6 +273,7 @@ class LivePanel:
         s = self.session
         live = s.live
         frame = frame or live.env.snapshot()
+        frame = frame["junctions"][live.site] if "junctions" in frame else frame
         dur = s.config.sim.episode_duration
         mode = live.mode
         self.episode_label.text = (
@@ -257,6 +282,9 @@ class LivePanel:
         )
         self.progress.value = frame["t"] / dur
         junction = live.env.config.sim.layout
+        linked = len(junction.sites) > 1
+        self.view.style(f"max-width: {1400 if linked else 760}px")
+        self.site_toggle.set_visibility(linked)
         self.phase_label.text = f"{phase_text(junction, frame)} · {frame['phase_elapsed']} s"
         self.lights.content = lights_html(junction.names, frame["lights"] + frame["walk"])
         self.kpi_reward.text = f"{live.progress.reward:.1f}"
@@ -266,6 +294,9 @@ class LivePanel:
         self.kpi_walk.parent_slot.parent.set_visibility(walkers)
         if walkers:
             self.kpi_walk.text = f"{m.pedestrian_mean_wait:.1f} s"
+        self.kpi_second.parent_slot.parent.set_visibility(m.second_light_wait is not None)
+        if m.second_light_wait is not None:
+            self.kpi_second.text = f"{m.second_light_wait:.1f} s"
         self.kpi_through.text = str(m.throughput)
         self.kpi_switch.text = str(m.switches)
         sees = live.controller.sees
@@ -340,5 +371,7 @@ MODE_HELP = {
     "does if you allow it in the Experiment Lab.",
     Mode.QUEUE: "Baseline: switch when a red light has more than 2 halted cars more than the "
     "green one (or nobody waits at the green one); max green 60 s.",
+    Mode.GREEN_WAVE: "Baseline: the Webster plan at both lights, on one clock. The second light "
+    "runs half a cycle later, about the time that cars need to get there, in both directions.",
     Mode.RANDOM: "Baseline: switch with probability 0.5 at every decision point.",
 }
