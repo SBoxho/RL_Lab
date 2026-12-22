@@ -58,8 +58,8 @@ PRESETS: dict[str, dict[str, dict[str, Any]]] = {
         },
         "train": {"num_episodes": 1000},
     },
-    "Pedestrian crossing + strongest agent": {
-        "sim": {"junction": "pedestrian_crossing"},
+    "Pedestrian crossing + strongest agent, maximum green 45 s": {
+        "sim": {"junction": "pedestrian_crossing", "max_green": 45},
         "agent": {
             "sees": "all_cars",
             "learning_rate": 0.5,
