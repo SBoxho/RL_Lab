@@ -26,7 +26,7 @@ agent learns, why it acts as it does, and how training choices change its behavi
 | **Side by side** | Two junctions with exactly the same cars arriving, each run by a controller of your choice: an untrained agent, your agent, a rule, or any saved run. Queues, waiting times and a running verdict show who copes better. |
 | **Training** | Fast training in a separate process, with pause, resume and stop. Live learning curve with moving average, greedy evaluations on held-out traffic, ε, explored decisions, TD error, policy changes and states visited. |
 | **Policy & decisions** | Heat maps of the greedy action, Q(SWITCH) − Q(KEEP), each Q-value, and visit counts, for every queue combination, green phase and green age. A state inspector, and a decision inspector listing every decision with the arithmetic of its update. |
-| **Experiment Lab** | Choose the junction (plain crossroads, left-turn lanes with a green arrow, or a T-junction) and which cars the agent can see. Edit the hyperparameters, the reward function and its weights (its formula is displayed), the traffic scenario and the signal timing, or load a preset. Evaluate the agent against the baselines on matched seeds, and save the run. |
+| **Experiment Lab** | Choose the junction (plain crossroads, left-turn lanes with a green arrow, a T-junction, or a pedestrian crossing) and which cars the agent can see. Edit the hyperparameters, the reward function and its weights (its formula is displayed), the traffic scenario and the signal timing, or load a preset. Evaluate the agent against the baselines on matched seeds, and save the run. |
 | **Compare runs** | Overlay the learning curves and the evaluation results of saved runs. |
 
 ![Side by side: after 10 minutes of the same uneven traffic, 34 cars wait at the untrained agent's junction and 1 at the trained agent's](docs/images/side-by-side.jpg)
@@ -41,6 +41,8 @@ day for the untrained agent: on average it makes cars wait 13.7 s instead of 33.
 ![The second junction: left-turn lanes with their own green arrow](docs/images/left-turns.jpg)
 
 ![The third junction: a T-junction where cars turn left and right](docs/images/t-junction.jpg)
+
+![The fourth junction: a pedestrian crossing, where cars and pedestrians take turns](docs/images/pedestrian-crossing.jpg)
 
 ## Quick start
 
@@ -93,11 +95,12 @@ comparison and a reward-design experiment.
 ## How it works
 
 * **Simulator** (pure Python, about 40 000 simulated seconds per second):
-  * a choice of three junctions, with 1 s time steps: a crossroads with four straight lanes,
-    one with protected left turns, or a T-junction where a side road ends at the main road;
+  * a choice of four junctions, with 1 s time steps: a crossroads with four straight lanes,
+    one with protected left turns, a T-junction where a side road ends at the main road, or a
+    straight road with a pedestrian crossing;
   * constant-time-gap car following, which gives a saturation flow of about one car every 2 s;
   * a yellow dilemma zone;
-  * an all-red phase that lasts until the box is clear;
+  * an all-red phase that lasts until the box (and the zebra crossing) is clear;
   * reproducible Bernoulli arrivals for *balanced*, *uneven* and *rush-hour* scenarios.
 * **Safety first:** the agent can only ask to **KEEP** or **SWITCH**. The signal controller
   enforces the minimum green, yellow and all-red times, and two conflicting greens are
@@ -114,7 +117,8 @@ comparison and a reward-design experiment.
   | throughput | `0.5 · departed` |
   | balanced | `0.5 · departed − queued / 20 − 0.5 · min(longest_wait / 60, 2)` |
 
-  An optional switch penalty can be added to any of them.
+  An optional switch penalty can be added to any of them. At the pedestrian crossing,
+  `queued` also counts the pedestrians waiting, each weighted by `w_p`.
 * **Fair evaluation:**
   * exploration off and no learning;
   * every controller runs on the same held-out traffic seeds;
@@ -160,6 +164,11 @@ same 20 held-out 600 s episodes.
 * **At a T-junction, a rule wins.** Max-pressure has the lowest waits in all three traffic
   patterns, and none of 240 trained agents beats it. The strongest agent does beat Webster's
   plan.
+* **What the reward ignores, the agent neglects.** At a pedestrian crossing, an agent trained
+  to move cars makes pedestrians wait about a minute. Counting waiting pedestrians in the
+  reward brings that down to 6–11 s, and a weight sets the trade-off between cars and
+  pedestrians. Max-pressure also makes them wait (13–31 s), because a few pedestrians rarely
+  outnumber the cars.
 * The default agent's waits are 37 % lower than with the 30 s plan on balanced traffic, but
   that plan is a weak opponent: a textbook formula closes the gap without any learning.
 
@@ -171,7 +180,8 @@ same 20 held-out 600 s episodes.
 * what changes when the agent can also see moving cars;
 * left-turn lanes: a third phase, nine times as many states and a rare, severe failure;
 * a maximum green time that prevents this failure;
-* a T-junction, where max-pressure beats every trained agent.
+* a T-junction, where max-pressure beats every trained agent;
+* a pedestrian crossing, where the reward decides who waits.
 
 ## Project layout
 
@@ -214,14 +224,14 @@ is needed. The simulator and agent depend only on NumPy and pydantic.
   standard `gymnasium.Env` around the same simulator, for use with external RL libraries.
 * **Other junctions.** Lanes and green phases are data in `junction.py`. Add a junction there
   and the simulator, agent, rules, metrics and dashboard can use it. The drawing supports
-  three or four roads.
+  two, three or four roads, and one zebra crossing across a straight road.
 * **Multiple intersections.** These would wrap several `Intersection` objects behind a
   multi-agent environment. This is not implemented.
 
 ## Limitations
 
-* **Toy simulator.** At most one lane per direction, no pedestrians, and an
-  uncalibrated car model. The numbers illustrate the method and do not predict any real junction.
+* **Toy simulator.** At most one lane per direction, pedestrians only at a mid-block crossing,
+  and an uncalibrated car model. The numbers illustrate the method and do not predict any real junction.
 * **Coarse state.** The tabular state is binned and partially observable, so rarely visited
   states can hold odd actions. The policy view fades cells by visit count for that reason.
 
