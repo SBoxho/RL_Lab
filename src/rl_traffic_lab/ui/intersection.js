@@ -640,12 +640,13 @@ export default {
       ctx.font = `600 ${font}px system-ui, -apple-system, "Segoe UI", sans-serif`;
       ctx.textBaseline = "middle";
       const pad = font * 0.9;
-      const short = S < 240; // two junctions on a phone
+      const short = S < 240; // two junctions on a phone: shorter labels, clear of the lights
+      const side = pad * 1.2 + (short ? font * 1.4 : 0);
       const spots = {
         N: { x: c - halfX - pad, y: pad * 1.4, align: "right", next: 1 },
         S: { x: c + halfX + pad, y: S - pad * 1.4, align: "left", next: -1 },
-        E: { x: S - pad, y: c - halfY - pad * 1.2, align: "right", next: -1 },
-        W: { x: pad, y: c + halfY + pad * 1.2, align: "left", next: 1 },
+        E: { x: S - pad, y: c - halfY - side, align: "right", next: -1 },
+        W: { x: pad, y: c + halfY + side, align: "left", next: 1 },
       };
       const lines = {}; // labels already written for each arm
       w.g.lanes.forEach(({ name, start }, a) => {
@@ -670,7 +671,7 @@ export default {
       const name = this.siteNames()[site];
       if (name) {
         ctx.fillStyle = COLORS.ink;
-        ctx.fillText(short ? name : `${name} light`, pad, pad * 1.4);
+        ctx.fillText(short ? name : `${name} light`, pad, pad * 1.4 + (short ? font * 1.5 : 0));
       }
       if (site) return;
       // Clock: bottom left, the only corner without a queue label next to it
