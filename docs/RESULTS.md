@@ -6,7 +6,7 @@ Every number on this page was produced by
 uv run python scripts/run_experiments.py
 ```
 
-The script runs in about 30 minutes on a laptop with all cores. Raw per-episode results are in
+The script runs in about 35 minutes on a laptop with all cores. Raw per-episode results are in
 [`docs/results/*.csv`](results/), and the generated tables are in
 [`docs/results/summary.md`](results/summary.md). Nothing here is estimated or hand-edited.
 
@@ -16,13 +16,15 @@ The script runs in about 30 minutes on a laptop with all cores. Raw per-episode 
   using the default hyperparameters (α = 0.2, γ = 0.95 per second, ε linear 1.0 → 0.05 over
   60 % of training) unless stated otherwise.
 * **Junction.** Sections 1 to 6 use the plain crossroads, sections 7 and 8 the one with
-  left-turn lanes, section 9 the T-junction and section 10 the pedestrian crossing.
+  left-turn lanes, section 9 the T-junction, section 10 the pedestrian crossing and section 11
+  two linked crossroads.
 * **Evaluation.**
   * Every trained agent is evaluated **greedily** (ε = 0, no learning) on **20 held-out
     traffic episodes**.
   * The traffic comes from evaluation seed 2026, a different random stream from any
     training traffic.
-  * Four rule-based controllers are evaluated on exactly the same 20 episodes.
+  * Four rule-based controllers (five in section 11) are evaluated on exactly the same 20
+    episodes.
 * **Baselines.**
 
   | Controller | Rule | What it knows that the agent does not |
@@ -31,6 +33,7 @@ The script runs in about 30 minutes on a laptop with all cores. Raw per-episode 
   | Queue-based | Switch when the red road has over 2 more halted cars than the green one, or when the green road has none. | Exact queue lengths (the agent sees bins) |
   | Fixed-time (Webster) | Fixed greens from [Webster's formula](../src/rl_traffic_lab/agents/baselines.py), the textbook design: 15/15 s balanced, 20/10 s uneven, 25/15 s rush hour. | The true average demand |
   | Max-pressure | Switch when the red road has over 1 more car than the green one, or when the green road has none. | Cars that are still moving |
+  | Green wave (section 11) | Webster's plan at both lights, with the second light half a cycle later. | The true average demand and the distance between the lights |
 * **Statistics.**
   * Q-learning rows show the mean over the 20 training seeds ± a 95 % Student-t CI across
     those seeds, where each seed's value is averaged over its 20 evaluation episodes.
@@ -49,6 +52,7 @@ The script runs in about 30 minutes on a laptop with all cores. Raw per-episode 
 | `mean_queue_ns`, `mean_queue_ew` | Mean number of halted vehicles on each road. |
 | `switches_per_hour` | Phase changes per simulated hour. |
 | `pedestrian_mean_wait`, `pedestrian_max_wait` | Section 10 only: mean and longest time from arriving at the kerb to stepping onto the crossing, including those still waiting at the end (s). |
+| `second_light_wait` | Section 11 only: mean wait at the second light, over the cars that reached it (s). In section 11, all other waits cover the whole trip. |
 
 ## 1. Balanced traffic (congestion reward)
 
@@ -439,13 +443,72 @@ Mean wait of cars / pedestrians (s) for each demand:
   scenario has nothing to make uneven. Rush hour does apply (to the cars), but it was not
   measured.
 
+## 11. Two linked crossroads
+
+Two plain crossroads stand on one main road, 220 m apart. Cars that leave the first light reach
+the second one about 16 s later, often in a group. The main road runs East–West here, and every
+road that enters the network is as busy as at the plain crossroads.
+
+![Two linked crossroads: a group of cars leaves the West light for the East light](images/linked-crossroads.jpg)
+
+One agent runs both lights with one table of 216 states. Each light sees only its own roads and
+decides on its own. All agents train for 300 episodes on 20 seeds.
+
+Mean wait over the whole trip (s), and the mean wait of the worst seed in brackets:
+
+| Controller | Balanced | Uneven | Rush hour |
+|---|---:|---:|---:|
+| Default agent | 7.0 ± 0.1 (7.4) | 8.7 ± 0.4 (11.0) | 18.9 ± 0.5 (21.7) |
+| Strongest agent | 6.0 ± 0.3 (8.0) | **6.6 ± 0.1 (6.9)** | 15.2 ± 0.3 (16.7) |
+| Strongest agent, 45 s limit | 5.9 ± 0.1 (6.1) | **6.6 ± 0.1 (6.9)** | 15.0 ± 0.2 (16.0) |
+| *Max-pressure* | ***5.6 ± 0.3*** | ***6.5 ± 0.3*** | ***14.6 ± 1.9*** |
+| *Green wave* | *6.6 ± 0.5* | *7.7 ± 1.2* | *16.3 ± 2.4* |
+| *Queue-based* | *6.9 ± 0.3* | *10.8 ± 0.8* | *17.3 ± 2.2* |
+| *Fixed-time (Webster)* | *10.7 ± 0.5* | *10.2 ± 1.0* | *19.1 ± 2.3* |
+| *Fixed-time (30 s)* | *13.0 ± 0.4* | *28.6 ± 4.0* | *32.3 ± 3.2* |
+
+Mean wait at the second light (s):
+
+| Controller | Balanced | Uneven | Rush hour |
+|---|---:|---:|---:|
+| Strongest agent, 45 s limit | 3.4 | 1.8 | 3.4 |
+| *Max-pressure* | *3.0* | *1.6* | *2.9* |
+| *Green wave* | *0.2* | *0.1* | *0.7* |
+| *Fixed-time (Webster)* | *12.5* | *4.5* | *8.3* |
+
+* **Timing the two lights together is worth a lot.** The green wave is Webster's plan with a
+  shifted clock and nothing else. It cuts Webster's mean wait by 38 % on balanced, 25 % on uneven
+  and 14 % on rush-hour traffic, and cars hardly wait at the second light.
+* **The strongest agent beats the green wave without being told about the other light.** With
+  the 45 s limit, its mean wait is lower in 20 of 20 seeds in all three patterns. It does not
+  produce a green wave: its cars still wait 2–3 s at the second light. It gains more elsewhere,
+  because it reacts to the cars that are there, while the wave follows its clock.
+* **Max-pressure is still slightly ahead of the average agent.** It beats 58 of the 60 runs with
+  the limit, by 0.2 to 0.4 s. That is less than the variation between traffic days: the
+  difference per episode is 0.2 ± 0.2 s on balanced and uneven traffic, and 0.4 ± 0.4 s at rush
+  hour.
+* **What the agent sees matters more here.** The default agent, which counts halted cars only,
+  loses to the green wave in all 60 runs. It notices a group of cars only once they have stopped.
+* **The stuck episodes come back here too.** Without the limit, 3 of the strongest agent's
+  1,200 episodes have a mean wait of over 30 s (up to 49 s). In the two worst, the West light
+  keeps the almost empty main road green while the side roads fill up with about 100 cars. The
+  agent had hardly seen these states in training. In some of them it had never tried KEEP, whose
+  untouched value of 0 then beats the learned value of SWITCH. With the limit, no episode
+  exceeds 27 s, and the average hardly changes.
+* **Tried without success: more information.** Before this study, three additions were tested
+  with 6 seeds on separate traffic (seed 777): the state of the other light, the cars further
+  back on the link, and a reward shared by both lights. None gave a clear gain in any pattern, and
+  some were worse at rush hour. They are not part of the lab or of the script. A table with more
+  states also needs more training, which was not tried.
+
 ## Limitations
 
 * **Simulator.**
   * At most one lane per direction, and turning cars do not slow down.
   * Every lane has green in only one phase, and no phase can be skipped.
   * Pedestrians only at a mid-block crossing, all walking at the same speed; no vehicle types.
-  * Bernoulli arrivals with no platoons.
+  * Bernoulli arrivals with no platoons, except between the two linked crossroads.
+  * The linked crossroads have straight traffic only, one distance (220 m) and two lights.
   * The car-following model is a simple constant-time-gap model chosen for transparency, not
     a calibrated one such as IDM or Krauss.
   * The absolute numbers are not predictions for any real intersection.
@@ -460,5 +523,8 @@ Mean wait of cars / pedestrians (s) for each demand:
     of 1 and its "green road is empty" rule were chosen on a separate traffic seed (777).
   * No baseline combines both strengths: a max-pressure rule with a maximum red time would
     probably keep the low mean wait without the long worst case.
+* **Linked junctions.** Both lights share one table. A separate table for each light was not
+  tried. The green wave has a fixed cycle taken from Webster's formula. A plan optimised for
+  both lights at once could do better.
 * **Hyperparameters.** α, γ and the bin edges came from a small sweep on balanced traffic and
   were not re-tuned for the other scenarios.

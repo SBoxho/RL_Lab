@@ -22,12 +22,13 @@ src/rl_traffic_lab/
     intersection.py  vehicles, car-following, queues, per-second tick
     metrics.py       per-vehicle and per-episode traffic metrics
     env.py           decision-level environment: reset(seed) / step(action)
+    network.py       one or more junctions that advance together, joined by links
   rewards.py         reward functions A (congestion), B (throughput), C (balanced)
   agents/
     base.py          Controller protocol, Decision, Transition, DecisionRecord
     encoders.py      Observation → discrete state index for tabular learning
     q_learning.py    NumPy tabular Q-learning agent
-    baselines.py     fixed-time, queue-based, Webster and max-pressure controllers
+    baselines.py     fixed-time, queue-based, Webster, max-pressure and green-wave controllers
   training.py        iter_training(): one generator shared by the CLI, notebook and UI
   paired.py          two controllers on identical traffic, second by second
   evaluation.py      matched-seed, greedy evaluation of any controller
@@ -49,6 +50,8 @@ without the UI, from the notebook, the CLI or tests.
 * A **crossing** is a zebra where pedestrians cross one or more arms. It has its own light.
 * A **green phase** has a name and the lanes and crossings that get green together. The signal
   serves the phases in order, and SWITCH means "go to the next phase".
+* **Sites and links** are only used when a layout has more than one junction. The same junction
+  stands at every site, and a link leads a lane of one site into a lane of another.
 
 Everything else follows from these lists: the lights, the traffic columns, one car-count
 bin per phase in the agent's state, the Webster plan, the queue and pressure rules, the queue
@@ -64,6 +67,7 @@ or ends at an arm they cross. A conflicting green cannot be described, let alone
 | `left_turns` | the same, plus a left-turn lane from N and from S | North–South · North–South left turn · East–West | 1,944 |
 | `t_junction` | N and S straight on, N left, S right, E left, E right | North–South (with S right) · North left turn · East | 1,944 |
 | `pedestrian_crossing` | N and S straight on, and a zebra across them | North–South · Pedestrians | 216 |
+| `linked_crossroads` | E, W, N, S, all straight on, at two sites (West and East) | East–West · North–South | 216 |
 
 With `left_turns`, as many cars arrive as at the crossroads, and one in four of those on the
 North–South road turns left. A left turn crosses the oncoming lane, so it has its own green
@@ -79,6 +83,9 @@ pedestrians take turns. Pedestrians arrive at `TrafficConfig.pedestrian_rate` pe
 (Bernoulli, like the cars; 0.05 by default), whatever the car scenario. There is no side road,
 so *uneven* traffic is the same as *balanced* here. The second count in the agent's state is the
 number of pedestrians waiting.
+
+With `linked_crossroads`, two crossroads stand on one main road, which runs East–West. A car that
+leaves the first one drives on to the second. See *Linked junctions* below.
 
 The policy map can only show two counts at a time. Its rows are the first phase and its columns
 the last one. Buttons choose the count of any phase in between, and they follow the live state.
@@ -128,6 +135,37 @@ A purpose-built simulator is small, fully testable, and renders exactly what it 
   Their light shows yellow (a blinking red on screen) while the phase ends, and nobody starts
   then. The all-red that follows lasts until the last of them has reached the other side. A
   pedestrian's wait runs from arriving at the kerb to stepping onto the crossing.
+
+## Linked junctions
+
+`RoadNetwork` (`sim/network.py`) holds one `TrafficEnv` per site and moves them all forward by
+one second at a time. A layout with a single junction runs through the same code and gives
+exactly the same episodes as before links existed.
+
+* **Each light decides on its own.** It has its own signal and its own decision points. The
+  controller is asked for one light at a time and sees only the roads of that light.
+* **One agent, one Q-table.** Both lights use and update the same table, so the agent learns
+  from twice as many decisions. Each light is rewarded for its own roads. It is not told what
+  the other light does, so the rest of the road is part of its environment. That environment
+  changes while the agent learns, which is one more reason why Q-learning has no guarantees
+  here.
+* **Driving from one to the next.** The two stop lines are 220 m apart, 16 s at full speed. A car
+  is handed over once it has left the box completely. It keeps its number, its speed and the
+  time it has waited so far.
+* **What a light sees.** Its road begins 100 m before the stop line, as everywhere else. Cars
+  further back on the link are not counted until they get there. Halted cars always are.
+* **No blocked boxes.** The link has room for 28 cars. A car enters the box only if there is
+  room for it on the road ahead, so a full road can hold up the junction behind it but never
+  lock it.
+* **No side goes first.** Every junction is told where the last car on the road ahead was at
+  the start of the second. Then all of them move. Both directions are treated alike.
+* **Metrics.** A car's wait is the total over its whole trip, and it is counted once. The
+  metric `second_light_wait` is the part spent at the second light, averaged over the cars
+  that reached it.
+
+**The green wave** is a baseline that only exists here. Both lights follow Webster's plan on one
+clock, and the second light runs half a cycle later when that is closer to the travel time than
+running both together. Those are the two shifts that treat both directions alike.
 
 ## Decision process (semi-MDP)
 
@@ -264,7 +302,8 @@ Streamlit's rerun model is the wrong fit for continuous animation and a backgrou
 * **Intersection.** A custom canvas component. Python sends a compact frame (`t`, lights,
   cars as `[id, lane, s, v, halted, wait]`), and the browser tweens car positions between
   1-second frames with `requestAnimationFrame`. The simulator stays authoritative: the browser
-  only interpolates.
+  only interpolates. Linked junctions are drawn next to each other, and a car on the link moves
+  across both squares without a jump. Buttons choose which light the side cards describe.
 * **Charts.** `ui.echart` with the canvas renderer. Charts are updated in batches at ≤ 2 Hz.
 
 ## Reproducibility
@@ -287,8 +326,10 @@ of the mean, because the number of episodes or seeds is small.
   `learn(obs, decision, result)`, which returns a `DecisionRecord`. SARSA, DQN and PPO become new classes behind the same training loop.
 * **Other junctions.** Add a `Junction` to `junction.JUNCTIONS` (see *Junction description*). It
   then appears in the Experiment Lab and in `rl-traffic train --junction`.
-* **Multiple intersections.** These would wrap several `Intersection` objects behind a
-  multi-agent env.
+* **More linked junctions.** Give a `Junction` more `sites` and `links`. The simulator, the
+  training loop and the metrics accept any number of them, as long as the links do not form a
+  circle. Only two linked crossroads have been tested. The drawing expects one row of sites,
+  from West to East. The Gymnasium adapter runs a single junction.
 
 ## Testing
 
@@ -303,6 +344,9 @@ of the mean, because the number of episodes or seeds is small.
 * **Pedestrians** (`test_pedestrians.py`): a crossing never shares a green with the cars that
   cross it, nobody starts on yellow, the all-red waits for the last pedestrian, and the reward,
   state, rules, metrics, tables and Gymnasium adapter all count the pedestrians.
+* **Linked junctions** (`test_linked.py`): no car is lost, doubled or overlapping on the way to
+  the next light, a full road never blocks a box, waits cover the whole trip, both lights learn
+  in one table, and a single junction gives the same episodes with and without the network.
 * **RL** (`test_agents.py`, `test_training.py`): the Q-update arithmetic, semi-MDP
   discounting, truncation vs. termination, ε schedules, save/load, and a learning test
   (a trained agent beats an untrained one and the fixed-time plan).
