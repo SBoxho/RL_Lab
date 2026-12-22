@@ -137,7 +137,7 @@ def queues_html(names: tuple[str, ...], queues: list[int], scale: int = 15) -> s
 def td_update_text(rec: DecisionRecord, names: tuple[str, ...]) -> str:
     """The exact Q-learning arithmetic of one update, as monospace text.
 
-    ``names`` are the names of the lanes, in the order of ``rec.counts``.
+    ``names`` are the names of the lanes and crossings, in the order of ``rec.counts``.
     """
     a_name = ("KEEP", "SWITCH")[rec.action]
     how = "exploration (random action)" if rec.explored else "greedy (argmax Q)"

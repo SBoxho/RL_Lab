@@ -23,6 +23,7 @@ const COLORS = {
   lightOn: { G: "#0aac23", Y: "#fbb315", R: "#dc3c3d" },
   lightOff: "#2a2a2a",
   housing: "#0e0e0e",
+  zebra: "#8a8a8a",
 };
 
 // For each arm: the heading of cars that drive in (dx, dy) and the side to their right (rx, ry).
@@ -40,13 +41,16 @@ export default {
       <canvas ref="canvas" style="width:100%;height:100%;display:block;border-radius:14px;"></canvas>
     </div>`,
   props: {
-    geometry: Object, // {approach, box, exit, vehicle_length, lanes: [{name, start, end, turn, slot}]}
+    // {approach, box, exit, vehicle_length, lanes: [{name, start, end, turn, slot}],
+    //  crossings: [{name, arms}]}
+    geometry: Object,
     sight: String, // cars drawn normally: everything | halted | all_cars | nothing
   },
   mounted() {
     this.prev = new Map();
     this.next = new Map();
     this.leaving = [];
+    this.prevWalkers = new Map();
     this.frame = null;
     this.t0 = performance.now();
     this.dur = 1000;
@@ -87,6 +91,16 @@ export default {
       }
       this.leaving = [];
       for (const [id, car] of current) if (!next.has(id)) this.leaving.push(car);
+      // Pedestrians: remember where each one is drawn now, to move on from there.
+      const walkers = new Map();
+      if (this.frame && this.frame.pedestrians) {
+        const a = this.alpha(now);
+        for (const p of this.frame.pedestrians) {
+          const before = this.prevWalkers.get(p[0]);
+          walkers.set(p[0], before !== undefined && p[3] >= 0 ? before + (p[3] - before) * a : p[3]);
+        }
+      }
+      this.prevWalkers = walkers;
       this.prev = current;
       this.next = next;
       this.frame = frame;
@@ -99,6 +113,8 @@ export default {
       this.prev = new Map();
       this.next = new Map();
       this.leaving = [];
+      this.prevWalkers = new Map();
+      this.frame = null;
       this.flash = null;
       this.pushFrame(frame, 1, 1, null);
     },
@@ -225,6 +241,7 @@ export default {
         this.drawCar(ctx, w, { ...car, s, fade: 1 - a });
       }
       for (const car of this.next.values()) this.drawCar(ctx, w, this.carAt(car, now));
+      this.drawPedestrians(ctx, w, now);
       this.drawLabels(ctx, w);
       this.drawFlash(ctx, w, now);
     },
@@ -268,6 +285,7 @@ export default {
       ctx.fillRect(left, c - halfY, right - left, 2 * halfY);
       ctx.fillStyle = COLORS.box;
       ctx.fillRect(c - halfX, c - halfY, 2 * halfX, 2 * halfY);
+      for (const crossing of this.crossings(w)) this.drawZebra(ctx, w, crossing);
       // Centre lines (dashed) outside the box
       ctx.strokeStyle = COLORS.marking;
       ctx.lineWidth = 1.5;
@@ -297,6 +315,69 @@ export default {
         ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y);
       }
       ctx.stroke();
+    },
+    // Crossings, each with the road it crosses: "NS" (walk from West to East) or "EW".
+    crossings(w) {
+      return (w.g.crossings || []).map((x, k) => ({
+        ...x,
+        k,
+        road: x.arms.some((a) => a === "N" || a === "S") ? "NS" : "EW",
+      }));
+    },
+    // A point on a crossing: `along` from 0 (start kerb of side 0) to 1, `across` in -1..1.
+    onCrossing(w, crossing, along, across) {
+      const { c, halfX, halfY } = w;
+      if (crossing.road === "NS") {
+        return { x: c - halfX + 2 * halfX * along, y: c + across * halfY * 0.62 };
+      }
+      return { x: c + across * halfX * 0.62, y: c - halfY + 2 * halfY * along };
+    },
+    drawZebra(ctx, w, crossing) {
+      const { c, halfX, halfY } = w;
+      ctx.fillStyle = COLORS.zebra;
+      const ns = crossing.road === "NS";
+      const span = ns ? 2 * halfX : 2 * halfY; // across the road
+      const depth = (ns ? 2 * halfY : 2 * halfX) * 0.75; // along the road
+      const n = Math.max(4, Math.round(span / 9));
+      const bar = span / (2 * n - 1);
+      for (let i = 0; i < n; i++) {
+        const offset = i * 2 * bar;
+        if (ns) ctx.fillRect(c - halfX + offset, c - depth / 2, bar, depth);
+        else ctx.fillRect(c - depth / 2, c - halfY + offset, depth, bar);
+      }
+    },
+    // Waiting pedestrians stand on the kerb, in rows; walking ones cross the zebra.
+    drawPedestrians(ctx, w, now) {
+      const f = this.frame;
+      if (!f.pedestrians || !f.pedestrians.length) return;
+      const r = Math.max(3, this.size / 115);
+      const a = this.alpha(now);
+      const slot = {}; // waiting pedestrians drawn so far, per crossing and side
+      for (const [id, k, side, progress, wait] of f.pedestrians) {
+        const crossing = this.crossings(w)[k];
+        let p;
+        if (progress < 0) {
+          const key = `${k}/${side}`;
+          const j = (slot[key] = (slot[key] ?? -1) + 1);
+          const col = j % 3;
+          const row = Math.floor(j / 3);
+          const kerb = this.onCrossing(w, crossing, side, 0);
+          const out = (side ? 1 : -1) * (r * 2.6 + col * r * 2.5);
+          const down = (row - 1) * r * 2.5;
+          p = crossing.road === "NS"
+            ? { x: kerb.x + out, y: kerb.y + down }
+            : { x: kerb.x + down, y: kerb.y + out };
+        } else {
+          const before = this.prevWalkers.get(id);
+          const shown = before === undefined ? progress : before + (progress - before) * a;
+          const along = side ? 1 - shown : shown;
+          p = this.onCrossing(w, crossing, along, ((id * 7) % 9) / 4 - 1);
+        }
+        ctx.fillStyle = progress < 0 ? this.carColor({ halted: 1, wait }) : COLORS.moving;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
     },
     // Point on an arm: `out` px from the centre of the junction, `side` px to the right of the
     // centre line as seen by a driver coming in (negative = the outgoing half).
@@ -386,6 +467,7 @@ export default {
         E: { x: S - (c - halfX) + gap * 1.0, y: c - halfY - gap * 1.3, vertical: false },
         W: { x: c - halfX - gap * 3.4, y: c + halfY + gap * 1.3, vertical: false },
       };
+      this.drawWalkLights(ctx, w);
       w.g.lanes.forEach((l, i) => {
         const a = this.arm(l.start, w);
         const h = { ...heads[l.start] };
@@ -428,6 +510,44 @@ export default {
           ctx.shadowBlur = 0;
         });
       });
+    },
+
+    // Two square lamps per kerb: red = wait, green = walk. Red blinks while the walk light is
+    // yellow (do not start to cross).
+    drawWalkLights(ctx, w) {
+      const r = Math.max(4, this.size / 110);
+      const gap = r * 2.4;
+      const blink = Math.floor(performance.now() / 400) % 2 === 0;
+      for (const crossing of this.crossings(w)) {
+        const state = this.frame.walk ? this.frame.walk[crossing.k] : "R";
+        for (const side of [0, 1]) {
+          // Beside the zebra, on the kerb: below it on side 0, above it on side 1.
+          const kerb = this.onCrossing(w, crossing, side, side ? -1 : 1);
+          const lamp = gap * 0.85;
+          const hw = lamp * 1.35;
+          const hh = lamp * 2.5;
+          const ns = crossing.road === "NS";
+          const x = ns ? (side ? kerb.x + gap * 0.7 : kerb.x - gap * 0.7 - hw) : kerb.x - hw / 2;
+          const y = ns ? (side ? kerb.y - hh - gap * 0.4 : kerb.y + gap * 0.4) : kerb.y - hh / 2;
+          ctx.fillStyle = COLORS.housing;
+          ctx.beginPath();
+          ctx.roundRect(x, y, hw, hh, r / 2);
+          ctx.fill();
+          const lamps = [
+            ["R", state === "R" || (state === "Y" && blink)],
+            ["G", state === "G"],
+          ];
+          lamps.forEach(([color, on], i) => {
+            ctx.fillStyle = on ? COLORS.lightOn[color] : COLORS.lightOff;
+            if (on) {
+              ctx.shadowColor = COLORS.lightOn[color];
+              ctx.shadowBlur = r * 2;
+            }
+            ctx.fillRect(x + (hw - lamp) / 2, y + lamp * 0.2 + i * lamp * 1.1, lamp, lamp);
+            ctx.shadowBlur = 0;
+          });
+        }
+      }
     },
 
     carColor(car) {
@@ -501,6 +621,12 @@ export default {
         ctx.fillStyle = q > 0 ? COLORS.ink : COLORS.ink2;
         ctx.fillText(text, p.x, p.y + p.next * line * font * 1.5);
       });
+      for (const crossing of this.crossings(w)) {
+        const q = f.waiting ? f.waiting[crossing.k] : 0;
+        ctx.textAlign = "left";
+        ctx.fillStyle = q > 0 ? COLORS.ink : COLORS.ink2;
+        ctx.fillText(`${crossing.name}  ${q} waiting`, pad, c + (crossing.k + 2) * font * 1.5);
+      }
       // Clock: bottom left, the only corner without a queue label next to it
       ctx.textAlign = "left";
       ctx.fillStyle = COLORS.ink2;

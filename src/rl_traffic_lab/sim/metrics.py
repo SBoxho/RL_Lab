@@ -5,6 +5,9 @@ Waiting time is the number of seconds a vehicle spent halted (speed below
 Vehicles still in the system at the end of an episode are *included* with the
 wait accumulated so far. Otherwise a starved approach would simply disappear
 from the statistics.
+
+A pedestrian's wait runs from arrival at the kerb to stepping onto the crossing. The
+pedestrian metrics are None at junctions without a crossing.
 """
 
 from __future__ import annotations
@@ -38,14 +41,19 @@ class EpisodeMetrics:
     ignored_switch_requests: int
     blocked_arrivals: int
     total_reward: float
+    pedestrians_arrived: int | None = None
+    pedestrian_mean_wait: float | None = None
+    pedestrian_max_wait: float | None = None
 
     def as_dict(self) -> dict:
-        """Flat: ``mean_queue_by_phase`` becomes ``mean_queue_ns``, ``mean_queue_ew``, …"""
+        """Flat: ``mean_queue_by_phase`` becomes ``mean_queue_ns``, ``mean_queue_ew``, …
+
+        Pedestrian metrics are left out where there are no pedestrians."""
         out = {}
         for key, value in asdict(self).items():
             if key == "mean_queue_by_phase":
                 out |= {f"mean_queue_{phase}": q for phase, q in value.items()}
-            else:
+            elif value is not None:
                 out[key] = value
         return out
 
@@ -67,9 +75,10 @@ class MetricsTracker:
         self._junction = junction
         self._ticks = 0
         self._queue_sum = 0
-        self._queue_sum_by = [0] * len(junction.lanes)
+        n = len(junction.lanes) + len(junction.crossings)
+        self._queue_sum_by = [0] * n  # lanes, then crossings
         self._max_queue = 0
-        self._red_streak = [0] * len(junction.lanes)
+        self._red_streak = [0] * n
         self._starvation = 0
 
     def record(self, stats: TickStats) -> None:
@@ -77,16 +86,22 @@ class MetricsTracker:
         total = 0
         for a, q in enumerate(stats.queues):
             total += q
-            self._queue_sum_by[a] += q
-            if stats.lights[a] is not Light.GREEN and q > 0:
-                self._red_streak[a] += 1
-                if self._red_streak[a] > self._starvation:
-                    self._starvation = self._red_streak[a]
-            else:
-                self._red_streak[a] = 0
+            self._count(a, q, stats.lights[a])
+        n = len(stats.queues)
+        for k, q in enumerate(stats.waiting):
+            self._count(n + k, q, stats.walk_lights[k])
         self._queue_sum += total
         if total > self._max_queue:
             self._max_queue = total
+
+    def _count(self, a: int, queue: int, light: Light) -> None:
+        self._queue_sum_by[a] += queue
+        if light is not Light.GREEN and queue > 0:
+            self._red_streak[a] += 1
+            if self._red_streak[a] > self._starvation:
+                self._starvation = self._red_streak[a]
+        else:
+            self._red_streak[a] = 0
 
     def summary(
         self, sim: Intersection, *, ignored_requests: int, total_reward: float
@@ -97,6 +112,15 @@ class MetricsTracker:
         w = np.asarray(waits, dtype=float) if waits else np.zeros(1)
         ticks = max(self._ticks, 1)
         hours = max(sim.t, 1) / 3600.0
+        walkers: dict = {}
+        if sim.junction.crossings:
+            pw = [float(p.wait) for p in sim.walked]
+            pw += [float(sim.t - p.arrival_time) for group in sim.waiting for p in group]
+            walkers = {
+                "pedestrians_arrived": sim.n_pedestrians,
+                "pedestrian_mean_wait": float(np.mean(pw)) if pw else 0.0,
+                "pedestrian_max_wait": max(pw, default=0.0),
+            }
         return EpisodeMetrics(
             duration=sim.t,
             vehicles_arrived=sim.n_arrived,
@@ -123,4 +147,5 @@ class MetricsTracker:
             ignored_switch_requests=ignored_requests,
             blocked_arrivals=sim.n_blocked,
             total_reward=float(total_reward),
+            **walkers,
         )

@@ -201,7 +201,7 @@ class PolicyPanel:
         self.detail.set_visibility(True)
         if decision.record is not None:
             self.detail.content = td_update_text(
-                decision.record, self.session.agent.junction.lane_names
+                decision.record, self.session.agent.junction.names
             ) + (
                 "\nUndone: this training episode was abandoned before it ended."
                 if decision.undone

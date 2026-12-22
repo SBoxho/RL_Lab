@@ -31,30 +31,38 @@ def make_rng(seed: int, stream: Stream, index: int = 0) -> np.random.Generator:
 
 
 def arrival_rates(traffic: TrafficConfig, duration: int, junction: Junction) -> np.ndarray:
-    """Expected arrivals per second for every second and lane, shape (duration, lanes)."""
+    """Expected arrivals per second, shape (duration, lanes + crossings).
+
+    The columns are the lanes (cars), then the crossings (pedestrians)."""
     base = traffic.intensity
     share = np.array([lane.share for lane in junction.lanes])
     main = np.array([lane.main for lane in junction.lanes])
     rates = np.full((duration, len(junction.lanes)), base, dtype=float)
     if traffic.scenario is Scenario.UNEVEN:
         r = traffic.uneven_ratio
-        # All arms together get as much traffic as in the balanced case.
+        # All arms together get as much traffic as in the balanced case. A road without side
+        # arms keeps the balanced rate.
         n_main = len({lane.start for lane in junction.lanes if lane.main})
         n_side = len({lane.start for lane in junction.lanes if not lane.main})
-        side = base * (n_main + n_side) / (n_main * r + n_side)
-        rates[:, main] = side * r
-        rates[:, ~main] = side
+        if n_side:
+            side = base * (n_main + n_side) / (n_main * r + n_side)
+            rates[:, main] = side * r
+            rates[:, ~main] = side
     elif traffic.scenario is Scenario.RUSH_HOUR:
         t = np.arange(duration, dtype=float)
         centre, width = duration / 2.0, traffic.rush_peak_width * duration
         peak = np.exp(-0.5 * ((t - centre) / width) ** 2)
         rates[:, main] = base * (1.0 + (traffic.rush_peak_multiplier - 1.0) * peak)[:, None]
-    return np.clip(rates * share, 0.0, 1.0)
+    rates = np.clip(rates * share, 0.0, 1.0)
+    if junction.crossings:
+        walkers = np.full((duration, len(junction.crossings)), traffic.pedestrian_rate)
+        rates = np.hstack([rates, walkers])
+    return rates
 
 
 def generate_arrivals(
     traffic: TrafficConfig, duration: int, rng: np.random.Generator, junction: Junction
 ) -> np.ndarray:
-    """Bernoulli arrivals (0 or 1 vehicle per second per lane), shape (duration, lanes)."""
+    """Bernoulli arrivals (0 or 1 per second), shape (duration, lanes + crossings)."""
     rates = arrival_rates(traffic, duration, junction)
     return (rng.random(rates.shape) < rates).astype(np.int8)

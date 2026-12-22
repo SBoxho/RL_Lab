@@ -32,6 +32,10 @@ class IntersectionView(ui.element, component="intersection.js"):
                 }
                 for i, lane in enumerate(sim.layout.lanes)
             ],
+            "crossings": [
+                {"name": crossing.name, "arms": list(crossing.arms)}
+                for crossing in sim.layout.crossings
+            ],
         }
         self.update()
 

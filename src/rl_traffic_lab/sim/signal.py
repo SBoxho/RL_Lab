@@ -9,7 +9,7 @@ The phases come from the junction description (see junction.py). After the last 
 first follows again.
 
 Safety rules enforced here:
-* only the lanes of one phase may be non-red at any time;
+* only the lanes and crossings of one phase may be non-red at any time;
 * a switch is only accepted during a green after ``min_green`` seconds;
 * a green ends by itself after ``max_green`` seconds, if that limit is set;
 * yellow lasts exactly ``yellow`` seconds;
@@ -42,7 +42,17 @@ _LIGHT = {Stage.GREEN: Light.GREEN, Stage.YELLOW: Light.YELLOW, Stage.ALL_RED: L
 class SignalController:
     """Phase timer plus safety logic. Time advances in whole seconds."""
 
-    __slots__ = ("_cfg", "_lights", "_n_phases", "elapsed", "forced", "served", "stage", "switches")
+    __slots__ = (
+        "_cfg",
+        "_lights",
+        "_n_phases",
+        "_walk",
+        "elapsed",
+        "forced",
+        "served",
+        "stage",
+        "switches",
+    )
 
     def __init__(self, cfg: SimConfig) -> None:
         self._cfg = cfg
@@ -52,6 +62,14 @@ class SignalController:
             (stage, p): tuple(
                 _LIGHT[stage] if lane in phase.lanes else Light.RED
                 for lane in range(len(junction.lanes))
+            )
+            for stage in Stage
+            for p, phase in enumerate(junction.phases)
+        }
+        self._walk = {
+            (stage, p): tuple(
+                _LIGHT[stage] if k in phase.crossings else Light.RED
+                for k in range(len(junction.crossings))
             )
             for stage in Stage
             for p, phase in enumerate(junction.phases)
@@ -76,6 +94,11 @@ class SignalController:
     def lights(self) -> tuple[Light, ...]:
         """The light of every lane."""
         return self._lights[self.stage, self.served]
+
+    @property
+    def walk_lights(self) -> tuple[Light, ...]:
+        """The light of every pedestrian crossing. Yellow means: do not start to cross."""
+        return self._walk[self.stage, self.served]
 
     @property
     def can_switch(self) -> bool:

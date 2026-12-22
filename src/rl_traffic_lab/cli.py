@@ -56,6 +56,7 @@ def format_comparison(rows: list[dict] | pd.DataFrame) -> str:
     header = f"{'metric':<28}" + "".join(f"{name:>22}" for name in summary.index)
     lines.append(header)
     lines.append("-" * len(header))
+    keys += [k for k in ("pedestrian_mean_wait", "pedestrian_max_wait") if k in summary]
     for key in keys:
         cells = "".join(
             f"{summary.loc[c, key]:>13.1f} +/- {summary.loc[c, f'{key}_ci95']:<6.1f}"
@@ -132,6 +133,7 @@ def _config_from_args(args: argparse.Namespace) -> ExperimentConfig:
         "max_green": ("sim", "max_green"),
         "scenario": ("traffic", "scenario"),
         "intensity": ("traffic", "intensity"),
+        "pedestrian_rate": ("traffic", "pedestrian_rate"),
         "reward": ("reward", "kind"),
         "lr": ("agent", "learning_rate"),
         "lr_schedule": ("agent", "learning_rate_schedule"),
@@ -169,6 +171,9 @@ def main(argv: list[str] | None = None) -> int:
     )
     p_train.add_argument("--scenario", choices=[s.value for s in Scenario])
     p_train.add_argument("--intensity", type=float, help="veh/s per approach")
+    p_train.add_argument(
+        "--pedestrian-rate", type=float, help="pedestrians/s per crossing (crossing only)"
+    )
     p_train.add_argument("--reward", choices=[r.value for r in RewardKind])
     p_train.add_argument("--lr", type=float, help="learning rate (alpha)")
     p_train.add_argument(
