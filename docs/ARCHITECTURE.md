@@ -15,7 +15,7 @@ behaviour?"* Every design choice below favours transparency over sophistication.
 ```
 src/rl_traffic_lab/
   config.py          every tunable number (pydantic, frozen, JSON round-trip)
-  junction.py        what a junction looks like: its lanes and green phases, as plain data
+  junction.py        what a junction looks like: its lanes, crossings and green phases, as data
   sim/
     signal.py        phase state machine: green → yellow → all-red → green (safety rules)
     arrivals.py      reproducible arrival schedules for the traffic scenarios
@@ -46,13 +46,15 @@ without the UI, from the notebook, the CLI or tests.
 * A **lane** has a name, the arm its cars come from, the arm they leave by, its share of that
   arm's traffic, and whether it belongs to the main road (the busy one in uneven and rush-hour
   traffic).
-* A **green phase** has a name and the lanes that get green together. The signal serves the
-  phases in order, and SWITCH means "go to the next phase".
+* A **crossing** is a zebra where pedestrians cross one or more arms. It has its own light.
+* A **green phase** has a name and the lanes and crossings that get green together. The signal
+  serves the phases in order, and SWITCH means "go to the next phase".
 
-Everything else follows from these two lists: the lights, the traffic columns, one car-count
+Everything else follows from these lists: the lights, the traffic columns, one car-count
 bin per phase in the agent's state, the Webster plan, the queue and pressure rules, the queue
 metrics and the labels on screen. A phase whose lanes would cross or merge is refused when the
-junction is built, so a conflicting green cannot be described, let alone shown.
+junction is built, and so is a phase that gives green to pedestrians and to any car that starts
+or ends at an arm they cross. A conflicting green cannot be described, let alone shown.
 
 `SimConfig.junction` selects a junction by name:
 
@@ -61,6 +63,7 @@ junction is built, so a conflicting green cannot be described, let alone shown.
 | `crossroads` (default) | N, S, E, W, all straight on | North–South · East–West | 216 |
 | `left_turns` | the same, plus a left-turn lane from N and from S | North–South · North–South left turn · East–West | 1,944 |
 | `t_junction` | N and S straight on, N left, S right, E left, E right | North–South (with S right) · North left turn · East | 1,944 |
+| `pedestrian_crossing` | N and S straight on, and a zebra across them | North–South · Pedestrians | 216 |
 
 With `left_turns`, as many cars arrive as at the crossroads, and one in four of those on the
 North–South road turns left. A left turn crosses the oncoming lane, so it has its own green
@@ -70,6 +73,12 @@ With `t_junction`, a side road from the East ends at the main road, and there is
 West. Every arm has two lanes, one for each direction its cars can take. One in four cars on the
 main road turns into the side road, and half of the cars from the side road turn each way. Each
 arm is as busy as at the crossroads, so a quarter fewer cars arrive in total.
+
+With `pedestrian_crossing`, a straight road has a zebra crossing with its own light. Cars and
+pedestrians take turns. Pedestrians arrive at `TrafficConfig.pedestrian_rate` per second
+(Bernoulli, like the cars; 0.05 by default), whatever the car scenario. There is no side road,
+so *uneven* traffic is the same as *balanced* here. The second count in the agent's state is the
+number of pedestrians waiting.
 
 The policy map can only show two counts at a time. Its rows are the first phase and its columns
 the last one. Buttons choose the count of any phase in between, and they follow the live state.
@@ -114,6 +123,11 @@ A purpose-built simulator is small, fully testable, and renders exactly what it 
   regardless of the controller. When the lane entry is occupied, vehicles wait in an entry
   backlog: demand is conserved and their waiting time counts.
 * **Queue.** Halted vehicles (speed < 0.5 m/s) before the stop line, plus the entry backlog.
+* **Pedestrians.** They wait at the kerb until their light is green, then everyone waiting
+  steps onto the crossing at once and walks across at `walking_speed` (1.2 m/s: 6 s for 7 m).
+  Their light shows yellow (a blinking red on screen) while the phase ends, and nobody starts
+  then. The all-red that follows lasts until the last of them has reached the other side. A
+  pedestrian's wait runs from arriving at the kerb to stepping onto the crossing.
 
 ## Decision process (semi-MDP)
 
@@ -180,7 +194,9 @@ failure modes are part of what the lab demonstrates.
 | B — throughput | w_d · departures / D_N |
 | C — balanced | w_d · departures / D_N − w_q · q_total / Q_N − w_f · min(max_wait / W_N, 2) |
 
-An optional `switch_penalty` is subtracted on every actual switch.
+An optional `switch_penalty` is subtracted on every actual switch. At a pedestrian crossing,
+q_total also counts the pedestrians waiting, each with weight `w_pedestrian` (w_p, 1 = a car).
+The throughput reward only counts cars, so it gives the agent no reason to let anyone cross.
 
 Expected reward hacking:
 
@@ -284,6 +300,9 @@ of the mean, because the number of episodes or seeds is small.
   * demand is conserved and runs are reproducible from seeds.
 * **Junction description** (`test_junction.py`): unsafe junctions are refused, the left-turn
   junction works end to end, and files saved before the setting existed still load.
+* **Pedestrians** (`test_pedestrians.py`): a crossing never shares a green with the cars that
+  cross it, nobody starts on yellow, the all-red waits for the last pedestrian, and the reward,
+  state, rules, metrics, tables and Gymnasium adapter all count the pedestrians.
 * **RL** (`test_agents.py`, `test_training.py`): the Q-update arithmetic, semi-MDP
   discounting, truncation vs. termination, ε schedules, save/load, and a learning test
   (a trained agent beats an untrained one and the fixed-time plan).

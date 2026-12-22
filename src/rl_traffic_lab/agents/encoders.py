@@ -9,6 +9,8 @@ crossroads the phases are North–South and East–West, so with the default bin
 * HALTED (default): halted vehicles before the stop line plus the entry backlog;
 * ALL_CARS: every vehicle before the stop line, moving or not, plus the entry backlog.
 
+Pedestrians waiting at a crossing count for the phase that lets them cross.
+
 Green age is the time since a switch became allowed (``min_green``).
 
 Limitations (deliberately visible in the UI):
@@ -75,8 +77,9 @@ class TabularEncoder:
         return (packed * self.n_phases + phase) * self.n_age + age_bin
 
     def counts(self, obs: Observation) -> tuple[int, ...]:
-        """The cars the agent can see on each lane."""
-        return obs.queues if self.sees is Sight.HALTED else obs.on_road
+        """The cars the agent can see on each lane, then the pedestrians waiting to cross."""
+        cars = obs.queues if self.sees is Sight.HALTED else obs.on_road
+        return cars + obs.waiting
 
     def count_bins(self, obs: Observation) -> tuple[int, ...]:
         """One bin per phase for the cars the agent can see."""
@@ -100,7 +103,7 @@ class TabularEncoder:
         c = self.decode(state)
         phases = self.junction.phases
         parts = [
-            f"{phase.short} {self.count_name} {self.queue_labels[b]}"
+            f"{phase.short} {self.count_name if phase.lanes else 'waiting'} {self.queue_labels[b]}"
             for phase, b in zip(phases, c.bins, strict=True)
         ]
         parts += [f"{phases[c.phase].name} green", f"age {self.age_labels[c.age_bin]}"]

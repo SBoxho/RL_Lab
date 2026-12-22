@@ -59,6 +59,13 @@ class TrafficConfig(_Frozen):
         description="UNEVEN only: ratio between the arrival rates of the main and side roads. "
         "Total demand is preserved.",
     )
+    pedestrian_rate: float = Field(
+        0.05,
+        ge=0.0,
+        le=0.5,
+        description="Pedestrians arriving at each crossing per second (0.05/s = 180/h). "
+        "Only junctions with a pedestrian crossing use it.",
+    )
     rush_peak_multiplier: float = Field(
         2.2,
         ge=1.0,
@@ -122,6 +129,7 @@ class SimConfig(_Frozen):
     max_deceleration: float = Field(
         4.5, gt=0.0, description="Used for the yellow dilemma-zone decision (m/s²)."
     )
+    walking_speed: float = Field(1.2, gt=0.0, description="Pedestrians' speed (m/s).")
     min_gap: float = Field(2.0, ge=0.0, description="Bumper-to-bumper gap at standstill (m).")
     time_headway: float = Field(1.5, gt=0.0, description="Desired time gap to the leader (s).")
     entry_speed: float = Field(10.0, ge=0.0, description="Speed of newly spawned vehicles.")
@@ -180,6 +188,11 @@ class RewardConfig(_Frozen):
     )
     switch_penalty: float = Field(
         0.0, ge=0.0, description="Subtracted once each time the signal actually switches."
+    )
+    w_pedestrian: float = Field(
+        1.0,
+        ge=0.0,
+        description="How much a waiting pedestrian counts in the queue term, compared with a car.",
     )
     queue_norm: float = Field(20.0, gt=0.0, description="Queue normaliser Q_N (vehicles).")
     wait_norm: float = Field(60.0, gt=0.0, description="Waiting-time normaliser W_N (seconds).")

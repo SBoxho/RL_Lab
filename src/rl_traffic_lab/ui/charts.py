@@ -252,6 +252,16 @@ def policy_grid(
     return grid
 
 
+def _axis_name(enc, phase: int, *, unit: bool = False) -> str:
+    """What one axis of the policy map counts, e.g. "North–South queue (vehicles)"."""
+    p = enc.junction.phases[phase]
+    if not p.lanes:
+        return f"{p.name} waiting" + (" (people)" if unit else "")
+    if enc.count_name == "queue":
+        return f"{p.name} queue" + (" (vehicles)" if unit else "")
+    return f"{p.name} {enc.count_name} seen"
+
+
 def policy_heatmap(
     agent: QLearningAgent,
     phase: int,
@@ -361,8 +371,7 @@ def policy_heatmap(
         "xAxis": {
             "type": "category",
             "data": labels,
-            "name": f"{enc.junction.phases[-1].name} {enc.count_name}"
-            + (" (vehicles)" if enc.count_name == "queue" else " seen"),
+            "name": _axis_name(enc, -1, unit=True),
             "nameLocation": "middle",
             "nameGap": 28,
             "axisLabel": {"color": INK_2},
@@ -372,8 +381,7 @@ def policy_heatmap(
         "yAxis": {
             "type": "category",
             "data": labels,
-            "name": f"{enc.junction.phases[0].name} {enc.count_name}"
-            + ("" if enc.count_name == "queue" else " seen"),
+            "name": _axis_name(enc, 0),
             "nameLocation": "middle",
             "nameGap": 46,
             "axisLabel": {"color": INK_2},

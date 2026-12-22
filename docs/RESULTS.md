@@ -6,7 +6,7 @@ Every number on this page was produced by
 uv run python scripts/run_experiments.py
 ```
 
-The script runs in about 28 minutes on a laptop with all cores. Raw per-episode results are in
+The script runs in about 30 minutes on a laptop with all cores. Raw per-episode results are in
 [`docs/results/*.csv`](results/), and the generated tables are in
 [`docs/results/summary.md`](results/summary.md). Nothing here is estimated or hand-edited.
 
@@ -16,7 +16,7 @@ The script runs in about 28 minutes on a laptop with all cores. Raw per-episode 
   using the default hyperparameters (α = 0.2, γ = 0.95 per second, ε linear 1.0 → 0.05 over
   60 % of training) unless stated otherwise.
 * **Junction.** Sections 1 to 6 use the plain crossroads, sections 7 and 8 the one with
-  left-turn lanes, section 9 the T-junction.
+  left-turn lanes, section 9 the T-junction and section 10 the pedestrian crossing.
 * **Evaluation.**
   * Every trained agent is evaluated **greedily** (ε = 0, no learning) on **20 held-out
     traffic episodes**.
@@ -48,6 +48,7 @@ The script runs in about 28 minutes on a laptop with all cores. Raw per-episode 
 | `throughput` | Vehicles that crossed the stop line in the 600 s episode. |
 | `mean_queue_ns`, `mean_queue_ew` | Mean number of halted vehicles on each road. |
 | `switches_per_hour` | Phase changes per simulated hour. |
+| `pedestrian_mean_wait`, `pedestrian_max_wait` | Section 10 only: mean and longest time from arriving at the kerb to stepping onto the crossing, including those still waiting at the end (s). |
 
 ## 1. Balanced traffic (congestion reward)
 
@@ -365,12 +366,85 @@ The rules run without the limit here. At the left-turn junction it changed their
   exactly, while the agent sees bins such as "3–5", and with fewer cars per phase than at the
   crossroads, those bins hide more of the difference between two roads. This was not tested.
 
+## 10. A pedestrian crossing
+
+A straight road has a zebra crossing with its own light, and cars and pedestrians take turns.
+The cars are the balanced traffic of section 1 on two lanes. Pedestrians arrive at 0.02, 0.05
+or 0.10 per second (72, 180 or 360 an hour) and walk across in 6 s. The agent's state counts
+the cars on the road and the pedestrians waiting: 216 states, as at the crossroads.
+
+![The pedestrian crossing: the walk light is green, and the cars wait at their stop lines](images/pedestrian-crossing.jpg)
+
+Every agent here is the strongest one from section 5 (it sees moving cars, shrinking learning
+rate), trained for 300 episodes on 20 seeds. Only the reward changes:
+
+* **w_p = 1:** the congestion reward, where a waiting pedestrian counts as much as a queued car;
+* **w_p = 3:** the same, but a pedestrian counts as three cars;
+* **throughput:** rewards cars that cross the stop line, and nothing else.
+
+The Webster plan gives the road 15 s and the pedestrians the minimum green of 10 s.
+
+Medium demand (180 pedestrians an hour). Mean wait (s), and the worst episode's mean wait for
+cars in brackets:
+
+| Controller | Cars | Pedestrians | Pedestrians, longest wait |
+|---|---:|---:|---:|
+| Agent, w_p = 1, 45 s limit | 2.6 ± 0.1 (3.6) | 8.9 ± 0.3 | 26.4 ± 0.8 |
+| Agent, w_p = 1 | 2.5 ± 0.0 (3.4) | 9.0 ± 0.3 | 26.5 ± 0.8 |
+| Agent, w_p = 3 | 5.6 ± 2.0 (217.7) | 6.9 ± 0.2 | 19.6 ± 0.8 |
+| Agent, throughput reward | 0.9 ± 0.1 (1.8) | 56.1 ± 8.0 | 164.2 ± 18.3 |
+| *Max-pressure* | *1.1* | *19.1* | *68.5* |
+| *Queue-based* | *3.5* | *6.9* | *18.8* |
+| *Fixed-time (Webster)* | *3.5* | *9.3* | *24.1* |
+| *Fixed-time (30 s)* | *9.1* | *11.7* | *38.0* |
+
+Mean wait of cars / pedestrians (s) for each demand:
+
+| Controller | Low | Medium | High |
+|---|---:|---:|---:|
+| Agent, w_p = 1, 45 s limit | 2.0 / 11.2 | 2.6 / 8.9 | 3.2 / 7.9 |
+| Agent, w_p = 3 | 1.9 / 7.3 | 5.6 / 6.9 | 5.6 / 6.5 |
+| Agent, throughput reward | 0.7 / 59.5 | 0.9 / 56.1 | 0.9 / 53.7 |
+| *Max-pressure* | *0.7 / 30.6* | *1.1 / 19.1* | *1.7 / 13.0* |
+| *Queue-based* | *1.9 / 7.1* | *3.5 / 6.9* | *4.3 / 7.0* |
+| *Fixed-time (Webster)* | *3.5 / 9.7* | *3.5 / 9.3* | *3.5 / 9.2* |
+
+* **A reward that ignores pedestrians makes them wait.** With the throughput reward, the
+  agent gives the cars almost free passage (0.9 s), and pedestrians wait about a minute on
+  average, and up to 326 s in one episode at high demand. This is the reward hacking of
+  section 2 again: what the reward does not count, the agent does not serve.
+* **Max-pressure has the same blind spot, for another reason.** It switches when the red side
+  has at least two more waiting than the green side. A few pedestrians rarely outnumber the
+  cars, so they wait until the road is empty: 31 s on average at low demand, and the longest
+  wait of an episode averages 52–81 s.
+* **w_p sets the trade-off, and it works as intended.** Going from w_p = 1 to w_p = 3 cuts the
+  pedestrians' wait by 17–33 % and makes the cars wait longer. At high demand, the
+  w_p = 3 agent makes the cars wait longer than Webster's plan in all 20 seeds, and the
+  pedestrians wait less in all 20.
+* **The stuck episodes come back, and the 45 s limit removes them again.** Without the limit,
+  3 of 400 episodes at high demand (w_p = 1) and 4 of 400 at medium demand (w_p = 3) have a
+  mean car wait of over 30 s, up to 218 s. The agent holds the pedestrians' green while the
+  cars pile up, because it has reached a state it never visited in training and whose
+  untouched value of 0 beats every learned one. With the limit, the worst episode of any seed
+  is 4.1 s.
+* **The agent with the limit beats Webster's plan for both** at medium and high demand: in 19
+  and 20 of 20 seeds, cars and pedestrians both wait less. At low demand it beats it for cars
+  only.
+* **No controller is best for both.** The queue-based rule makes pedestrians wait less than
+  the agent with w_p = 1 (in all 20 seeds), and cars wait longer (in 20 of 20 seeds at medium
+  and high demand). On average, neither agent beats it on both counts at any demand. A reward that counts the waiting
+  time of each person, not the number of people waiting, may be needed to see whether one can.
+  This was not tried.
+* **Uneven traffic is the same as balanced here.** There is no side road, so the uneven
+  scenario has nothing to make uneven. Rush hour does apply (to the cars), but it was not
+  measured.
+
 ## Limitations
 
 * **Simulator.**
   * At most one lane per direction, and turning cars do not slow down.
   * Every lane has green in only one phase, and no phase can be skipped.
-  * No pedestrians or vehicle types.
+  * Pedestrians only at a mid-block crossing, all walking at the same speed; no vehicle types.
   * Bernoulli arrivals with no platoons.
   * The car-following model is a simple constant-time-gap model chosen for transparency, not
     a calibrated one such as IDM or Krauss.

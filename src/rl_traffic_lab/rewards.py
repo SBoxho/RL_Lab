@@ -4,7 +4,8 @@ The environment returns the list of per-second rewards between two decisions,
 and the agent discounts them (see ``agents/q_learning.py``).
 
 Notation:
-    q      total number of queued vehicles (all lanes)
+    q      total number of queued vehicles (all lanes), plus w_p times the pedestrians waiting
+           to cross, where there is a crossing
     d      vehicles that crossed the stop line during this second
     w_max  longest time any vehicle still before the stop line has spent halted (s).
            A car that is rolling again keeps its accumulated wait until it crosses.
@@ -53,8 +54,9 @@ class RewardBreakdown:
 class RewardFunction:
     """Callable computing the per-second reward from simulator statistics."""
 
-    def __init__(self, cfg: RewardConfig) -> None:
+    def __init__(self, cfg: RewardConfig, *, pedestrians: bool = False) -> None:
         self.cfg = cfg
+        self.pedestrians = pedestrians  # only changes the formula shown
 
     def breakdown(self, stats: TickStats, switched: bool) -> RewardBreakdown:
         c = self.cfg
@@ -63,7 +65,8 @@ class RewardFunction:
         if kind in (RewardKind.THROUGHPUT, RewardKind.BALANCED):
             throughput = c.w_throughput * stats.departures / c.departure_norm
         if kind in (RewardKind.CONGESTION, RewardKind.BALANCED):
-            queue = -c.w_queue * stats.queue_total / c.queue_norm
+            waiting = stats.queue_total + c.w_pedestrian * sum(stats.waiting)
+            queue = -c.w_queue * waiting / c.queue_norm
         if kind is RewardKind.BALANCED:
             fairness = -c.w_fairness * min(stats.max_wait / c.wait_norm, 2.0)
         switch = -c.switch_penalty if switched else 0.0
@@ -76,14 +79,17 @@ class RewardFunction:
         """Human-readable formula with the current weights substituted."""
         c = self.cfg
         sw = f" − {c.switch_penalty:g}·switch" if c.switch_penalty > 0 else ""
+        queued = "queued"
+        if self.pedestrians:
+            queued = f"(queued + {c.w_pedestrian:g} · pedestrians)"
         if c.kind is RewardKind.CONGESTION:
-            body = f"r = −{c.w_queue:g} · queued / {c.queue_norm:g}"
+            body = f"r = −{c.w_queue:g} · {queued} / {c.queue_norm:g}"
         elif c.kind is RewardKind.THROUGHPUT:
             body = f"r = {c.w_throughput:g} · departed / {c.departure_norm:g}"
         else:
             body = (
                 f"r = {c.w_throughput:g} · departed / {c.departure_norm:g}"
-                f" − {c.w_queue:g} · queued / {c.queue_norm:g}"
+                f" − {c.w_queue:g} · {queued} / {c.queue_norm:g}"
                 f" − {c.w_fairness:g} · min(longest_wait / {c.wait_norm:g}, 2)"
             )
         return body + sw + "   (per simulated second)"

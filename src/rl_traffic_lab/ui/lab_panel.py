@@ -20,7 +20,7 @@ from rl_traffic_lab.config import (
 )
 from rl_traffic_lab.evaluation import METRIC_LABELS
 from rl_traffic_lab.experiments import comparison_summary, slug
-from rl_traffic_lab.junction import JUNCTIONS
+from rl_traffic_lab.junction import CROSSROADS, JUNCTIONS
 from rl_traffic_lab.rewards import REWARD_LABELS, RewardFunction
 from rl_traffic_lab.ui import charts
 from rl_traffic_lab.ui.components import card, set_echart
@@ -57,6 +57,14 @@ PRESETS: dict[str, dict[str, dict[str, Any]]] = {
             "learning_rate_schedule": "visits",
         },
         "train": {"num_episodes": 1000},
+    },
+    "Pedestrian crossing + strongest agent, maximum green 45 s": {
+        "sim": {"junction": "pedestrian_crossing", "max_green": 45},
+        "agent": {
+            "sees": "all_cars",
+            "learning_rate": 0.5,
+            "learning_rate_schedule": "visits",
+        },
     },
     "High exploration (ε never below 0.3)": {"agent": {"epsilon_min": 0.3}},
     "Low exploration (ε from 0.2 down to 0.01)": {
@@ -181,7 +189,8 @@ class LabPanel:
             "for its own green arrow. At the T-junction, a side road from the East ends at the "
             "main road, and cars also turn right. Both have three light phases in a fixed order, "
             "and SWITCH means the next one. The agent then has 1,944 states instead of 216, so "
-            "give it about 1,000 training episodes.",
+            "give it about 1,000 training episodes. At the pedestrian crossing, cars and "
+            "pedestrians take turns, and waiting pedestrians count in the reward.",
         ):
             self._select("sim", "junction", "Layout", {j.name: j.title for j in JUNCTIONS.values()})
 
@@ -297,6 +306,7 @@ class LabPanel:
                 self._number("reward", "w_throughput", "w_d · throughput weight", minimum=0)
                 self._number("reward", "w_fairness", "w_f · fairness weight", minimum=0)
                 self._number("reward", "switch_penalty", "Switch penalty", minimum=0)
+                self._number("reward", "w_pedestrian", "w_p · a pedestrian, in cars", minimum=0)
                 self._number("reward", "queue_norm", "Q_N (queue normaliser)", step=1, minimum=1)
                 self._number("reward", "wait_norm", "W_N (wait normaliser, s)", step=5, minimum=1)
             self.formula = ui.html("", sanitize=False).classes("lab-formula w-full")
@@ -341,6 +351,14 @@ class LabPanel:
                 step=0.02,
                 minimum=0.02,
                 maximum=1,
+            )
+            self._number(
+                "traffic",
+                "pedestrian_rate",
+                "Pedestrians per second (crossing only)",
+                step=0.01,
+                minimum=0,
+                maximum=0.5,
             )
 
     def _section_sim(self) -> None:
@@ -439,7 +457,9 @@ class LabPanel:
         self.revert_btn.set_enabled(bool(changes) or bool(error))
         try:
             reward = RewardConfig.model_validate(self.draft["reward"])
-            self.formula.content = RewardFunction(reward).formula()
+            junction = JUNCTIONS.get(self.draft["sim"].get("junction"), CROSSROADS)
+            walkers = bool(junction.crossings)
+            self.formula.content = RewardFunction(reward, pedestrians=walkers).formula()
             self.reward_note.text = REWARD_NOTES[reward.kind]
         except ValidationError:
             pass
@@ -541,6 +561,8 @@ class LabPanel:
         columns += [{"name": c, "label": c, "field": c} for c in controllers]
         table_rows = []
         for key, label in METRIC_LABELS.items():
+            if key not in summary:
+                continue  # pedestrian metrics where there are no pedestrians
             row = {"metric": label}
             for c in controllers:
                 # The no-break space keeps "± x" together when a narrow column wraps.

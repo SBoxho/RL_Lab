@@ -57,6 +57,12 @@ COMPARISON_METRICS: dict[str, str] = {
     "total_reward": "higher",
 }
 
+# Only at junctions with a pedestrian crossing; summaries leave them out elsewhere.
+PEDESTRIAN_METRICS: dict[str, str] = {
+    "pedestrian_mean_wait": "lower",
+    "pedestrian_max_wait": "lower",
+}
+
 METRIC_LABELS: dict[str, str] = {
     "mean_wait": "Mean wait (s)",
     "median_wait": "Median wait (s)",
@@ -68,6 +74,8 @@ METRIC_LABELS: dict[str, str] = {
     "starvation": "Longest red with queue (s)",
     "switches_per_hour": "Switches / hour",
     "total_reward": "Episode reward",
+    "pedestrian_mean_wait": "Pedestrians' mean wait (s)",
+    "pedestrian_max_wait": "Pedestrians' max wait (s)",
 }
 
 
@@ -97,7 +105,8 @@ def summarize(results: list[EpisodeMetrics]) -> dict[str, dict[str, float]]:
     """Mean, std, 95 % CI half-width, min and max for each comparison metric."""
     out: dict[str, dict[str, float]] = {}
     n = len(results)
-    for key in COMPARISON_METRICS:
+    walkers = bool(results) and results[0].pedestrian_mean_wait is not None
+    for key in COMPARISON_METRICS | (PEDESTRIAN_METRICS if walkers else {}):
         values = np.array([getattr(m, key) for m in results], dtype=float)
         std = float(values.std(ddof=1)) if n > 1 else 0.0
         out[key] = {

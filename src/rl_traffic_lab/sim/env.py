@@ -58,12 +58,14 @@ class Observation:
     switch_allowed: bool
     green_age: int  # seconds since a switch became allowed
     on_road: tuple[int, ...]  # all cars before the line + entry backlog
+    waiting: tuple[int, ...] = ()  # pedestrians waiting at each crossing
 
     def to_array(self) -> np.ndarray:
         """Flat float vector for function approximators (future DQN/PPO)."""
         return np.array(
             [
                 *self.queues,
+                *self.waiting,
                 *self.max_waits,
                 float(self.phase),
                 float(self.green_age),
@@ -93,7 +95,9 @@ class TrafficEnv:
 
     def __init__(self, config: ExperimentConfig) -> None:
         self.config = config
-        self.reward_fn = RewardFunction(config.reward)
+        self.reward_fn = RewardFunction(
+            config.reward, pedestrians=bool(config.sim.layout.crossings)
+        )
         self.sim: Intersection | None = None
         self._tracker = MetricsTracker(config.sim.layout)
         self._ignored = 0
@@ -177,6 +181,7 @@ class TrafficEnv:
             switch_allowed=sig.can_switch,
             green_age=sig.green_age,
             on_road=sim.on_road(),
+            waiting=sim.pedestrians_waiting(),
         )
 
     def episode_metrics(self) -> EpisodeMetrics:

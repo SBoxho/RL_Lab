@@ -33,7 +33,8 @@ class TrafficGymEnv(gym.Env):
         self.env = TrafficEnv(self.config)
         self.gamma = self.config.agent.discount_factor
         self.action_space = gym.spaces.Discrete(2)
-        size = 2 * len(self.config.sim.layout.lanes) + 3
+        layout = self.config.sim.layout
+        size = 2 * len(layout.lanes) + len(layout.crossings) + 3
         self.observation_space = gym.spaces.Box(0.0, np.inf, shape=(size,), dtype=np.float32)
         self._seed = self.config.train.seed
         self._episode = 0

@@ -116,6 +116,7 @@ class LivePanel:
                     with ui.row().classes("gap-4 mt-1"):
                         self.kpi_reward = kpi("Reward so far")
                         self.kpi_wait = kpi("Mean wait")
+                        self.kpi_walk = kpi("Pedestrians' wait")
                         self.kpi_through = kpi("Departed")
                         self.kpi_switch = kpi("Switches")
                 with card("Current decision"):
@@ -257,10 +258,14 @@ class LivePanel:
         self.progress.value = frame["t"] / dur
         junction = live.env.config.sim.layout
         self.phase_label.text = f"{phase_text(junction, frame)} · {frame['phase_elapsed']} s"
-        self.lights.content = lights_html(junction.lane_names, frame["lights"])
+        self.lights.content = lights_html(junction.names, frame["lights"] + frame["walk"])
         self.kpi_reward.text = f"{live.progress.reward:.1f}"
         m = live.env.episode_metrics()
         self.kpi_wait.text = f"{m.mean_wait:.1f} s"
+        walkers = m.pedestrian_mean_wait is not None
+        self.kpi_walk.parent_slot.parent.set_visibility(walkers)
+        if walkers:
+            self.kpi_walk.text = f"{m.pedestrian_mean_wait:.1f} s"
         self.kpi_through.text = str(m.throughput)
         self.kpi_switch.text = str(m.switches)
         sees = live.controller.sees
@@ -271,9 +276,9 @@ class LivePanel:
             "Cars seen (moving + halted + waiting at entry)"
             if all_cars
             else "Queues (halted + waiting at entry)"
-        )
+        ) + (", pedestrians waiting" if junction.crossings else "")
         self.queues.content = queues_html(
-            junction.lane_names, frame["on_road" if all_cars else "queues"]
+            junction.names, frame["on_road" if all_cars else "queues"] + frame["waiting"]
         )
 
         d = live.current_decision
@@ -304,7 +309,7 @@ class LivePanel:
         if show_update:
             rec = live.last_record
             self.update_text.content = (
-                td_update_text(rec, junction.lane_names)
+                td_update_text(rec, junction.names)
                 if rec is not None
                 else "No update yet: the first decision is still running."
             )

@@ -7,10 +7,11 @@ held-out traffic as the rule-based baselines, and writes:
     docs/results/<experiment>.csv      one row per (variant, training seed, eval episode)
     docs/results/summary.md            the aggregated tables
 
-Usage (about 28 minutes on a laptop, all cores):
+Usage (about 30 minutes on a laptop, all cores):
 
     uv run python scripts/run_experiments.py
     uv run python scripts/run_experiments.py --seeds 2 --episodes 5   # quick check
+    uv run python scripts/run_experiments.py --only pedestrians      # some experiments only
 """
 
 from __future__ import annotations
@@ -43,6 +44,8 @@ METRICS = [
     "mean_queue_ns",
     "mean_queue_ew",
     "switches_per_hour",
+    "pedestrian_mean_wait",
+    "pedestrian_max_wait",
 ]
 
 
@@ -73,6 +76,24 @@ LEFT_VARIANTS = {
 # Chosen among 30, 45, 60 and 90 s on other traffic (seed 777) and other training seeds (100-119).
 MAX_GREEN = {"sim": {"junction": "left_turns", "max_green": 45}}
 T_JUNCTION = {"sim": {"junction": "t_junction"}}
+# Pedestrians per second at the crossing: 72, 180 and 360 an hour.
+PEDESTRIANS = {"low": 0.02, "medium": 0.05, "high": 0.10}
+PEDESTRIAN_VARIANTS = {
+    "strongest agent, congestion reward, w_p = 1": {"reward": {"w_pedestrian": 1.0}},
+    "strongest agent, congestion reward, w_p = 3": {"reward": {"w_pedestrian": 3.0}},
+    "strongest agent, throughput reward (ignores pedestrians)": {"reward": {"kind": "throughput"}},
+    "strongest agent, congestion reward, w_p = 1, maximum green 45 s": {
+        "reward": {"w_pedestrian": 1.0},
+        "sim": {"junction": "pedestrian_crossing", "max_green": 45},
+    },
+}
+
+
+def crossing(demand: str) -> dict:
+    return {
+        "sim": {"junction": "pedestrian_crossing"},
+        "traffic": {"pedestrian_rate": PEDESTRIANS[demand]},
+    }
 
 
 def variants() -> list[Variant]:
@@ -165,6 +186,11 @@ def variants() -> list[Variant]:
                             | updates,
                         )
                     )
+    # 9. The pedestrian crossing, for three numbers of pedestrians and three rewards.
+    for demand in PEDESTRIANS:
+        for label, updates in PEDESTRIAN_VARIANTS.items():
+            agent = {"agent": SIGHT_VARIANTS["all cars, shrinking alpha"]}
+            v.append(Variant(f"pedestrians_{demand}", label, crossing(demand) | agent | updates))
     return v
 
 
@@ -184,6 +210,7 @@ BASELINE_SCENARIOS |= {
 BASELINE_SCENARIOS |= {
     f"t_junction_{s}": T_JUNCTION | {"traffic": {"scenario": s}} for s in SCENARIOS
 }
+BASELINE_SCENARIOS |= {f"pedestrians_{d}": crossing(d) for d in PEDESTRIANS}
 
 
 def _rows(experiment, label, seed, metrics_list, extra=None) -> list[dict]:
@@ -258,11 +285,20 @@ def main() -> None:
     p.add_argument("--train-episodes", type=int, default=300)
     p.add_argument("--episodes", type=int, default=20, help="evaluation episodes")
     p.add_argument("--workers", type=int, default=None)
+    p.add_argument(
+        "--only",
+        metavar="PREFIX",
+        help="run only the experiments whose name starts with PREFIX; summary.md is left alone",
+    )
     args = p.parse_args()
+    only = args.only or ""
 
     OUT.mkdir(parents=True, exist_ok=True)
     jobs = [
-        (v, s, args.train_episodes, args.episodes) for v in variants() for s in range(args.seeds)
+        (v, s, args.train_episodes, args.episodes)
+        for v in variants()
+        if v.experiment.startswith(only)
+        for s in range(args.seeds)
     ]
     t0 = time.perf_counter()
     rows: list[dict] = []
@@ -273,7 +309,8 @@ def main() -> None:
                 f"[{i}/{len(jobs)}] {result[0]['experiment']}: {result[0]['variant']}", flush=True
             )
     for exp in BASELINE_SCENARIOS:
-        rows += run_baselines(exp, args.episodes)
+        if exp.startswith(only):
+            rows += run_baselines(exp, args.episodes)
     print(f"done in {time.perf_counter() - t0:.0f}s")
 
     df = pd.DataFrame(rows)
@@ -298,6 +335,14 @@ def main() -> None:
         "mean_queue_ns",
         "mean_queue_ew",
     ]
+    cols_walk = [
+        "mean_wait",
+        "max_wait",
+        "pedestrian_mean_wait",
+        "pedestrian_max_wait",
+        "throughput",
+        "switches_per_hour",
+    ]
     sections = [
         ("Balanced traffic", "balanced", cols_main),
         ("Uneven traffic: reward design", "uneven_rewards", cols_uneven),
@@ -310,7 +355,20 @@ def main() -> None:
             for s in SCENARIOS
         ),
         *((f"T-junction ({s})", f"t_junction_{s}", cols_main) for s in SCENARIOS),
+        *(
+            (
+                f"Pedestrian crossing, {d} demand ({PEDESTRIANS[d]:g} pedestrians/s)",
+                f"pedestrians_{d}",
+                cols_walk,
+            )
+            for d in PEDESTRIANS
+        ),
     ]
+    if only:
+        for title, exp, cols in sections:
+            if exp.startswith(only):
+                print(f"\n## {title}\n\n{to_markdown(summary, exp, cols)}")
+        return
     md = [
         "# Generated results",
         "",
@@ -327,7 +385,7 @@ def main() -> None:
         "",
     ]
     three_phases = [f"{j}_{s}" for j in ("left_turns", "t_junction") for s in SCENARIOS]
-    for exp in ("balanced", "uneven_rewards", "rush_hour", *three_phases):
+    for exp in ("balanced", "uneven_rewards", "rush_hour", *three_phases, "pedestrians_medium"):
         greens = webster_greens(ExperimentConfig().with_updates(**BASELINE_SCENARIOS[exp]))
         md.append(f"- {exp}: {' / '.join(map(str, greens))}")
     for title, exp, cols in sections:

@@ -50,7 +50,8 @@ def webster_greens(cfg: ExperimentConfig) -> tuple[int, ...]:
     sim = cfg.sim
     headway = sim.time_headway + (sim.vehicle_length + sim.min_gap) / sim.max_speed
     rates = arrival_rates(cfg.traffic, sim.episode_duration, sim.layout).mean(axis=0)
-    y = [max(rates[i] for i in phase.lanes) * headway for phase in sim.layout.phases]
+    # A phase for pedestrians only has no queue of cars to clear, so it gets the minimum green.
+    y = [max((rates[i] for i in phase.lanes), default=0.0) * headway for phase in sim.layout.phases]
     total = sum(y)
     lost = len(y) * (sim.yellow + sim.all_red)
     cycle = MAX_CYCLE
@@ -65,8 +66,8 @@ def webster_greens(cfg: ExperimentConfig) -> tuple[int, ...]:
 
 
 def served_and_waiting(obs: Observation, counts: tuple[int, ...]) -> tuple[int, int]:
-    """Cars of the phase that is served, and of the busiest phase that is not."""
-    per_phase = obs.junction.per_phase(counts)
+    """Cars (and pedestrians) of the phase that is served, and of the busiest one that is not."""
+    per_phase = obs.junction.per_phase(counts + obs.waiting)
     return per_phase[obs.phase], max(n for p, n in enumerate(per_phase) if p != obs.phase)
 
 

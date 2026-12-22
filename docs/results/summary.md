@@ -13,6 +13,7 @@ Green times of the Webster plan (in the order of the light phases, s), from the 
 - t_junction_balanced: 15 / 10 / 10
 - t_junction_uneven: 20 / 10 / 10
 - t_junction_rush_hour: 20 / 10 / 10
+- pedestrians_medium: 15 / 10
 
 ## Balanced traffic
 
@@ -222,6 +223,48 @@ Green times of the Webster plan (in the order of the light phases, s), from the 
 | Fixed-time (Webster) | 14.6 ± 1.5 | 40.0 ± 3.6 | 58.5 ± 6.2 | 43.0 ± 0.1 | 285.6 ± 7.2 | 198.0 ± 0.0 |
 | Max-pressure | 11.6 ± 0.7 | 37.9 ± 2.1 | 65.3 ± 4.4 | 59.0 ± 2.8 | 285.6 ± 7.8 | 183.0 ± 4.5 |
 | Q-learning, untrained | 41.6 ± 6.6 | 124.4 ± 21.1 | 153.6 ± 21.5 | 64.3 ± 4.0 | 254.7 ± 6.2 | 180.9 ± 4.4 |
+
+## Pedestrian crossing, low demand (0.02 pedestrians/s)
+
+| Controller | mean_wait | max_wait | pedestrian_mean_wait | pedestrian_max_wait | throughput | switches_per_hour |
+|---|---:|---:|---:|---:|---:|---:|
+| strongest agent, congestion reward, w_p = 1 | 1.3 ± 0.0 | 15.9 ± 0.1 | 10.9 ± 0.6 | 26.0 ± 1.3 | 137.2 ± 0.0 | 94.3 ± 0.6 |
+| strongest agent, congestion reward, w_p = 3 | 1.9 ± 0.0 | 16.7 ± 0.0 | 7.3 ± 0.2 | 15.6 ± 1.1 | 136.9 ± 0.0 | 104.3 ± 4.3 |
+| strongest agent, throughput reward (ignores pedestrians) | 0.7 ± 0.1 | 13.5 ± 0.9 | 59.5 ± 9.6 | 174.4 ± 17.9 | 137.2 ± 0.1 | 44.1 ± 6.2 |
+| strongest agent, congestion reward, w_p = 1, maximum green 45 s | 2.0 ± 0.1 | 16.5 ± 0.1 | 11.2 ± 0.8 | 28.2 ± 1.9 | 136.4 ± 0.0 | 134.7 ± 1.6 |
+| Fixed-time | 9.1 ± 0.4 | 36.3 ± 0.4 | 11.7 ± 2.0 | 35.0 ± 3.5 | 133.2 ± 4.1 | 102.0 ± 0.0 |
+| Queue-based | 1.9 ± 0.3 | 16.9 ± 0.5 | 7.1 ± 0.6 | 14.8 ± 2.1 | 136.9 ± 4.1 | 99.9 ± 12.2 |
+| Fixed-time (Webster) | 3.5 ± 0.2 | 17.0 ± 0.4 | 9.7 ± 1.2 | 22.8 ± 1.4 | 137.4 ± 4.1 | 204.0 ± 0.0 |
+| Max-pressure | 0.7 ± 0.1 | 12.7 ± 1.2 | 30.6 ± 3.5 | 81.0 ± 12.5 | 137.2 ± 4.2 | 68.1 ± 8.6 |
+| Q-learning, untrained | 7.3 ± 1.1 | 38.2 ± 4.3 | 8.1 ± 1.2 | 27.6 ± 4.9 | 134.0 ± 4.1 | 180.9 ± 4.4 |
+
+## Pedestrian crossing, medium demand (0.05 pedestrians/s)
+
+| Controller | mean_wait | max_wait | pedestrian_mean_wait | pedestrian_max_wait | throughput | switches_per_hour |
+|---|---:|---:|---:|---:|---:|---:|
+| strongest agent, congestion reward, w_p = 1 | 2.5 ± 0.0 | 17.3 ± 0.1 | 9.0 ± 0.3 | 26.5 ± 0.8 | 136.3 ± 0.1 | 170.5 ± 4.1 |
+| strongest agent, congestion reward, w_p = 3 | 5.6 ± 2.0 | 25.9 ± 4.4 | 6.9 ± 0.2 | 19.6 ± 0.8 | 134.8 ± 1.1 | 195.2 ± 1.8 |
+| strongest agent, throughput reward (ignores pedestrians) | 0.9 ± 0.1 | 15.1 ± 0.5 | 56.1 ± 8.0 | 164.2 ± 18.3 | 137.1 ± 0.1 | 54.0 ± 6.7 |
+| strongest agent, congestion reward, w_p = 1, maximum green 45 s | 2.6 ± 0.1 | 17.5 ± 0.1 | 8.9 ± 0.3 | 26.4 ± 0.8 | 136.3 ± 0.1 | 178.0 ± 2.8 |
+| Fixed-time | 9.1 ± 0.4 | 36.4 ± 0.4 | 11.7 ± 0.9 | 38.0 ± 1.2 | 133.2 ± 4.1 | 102.0 ± 0.0 |
+| Queue-based | 3.5 ± 0.3 | 18.9 ± 1.1 | 6.9 ± 0.5 | 18.8 ± 1.1 | 135.6 ± 4.0 | 178.8 ± 8.9 |
+| Fixed-time (Webster) | 3.5 ± 0.1 | 17.1 ± 0.4 | 9.3 ± 0.8 | 24.1 ± 0.9 | 137.4 ± 4.1 | 204.0 ± 0.0 |
+| Max-pressure | 1.1 ± 0.1 | 15.4 ± 0.7 | 19.1 ± 1.2 | 68.5 ± 8.8 | 136.9 ± 4.2 | 110.7 ± 6.5 |
+| Q-learning, untrained | 7.4 ± 1.1 | 38.5 ± 4.3 | 8.1 ± 0.7 | 32.4 ± 3.0 | 134.0 ± 4.1 | 180.9 ± 4.4 |
+
+## Pedestrian crossing, high demand (0.1 pedestrians/s)
+
+| Controller | mean_wait | max_wait | pedestrian_mean_wait | pedestrian_max_wait | throughput | switches_per_hour |
+|---|---:|---:|---:|---:|---:|---:|
+| strongest agent, congestion reward, w_p = 1 | 4.8 ± 1.8 | 22.2 ± 4.2 | 7.8 ± 0.1 | 27.7 ± 0.4 | 135.7 ± 1.0 | 212.8 ± 1.9 |
+| strongest agent, congestion reward, w_p = 3 | 5.6 ± 0.5 | 30.6 ± 3.2 | 6.5 ± 0.2 | 21.1 ± 0.5 | 135.1 ± 0.3 | 207.8 ± 6.9 |
+| strongest agent, throughput reward (ignores pedestrians) | 0.9 ± 0.1 | 14.5 ± 1.3 | 53.7 ± 17.8 | 150.0 ± 34.2 | 137.0 ± 0.1 | 63.5 ± 8.9 |
+| strongest agent, congestion reward, w_p = 1, maximum green 45 s | 3.2 ± 0.0 | 18.5 ± 0.2 | 7.9 ± 0.1 | 27.7 ± 0.4 | 136.6 ± 0.1 | 214.2 ± 0.7 |
+| Fixed-time | 9.1 ± 0.4 | 36.5 ± 0.4 | 11.1 ± 0.6 | 39.8 ± 0.4 | 133.3 ± 4.1 | 102.0 ± 0.0 |
+| Queue-based | 4.3 ± 0.3 | 19.2 ± 0.6 | 7.0 ± 0.5 | 20.5 ± 0.8 | 135.9 ± 4.1 | 217.5 ± 4.4 |
+| Fixed-time (Webster) | 3.5 ± 0.1 | 17.0 ± 0.4 | 9.2 ± 0.5 | 25.1 ± 0.3 | 137.4 ± 4.1 | 204.0 ± 0.0 |
+| Max-pressure | 1.7 ± 0.1 | 16.7 ± 0.5 | 13.0 ± 0.9 | 51.6 ± 6.7 | 136.8 ± 4.0 | 151.8 ± 6.9 |
+| Q-learning, untrained | 7.3 ± 1.1 | 38.3 ± 4.2 | 8.4 ± 0.8 | 35.6 ± 4.1 | 134.2 ± 4.1 | 180.9 ± 4.4 |
 
 States visited during training (exploration, of 216):
 
