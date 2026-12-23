@@ -24,7 +24,7 @@ from rl_traffic_lab.config import (
     Scenario,
     Sight,
 )
-from rl_traffic_lab.evaluation import METRIC_LABELS, compare
+from rl_traffic_lab.evaluation import METRIC_LABELS, OPTIONAL_METRICS, compare
 from rl_traffic_lab.experiments import (
     DEFAULT_ROOT,
     comparison_summary,
@@ -56,7 +56,7 @@ def format_comparison(rows: list[dict] | pd.DataFrame) -> str:
     header = f"{'metric':<28}" + "".join(f"{name:>22}" for name in summary.index)
     lines.append(header)
     lines.append("-" * len(header))
-    keys += [k for k in ("pedestrian_mean_wait", "pedestrian_max_wait") if k in summary]
+    keys += [k for k in OPTIONAL_METRICS if k in summary]
     for key in keys:
         cells = "".join(
             f"{summary.loc[c, key]:>13.1f} +/- {summary.loc[c, f'{key}_ci95']:<6.1f}"

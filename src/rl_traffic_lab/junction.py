@@ -8,6 +8,8 @@ read this description. None of them knows how many lanes or phases there are.
 * A :class:`GreenPhase` is a set of lanes and crossings that have green together. The signal
   serves the phases in order and starts again after the last one; SWITCH means "go to the next
   phase".
+* A layout can repeat its junction at several ``sites``. A :class:`Link` is the road on which
+  cars drive from a lane of one site to a lane of another.
 
 Traffic drives on the right. A phase may only contain lanes whose paths neither cross nor
 merge; :class:`Junction` checks this, so an unsafe junction cannot be built.
@@ -65,6 +67,16 @@ class GreenPhase:
     crossings: tuple[int, ...] = ()  # indices into Junction.crossings
 
 
+@dataclass(frozen=True, slots=True)
+class Link:
+    """Cars that leave site ``source`` on a lane arrive on a lane of site ``target``."""
+
+    source: int  # index into Junction.sites
+    lane: int  # index into Junction.lanes: the lane they used at the source
+    target: int
+    target_lane: int
+
+
 def paths_conflict(a: Lane, b: Lane) -> bool:
     """Would cars from ``a`` and ``b`` meet inside the junction?
 
@@ -87,6 +99,8 @@ class Junction:
     lanes: tuple[Lane, ...]
     phases: tuple[GreenPhase, ...]
     crossings: tuple[Crossing, ...] = ()
+    sites: tuple[str, ...] = ("",)  # one name per copy of the junction, from left to right
+    links: tuple[Link, ...] = ()
 
     def __post_init__(self) -> None:
         if len(self.phases) < 2:
@@ -116,6 +130,21 @@ class Junction:
         for arm in {lane.start for lane in self.lanes}:
             if not isclose(sum(lane.share for lane in self.lanes if lane.start == arm), 1.0):
                 raise ValueError(f"the traffic shares of the lanes from {arm} must add up to 1")
+        self._check_links()
+
+    def _check_links(self) -> None:
+        onward = {(link.source, link.lane): (link.target, link.target_lane) for link in self.links}
+        ends = [*onward, *onward.values()]
+        if any(not (0 <= s < len(self.sites) and 0 <= i < len(self.lanes)) for s, i in ends):
+            raise ValueError("a link must connect existing lanes of existing sites")
+        if len(onward) < len(self.links) or len(set(onward.values())) < len(self.links):
+            raise ValueError("a lane can have only one link in and one link out")
+        for start in onward:
+            place = start
+            while place in onward:
+                place = onward[place]
+                if place == start:
+                    raise ValueError("links must not lead cars around in a circle")
 
     @property
     def lane_names(self) -> tuple[str, ...]:
@@ -125,6 +154,14 @@ class Junction:
     def names(self) -> tuple[str, ...]:
         """The lanes, then the crossings: the order of every value that covers both."""
         return self.lane_names + tuple(crossing.name for crossing in self.crossings)
+
+    def links_in(self, site: int) -> tuple[int, ...]:
+        """The lanes of a site whose cars come from another site, not from outside."""
+        return tuple(link.target_lane for link in self.links if link.target == site)
+
+    def links_out(self, site: int) -> tuple[int, ...]:
+        """The lanes of a site whose cars drive on to another site."""
+        return tuple(link.lane for link in self.links if link.source == site)
 
     def slot(self, lane: int) -> int:
         """Position of a lane on its road: 0 is next to the centre line.
@@ -218,6 +255,28 @@ PEDESTRIAN_CROSSING = Junction(
     crossings=(Crossing("Pedestrians", arms=("N", "S")),),
 )
 
+# Two crossroads on one main road, which runs East–West so that they fit side by side on the
+# screen. Cars that go straight on at the first light arrive at the second one.
+LINKED_CROSSROADS = Junction(
+    name="linked_crossroads",
+    title="Two linked crossroads on one main road",
+    lanes=(
+        Lane("E", start="E", end="W", main=True),
+        Lane("W", start="W", end="E", main=True),
+        Lane("N", start="N", end="S", main=False),
+        Lane("S", start="S", end="N", main=False),
+    ),
+    phases=(
+        GreenPhase("East–West", "EW", lanes=(0, 1)),
+        GreenPhase("North–South", "NS", lanes=(2, 3)),
+    ),
+    sites=("West", "East"),
+    links=(
+        Link(source=0, lane=1, target=1, target_lane=1),  # eastbound
+        Link(source=1, lane=0, target=0, target_lane=0),  # westbound
+    ),
+)
+
 JUNCTIONS: dict[str, Junction] = {
-    j.name: j for j in (CROSSROADS, LEFT_TURNS, T_JUNCTION, PEDESTRIAN_CROSSING)
+    j.name: j for j in (CROSSROADS, LEFT_TURNS, T_JUNCTION, PEDESTRIAN_CROSSING, LINKED_CROSSROADS)
 }

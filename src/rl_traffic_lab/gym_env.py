@@ -3,6 +3,7 @@
 Wraps :class:`~rl_traffic_lab.sim.env.TrafficEnv` as a standard ``gymnasium.Env`` so that
 other libraries (for example a future DQN or PPO implementation) can train on exactly the
 same simulator. Nothing in this package depends on it, and no such agent is included.
+It runs one junction: a layout with linked junctions is refused.
 
 * Observation: ``Observation.to_array()``, a float32 vector: one queue and one longest wait
   per lane, then the green phase, its age and whether a switch is allowed. That is 11 values

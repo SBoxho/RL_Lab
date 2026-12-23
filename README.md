@@ -22,11 +22,11 @@ agent learns, why it acts as it does, and how training choices change its behavi
 
 | Tab | What it shows |
 |---|---|
-| **Live Lab** | Animated intersection with play, pause, single-second and single-decision steps, restart, and ½× to 64× speed. Choose the controller: *learn live* (the episode you watch **is** training), the greedy Q-agent, or one of five rule-based controllers. *Show what the controller sees* fades the cars it cannot count. Side cards show the current state, both Q-values, explore vs. greedy, and the last TD update written out number by number. |
+| **Live Lab** | Animated intersection with play, pause, single-second and single-decision steps, restart, and ½× to 64× speed. Choose the controller: *learn live* (the episode you watch **is** training), the greedy Q-agent, or a rule-based controller. *Show what the controller sees* fades the cars it cannot count. Side cards show the current state, both Q-values, explore vs. greedy, and the last TD update written out number by number. |
 | **Side by side** | Two junctions with exactly the same cars arriving, each run by a controller of your choice: an untrained agent, your agent, a rule, or any saved run. Queues, waiting times and a running verdict show who copes better. |
 | **Training** | Fast training in a separate process, with pause, resume and stop. Live learning curve with moving average, greedy evaluations on held-out traffic, ε, explored decisions, TD error, policy changes and states visited. |
 | **Policy & decisions** | Heat maps of the greedy action, Q(SWITCH) − Q(KEEP), each Q-value, and visit counts, for every queue combination, green phase and green age. A state inspector, and a decision inspector listing every decision with the arithmetic of its update. |
-| **Experiment Lab** | Choose the junction (plain crossroads, left-turn lanes with a green arrow, a T-junction, or a pedestrian crossing) and which cars the agent can see. Edit the hyperparameters, the reward function and its weights (its formula is displayed), the traffic scenario and the signal timing, or load a preset. Evaluate the agent against the baselines on matched seeds, and save the run. |
+| **Experiment Lab** | Choose the junction (plain crossroads, left-turn lanes with a green arrow, a T-junction, a pedestrian crossing, or two linked crossroads) and which cars the agent can see. Edit the hyperparameters, the reward function and its weights (its formula is displayed), the traffic scenario and the signal timing, or load a preset. Evaluate the agent against the baselines on matched seeds, and save the run. |
 | **Compare runs** | Overlay the learning curves and the evaluation results of saved runs. |
 
 ![Side by side: after 10 minutes of the same uneven traffic, 34 cars wait at the untrained agent's junction and 1 at the trained agent's](docs/images/side-by-side.jpg)
@@ -43,6 +43,8 @@ day for the untrained agent: on average it makes cars wait 13.7 s instead of 33.
 ![The third junction: a T-junction where cars turn left and right](docs/images/t-junction.jpg)
 
 ![The fourth junction: a pedestrian crossing, where cars and pedestrians take turns](docs/images/pedestrian-crossing.jpg)
+
+![The fifth layout: two linked crossroads, where cars released by one light drive on to the next](docs/images/linked-crossroads.jpg)
 
 ## Quick start
 
@@ -68,6 +70,7 @@ uv run rl-traffic train --scenario uneven --reward balanced --episodes 300
 uv run rl-traffic train --sees all_cars --lr 0.5 --lr-schedule visits   # the strongest agent
 uv run rl-traffic train --junction left_turns --sees all_cars --lr 0.5 --lr-schedule visits --episodes 1000
 uv run rl-traffic train --junction t_junction --max-green 45 --sees all_cars --lr 0.5 --lr-schedule visits --episodes 1000
+uv run rl-traffic train --junction linked_crossroads --max-green 45 --sees all_cars --lr 0.5 --lr-schedule visits
 uv run rl-traffic list                       # saved runs in experiments/
 uv run rl-traffic eval  experiments/<run>    # re-evaluate a saved agent vs. the baselines
 uv run rl-traffic compare experiments/<run-a> experiments/<run-b>
@@ -85,7 +88,7 @@ Each run is saved to `experiments/<timestamp>_<name>_s<seed>/`. It contains:
 ```bash
 uv sync --extra notebook
 uv run jupyter lab notebooks/walkthrough.ipynb
-uv run python scripts/run_experiments.py       # reproduces docs/RESULTS.md (~5 min)
+uv run python scripts/run_experiments.py       # reproduces docs/RESULTS.md (about 35 min)
 ```
 
 The notebook imports the same package as the dashboard. It walks through the simulator, the
@@ -95,9 +98,9 @@ comparison and a reward-design experiment.
 ## How it works
 
 * **Simulator** (pure Python, about 40 000 simulated seconds per second):
-  * a choice of four junctions, with 1 s time steps: a crossroads with four straight lanes,
-    one with protected left turns, a T-junction where a side road ends at the main road, or a
-    straight road with a pedestrian crossing;
+  * a choice of five layouts, with 1 s time steps: a crossroads with four straight lanes,
+    one with protected left turns, a T-junction where a side road ends at the main road, a
+    straight road with a pedestrian crossing, or two crossroads linked by a main road;
   * constant-time-gap car following, which gives a saturation flow of about one car every 2 s;
   * a yellow dilemma zone;
   * an all-red phase that lasts until the box (and the zebra crossing) is clear;
@@ -108,7 +111,7 @@ comparison and a reward-design experiment.
 * **Agent:** NumPy tabular Q-learning with ε-greedy exploration (linear or exponential decay)
   and semi-MDP discounting, because one decision spans several seconds. The state is the
   North–South queue × East–West queue × green phase × green age, giving 216 states (1,944 at
-  the two larger junctions). A setting lets the agent count moving cars as well as halted ones.
+  the two larger junctions). At two linked crossroads, one table runs both lights. A setting lets the agent count moving cars as well as halted ones.
 * **Rewards**, per simulated second (the dashboard shows the formula):
 
   | Reward | Formula |
@@ -169,6 +172,10 @@ same 20 held-out 600 s episodes.
   reward brings that down to 6–11 s, and a weight sets the trade-off between cars and
   pedestrians. Max-pressure also makes them wait (13–31 s), because a few pedestrians rarely
   outnumber the cars.
+* **Two lights in a row: seeing what comes beats a fixed rhythm.** One agent runs both lights
+  of a main road, and each light sees only its own roads. With a maximum green of 45 s, it beats
+  a green wave (a fixed plan timed so that cars reach the second light on green) in all 60
+  training runs. With max-pressure, cars still wait slightly less than with the average agent.
 * The default agent's waits are 37 % lower than with the 30 s plan on balanced traffic, but
   that plan is a weak opponent: a textbook formula closes the gap without any learning.
 
@@ -181,7 +188,8 @@ same 20 held-out 600 s episodes.
 * left-turn lanes: a third phase, nine times as many states and a rare, severe failure;
 * a maximum green time that prevents this failure;
 * a T-junction, where max-pressure beats every trained agent;
-* a pedestrian crossing, where the reward decides who waits.
+* a pedestrian crossing, where the reward decides who waits;
+* two linked crossroads, against a green wave.
 
 ## Project layout
 
@@ -189,7 +197,8 @@ same 20 held-out 600 s episodes.
 src/rl_traffic_lab/
   config.py        every tunable value (validated with pydantic)
   junction.py      the lanes and green phases, as data that every other part reads
-  sim/             signal state machine, arrivals, intersection, metrics, decision-level env
+  sim/             signal state machine, arrivals, intersection, metrics, decision-level env,
+                   and the network that joins several junctions
   rewards.py       the three reward functions
   agents/          Q-learning, state encoder, rule-based baselines
   training.py      one training generator shared by the CLI, notebook and dashboard
@@ -225,8 +234,9 @@ is needed. The simulator and agent depend only on NumPy and pydantic.
 * **Other junctions.** Lanes and green phases are data in `junction.py`. Add a junction there
   and the simulator, agent, rules, metrics and dashboard can use it. The drawing supports
   two, three or four roads, and one zebra crossing across a straight road.
-* **Multiple intersections.** These would wrap several `Intersection` objects behind a
-  multi-agent environment. This is not implemented.
+* **More linked junctions.** A layout can repeat a junction at several sites and join their
+  lanes with links. Two linked crossroads are included. The drawing places the sites in one
+  row, from West to East.
 
 ## Limitations
 

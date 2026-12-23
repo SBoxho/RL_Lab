@@ -39,7 +39,7 @@ class _Frozen(BaseModel):
 # --------------------------------------------------------------------------- #
 class Scenario(StrEnum):
     BALANCED = "balanced"  # same arrival rate on all four approaches
-    UNEVEN = "uneven"  # the main road (North-South) carries much more traffic
+    UNEVEN = "uneven"  # the main road carries much more traffic
     RUSH_HOUR = "rush_hour"  # demand on the main road peaks in the middle of the episode
 
 

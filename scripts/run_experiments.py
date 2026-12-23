@@ -12,6 +12,8 @@ Usage (about 30 minutes on a laptop, all cores):
     uv run python scripts/run_experiments.py
     uv run python scripts/run_experiments.py --seeds 2 --episodes 5   # quick check
     uv run python scripts/run_experiments.py --only pedestrians      # some experiments only
+
+The tables always cover every experiment: those that were not run again come from their CSV files.
 """
 
 from __future__ import annotations
@@ -46,6 +48,7 @@ METRICS = [
     "switches_per_hour",
     "pedestrian_mean_wait",
     "pedestrian_max_wait",
+    "second_light_wait",
 ]
 
 
@@ -85,6 +88,17 @@ PEDESTRIAN_VARIANTS = {
     "strongest agent, congestion reward, w_p = 1, maximum green 45 s": {
         "reward": {"w_pedestrian": 1.0},
         "sim": {"junction": "pedestrian_crossing", "max_green": 45},
+    },
+}
+
+
+LINKED = {"sim": {"junction": "linked_crossroads"}}
+LINKED_VARIANTS = {
+    "default agent": {"agent": SIGHT_VARIANTS["halted cars, constant alpha (default)"]},
+    "strongest agent": {"agent": SIGHT_VARIANTS["all cars, shrinking alpha"]},
+    "strongest agent, maximum green 45 s": {
+        "agent": SIGHT_VARIANTS["all cars, shrinking alpha"],
+        "sim": LINKED["sim"] | {"max_green": 45},
     },
 }
 
@@ -191,6 +205,11 @@ def variants() -> list[Variant]:
         for label, updates in PEDESTRIAN_VARIANTS.items():
             agent = {"agent": SIGHT_VARIANTS["all cars, shrinking alpha"]}
             v.append(Variant(f"pedestrians_{demand}", label, crossing(demand) | agent | updates))
+    # 10. Two linked crossroads. One Q-table runs both lights.
+    for scenario in SCENARIOS:
+        for label, updates in LINKED_VARIANTS.items():
+            traffic = {"traffic": {"scenario": scenario}}
+            v.append(Variant(f"linked_{scenario}", label, LINKED | traffic | updates))
     return v
 
 
@@ -211,6 +230,7 @@ BASELINE_SCENARIOS |= {
     f"t_junction_{s}": T_JUNCTION | {"traffic": {"scenario": s}} for s in SCENARIOS
 }
 BASELINE_SCENARIOS |= {f"pedestrians_{d}": crossing(d) for d in PEDESTRIANS}
+BASELINE_SCENARIOS |= {f"linked_{s}": LINKED | {"traffic": {"scenario": s}} for s in SCENARIOS}
 
 
 def _rows(experiment, label, seed, metrics_list, extra=None) -> list[dict]:
@@ -268,6 +288,13 @@ def summarise(df: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(out)
 
 
+def load_results() -> pd.DataFrame:
+    """Every experiment from its CSV file, in the order in which they are defined."""
+    files = [OUT / f"{experiment}.csv" for experiment in BASELINE_SCENARIOS]
+    df = pd.concat([pd.read_csv(f) for f in files if f.exists()], ignore_index=True)
+    return df.reindex(columns=list(dict.fromkeys([*df.columns, *METRICS])))
+
+
 def to_markdown(summary: pd.DataFrame, experiment: str, cols: list[str]) -> str:
     s = summary[summary["experiment"] == experiment]
     head = "| Controller | " + " | ".join(cols) + " |"
@@ -288,7 +315,7 @@ def main() -> None:
     p.add_argument(
         "--only",
         metavar="PREFIX",
-        help="run only the experiments whose name starts with PREFIX; summary.md is left alone",
+        help="run only the experiments whose name starts with PREFIX",
     )
     args = p.parse_args()
     only = args.only or ""
@@ -317,7 +344,7 @@ def main() -> None:
     for exp, g in df.groupby("experiment"):
         g = g.dropna(axis="columns", how="all")
         g.to_csv(OUT / f"{exp}.csv", index=False, float_format="%.3f")
-    summary = summarise(df)
+    summary = summarise(load_results())
 
     cols_main = [
         "mean_wait",
@@ -343,6 +370,14 @@ def main() -> None:
         "throughput",
         "switches_per_hour",
     ]
+    cols_linked = [
+        "mean_wait",
+        "second_light_wait",
+        "p95_wait",
+        "max_wait",
+        "throughput",
+        "switches_per_hour",
+    ]
     sections = [
         ("Balanced traffic", "balanced", cols_main),
         ("Uneven traffic: reward design", "uneven_rewards", cols_uneven),
@@ -363,12 +398,9 @@ def main() -> None:
             )
             for d in PEDESTRIANS
         ),
+        *((f"Two linked crossroads ({s})", f"linked_{s}", cols_linked) for s in SCENARIOS),
     ]
-    if only:
-        for title, exp, cols in sections:
-            if exp.startswith(only):
-                print(f"\n## {title}\n\n{to_markdown(summary, exp, cols)}")
-        return
+    sections = [section for section in sections if (OUT / f"{section[1]}.csv").exists()]
     md = [
         "# Generated results",
         "",
@@ -385,7 +417,15 @@ def main() -> None:
         "",
     ]
     three_phases = [f"{j}_{s}" for j in ("left_turns", "t_junction") for s in SCENARIOS]
-    for exp in ("balanced", "uneven_rewards", "rush_hour", *three_phases, "pedestrians_medium"):
+    linked = [f"linked_{s}" for s in SCENARIOS]
+    for exp in (
+        "balanced",
+        "uneven_rewards",
+        "rush_hour",
+        *three_phases,
+        "pedestrians_medium",
+        *linked,
+    ):
         greens = webster_greens(ExperimentConfig().with_updates(**BASELINE_SCENARIOS[exp]))
         md.append(f"- {exp}: {' / '.join(map(str, greens))}")
     for title, exp, cols in sections:
@@ -403,7 +443,10 @@ def main() -> None:
             if not math.isnan(r.get("states_visited", math.nan))
         ]
     (OUT / "summary.md").write_text("\n".join(md) + "\n", encoding="utf-8")
-    print((OUT / "summary.md").read_text(encoding="utf-8").encode("ascii", "replace").decode())
+    for title, exp, cols in sections:
+        if exp.startswith(only):
+            table = f"\n## {title}\n\n{to_markdown(summary, exp, cols)}"
+            print(table.encode("ascii", "replace").decode())
 
 
 if __name__ == "__main__":

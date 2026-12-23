@@ -14,6 +14,9 @@ Green times of the Webster plan (in the order of the light phases, s), from the 
 - t_junction_uneven: 20 / 10 / 10
 - t_junction_rush_hour: 20 / 10 / 10
 - pedestrians_medium: 15 / 10
+- linked_balanced: 15 / 15
+- linked_uneven: 20 / 10
+- linked_rush_hour: 25 / 15
 
 ## Balanced traffic
 
@@ -265,6 +268,48 @@ Green times of the Webster plan (in the order of the light phases, s), from the 
 | Fixed-time (Webster) | 3.5 ± 0.1 | 17.0 ± 0.4 | 9.2 ± 0.5 | 25.1 ± 0.3 | 137.4 ± 4.1 | 204.0 ± 0.0 |
 | Max-pressure | 1.7 ± 0.1 | 16.7 ± 0.5 | 13.0 ± 0.9 | 51.6 ± 6.7 | 136.8 ± 4.0 | 151.8 ± 6.9 |
 | Q-learning, untrained | 7.3 ± 1.1 | 38.3 ± 4.2 | 8.4 ± 0.8 | 35.6 ± 4.1 | 134.2 ± 4.1 | 180.9 ± 4.4 |
+
+## Two linked crossroads (balanced)
+
+| Controller | mean_wait | second_light_wait | p95_wait | max_wait | throughput | switches_per_hour |
+|---|---:|---:|---:|---:|---:|---:|
+| default agent | 7.0 ± 0.1 | 5.0 ± 0.3 | 22.0 ± 0.7 | 35.7 ± 1.1 | 405.1 ± 0.2 | 222.0 ± 6.8 |
+| strongest agent | 6.0 ± 0.3 | 3.2 ± 0.1 | 21.9 ± 2.0 | 37.8 ± 2.8 | 406.3 ± 0.8 | 207.8 ± 1.6 |
+| strongest agent, maximum green 45 s | 5.9 ± 0.1 | 3.4 ± 0.2 | 20.5 ± 0.1 | 35.5 ± 0.5 | 406.9 ± 0.2 | 210.8 ± 1.8 |
+| Fixed-time | 13.0 ± 0.4 | 12.0 ± 0.5 | 35.6 ± 0.6 | 53.7 ± 3.0 | 404.6 ± 7.8 | 102.0 ± 0.0 |
+| Queue-based | 6.9 ± 0.3 | 5.0 ± 0.2 | 21.8 ± 1.0 | 34.3 ± 1.0 | 404.2 ± 7.6 | 229.5 ± 2.0 |
+| Fixed-time (Webster) | 10.7 ± 0.5 | 12.5 ± 0.2 | 37.3 ± 1.8 | 54.6 ± 4.6 | 402.1 ± 7.5 | 180.0 ± 0.0 |
+| Max-pressure | 5.6 ± 0.3 | 3.0 ± 0.3 | 20.6 ± 0.5 | 36.8 ± 2.8 | 406.8 ± 8.1 | 199.3 ± 3.0 |
+| Green wave | 6.6 ± 0.5 | 0.2 ± 0.0 | 22.0 ± 2.0 | 34.5 ± 4.0 | 403.1 ± 7.9 | 183.0 ± 0.0 |
+| Q-learning, untrained | 10.3 ± 0.6 | 7.6 ± 1.0 | 35.0 ± 2.9 | 63.0 ± 6.0 | 401.8 ± 8.2 | 178.5 ± 3.3 |
+
+## Two linked crossroads (uneven)
+
+| Controller | mean_wait | second_light_wait | p95_wait | max_wait | throughput | switches_per_hour |
+|---|---:|---:|---:|---:|---:|---:|
+| default agent | 8.7 ± 0.4 | 3.3 ± 0.4 | 27.0 ± 1.6 | 44.7 ± 3.3 | 334.4 ± 1.2 | 161.4 ± 9.9 |
+| strongest agent | 6.6 ± 0.1 | 1.7 ± 0.1 | 23.8 ± 0.4 | 44.4 ± 1.6 | 337.4 ± 0.3 | 171.3 ± 3.1 |
+| strongest agent, maximum green 45 s | 6.6 ± 0.1 | 1.8 ± 0.1 | 23.5 ± 0.4 | 41.4 ± 1.5 | 337.2 ± 0.3 | 172.8 ± 2.8 |
+| Fixed-time | 28.6 ± 4.0 | 14.2 ± 0.1 | 72.8 ± 12.7 | 98.4 ± 14.2 | 312.9 ± 6.2 | 102.0 ± 0.0 |
+| Queue-based | 10.8 ± 0.8 | 5.5 ± 0.5 | 29.5 ± 2.0 | 45.0 ± 4.3 | 326.2 ± 8.0 | 204.8 ± 4.0 |
+| Fixed-time (Webster) | 10.2 ± 1.0 | 4.5 ± 0.1 | 27.6 ± 3.9 | 36.8 ± 6.4 | 333.1 ± 8.1 | 180.0 ± 0.0 |
+| Max-pressure | 6.5 ± 0.3 | 1.6 ± 0.2 | 26.5 ± 1.5 | 55.1 ± 5.2 | 338.4 ± 9.3 | 146.6 ± 5.5 |
+| Green wave | 7.7 ± 1.2 | 0.1 ± 0.0 | 24.7 ± 4.4 | 34.9 ± 6.9 | 334.4 ± 8.2 | 180.0 ± 0.0 |
+| Q-learning, untrained | 26.0 ± 5.3 | 9.8 ± 1.1 | 77.5 ± 16.7 | 104.8 ± 19.8 | 305.1 ± 6.8 | 178.5 ± 3.3 |
+
+## Two linked crossroads (rush_hour)
+
+| Controller | mean_wait | second_light_wait | p95_wait | max_wait | throughput | switches_per_hour |
+|---|---:|---:|---:|---:|---:|---:|
+| default agent | 18.9 ± 0.5 | 5.2 ± 0.3 | 61.9 ± 3.5 | 91.4 ± 4.1 | 457.4 ± 1.9 | 189.4 ± 5.8 |
+| strongest agent | 15.2 ± 0.3 | 3.7 ± 0.2 | 50.3 ± 1.7 | 76.3 ± 2.1 | 467.0 ± 1.1 | 187.8 ± 2.5 |
+| strongest agent, maximum green 45 s | 15.0 ± 0.2 | 3.4 ± 0.2 | 49.3 ± 1.2 | 74.8 ± 1.7 | 467.5 ± 0.7 | 184.3 ± 2.5 |
+| Fixed-time | 32.3 ± 3.2 | 14.0 ± 0.1 | 115.8 ± 14.3 | 146.8 ± 14.3 | 443.9 ± 6.1 | 102.0 ± 0.0 |
+| Queue-based | 17.3 ± 2.2 | 5.3 ± 0.5 | 50.5 ± 5.6 | 77.3 ± 7.2 | 459.6 ± 6.3 | 204.6 ± 4.6 |
+| Fixed-time (Webster) | 19.1 ± 2.3 | 8.3 ± 0.1 | 61.3 ± 12.5 | 86.0 ± 14.4 | 465.1 ± 6.6 | 144.0 ± 0.0 |
+| Max-pressure | 14.6 ± 1.9 | 2.9 ± 0.3 | 42.3 ± 5.0 | 70.8 ± 6.5 | 469.4 ± 5.9 | 183.0 ± 4.2 |
+| Green wave | 16.3 ± 2.4 | 0.7 ± 0.0 | 54.8 ± 12.8 | 83.2 ± 15.3 | 466.1 ± 6.7 | 144.0 ± 0.0 |
+| Q-learning, untrained | 30.2 ± 4.3 | 9.6 ± 1.1 | 118.9 ± 19.2 | 154.3 ± 19.0 | 434.8 ± 7.0 | 178.5 ± 3.3 |
 
 States visited during training (exploration, of 216):
 

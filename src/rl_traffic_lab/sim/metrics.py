@@ -8,6 +8,9 @@ from the statistics.
 
 A pedestrian's wait runs from arrival at the kerb to stepping onto the crossing. The
 pedestrian metrics are None at junctions without a crossing.
+
+Where junctions are linked, network.py combines the metrics of the junctions: a car's wait then
+covers its whole trip.
 """
 
 from __future__ import annotations
@@ -44,11 +47,12 @@ class EpisodeMetrics:
     pedestrians_arrived: int | None = None
     pedestrian_mean_wait: float | None = None
     pedestrian_max_wait: float | None = None
+    second_light_wait: float | None = None  # linked junctions: mean wait at the second light
 
     def as_dict(self) -> dict:
         """Flat: ``mean_queue_by_phase`` becomes ``mean_queue_ns``, ``mean_queue_ew``, …
 
-        Pedestrian metrics are left out where there are no pedestrians."""
+        Metrics that do not exist at this junction (None) are left out."""
         out = {}
         for key, value in asdict(self).items():
             if key == "mean_queue_by_phase":
@@ -56,6 +60,16 @@ class EpisodeMetrics:
             elif value is not None:
                 out[key] = value
         return out
+
+
+def wait_statistics(waits: list[float]) -> dict[str, float]:
+    w = np.asarray(waits, dtype=float) if waits else np.zeros(1)
+    return {
+        "mean_wait": float(w.mean()),
+        "median_wait": float(np.median(w)),
+        "p95_wait": float(np.percentile(w, 95)),
+        "max_wait": float(w.max()),
+    }
 
 
 class MetricsTracker:
@@ -109,7 +123,6 @@ class MetricsTracker:
         waits = [cv.wait for cv in sim.completed]
         waits += [veh.wait for veh in sim.vehicles()]
         waits += [float(sim.t - arrival) for backlog in sim.backlog for arrival in backlog]
-        w = np.asarray(waits, dtype=float) if waits else np.zeros(1)
         ticks = max(self._ticks, 1)
         hours = max(sim.t, 1) / 3600.0
         walkers: dict = {}
@@ -127,10 +140,7 @@ class MetricsTracker:
             throughput=sim.n_departed,
             vehicles_completed=sim.n_exited,
             vehicles_in_system=sim.in_system(),
-            mean_wait=float(w.mean()),
-            median_wait=float(np.median(w)),
-            p95_wait=float(np.percentile(w, 95)),
-            max_wait=float(w.max()),
+            **wait_statistics(waits),
             mean_queue=self._queue_sum / ticks,
             max_queue=self._max_queue,
             mean_queue_by_phase={

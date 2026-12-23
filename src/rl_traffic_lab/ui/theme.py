@@ -5,7 +5,7 @@ dark-mode palette, checked for colour-vision deficiency on the #191919 surface.
 Colours are assigned by *meaning* and never cycled:
 
 * KEEP is always blue, SWITCH is always orange (actions);
-* Q-learning and the baselines use the first five categorical slots, in the order in
+* Q-learning and the baselines use the first six categorical slots, in the order in
   which they are always listed;
 * the two sides of the side-by-side view have their own pair;
 * traffic lights use the status colours (good / warning / critical).
@@ -32,6 +32,7 @@ CONTROLLER_COLORS = {
     "Queue-based": SERIES[2],
     "Fixed-time (Webster)": SERIES[3],
     "Max-pressure": SERIES[4],
+    "Green wave": SERIES[5],
     "Random": INK_2,
 }
 

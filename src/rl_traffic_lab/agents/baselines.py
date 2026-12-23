@@ -65,6 +65,50 @@ def webster_greens(cfg: ExperimentConfig) -> tuple[int, ...]:
     return tuple(at_decision_point((cycle - lost) * share / total) for share in y)
 
 
+class GreenWaveController:
+    """The same fixed-time plan at every light, shifted from one light to the next.
+
+    All lights follow one clock. ``offset`` (s) is how much later the plan starts at the next
+    site, chosen so that cars released by one light find the next one green.
+    """
+
+    name = "Green wave"
+    sees = None
+
+    def __init__(self, greens: tuple[int, ...], lost: int, offset: int) -> None:
+        self.greens = greens
+        self.lost = lost  # yellow + all-red after each green
+        self.offset = offset
+        self.cycle = sum(greens) + len(greens) * lost
+
+    def begin_episode(self, episode: int | None = None) -> None:
+        pass
+
+    def act(self, obs: Observation, explore: bool = True) -> Decision:
+        start = sum(self.greens[: obs.phase]) + obs.phase * self.lost
+        since = (obs.time - obs.site * self.offset - start) % self.cycle
+        switch = since >= self.greens[obs.phase]
+        return Decision(Action.SWITCH if switch else Action.KEEP)
+
+
+def green_wave(cfg: ExperimentConfig) -> GreenWaveController:
+    """Webster's plan as a green wave that serves both directions alike.
+
+    A wave for one direction would hinder the other. Two offsets treat them the same: all
+    lights together, or every other light half a cycle later. The better one is closer to
+    the travel time between the lights.
+    """
+    sim = cfg.sim
+    greens = webster_greens(cfg)
+    lost = sim.yellow + sim.all_red
+    wave = GreenWaveController(greens, lost, 0)
+    travel = (sim.exit_length + sim.box_length + sim.approach_length) / sim.max_speed
+    phase = (travel % wave.cycle) / wave.cycle
+    if 0.25 < phase < 0.75:
+        wave.offset = wave.cycle // 2
+    return wave
+
+
 def served_and_waiting(obs: Observation, counts: tuple[int, ...]) -> tuple[int, int]:
     """Cars (and pedestrians) of the phase that is served, and of the busiest one that is not."""
     per_phase = obs.junction.per_phase(counts + obs.waiting)
@@ -151,4 +195,6 @@ def make_baselines(cfg: ExperimentConfig) -> dict[str, Controller]:
         FixedTimeController(webster_greens(cfg), name="Fixed-time (Webster)"),
         MaxPressureController(),
     ]
+    if cfg.sim.layout.links:
+        controllers.append(green_wave(cfg))
     return {c.name: c for c in controllers}

@@ -8,7 +8,10 @@ from rl_traffic_lab.config import Sight, SimConfig
 
 
 class IntersectionView(ui.element, component="intersection.js"):
-    """Animated top-down intersection. Receives simulator frames and tweens between them."""
+    """Animated top-down view. Receives simulator frames and tweens between them.
+
+    Linked junctions are drawn next to each other, each in its own square.
+    """
 
     def __init__(self, sim: SimConfig) -> None:
         super().__init__()
@@ -36,6 +39,10 @@ class IntersectionView(ui.element, component="intersection.js"):
                 {"name": crossing.name, "arms": list(crossing.arms)}
                 for crossing in sim.layout.crossings
             ],
+            "sites": list(sim.layout.sites),
+            "links": [
+                {"lane": link.lane, "target_lane": link.target_lane} for link in sim.layout.links
+            ],
         }
         self.update()
 
@@ -47,10 +54,16 @@ class IntersectionView(ui.element, component="intersection.js"):
             self.update()
 
     def push(
-        self, frame: dict, duration_ms: float, sim_seconds: int = 1, event: dict | None = None
+        self,
+        frame: dict,
+        duration_ms: float,
+        sim_seconds: int = 1,
+        events: list[dict] | None = None,
     ) -> None:
-        """Show ``frame`` and tween to it over ``duration_ms`` (covering ``sim_seconds``)."""
-        self.run_method("pushFrame", frame, duration_ms, sim_seconds, event)
+        """Show ``frame`` and tween to it over ``duration_ms`` (covering ``sim_seconds``).
+
+        ``events`` are new decisions to flash: ``{site, action, explored, hold}``."""
+        self.run_method("pushFrame", frame, duration_ms, sim_seconds, events or [])
 
     def clear(self, frame: dict) -> None:
         self.run_method("clear", frame)

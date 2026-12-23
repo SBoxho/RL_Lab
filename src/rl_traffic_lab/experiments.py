@@ -27,7 +27,7 @@ import pandas as pd
 
 from rl_traffic_lab.agents.q_learning import QLearningAgent
 from rl_traffic_lab.config import ExperimentConfig
-from rl_traffic_lab.evaluation import COMPARISON_METRICS, PEDESTRIAN_METRICS, t_critical_95
+from rl_traffic_lab.evaluation import COMPARISON_METRICS, OPTIONAL_METRICS, t_critical_95
 
 DEFAULT_ROOT = Path("experiments")
 
@@ -164,7 +164,7 @@ def comparison_summary(comparison: pd.DataFrame) -> pd.DataFrame:
     n = grouped.size()
     out = {}
     keys = list(COMPARISON_METRICS)
-    keys += [k for k in PEDESTRIAN_METRICS if k in comparison and comparison[k].notna().any()]
+    keys += [k for k in OPTIONAL_METRICS if k in comparison and comparison[k].notna().any()]
     for key in keys:
         out[key] = grouped[key].mean()
         t = n.map(t_critical_95)
