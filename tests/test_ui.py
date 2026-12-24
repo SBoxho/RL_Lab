@@ -110,12 +110,12 @@ async def test_choosing_a_policy_slice_stops_following_the_live_state(contexts):
         await user.open("/")
         policy = contexts[0].policy
         assert policy.follow
-        policy.phase_toggle.set_value(1)  # the live state is NS green
+        policy.slice.phase_toggle.set_value(1)  # the live state is NS green
         policy.refresh(force=True)
-        assert policy.phase == 1 and policy.phase_toggle.value == 1
+        assert policy.slice.phase == 1 and policy.slice.phase_toggle.value == 1
         assert not policy.follow and not policy.follow_switch.value
         policy.follow_switch.set_value(True)
-        assert policy.phase == 0 and policy.phase_toggle.value == 0 and policy.follow
+        assert policy.slice.phase == 0 and policy.slice.phase_toggle.value == 0 and policy.follow
 
 
 async def test_policy_view_adapts_to_an_agent_with_other_bins(contexts, small_cfg):
@@ -123,13 +123,13 @@ async def test_policy_view_adapts_to_an_agent_with_other_bins(contexts, small_cf
         await user.open("/")
         ctx = contexts[0]
         ctx.policy.selected = (5, 5)
-        ctx.policy.age_toggle.set_value(2)
+        ctx.policy.slice.age_toggle.set_value(2)
         cfg = small_cfg.with_updates(agent={"queue_bins": (0, 1, 4), "green_age_bins": (0, 10)})
         ctx.session.apply_config(cfg)
         ctx.on_config_applied()
         assert ctx.policy.selected is None
-        assert list(ctx.policy.age_toggle.options) == [0, 1]
-        assert ctx.policy.age_bin == 0
+        assert list(ctx.policy.slice.age_toggle.options) == [0, 1]
+        assert ctx.policy.slice.age_bin == 0
 
 
 async def test_cleared_field_is_reported_not_ignored(contexts):
@@ -277,7 +277,7 @@ async def test_switching_to_the_left_turn_junction(contexts):
     async with user_simulation(root=app_module.build_page) as user:
         await user.open("/")
         ctx = contexts[0]
-        assert not ctx.policy.other_toggles
+        assert not ctx.policy.slice.other_toggles
         ctx.lab.inputs[("sim", "junction")].set_value("left_turns")
         assert ctx.lab.apply_btn.enabled
         with ctx.lab.pending:
@@ -287,17 +287,17 @@ async def test_switching_to_the_left_turn_junction(contexts):
         assert ctx.session.agent.encoder.n_states == 1944
         names = [lane["name"] for lane in ctx.live.view._props["geometry"]["lanes"]]
         assert names == ["N", "N left", "S", "S left", "E", "W"]
-        assert list(policy.phase_toggle.options.values())[1] == "NS left green"
+        assert list(policy.slice.phase_toggle.options.values())[1] == "NS left green"
         for _ in range(100):
             live.tick()
             ctx.live.refresh_side()
             policy.refresh(force=True)
-            assert policy.phase == live.observation.phase  # the map follows the live state
+            assert policy.slice.phase == live.observation.phase  # the map follows the live state
         assert "N left" in ctx.live.queues.content
 
-        (left_turn,) = policy.other_toggles
+        (left_turn,) = policy.slice.other_toggles
         left_turn.set_value(2)
-        assert policy.others == (2,) and not policy.follow
+        assert policy.slice.others == (2,) and not policy.follow
         policy._on_click(type("Click", (), {"data": {"value": [1, 3, 0]}}))
         assert policy.inspect_title.text.startswith(
             "NS queue 6–9 · NS left queue 3–5 · EW queue 1–2"
@@ -306,7 +306,7 @@ async def test_switching_to_the_left_turn_junction(contexts):
         ctx.lab.inputs[("sim", "junction")].set_value("crossroads")
         with ctx.lab.pending:
             ctx.lab.apply()
-        assert policy.others == () and not policy.other_toggles
+        assert policy.slice.others == () and not policy.slice.other_toggles
 
 
 async def test_switching_to_two_linked_junctions(contexts):
@@ -348,3 +348,91 @@ async def test_switching_to_two_linked_junctions(contexts):
         assert "green_wave" not in panel.mode_select.options
         assert ctx.duel.keys == ["untrained", "agent"]  # no green wave with a single light
         assert ctx.duel.selects[0].value == "untrained"
+
+
+async def test_learning_replay_steps_through_real_stages(contexts):
+    async with user_simulation(root=app_module.build_page) as user:
+        await user.open("/")
+        ctx = contexts[0]
+        replay, session = ctx.replay, ctx.session
+        assert "Not trained yet" in replay.story.text and not replay.learn_btn.enabled
+        for _ in range(4):
+            while session.live.tick() is not None:
+                pass
+            session.live.reset_episode()
+        user.find("Learning replay").click()
+        await asyncio.sleep(0.05)
+        assert replay.stage.episode == 4  # it follows the newest stage
+        assert replay.stage_label.text == "After 4 of 4 training episodes"
+        trained = session.agent.q.copy()
+
+        replay.toggle_learning()
+        assert replay.index == 0 and replay.learning
+        shown = [replay.stage.episode]
+        for _ in range(40):
+            replay.on_timer()
+            if replay.stage.episode != shown[-1]:
+                shown.append(replay.stage.episode)
+                assert (replay.agent.q == replay.stage.q).all()
+                assert replay.side.env.time == replay.time == 60  # always the same second
+        assert shown == [0, 1, 2, 3, 4] and not replay.learning
+
+        replay.stage_slider.set_value(1)
+        replay.on_timer()
+        assert replay.stage.episode == 1 and "Since episode 0" in replay.story.text
+        replay.time_slider.set_value(20)
+        replay.on_timer()
+        assert replay.side.env.time == 20
+        replay.toggle_driving()
+        for _ in range(500):
+            replay.on_timer()
+        assert replay.time == 120 and not replay.driving
+        assert replay.side.env.episode_metrics().throughput > 0
+        replay.toggle_driving()  # at the end: start the same cars again
+        assert replay.time == 0 and replay.driving
+        assert (session.agent.q == trained).all()  # replaying teaches nothing
+
+
+async def test_learning_replay_follows_a_new_experiment(contexts, small_cfg):
+    async with user_simulation(root=app_module.build_page) as user:
+        await user.open("/")
+        ctx = contexts[0]
+        replay = ctx.replay
+        while ctx.session.live.tick() is not None:
+            pass
+        ctx.refresh_all()
+        assert replay.stage.episode == 1
+        replay.step(-1)
+        ctx.session.live.reset_episode()
+        while ctx.session.live.tick() is not None:
+            pass
+        ctx.refresh_all()
+        assert replay.stage.episode == 0 and len(replay.stages) == 3  # an older stage stays
+
+        ctx.session.apply_config(
+            small_cfg.with_updates(
+                sim={"junction": "left_turns", "episode_duration": 90},
+            )
+        )
+        ctx.on_config_applied()
+        replay.on_show()
+        assert len(replay.stages) == 1 and replay.time == 45
+        (left_turn,) = replay.slice.other_toggles
+        left_turn.set_value(1)
+        assert replay.slice.others == (1,)
+
+        ctx.session.apply_config(small_cfg.with_updates(sim={"junction": "linked_crossroads"}))
+        ctx.on_config_applied()
+        replay.on_show()
+        assert replay.view._props["geometry"]["sites"] == ["West", "East"]
+
+
+async def test_linked_preset_has_a_maximum_green(contexts):
+    async with user_simulation(root=app_module.build_page) as user:
+        await user.open("/")
+        ctx = contexts[0]
+        ctx.lab.preset.set_value("Two linked crossroads + strongest agent, maximum green 45 s")
+        with ctx.lab.pending:
+            ctx.lab.apply()
+        assert ctx.session.config.sim.max_green == 45
+        assert ctx.session.config.name == "two-linked-crossroads-strongest-agent"

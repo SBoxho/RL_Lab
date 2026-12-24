@@ -31,6 +31,7 @@ src/rl_traffic_lab/
     baselines.py     fixed-time, queue-based, Webster, max-pressure and green-wave controllers
   training.py        iter_training(): one generator shared by the CLI, notebook and UI
   paired.py          two controllers on identical traffic, second by second
+  replay.py          copies of the agent at several stages of its training, and replaying them
   evaluation.py      matched-seed, greedy evaluation of any controller
   experiments.py     saving and loading runs (JSON / CSV / NPZ in experiments/)
   cli.py             headless `rl-traffic train | eval | compare | ui`
@@ -294,6 +295,16 @@ traffic is an evaluation episode, so each side ends with exactly the metrics tha
 reports for it. Its waiting-time curve adds up the cars waiting in each second, which equals the
 sum of all individual waiting times.
 
+**Learning replay** (`replay.py`) needs earlier versions of the Q-table, which training
+overwrites. Learning live, fast training and the command line therefore all keep a copy at the
+same episodes: 0, 1, 2, 3, 5, 10 and 15, then at a round step (every 5th of 300 episodes, every
+25th of 1,000). There are never more than 70 copies, however long the training is. The replay
+runs the real simulator with the chosen copy on evaluation traffic, up to the chosen second, and
+interpolates nothing. The cars are the same at every stage, so what changes on screen comes from
+the policy. One second of one episode is an example, not a measurement: the greedy evaluations in
+the chart below it average several episodes. Runs saved before the copies existed only offer the
+untrained and the final agent.
+
 ## UI
 
 NiceGUI 4.2 (Quasar + Vue + ECharts) was chosen over Streamlit, Dash, Panel and Gradio.
@@ -352,6 +363,9 @@ of the mean, because the number of episodes or seeds is small.
   (a trained agent beats an untrained one and the fixed-time plan).
 * **Evaluation and persistence** (`test_training.py`, `test_experiments.py`, `test_paired.py`):
   matched seeds, statistics, identical traffic side by side, and the save → load round trip.
+* **Learning replay** (`test_replay.py`): the copies equal the Q-tables of plain training, learning
+  live and fast training keep the same ones, a replayed episode has the metrics of `evaluate()`,
+  and replaying teaches nothing.
 * **UI** (`test_session.py`, `test_store.py`, `test_worker.py`, `test_charts.py`, `test_ui.py`):
   * session logic without a browser, including a check that learning live produces exactly
     the same Q-table as headless training;

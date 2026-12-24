@@ -47,9 +47,8 @@ class LivePanel:
         with ui.element("div").classes("lab-grid lab-grid-side"):
             with ui.column().classes("gap-3 min-w-0"):
                 with card().classes("p-3"):
-                    self.view = IntersectionView(s.config.sim).style(
-                        "max-width: 760px;margin: 0 auto"
-                    )
+                    # Play and the other controls below stay visible on a laptop screen.
+                    self.view = IntersectionView(s.config.sim, room_below_px=330)
                     with ui.row().classes("items-center gap-x-3 gap-y-0 w-full"):
                         ui.switch(
                             "Show what the controller sees",
@@ -283,7 +282,6 @@ class LivePanel:
         self.progress.value = frame["t"] / dur
         junction = live.env.config.sim.layout
         linked = len(junction.sites) > 1
-        self.view.style(f"max-width: {1400 if linked else 760}px")
         self.site_toggle.set_visibility(linked)
         self.phase_label.text = f"{phase_text(junction, frame)} · {frame['phase_elapsed']} s"
         self.lights.content = lights_html(junction.names, frame["lights"] + frame["walk"])

@@ -11,10 +11,14 @@ class IntersectionView(ui.element, component="intersection.js"):
     """Animated top-down view. Receives simulator frames and tweens between them.
 
     Linked junctions are drawn next to each other, each in its own square.
+
+    ``room_below_px`` keeps the view low enough for the controls under it: it is the height of
+    everything in the window except the view (0 = use the full width).
     """
 
-    def __init__(self, sim: SimConfig) -> None:
+    def __init__(self, sim: SimConfig, room_below_px: int = 0) -> None:
         super().__init__()
+        self._room = room_below_px
         self.set_geometry(sim)
         self.show_sight(False, None)
         self.classes("w-full")
@@ -44,6 +48,12 @@ class IntersectionView(ui.element, component="intersection.js"):
                 {"lane": link.lane, "target_lane": link.target_lane} for link in sim.layout.links
             ],
         }
+        if self._room:
+            n = len(sim.layout.sites)
+            self.style(
+                f"margin: 0 auto; max-width: min({760 if n == 1 else 1400}px, "
+                f"max({340 * n}px, calc({n} * (100vh - {self._room}px))))"
+            )
         self.update()
 
     def show_sight(self, enabled: bool, sees: Sight | None) -> None:

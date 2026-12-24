@@ -13,6 +13,7 @@ from __future__ import annotations
 from rl_traffic_lab.agents.base import Controller, Decision
 from rl_traffic_lab.config import ExperimentConfig
 from rl_traffic_lab.sim.arrivals import Stream, make_rng
+from rl_traffic_lab.sim.env import Observation
 from rl_traffic_lab.sim.network import Arrivals, RoadNetwork, draw_arrivals
 
 
@@ -31,6 +32,11 @@ class Side:
         self.decisions = [0 for _ in self._obs]
         self.waiting = [0]  # cars waiting after each simulated second
         self.waited = [0]  # total waiting time of all cars so far (car-seconds)
+
+    @property
+    def observations(self) -> tuple[Observation, ...]:
+        """What the controller saw at its latest decision point, per junction."""
+        return tuple(self._obs)
 
     def tick(self) -> None:
         """Simulate one second."""

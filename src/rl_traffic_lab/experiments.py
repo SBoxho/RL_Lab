@@ -9,6 +9,7 @@ Layout of one run::
         evals.csv         periodic greedy evaluations during training
         comparison.csv    final evaluation of the agent and baselines (per episode)
         agent.npz         Q-table, visit counts, ε, agent configuration
+        checkpoints.npz   the same agent at earlier stages of its training
 """
 
 from __future__ import annotations
@@ -28,6 +29,7 @@ import pandas as pd
 from rl_traffic_lab.agents.q_learning import QLearningAgent
 from rl_traffic_lab.config import ExperimentConfig
 from rl_traffic_lab.evaluation import COMPARISON_METRICS, OPTIONAL_METRICS, t_critical_95
+from rl_traffic_lab.replay import Checkpoint, load_checkpoints, save_checkpoints
 
 DEFAULT_ROOT = Path("experiments")
 
@@ -82,6 +84,7 @@ def save_run(
     root: str | Path = DEFAULT_ROOT,
     notes: str = "",
     extra_meta: dict | None = None,
+    checkpoints: list[Checkpoint] | None = None,
 ) -> Path:
     """Write a run to ``root/<timestamp>_<name>_s<seed>/`` and return the folder."""
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
@@ -101,6 +104,8 @@ def save_run(
     if comparison_rows:
         pd.DataFrame(comparison_rows).to_csv(path / "comparison.csv", index=False)
     agent.save(path / "agent.npz")
+    if checkpoints:
+        save_checkpoints(path / "checkpoints.npz", checkpoints)
     return path
 
 
@@ -119,6 +124,11 @@ class LoadedRun:
 
     def load_agent(self) -> QLearningAgent:
         return QLearningAgent.load(self.path / "agent.npz")
+
+    def load_checkpoints(self) -> list[Checkpoint]:
+        """Earlier stages of the agent. Empty for runs from before they were kept."""
+        path = self.path / "checkpoints.npz"
+        return load_checkpoints(path) if path.exists() else []
 
 
 def load_run(path: str | Path) -> LoadedRun:

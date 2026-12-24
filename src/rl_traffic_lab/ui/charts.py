@@ -166,6 +166,37 @@ def metric_chart(
     return opt
 
 
+def stage_chart(history: list[dict], evals: list[dict], episode: int, num_episodes: int) -> dict:
+    """Waiting time over the whole training, with a vertical line at the replayed stage."""
+    opt = metric_chart(
+        history,
+        evals,
+        "Seconds",
+        [("mean_wait", "Mean wait")],
+        eval_metric="mean_wait",
+        eval_label="Greedy eval · mean wait",
+    )
+    opt["xAxis"] |= {"min": 0, "max": num_episodes}
+    opt["series"].append(
+        {
+            "name": "Replayed stage",
+            "type": "line",
+            "data": [],
+            "tooltip": {"show": False},
+            "itemStyle": {"color": INK},
+            "markLine": {
+                "symbol": "none",
+                "silent": True,
+                "animation": False,
+                "lineStyle": {"color": INK, "width": 2, "type": "solid"},
+                "label": {"show": False},
+                "data": [{"xAxis": episode}],
+            },
+        }
+    )
+    return opt
+
+
 def exploration_chart(history: list[dict]) -> dict:
     opt = _base("Fraction")
     xs = _xs(history)
