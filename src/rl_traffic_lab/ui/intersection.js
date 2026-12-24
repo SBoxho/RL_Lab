@@ -671,7 +671,8 @@ export default {
       const name = this.siteNames()[site];
       if (name) {
         ctx.fillStyle = COLORS.ink;
-        ctx.fillText(short ? name : `${name} light`, pad, pad * 1.4 + (short ? font * 1.5 : 0));
+        // One line below the queue of the north arm, which can be a long text.
+        ctx.fillText(short ? name : `${name} light`, pad, pad * 1.4 + font * 1.5);
       }
       if (site) return;
       // Clock: bottom left, the only corner without a queue label next to it

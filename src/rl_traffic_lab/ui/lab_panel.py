@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import re
 from typing import TYPE_CHECKING, Any
 
 import pandas as pd
@@ -66,8 +67,8 @@ PRESETS: dict[str, dict[str, dict[str, Any]]] = {
             "learning_rate_schedule": "visits",
         },
     },
-    "Two linked crossroads + strongest agent": {
-        "sim": {"junction": "linked_crossroads"},
+    "Two linked crossroads + strongest agent, maximum green 45 s": {
+        "sim": {"junction": "linked_crossroads", "max_green": 45},
         "agent": {
             "sees": "all_cars",
             "learning_rate": 0.5,
@@ -486,7 +487,7 @@ class LabPanel:
             return
         cfg = ExperimentConfig().with_updates(**PRESETS[e.value])
         data = cfg.model_dump(mode="json")
-        data["name"] = slug(e.value.split(" (")[0].split(" ·")[0])[:40]
+        data["name"] = slug(re.split(r" \(| ·|, ", e.value)[0])[:40]
         seed = self.draft["train"]["seed"]
         data["train"]["seed"] = self.session.config.train.seed if seed is None else seed
         self._load_draft(data)

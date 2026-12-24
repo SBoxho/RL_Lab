@@ -348,3 +348,14 @@ async def test_switching_to_two_linked_junctions(contexts):
         assert "green_wave" not in panel.mode_select.options
         assert ctx.duel.keys == ["untrained", "agent"]  # no green wave with a single light
         assert ctx.duel.selects[0].value == "untrained"
+
+
+async def test_linked_preset_has_a_maximum_green(contexts):
+    async with user_simulation(root=app_module.build_page) as user:
+        await user.open("/")
+        ctx = contexts[0]
+        ctx.lab.preset.set_value("Two linked crossroads + strongest agent, maximum green 45 s")
+        with ctx.lab.pending:
+            ctx.lab.apply()
+        assert ctx.session.config.sim.max_green == 45
+        assert ctx.session.config.name == "two-linked-crossroads-strongest-agent"
