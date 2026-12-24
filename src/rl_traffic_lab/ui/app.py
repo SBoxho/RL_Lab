@@ -18,6 +18,7 @@ from rl_traffic_lab.ui.duel_panel import DuelPanel
 from rl_traffic_lab.ui.lab_panel import LabPanel
 from rl_traffic_lab.ui.live_panel import FRAME_INTERVAL, LivePanel
 from rl_traffic_lab.ui.policy_panel import PolicyPanel
+from rl_traffic_lab.ui.replay_panel import ReplayPanel
 from rl_traffic_lab.ui.session import LabSession
 from rl_traffic_lab.ui.store import SessionStore
 from rl_traffic_lab.ui.theme import CSS, KEEP_COLOR, PAGE, SURFACE, SWITCH_COLOR
@@ -37,6 +38,7 @@ class PageContext:
         self.live: LivePanel
         self.duel: DuelPanel
         self.training: TrainingPanel
+        self.replay: ReplayPanel
         self.policy: PolicyPanel
         self.lab: LabPanel
         self.compare: ComparePanel
@@ -47,6 +49,7 @@ class PageContext:
         self.lab.refresh_results()
         self.live.refresh_side()
         self.duel.sync()
+        self.replay.sync()
         self.refresh_header()
 
     def on_config_applied(self) -> None:
@@ -119,6 +122,7 @@ def build_page(
             ui.tab("live", label="Live Lab", icon="traffic")
             ui.tab("duel", label="Side by side", icon="splitscreen")
             ui.tab("training", label="Training", icon="show_chart")
+            ui.tab("replay", label="Learning replay", icon="history")
             ui.tab("policy", label="Policy & decisions", icon="grid_view")
             ui.tab("lab", label="Experiment Lab", icon="science")
             ui.tab("compare", label="Compare runs", icon="compare_arrows")
@@ -129,6 +133,8 @@ def build_page(
                 ctx.duel = DuelPanel(ctx)
             with ui.tab_panel("training").classes("p-0"):
                 ctx.training = TrainingPanel(ctx)
+            with ui.tab_panel("replay").classes("p-0"):
+                ctx.replay = ReplayPanel(ctx)
             with ui.tab_panel("policy").classes("p-0"):
                 ctx.policy = PolicyPanel(ctx)
             with ui.tab_panel("lab").classes("p-0"):
@@ -143,6 +149,8 @@ def build_page(
             ctx.live.on_timer()
             if tabs.value == "duel":  # paused while nobody is looking
                 ctx.duel.on_timer()
+            elif tabs.value == "replay":
+                ctx.replay.on_timer()
 
     def poll() -> None:
         if not is_current():
@@ -152,10 +160,18 @@ def build_page(
             ctx.policy.refresh()
         elif tabs.value == "duel":
             ctx.duel.sync()
+        elif tabs.value == "replay":
+            ctx.replay.sync()
         ctx.lab.refresh_if_stale()
         ctx.refresh_header()
 
-    tabs.on_value_change(lambda e: ctx.duel.on_show() if e.value == "duel" else None)
+    def on_tab(e) -> None:
+        if e.value == "duel":
+            ctx.duel.on_show()
+        elif e.value == "replay":
+            ctx.replay.on_show()
+
+    tabs.on_value_change(on_tab)
     ui.timer(FRAME_INTERVAL, animate)
     ui.timer(POLL_INTERVAL, poll)
 

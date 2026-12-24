@@ -8,6 +8,7 @@ sends plain messages through a queue:
     ("ready", None)        the worker is up and about to train
     ("episode", row)       one training episode (EpisodeSummary.as_row())
     ("eval", row)          a periodic greedy evaluation
+    ("checkpoint", cp)     the agent at a stage that the learning replay keeps (Checkpoint)
     ("snapshot", snap)     a copy of the agent (Q-table, visits, ε, RNG state)
     ("done", info)         {"episodes_completed": int, "cancelled": bool}
     ("error", traceback)   unexpected exception
@@ -30,6 +31,7 @@ from typing import Any
 
 from rl_traffic_lab.config import ExperimentConfig
 from rl_traffic_lab.experiments import eval_summary_to_row
+from rl_traffic_lab.replay import CheckpointRecorder
 from rl_traffic_lab.training import (
     DoneEvent,
     EpisodeEvent,
@@ -69,12 +71,15 @@ def training_worker(
         agent = make_agent(cfg)
         if snapshot is not None:
             agent.load_snapshot(snapshot)
+        recorder = CheckpointRecorder(cfg.train.num_episodes)
         control = RunControl(pause=pause, cancel=cancel)
         last_snapshot = time.perf_counter()
         out.put(("ready", None))
         for event in iter_training(cfg, agent, control=control):
             if isinstance(event, EpisodeEvent):
                 out.put(("episode", event.summary.as_row()))
+                if (checkpoint := recorder.record(agent)) is not None:
+                    out.put(("checkpoint", checkpoint))
                 now = time.perf_counter()
                 if now - last_snapshot >= snapshot_interval:
                     out.put(("snapshot", agent.snapshot()))

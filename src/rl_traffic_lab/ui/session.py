@@ -27,6 +27,7 @@ from rl_traffic_lab.agents.q_learning import UNVISITED, QLearningAgent
 from rl_traffic_lab.config import ExperimentConfig
 from rl_traffic_lab.evaluation import compare, evaluate, summarize
 from rl_traffic_lab.experiments import DEFAULT_ROOT, LoadedRun, eval_summary_to_row, save_run
+from rl_traffic_lab.replay import Checkpoint, CheckpointRecorder
 from rl_traffic_lab.sim.arrivals import Stream, make_rng
 from rl_traffic_lab.sim.env import ACTION_NAMES, Observation, StepResult
 from rl_traffic_lab.sim.network import NetworkTick, RoadNetwork
@@ -333,6 +334,7 @@ class LiveRunner:
             states_visited=int(np.sum(after != UNVISITED)),
             wall_time=0.0,
         )
+        self.session.record_checkpoint()
         self.session.add_episode_row(summary.as_row() | {"source": "live"})
         self.session.maybe_periodic_eval()
 
@@ -353,6 +355,8 @@ class LabSession:
         self.agent: QLearningAgent = make_agent(self.config)
         self.history: list[dict] = []
         self.evals: list[dict] = []
+        # Copies of the agent at earlier stages, oldest first. The first one is untrained.
+        self.checkpoints: list[Checkpoint] = [Checkpoint.of(self.agent)]
         self.comparison_rows: list[dict] | None = None
         self.comparison_outdated = False  # an evaluation was dropped: the agent has changed
         self.decisions: deque[LiveDecision] = deque(maxlen=400)
@@ -400,6 +404,26 @@ class LabSession:
         copy.load_snapshot(self.live.agent_before_episode or self.agent.snapshot())
         return copy
 
+    # ------------------------------------------------------------------ learning stages
+    def record_checkpoint(self) -> None:
+        """Keep the live agent's current stage, if it is one of those worth keeping."""
+        checkpoint = CheckpointRecorder(self.config.train.num_episodes).record(self.agent)
+        if checkpoint is not None:
+            self.checkpoints.append(checkpoint)
+
+    def learning_stages(self) -> list[Checkpoint]:
+        """All stages that can be replayed, oldest first, ending with the agent as it is now.
+
+        During fast training the newest agent changes all the time, so it is left out.
+        """
+        if self.training:
+            return list(self.checkpoints)
+        before = self.live.agent_before_episode
+        trained = before["episodes_trained"] if before else self.agent.episodes_trained
+        if trained <= self.checkpoints[-1].episode:
+            return list(self.checkpoints)
+        return [*self.checkpoints, Checkpoint.of(self.agent_copy())]
+
     # ------------------------------------------------------------------ configuration
     def apply_config(self, config: ExperimentConfig) -> None:
         """Adopt a new experiment configuration. Always restarts training from scratch."""
@@ -415,6 +439,7 @@ class LabSession:
         self.live.forget_episode()
         self.history = []
         self.evals = []
+        self.checkpoints = [Checkpoint.of(self.agent)]
         self.comparison_rows = None
         self.comparison_outdated = False
         self.decisions.clear()
@@ -429,6 +454,8 @@ class LabSession:
         self.agent.load_snapshot(run.load_agent().snapshot())
         self.history = [row | {"source": "saved"} for row in run.episodes.to_dict(orient="records")]
         self.evals = run.evals.to_dict(orient="records")
+        # Older runs only have their final agent. Untrained is the same for every run.
+        self.checkpoints = run.load_checkpoints() or self.checkpoints
         self.comparison_rows = run.comparison.to_dict(orient="records") or None
         self.agent_version += 1
         self.history_version += 1
@@ -482,6 +509,8 @@ class LabSession:
             elif kind == "eval":
                 self.evals.append(payload)
                 self.history_version += 1
+            elif kind == "checkpoint":
+                self.checkpoints.append(payload)
             elif kind == "snapshot":
                 self.agent.load_snapshot(payload)
                 self.agent_version += 1
@@ -495,6 +524,7 @@ class LabSession:
         n = self.agent.episodes_trained
         history = [r for r in self.history if r["episode"] < n]
         evals = [e for e in self.evals if e["episode"] <= n]
+        self.checkpoints = [c for c in self.checkpoints if c.episode <= n]
         if len(history) != len(self.history) or len(evals) != len(self.evals):
             self.history, self.evals = history, evals
             self.history_version += 1
@@ -527,6 +557,7 @@ class LabSession:
             self.comparison_rows,
             root=self.root,
             notes=notes,
+            checkpoints=self.learning_stages(),
         )
 
     def close(self) -> None:

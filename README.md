@@ -9,7 +9,7 @@ simulator. The dashboard lets you:
 * see every car;
 * step through every decision;
 * read the exact Q-learning update behind each one;
-* watch the policy take shape;
+* watch the policy take shape, and replay any stage of the training;
 * change the reward or the hyperparameters and compare against classic controllers on
   identical traffic.
 
@@ -25,6 +25,7 @@ agent learns, why it acts as it does, and how training choices change its behavi
 | **Live Lab** | Animated intersection with play, pause, single-second and single-decision steps, restart, and ½× to 64× speed. Choose the controller: *learn live* (the episode you watch **is** training), the greedy Q-agent, or a rule-based controller. *Show what the controller sees* fades the cars it cannot count. Side cards show the current state, both Q-values, explore vs. greedy, and the last TD update written out number by number. |
 | **Side by side** | Two junctions with exactly the same cars arriving, each run by a controller of your choice: an untrained agent, your agent, a rule, or any saved run. Queues, waiting times and a running verdict show who copes better. |
 | **Training** | Fast training in a separate process, with pause, resume and stop. Live learning curve with moving average, greedy evaluations on held-out traffic, ε, explored decisions, TD error, policy changes and states visited. |
+| **Learning replay** | Go back through the training with a slider, from the untrained agent to the newest one, or play it like a film. The junction shows the same second with the same cars at every stage, next to the policy map of that time. |
 | **Policy & decisions** | Heat maps of the greedy action, Q(SWITCH) − Q(KEEP), each Q-value, and visit counts, for every queue combination, green phase and green age. A state inspector, and a decision inspector listing every decision with the arithmetic of its update. |
 | **Experiment Lab** | Choose the junction (plain crossroads, left-turn lanes with a green arrow, a T-junction, a pedestrian crossing, or two linked crossroads) and which cars the agent can see. Edit the hyperparameters, the reward function and its weights (its formula is displayed), the traffic scenario and the signal timing, or load a preset. Evaluate the agent against the baselines on matched seeds, and save the run. |
 | **Compare runs** | Overlay the learning curves and the evaluation results of saved runs. |
@@ -35,6 +36,8 @@ agent learns, why it acts as it does, and how training choices change its behavi
 day for the untrained agent: on average it makes cars wait 13.7 s instead of 33.5 s.*
 
 ![Training tab: learning curve with greedy evaluations](docs/images/training.jpg)
+
+![Learning replay: the agent after 75 of 300 training episodes, the junction it controls and its policy map at that stage](docs/images/learning-replay.jpg)
 
 ![Policy tab: greedy action per state, faded by visit count](docs/images/policy.jpg)
 
@@ -81,7 +84,8 @@ Each run is saved to `experiments/<timestamp>_<name>_s<seed>/`. It contains:
 * `config.json`, which reproduces the run;
 * `meta.json`, with the git commit and package versions;
 * `episodes.csv`, `evals.csv` and `comparison.csv`;
-* `agent.npz`, the Q-table.
+* `agent.npz`, the Q-table;
+* `checkpoints.npz`, the Q-table at earlier stages, for the learning replay.
 
 ### Notebook and experiments
 
@@ -203,6 +207,7 @@ src/rl_traffic_lab/
   agents/          Q-learning, state encoder, rule-based baselines
   training.py      one training generator shared by the CLI, notebook and dashboard
   paired.py        two controllers on identical traffic, second by second
+  replay.py        copies of the agent at several stages of its training
   evaluation.py    matched-seed greedy evaluation and statistics
   experiments.py   saving and loading runs (JSON / CSV / NPZ)
   cli.py           `rl-traffic` command

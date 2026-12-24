@@ -35,6 +35,7 @@ from rl_traffic_lab.experiments import (
     save_run,
 )
 from rl_traffic_lab.junction import JUNCTIONS
+from rl_traffic_lab.replay import Checkpoint, CheckpointRecorder
 from rl_traffic_lab.training import DoneEvent, EpisodeEvent, EvalEvent, iter_training, make_agent
 
 
@@ -81,11 +82,15 @@ def run_training(
     agent = make_agent(cfg)
     episode_rows: list[dict] = []
     eval_rows: list[dict] = []
+    checkpoints = [Checkpoint.of(agent)]
+    recorder = CheckpointRecorder(cfg.train.num_episodes)
     t0 = time.perf_counter()
     for event in iter_training(cfg, agent):
         if isinstance(event, EpisodeEvent):
             s = event.summary
             episode_rows.append(s.as_row())
+            if (checkpoint := recorder.record(agent)) is not None:
+                checkpoints.append(checkpoint)
             if not quiet and ((s.episode + 1) % report_every == 0 or s.episode == 0):
                 m = s.metrics
                 print(
@@ -115,7 +120,7 @@ def run_training(
         print(format_comparison(rows))
     if out is None:
         return None
-    path = save_run(cfg, agent, episode_rows, eval_rows, rows, root=out)
+    path = save_run(cfg, agent, episode_rows, eval_rows, rows, root=out, checkpoints=checkpoints)
     if not quiet:
         print(f"\nSaved run to {path}")
     return path
