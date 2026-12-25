@@ -1,14 +1,16 @@
-"""Two controllers on identical traffic, second by second.
+"""Two or more controllers on identical traffic, second by second.
 
-Both sides get their own simulator but the *same* arrivals: in every second, the same number
-of cars reaches each road on the left and on the right. Nothing is learned and nothing is
-explored, so every difference between the sides comes from the controllers' decisions.
+Every side gets its own simulator but the *same* arrivals: in every second, the same number
+of cars reaches each road on every side. Nothing is learned and nothing is explored, so every
+difference between the sides comes from the controllers' decisions.
 
 The traffic is evaluation episode ``traffic`` of the experiment. A finished side therefore
 has exactly the metrics that :func:`rl_traffic_lab.evaluation.evaluate` reports for it.
 """
 
 from __future__ import annotations
+
+from collections.abc import Sequence
 
 from rl_traffic_lab.agents.base import Controller, Decision
 from rl_traffic_lab.config import ExperimentConfig
@@ -52,34 +54,46 @@ class Side:
             self._obs[site] = result.obs
 
 
-class PairedEpisode:
-    """One evaluation episode, played by two controllers at the same time."""
+class Race:
+    """One evaluation episode, played by any number of controllers at the same time."""
 
     def __init__(
-        self, cfg: ExperimentConfig, left: Controller, right: Controller, traffic: int = 0
+        self, cfg: ExperimentConfig, controllers: Sequence[Controller], traffic: int = 0
     ) -> None:
-        if left is right:
+        if len({id(c) for c in controllers}) != len(controllers):
             raise ValueError("each side needs its own controller object")
         self.duration = cfg.sim.episode_duration
         self.traffic = traffic
+        self.time = 0
         arrivals = draw_arrivals(cfg, make_rng(cfg.train.seed, Stream.EVAL, traffic))
-        self.sides = tuple(Side(cfg, c, arrivals, traffic) for c in (left, right))
-
-    @property
-    def time(self) -> int:
-        return len(self.sides[0].waited) - 1
+        self.sides = tuple(Side(cfg, c, arrivals, traffic) for c in controllers)
 
     @property
     def done(self) -> bool:
         return self.time >= self.duration
 
     def tick(self) -> bool:
-        """Simulate one second on both sides. Returns False if the episode is over."""
+        """Simulate one second on every side. Returns False if the episode is over."""
         if self.done:
             return False
         for side in self.sides:
             side.tick()
+        self.time += 1
         return True
+
+    def places(self) -> list[int]:
+        """The place of each side so far: 1 for the least waiting time. Equal sides share one."""
+        waited = [side.waited[-1] for side in self.sides]
+        return [1 + sum(other < own for other in waited) for own in waited]
+
+
+class PairedEpisode(Race):
+    """A race between two controllers, called left and right."""
+
+    def __init__(
+        self, cfg: ExperimentConfig, left: Controller, right: Controller, traffic: int = 0
+    ) -> None:
+        super().__init__(cfg, (left, right), traffic)
 
     def waiting_saved(self) -> int:
         """Waiting time avoided by the right side so far (car-seconds, negative if it is worse)."""

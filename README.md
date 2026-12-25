@@ -24,6 +24,7 @@ agent learns, why it acts as it does, and how training choices change its behavi
 |---|---|
 | **Live Lab** | Animated intersection with play, pause, single-second and single-decision steps, restart, and ½× to 64× speed. Choose the controller: *learn live* (the episode you watch **is** training), the greedy Q-agent, or a rule-based controller. *Show what the controller sees* fades the cars it cannot count. Side cards show the current state, both Q-values, explore vs. greedy, and the last TD update written out number by number. |
 | **Side by side** | Two junctions with exactly the same cars arriving, each run by a controller of your choice: an untrained agent, your agent, a rule, or any saved run. Queues, waiting times and a running verdict show who copes better. |
+| **Tournament** | Two to eight controllers race on exactly the same cars, each at its own small junction, with live standings and a race chart. Let your saved agents compete with each other and with the rules. A championship then repeats this over many rounds and ranks everybody by average wait. It says so when the result is too close to tell. |
 | **Training** | Fast training in a separate process, with pause, resume and stop. Live learning curve with moving average, greedy evaluations on held-out traffic, ε, explored decisions, TD error, policy changes and states visited. |
 | **Learning replay** | Go back through the training with a slider, from the untrained agent to the newest one, or play it like a film. The junction shows the same second with the same cars at every stage, next to the policy map of that time. |
 | **Policy & decisions** | Heat maps of the greedy action, Q(SWITCH) − Q(KEEP), each Q-value, and visit counts, for every queue combination, green phase and green age. A state inspector, and a decision inspector listing every decision with the arithmetic of its update. |
@@ -34,6 +35,10 @@ agent learns, why it acts as it does, and how training choices change its behavi
 
 *The same traffic with an untrained agent (left) and a trained one (right). This is a hard
 day for the untrained agent: on average it makes cars wait 13.7 s instead of 33.5 s.*
+
+![Tournament: six controllers in a race on the same cars, with live standings and each controller's junction](docs/images/tournament.jpg)
+
+![Championship: the ranking after 20 rounds, and how the averages settled](docs/images/championship.jpg)
 
 ![Training tab: learning curve with greedy evaluations](docs/images/training.jpg)
 
@@ -206,7 +211,8 @@ src/rl_traffic_lab/
   rewards.py       the three reward functions
   agents/          Q-learning, state encoder, rule-based baselines
   training.py      one training generator shared by the CLI, notebook and dashboard
-  paired.py        two controllers on identical traffic, second by second
+  paired.py        two or more controllers on identical traffic, second by second
+  tournament.py    many rounds with several controllers, and their ranking
   replay.py        copies of the agent at several stages of its training
   evaluation.py    matched-seed greedy evaluation and statistics
   experiments.py   saving and loading runs (JSON / CSV / NPZ)

@@ -30,7 +30,8 @@ src/rl_traffic_lab/
     q_learning.py    NumPy tabular Q-learning agent
     baselines.py     fixed-time, queue-based, Webster, max-pressure and green-wave controllers
   training.py        iter_training(): one generator shared by the CLI, notebook and UI
-  paired.py          two controllers on identical traffic, second by second
+  paired.py          two or more controllers on identical traffic, second by second
+  tournament.py      a championship: many rounds with several controllers, and their ranking
   replay.py          copies of the agent at several stages of its training, and replaying them
   evaluation.py      matched-seed, greedy evaluation of any controller
   experiments.py     saving and loading runs (JSON / CSV / NPZ in experiments/)
@@ -295,6 +296,20 @@ traffic is an evaluation episode, so each side ends with exactly the metrics tha
 reports for it. Its waiting-time curve adds up the cars waiting in each second, which equals the
 sum of all individual waiting times.
 
+**Tournament.** A race is the same thing with two to eight sides (`Race` in `paired.py`; side by
+side is a race of two). Places go by the total waiting time. The cars are the same for everyone, so
+this order is also the order of the mean waits.
+
+A race is one episode and partly luck, so a *championship* (`tournament.py`) plays many. Round *j* is
+evaluation episode *j*, which makes every average identical to the one `evaluate()` reports. Each
+controller is compared with the leader round by round, and the 95 % interval is that of these
+differences. Rounds with heavy traffic are hard for everybody, and taking differences removes that
+shared part. If the interval includes zero, the page says "too close to tell". Two things to keep in
+mind: the leader is chosen from the same rounds, which flatters it a little, and with many entrants
+one difference may look clear by chance. At a pedestrian crossing the places only count the cars'
+waits, so the pedestrians' wait is shown next to them. The rounds run in a thread, one at a time, so
+the ranking can be watched while it settles and stopped at any point.
+
 **Learning replay** (`replay.py`) needs earlier versions of the Q-table, which training
 overwrites. Learning live, fast training and the command line therefore all keep a copy at the
 same episodes: 0, 1, 2, 3, 5, 10 and 15, then at a round step (every 5th of 300 episodes, every
@@ -363,6 +378,8 @@ of the mean, because the number of episodes or seeds is small.
   (a trained agent beats an untrained one and the fixed-time plan).
 * **Evaluation and persistence** (`test_training.py`, `test_experiments.py`, `test_paired.py`):
   matched seeds, statistics, identical traffic side by side, and the save → load round trip.
+* **Tournament** (`test_tournament.py`): everybody gets the same cars, results equal `evaluate()`,
+  shared places and wins, differences measured round by round, and careful wording.
 * **Learning replay** (`test_replay.py`): the copies equal the Q-tables of plain training, learning
   live and fast training keep the same ones, a replayed episode has the metrics of `evaluate()`,
   and replaying teaches nothing.
