@@ -27,6 +27,7 @@ from rl_traffic_lab.agents.q_learning import UNVISITED, QLearningAgent
 from rl_traffic_lab.config import ExperimentConfig
 from rl_traffic_lab.evaluation import compare, evaluate, summarize
 from rl_traffic_lab.experiments import DEFAULT_ROOT, LoadedRun, eval_summary_to_row, save_run
+from rl_traffic_lab.game import GameResult
 from rl_traffic_lab.replay import Checkpoint, CheckpointRecorder
 from rl_traffic_lab.sim.arrivals import Stream, make_rng
 from rl_traffic_lab.sim.env import ACTION_NAMES, Observation, StepResult
@@ -360,6 +361,7 @@ class LabSession:
         self.comparison_rows: list[dict] | None = None
         self.comparison_outdated = False  # an evaluation was dropped: the agent has changed
         self.decisions: deque[LiveDecision] = deque(maxlen=400)
+        self.games: list[GameResult] = []  # kept when the agent changes: they name their opponent
         self.job: TrainingJob | None = None
         self.job_error: str | None = None
         self.agent_version = 0  # bumps whenever the Q-table changes

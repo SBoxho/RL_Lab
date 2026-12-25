@@ -29,8 +29,10 @@ src/rl_traffic_lab/
     encoders.py      Observation → discrete state index for tabular learning
     q_learning.py    NumPy tabular Q-learning agent
     baselines.py     fixed-time, queue-based, Webster, max-pressure and green-wave controllers
+    manual.py        a person at the controls, behind the same interface
   training.py        iter_training(): one generator shared by the CLI, notebook and UI
   paired.py          two or more controllers on identical traffic, second by second
+  game.py            a person against a controller: the score and what the opponent would do
   tournament.py      a championship: many rounds with several controllers, and their ranking
   replay.py          copies of the agent at several stages of its training, and replaying them
   evaluation.py      matched-seed, greedy evaluation of any controller
@@ -310,6 +312,23 @@ one difference may look clear by chance. At a pedestrian crossing the places onl
 waits, so the pedestrians' wait is shown next to them. The rounds run in a thread, one at a time, so
 the ranking can be watched while it settles and stopped at any point.
 
+**You vs. agent** (`game.py`) is a race of two in which a person is one of the controllers. The
+`ManualController` implements the same protocol as all others and is asked at the same decision
+points, so minimum green, yellow and all-red hold for a person too, and nobody can react faster than
+the agent. A key press is a request. It waits for the next decision point and can be withdrawn until
+then. If the maximum green ends the phase first, the request is dropped, because it has been
+fulfilled. A person still has one advantage: they see every car, and the default agent only counts
+halted ones. The page says so.
+
+The score is 100 × the opponent's waiting time / your own, so 100 is level. It is rounded so that it
+never hides who won. After a game, a second copy of the opponent is asked what it would have done in
+each situation the player was in. States where both Q-values are equal are left out, because there the
+agent has no opinion. A game is one episode or the start of one, so it shows no more than one race
+does.
+
+The browser sends keys only while a game is running. The listener catches them before the page does,
+so that Space neither scrolls nor presses the focused button.
+
 **Learning replay** (`replay.py`) needs earlier versions of the Q-table, which training
 overwrites. Learning live, fast training and the command line therefore all keep a copy at the
 same episodes: 0, 1, 2, 3, 5, 10 and 15, then at a round step (every 5th of 300 episodes, every
@@ -380,6 +399,8 @@ of the mean, because the number of episodes or seeds is small.
   matched seeds, statistics, identical traffic side by side, and the save → load round trip.
 * **Tournament** (`test_tournament.py`): everybody gets the same cars, results equal `evaluate()`,
   shared places and wins, differences measured round by round, and careful wording.
+* **Game** (`test_game.py`): a person cannot switch earlier than a controller could, requests wait
+  or are withdrawn, copying the opponent is an exact tie, and the score never hides who won.
 * **Learning replay** (`test_replay.py`): the copies equal the Q-tables of plain training, learning
   live and fast training keep the same ones, a replayed episode has the metrics of `evaluate()`,
   and replaying teaches nothing.

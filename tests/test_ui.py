@@ -54,6 +54,7 @@ async def test_page_renders_all_tabs(sessions):
             "Live Lab",
             "Side by side",
             "Tournament",
+            "You vs. agent",
             "Training",
             "Policy & decisions",
             "Experiment Lab",
@@ -550,3 +551,96 @@ async def test_the_default_field_follows_the_junction(contexts, small_cfg):
         ctx.session.apply_config(small_cfg.with_updates(sim={"junction": "linked_crossroads"}))
         ctx.on_config_applied()
         assert ctx.tournament.keys[-1] == "rule:Green wave" and len(ctx.tournament.keys) == 7
+
+
+async def test_playing_against_the_agent(contexts):
+    async with user_simulation(root=app_module.build_page) as user:
+        await user.open("/")
+        ctx = contexts[0]
+        panel, session = ctx.game, ctx.session
+        user.find("You vs. agent").click()
+        await asyncio.sleep(0.05)
+        assert "not been trained yet" in panel.hint.text and panel.score.text == "–"
+        panel.on_key("Space")
+        assert not panel.game.player.requested  # keys do nothing before the start
+        with panel.hint:
+            panel.toggle_play()
+        assert panel.controls._props["data-game-keys"] == "Space"
+        for _ in range(3):
+            panel.on_timer()
+        assert panel.game.time == 1
+        panel.on_key("ArrowLeft")  # only for linked junctions
+        panel.on_key("Space")
+        assert panel.game.player.requested == {0}
+        assert panel.buttons[0].text == "Switching in 4 s [Space]"
+        while panel.game.time < 7:
+            panel.on_timer()
+        assert panel.game.you.env.sim.signal.switches == 1
+        assert panel.buttons[0].text == "Light is changing [Space]"
+
+        panel.toggle_play()  # pause: no time to think in peace
+        assert "data-game-keys" not in panel.controls._props and panel.play_btn.text == "Continue"
+        panel.press(0)
+        assert not panel.game.player.requested
+        with panel.hint:
+            panel.toggle_play()
+        user.find("Live Lab").click()
+        await asyncio.sleep(0.05)
+        assert not panel.playing  # leaving the tab pauses the game
+        with panel.hint:
+            panel.toggle_play()
+        while panel.playing:
+            panel.on_timer()
+        assert panel.game.done and panel.score.text == str(panel.game.score)
+        (result,) = session.games
+        assert result.score == panel.game.score and result.length == 120
+        (row,) = panel.table.rows
+        assert row["opponent"] == "Your agent (0 episodes)" and row["cars"] == "#1"
+        assert session.agent.updates == 0 and session.agent.episodes_trained == 0
+
+        panel.next_traffic()
+        assert panel.game.traffic == 1 and panel.game.time == 0 and len(session.games) == 1
+
+
+async def test_the_opponent_can_be_chosen_and_hidden(contexts):
+    async with user_simulation(root=app_module.build_page) as user:
+        await user.open("/")
+        ctx = contexts[0]
+        panel = ctx.game
+        user.find("You vs. agent").click()
+        await asyncio.sleep(0.05)
+        panel.select.set_value("rule:Max-pressure")
+        panel._on_hide(type("E", (), {"value": True}))
+        with panel.hint:
+            panel.toggle_play()
+        for _ in range(100):
+            panel.on_timer()
+        assert not panel.areas[1].visible and panel.cover.visible and panel.score.text == "–"
+        assert "Max-pressure" not in panel.verdict.text
+        assert len(panel.chart.options["series"]) == 1
+        while panel.playing:
+            panel.on_timer()
+        assert panel.areas[1].visible and len(panel.chart.options["series"]) == 2
+        assert "Max-pressure" in panel.verdict.text
+        assert "Max-pressure would have made the same choice" in panel.hint.text
+
+
+async def test_the_game_at_other_junctions(contexts, small_cfg):
+    async with user_simulation(root=app_module.build_page) as user:
+        await user.open("/")
+        ctx = contexts[0]
+        panel = ctx.game
+        ctx.session.apply_config(small_cfg.with_updates(sim={"junction": "linked_crossroads"}))
+        ctx.on_config_applied()
+        user.find("You vs. agent").click()
+        await asyncio.sleep(0.05)
+        assert [b.text for b in panel.buttons] == ["West: Switch [←]", "East: Switch [→]"]
+        with panel.hint:
+            panel.toggle_play()
+        panel.on_key("ArrowRight")
+        assert panel.game.player.requested == {1}
+        ctx.session.apply_config(small_cfg.with_updates(sim={"junction": "pedestrian_crossing"}))
+        with panel.hint:
+            ctx.on_config_applied()
+        assert not panel.playing and len(panel.buttons) == 1
+        assert "not the pedestrians'" in panel.rules.text
