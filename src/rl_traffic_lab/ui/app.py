@@ -15,6 +15,7 @@ from nicegui import app, ui
 from rl_traffic_lab.config import Sight
 from rl_traffic_lab.ui.compare_panel import ComparePanel
 from rl_traffic_lab.ui.duel_panel import DuelPanel
+from rl_traffic_lab.ui.game_panel import GamePanel
 from rl_traffic_lab.ui.lab_panel import LabPanel
 from rl_traffic_lab.ui.live_panel import FRAME_INTERVAL, LivePanel
 from rl_traffic_lab.ui.policy_panel import PolicyPanel
@@ -39,6 +40,7 @@ class PageContext:
         self.live: LivePanel
         self.duel: DuelPanel
         self.tournament: TournamentPanel
+        self.game: GamePanel
         self.training: TrainingPanel
         self.replay: ReplayPanel
         self.policy: PolicyPanel
@@ -52,6 +54,7 @@ class PageContext:
         self.live.refresh_side()
         self.duel.sync()
         self.tournament.sync()
+        self.game.sync()
         self.replay.sync()
         self.refresh_header()
 
@@ -125,6 +128,7 @@ def build_page(
             ui.tab("live", label="Live Lab", icon="traffic")
             ui.tab("duel", label="Side by side", icon="splitscreen")
             ui.tab("tournament", label="Tournament", icon="emoji_events")
+            ui.tab("game", label="You vs. agent", icon="sports_esports")
             ui.tab("training", label="Training", icon="show_chart")
             ui.tab("replay", label="Learning replay", icon="history")
             ui.tab("policy", label="Policy & decisions", icon="grid_view")
@@ -137,6 +141,8 @@ def build_page(
                 ctx.duel = DuelPanel(ctx)
             with ui.tab_panel("tournament").classes("p-0"):
                 ctx.tournament = TournamentPanel(ctx)
+            with ui.tab_panel("game").classes("p-0"):
+                ctx.game = GamePanel(ctx)
             with ui.tab_panel("training").classes("p-0"):
                 ctx.training = TrainingPanel(ctx)
             with ui.tab_panel("replay").classes("p-0"):
@@ -157,6 +163,8 @@ def build_page(
                 ctx.duel.on_timer()
             elif tabs.value == "tournament":
                 ctx.tournament.on_timer()
+            elif tabs.value == "game":
+                ctx.game.on_timer()
             elif tabs.value == "replay":
                 ctx.replay.on_timer()
 
@@ -170,16 +178,21 @@ def build_page(
             ctx.duel.sync()
         elif tabs.value == "tournament":
             ctx.tournament.sync()
+        elif tabs.value == "game":
+            ctx.game.sync()
         elif tabs.value == "replay":
             ctx.replay.sync()
         ctx.lab.refresh_if_stale()
         ctx.refresh_header()
 
     def on_tab(e) -> None:
+        ctx.game.pause()  # nobody can play a game that is out of sight
         if e.value == "duel":
             ctx.duel.on_show()
         elif e.value == "tournament":
             ctx.tournament.on_show()
+        elif e.value == "game":
+            ctx.game.on_show()
         elif e.value == "replay":
             ctx.replay.on_show()
 
