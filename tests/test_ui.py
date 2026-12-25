@@ -53,6 +53,7 @@ async def test_page_renders_all_tabs(sessions):
         for tab in (
             "Live Lab",
             "Side by side",
+            "Tournament",
             "Training",
             "Policy & decisions",
             "Experiment Lab",
@@ -436,3 +437,116 @@ async def test_linked_preset_has_a_maximum_green(contexts):
             ctx.lab.apply()
         assert ctx.session.config.sim.max_green == 45
         assert ctx.session.config.name == "two-linked-crossroads-strongest-agent"
+
+
+async def test_tournament_race_never_trains(contexts):
+    async with user_simulation(root=app_module.build_page) as user:
+        await user.open("/")
+        ctx = contexts[0]
+        cup, session = ctx.tournament, ctx.session
+        assert cup.keys[:2] == ["untrained", "agent"] and len(cup.keys) == 6
+        user.find("Tournament").click()
+        cup.toggle_play()
+        for _ in range(5):
+            cup.on_timer()
+        assert cup.race.time == 4 and cup.playing  # 0.5 s at 8 times the speed
+        cup.finish()
+        assert cup.race.done and not cup.playing
+        assert "finished" in cup.race_label.text and "this race" in cup.verdict.text
+        waited = [side.waited[-1] for side in cup.race.sides]
+        winner = waited.index(min(waited))
+        assert cup.places[winner].text == "1" and cup.badges[winner].text == "1st"
+        assert cup.labels[winner] in cup.verdict.text
+        assert len(cup.c_race.options["series"]) == len(cup.views) == 6
+        assert session.agent.updates == 0 and session.agent.episodes_trained == 0
+
+
+async def test_tournament_championship(contexts):
+    async with user_simulation(root=app_module.build_page) as user:
+        await user.open("/")
+        ctx = contexts[0]
+        panel, session = ctx.tournament, ctx.session
+        user.find("Tournament").click()
+        assert not panel.cup_results.visible
+        panel.rounds.set_value(3)
+        with panel.hint:
+            await panel.toggle_championship()
+        assert panel.cup.done and not panel.cup_running
+        assert panel.cup_label.text == "3 of 3 rounds"
+        waits = [float(row["wait"].split()[0]) for row in panel.table.rows]
+        assert len(waits) == 6 and waits == sorted(waits)
+        assert panel.table.rows[0]["name"] in panel.cup_verdict.text
+        # The same numbers as the evaluation in the Experiment Lab.
+        rows = [r for r in session.run_comparison(3) if r["controller"] == "Max-pressure"]
+        (shown,) = (row for row in panel.table.rows if row["name"] == "Max-pressure")
+        average = sum(r["mean_wait"] for r in rows) / 3
+        assert shown["wait"].startswith(f"{average:.1f} ±")
+
+        while session.live.tick() is not None:
+            pass
+        panel.sync()
+        assert "has 1 now" in panel.cup_hint.text  # still shown, but marked as out of date
+
+        with panel.hint:
+            panel.select.set_value(["agent", "rule:Max-pressure"])
+        assert panel.cup is None and not panel.cup_results.visible
+
+
+async def test_stopping_a_championship_keeps_the_rounds_played(contexts):
+    async with user_simulation(root=app_module.build_page) as user:
+        await user.open("/")
+        panel = contexts[0].tournament
+        user.find("Tournament").click()
+        panel.rounds.set_value(100)
+        with panel.hint:
+            running = asyncio.create_task(panel.run_championship())
+            while not (panel.cup and panel.cup.played):
+                await asyncio.sleep(0.01)
+            assert panel.cup_btn.text == "Stop"
+            await panel.toggle_championship()
+            await running
+        assert 0 < panel.cup.played < 100 and "stopped" in panel.cup_label.text
+        assert panel.table.rows and panel.cup_btn.text == "Run championship"
+
+
+async def test_tournament_field(contexts, small_cfg):
+    async with user_simulation(root=app_module.build_page) as user:
+        await user.open("/")
+        ctx = contexts[0]
+        panel = ctx.tournament
+        path = ctx.session.save("demo")
+        run = f"run:{path.name}"
+        user.find("Tournament").click()
+        await asyncio.sleep(0.05)
+        colors = dict(panel.colors)
+        with panel.hint:
+            panel.select.set_value(["agent"])  # nobody to race against
+            assert len(panel.keys) == 6 and panel.select.value == panel.keys
+            panel.select.set_value(["agent", "rule:Max-pressure", run])
+            assert panel.labels[-1] == path.name[16:]  # without the timestamp
+            assert {k: panel.colors[k] for k in panel.keys[:2]} == {
+                k: colors[k] for k in panel.keys[:2]
+            }
+            panel.finish()
+
+            # The run belongs to another junction now, so it is left out.
+            ctx.session.apply_config(small_cfg.with_updates(sim={"junction": "linked_crossroads"}))
+            ctx.on_config_applied()
+            assert panel.keys == panel.select.value == ["agent", "rule:Max-pressure"]
+            assert panel.race.time == 0
+            assert panel.views[0]._props["geometry"]["sites"] == ["West", "East"]
+            panel.select.set_value(["agent", "rule:Green wave"])
+            ctx.session.apply_config(small_cfg)  # no green wave with a single light
+            ctx.on_config_applied()
+        assert len(panel.keys) == 2 and "rule:Green wave" not in panel.keys
+        panel.finish()
+        assert panel.race.done
+
+
+async def test_the_default_field_follows_the_junction(contexts, small_cfg):
+    async with user_simulation(root=app_module.build_page) as user:
+        await user.open("/")
+        ctx = contexts[0]
+        ctx.session.apply_config(small_cfg.with_updates(sim={"junction": "linked_crossroads"}))
+        ctx.on_config_applied()
+        assert ctx.tournament.keys[-1] == "rule:Green wave" and len(ctx.tournament.keys) == 7

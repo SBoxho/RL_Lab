@@ -11,6 +11,7 @@ Conventions:
 from __future__ import annotations
 
 import math
+from collections.abc import Sequence
 
 import numpy as np
 
@@ -216,11 +217,12 @@ def exploration_chart(history: list[dict]) -> dict:
 
 
 def paired_chart(
-    values: tuple[list[int], list[int]],
+    values: Sequence[list[int]],
     names: list[str],
     duration: int,
     y_name: str,
     *,
+    colors: Sequence[str] = SIDE_COLORS,
     scale: float = 1.0,
     digits: int = 0,
 ) -> dict:
@@ -231,7 +233,7 @@ def paired_chart(
     opt["legend"] |= {"left": 8, "type": "scroll"}
     opt["grid"]["top"] = 56
     step = max(1, duration // 200)  # 200 points are enough for the width of the chart
-    for name, side, color in zip(names, values, SIDE_COLORS, strict=True):
+    for name, side, color in zip(names, values, colors, strict=True):
         xs = sorted({*range(0, len(side), step), len(side) - 1})
         ys = [round(side[x] * scale, digits) for x in xs]
         opt["series"].append(_line(name, xs, ys, color))
