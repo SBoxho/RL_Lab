@@ -27,10 +27,14 @@ agent learns, why it acts as it does, and how training choices change its behavi
 | **Tournament** | Two to eight controllers race on exactly the same cars, each at its own small junction, with live standings and a race chart. Let your saved agents compete with each other and with the rules. A championship then repeats this over many rounds and ranks everybody by average wait. It says so when the result is too close to tell. |
 | **You vs. agent** | Run the lights yourself, with the keyboard or a big button, on exactly the same cars as your agent and by the same rules. The score compares the waiting times, and at the end you learn how often the agent would have decided like you. |
 | **Training** | Fast training in a separate process, with pause, resume and stop. Live learning curve with moving average, greedy evaluations on held-out traffic, ε, explored decisions, TD error, policy changes and states visited. |
+| **Learning race** | Two to four agents learn at the same time, on the same cars, each with its own settings. Pick a question, such as *How much should an agent explore?* or *How much is luck?*, or set up the agents yourself. Regular test drives without exploring show who is in front, and a final over 20 rounds compares them with a simple rule. You can keep any of them as your agent or save it. |
 | **Learning replay** | Go back through the training with a slider, from the untrained agent to the newest one, or play it like a film. The junction shows the same second with the same cars at every stage, next to the policy map of that time. |
 | **Policy & decisions** | Heat maps of the greedy action, Q(SWITCH) − Q(KEEP), each Q-value, and visit counts, for every queue combination, green phase and green age. A state inspector, and a decision inspector listing every decision with the arithmetic of its update. |
-| **Experiment Lab** | Choose the junction (plain crossroads, left-turn lanes with a green arrow, a T-junction, a pedestrian crossing, or two linked crossroads) and which cars the agent can see. Edit the hyperparameters, the reward function and its weights (its formula is displayed), the traffic scenario and the signal timing, or load a preset. Draw your own rush hour with the mouse, one curve per road. Evaluate the agent against the baselines on matched seeds, and save the run. |
+| **Experiment Lab** | Starts with the few settings a newcomer needs. *Show advanced settings* reveals the rest, and hidden settings that differ from their default are always named. Choose the junction (plain crossroads, left-turn lanes with a green arrow, a T-junction, a pedestrian crossing, or two linked crossroads) and which cars the agent can see. Edit the hyperparameters, the reward function and its weights (its formula is displayed), the traffic scenario and the signal timing, or load a preset. Draw your own rush hour with the mouse, one curve per road. Evaluate the agent against the baselines on matched seeds, and save the run. |
 | **Compare runs** | Overlay the learning curves and the evaluation results of saved runs. |
+
+**New here?** On your first visit, the page offers a short tour of the main tabs. The help button in
+the header starts it again at any time.
 
 **Make it yours:** give your agent a name and a colour, which it keeps in every race and chart and
 in its saved runs. Switch between a dark and a light theme, where the junctions turn from night to
@@ -53,6 +57,8 @@ day for the untrained agent: on average it makes cars wait 13.7 s instead of 33.
 ![Draw your own rush hour: one curve per road, in cars per minute](docs/images/draw-traffic.jpg)
 
 ![Training tab: learning curve with greedy evaluations](docs/images/training.jpg)
+
+![Learning race: three agents that explore differently, after 180 of 300 training episodes](docs/images/learning-race.jpg)
 
 ![Learning replay: the agent after 75 of 300 training episodes, the junction it controls and its policy map at that stage](docs/images/learning-replay.jpg)
 
@@ -241,7 +247,7 @@ tests/             simulator, RL, evaluation, persistence and UI tests
 ## Development
 
 ```bash
-uv run pytest            # about 20 s; add -m slow to also execute the notebook
+uv run pytest            # about a minute; add -m slow to also execute the notebook
 uv run ruff check .
 uv run ruff format --check .
 ```

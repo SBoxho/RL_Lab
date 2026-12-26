@@ -58,9 +58,10 @@ class LookDialog:
             ui.separator()
             ui.label("What is remembered").classes("lab-section-title")
             ui.label(
-                "These choices, the applied experiment settings, your traffic drawing, the speeds "
-                "and your games. They stay in this browser and are there on your next visit. A "
-                "trained agent is not: save it in the Experiment Lab."
+                "These choices, the applied experiment settings, your traffic drawing, the speeds, "
+                "whether you see advanced settings, whether you know the tour, and your games. "
+                "They stay in this browser and are there on your next visit. A trained agent is "
+                "not: save it in the Experiment Lab."
             ).classes("lab-help")
             with ui.row().classes("w-full justify-between items-center"):
                 ui.button("Forget all of it", icon="delete", on_click=self._ask).props(

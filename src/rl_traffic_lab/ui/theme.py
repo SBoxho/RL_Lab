@@ -176,6 +176,12 @@ body.body--dark, body.body--light {{ background: {css(PAGE)}; color: {css(INK)};
 .lab-kpis {{ display: grid; gap: 0.5rem; width: 100%;
              grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); }}
 .lab-kpis > * {{ min-width: 0; }}
+.lab-tour {{ position: fixed; z-index: 5001; width: min(340px, calc(100vw - 24px));
+             padding: 10px 16px 14px; box-shadow: 0 8px 30px rgba(0,0,0,0.45); }}
+.lab-tour-offer {{ position: fixed; z-index: 1500; right: 12px; bottom: 12px;
+                   max-width: calc(100vw - 24px); box-shadow: 0 4px 18px rgba(0,0,0,0.35); }}
+.lab-tour-ring {{ position: fixed; z-index: 5000; border-radius: 17px; pointer-events: none;
+                  box-shadow: 0 0 0 3px var(--q-primary), 0 0 0 200vmax rgba(0,0,0,0.45); }}
 .q-btn-toggle {{ flex-wrap: wrap; }}
 .q-tab-panels {{ background: transparent !important; }}
 .nicegui-echart {{ height: 260px; }}

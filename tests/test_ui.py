@@ -15,9 +15,11 @@ from nicegui.testing.user_simulation import user_simulation
 from rl_traffic_lab.config import ExperimentConfig
 from rl_traffic_lab.game import GameResult
 from rl_traffic_lab.ui import app as app_module
+from rl_traffic_lab.ui.lab_panel import BASIC, PRESETS
 from rl_traffic_lab.ui.session import LabSession
 from rl_traffic_lab.ui.settings import Settings
 from rl_traffic_lab.ui.theme import LIGHT, SERIES
+from rl_traffic_lab.ui.tour import STEPS
 
 pytestmark = pytest.mark.ui
 
@@ -142,7 +144,10 @@ async def test_cleared_field_is_reported_not_ignored(contexts):
         await user.open("/")
         lab = contexts[0].lab
         lab.inputs[("agent", "learning_rate")].set_value(None)
-        assert lab.pending.text == "Invalid: agent.learning_rate: enter a value"
+        assert lab.pending.text == (
+            "Invalid: Learning rate α: enter a value. "
+            'Switch on "Show advanced settings" to correct it.'
+        )
         assert not lab.apply_btn.enabled
         lab.revert()
         assert "No pending changes" in lab.pending.text
@@ -764,3 +769,271 @@ async def test_drawing_traffic(contexts, stored):
 
         lab.inputs[("sim", "junction")].set_value("pedestrian_crossing")
         assert not lab.road.visible and len(lab.editor._props["values"]) == 1
+
+
+# ------------------------------------------------------------------ learning race
+async def until(condition, seconds: float = 20) -> None:
+    for _ in range(int(seconds / 0.05)):
+        if condition():
+            return
+        await asyncio.sleep(0.05)
+    raise AssertionError("it did not happen in time")
+
+
+async def test_a_learning_race_from_start_to_adoption(contexts):
+    async with user_simulation(root=app_module.build_page) as user:
+        await user.open("/")
+        ctx = contexts[0]
+        panel, mine = ctx.race, ctx.session.agent
+        user.find("Learning race").click()
+        await until(lambda: panel.start_btn.visible)
+        assert not panel.track_card.visible and panel.episodes.value == 4
+        panel.slow_switch.set_value(False)
+        user.find("Start race").click()
+        await until(lambda: panel.race is not None and panel.race.exam is not None)
+        assert panel.episodes.value == 10 and ctx.session.agent is mine  # yours is not involved
+        await until(lambda: panel.final_card.visible and "best agent" in panel.final_verdict.text)
+        race = panel.race
+        assert "after 10 of 10 episodes" in panel.verdict.text
+        names = [s["name"] for s in panel.chart.options["series"]]
+        assert names == [*(e.racer.name for e in race.entries), "Max-pressure"]
+        assert not panel.stop_btn.visible and not panel.pause_btn.visible
+
+        panel.watch_again()  # nothing gives the end away before it is reached
+        assert panel.head == 0 and not panel.final_card.visible and panel.slow_switch.value
+        assert "equally" in panel.verdict.text
+        assert all(len(s["data"]) == 1 for s in panel.chart.options["series"][:-1])
+        panel.toggle_pause()
+        head = panel.head
+        await asyncio.sleep(0.6)
+        assert panel.head == head
+        panel.toggle_pause()
+        await until(lambda: panel.head > head)
+
+        with panel.setup:
+            panel.adopt(race.entries[0])
+        assert ctx.session.agent.episodes_trained == 10
+        assert ctx.session.config == race.entries[0].config
+        assert panel.race is race and panel.hint.text == ""
+
+
+async def test_a_race_can_be_changed_and_a_second_visit_finds_it(contexts, sessions):
+    async with user_simulation(root=app_module.build_page) as user:
+        await user.open("/")
+        panel = contexts[0].race
+        user.find("Learning race").click()
+        await until(lambda: panel.start_btn.visible)
+        with panel.setup:
+            panel.add()
+            assert len(panel.racers) == 4 and not panel.add_btn.enabled
+            assert panel.lineup.value == "Your own line-up" and len(set(panel.slots)) == 4
+            panel.remove(0)
+            panel.remove(0)
+            panel.remove(0)  # two always stay
+        assert len(panel.racers) == 2
+        await user.should_see("Change this agent")
+        slots = list(panel.slots)
+        user.find("Start race").click()
+        await until(lambda: panel.race is not None and panel.race.exam is not None)
+        panel.lineup.set_value("How much should an agent explore?")
+        assert len(panel.racers) == 3 and "next race" in panel.hint.text
+        assert [e.slot for e in panel.race.entries] == slots
+
+    session = sessions[0]
+    async with user_simulation(root=lambda: app_module.build_page(session)) as user:
+        await user.open("/")
+        again = contexts[1].race
+        assert again.race is session.learning_race and again.head == 10
+        assert again.slots == slots and again.lineup.value == "Your own line-up"
+
+
+async def test_impossible_settings_of_a_racer_are_explained(contexts):
+    async with user_simulation(root=app_module.build_page) as user:
+        await user.open("/")
+        panel = contexts[0].race
+        user.find("Learning race").click()
+        await until(lambda: panel.start_btn.visible)
+        with panel.setup:
+            panel.edit(0)
+        await user.should_see("Change this agent")
+        end = next(iter(user.find("Exploration at the end").elements))
+        start = next(iter(user.find("Exploration at the start").elements))
+        start.set_value(0.1)
+        end.set_value(0.5)
+        user.find(kind=ui.button, content="Use these settings").click()
+        await user.should_see("Exploration can only go down")
+        end.set_value(None)
+        user.find(kind=ui.button, content="Use these settings").click()
+        await user.should_see("Please fill in every number.")
+        end.set_value(0.05)
+        user.find(kind=ui.button, content="Use these settings").click()
+        await asyncio.sleep(0.1)
+        assert panel.racers[0].agent["epsilon_start"] == 0.1
+        assert panel.lineup.value == "Your own line-up"
+
+
+# ------------------------------------------------------------------ an easier first visit
+async def test_the_lab_starts_with_the_basic_settings(contexts, stored):
+    async with user_simulation(root=app_module.build_page) as user:
+        await user.open("/")
+        lab = contexts[0].lab
+        user.find("Experiment Lab").click()
+        await asyncio.sleep(0.05)
+
+        def visible() -> set[tuple[str, str]]:
+            return {field for field, el in lab.inputs.items() if el.visible}
+
+        assert visible() == BASIC
+        await user.should_see("Training episodes")
+        await user.should_not_see("Signal timing & episode")
+        await user.should_not_see("Learning rate α")
+
+        # Pending edits of both kinds survive the switch, in the same fields.
+        fields = dict(lab.inputs)
+        lab.inputs[("traffic", "intensity")].set_value(0.2)
+        lab.inputs[("traffic", "scenario")].set_value("drawn")
+        lab.advanced.set_value(True)
+        assert visible() == lab.inputs.keys() and lab.drawing.visible
+        await user.should_see("Signal timing & episode")
+        lab.inputs[("agent", "learning_rate")].set_value(0.4)
+        lab.advanced.set_value(False)
+        assert visible() == BASIC and lab.drawing.visible
+        assert lab.inputs == fields
+        assert lab.draft["traffic"]["intensity"] == 0.2
+        assert (
+            lab.draft["agent"]["learning_rate"] == fields[("agent", "learning_rate")].value == 0.4
+        )
+        assert "Learning rate α: 0.2 → 0.4" in lab.pending.text
+        lab.inputs[("traffic", "scenario")].set_value("balanced")
+        assert not lab.drawing.visible
+        assert stored == ["advanced", "advanced"]
+
+
+async def test_hidden_settings_never_matter_silently(contexts):
+    async with user_simulation(root=app_module.build_page) as user:
+        await user.open("/")
+        ctx = contexts[0]
+        lab = ctx.lab
+        # The small experiment of these tests has its own episode length.
+        assert "Episode length (s): 120 (default 600)" in lab.hidden_note.text
+        ctx.session.apply_config(ExperimentConfig())
+        ctx.on_config_applied()
+        assert not lab.hidden_note.visible
+
+        for name, sections in PRESETS.items():
+            lab.preset.set_value(name)
+            changed = {(s, key) for s, values in sections.items() for key in values}
+            hidden = {field for field in changed - BASIC if lab.labels[field]}
+            for field in lab.inputs:
+                assert (f"{lab.labels[field]}: " in lab.hidden_note.text) == (field in hidden)
+            assert lab.hidden_note.visible == bool(hidden)
+        lab.preset.set_value("Two linked crossroads + strongest agent, maximum green 45 s")
+        assert "α schedule: shrinks with visits (default constant)" in lab.hidden_note.text
+        lab.advanced.set_value(True)
+        assert not lab.hidden_note.visible  # now the fields show it
+
+        # Some settings have no field at all, so they are named either way.
+        cfg = ExperimentConfig().with_updates(agent={"queue_bins": (0, 1, 4)})
+        ctx.session.apply_config(cfg)
+        ctx.on_config_applied()
+        assert "without a field on this page: queue bins: [0, 1, 4]" in lab.hidden_note.text
+
+
+async def test_errors_in_hidden_fields_are_explained(contexts):
+    async with user_simulation(root=app_module.build_page) as user:
+        await user.open("/")
+        lab = contexts[0].lab
+        advice = 'Switch on "Show advanced settings" to correct it.'
+        lab.inputs[("sim", "max_green")].set_value(5)
+        assert '"Maximum green (s, 0 = off)" must be 0' in lab.pending.text
+        assert '"Minimum green (s)"' in lab.pending.text and lab.pending.text.endswith(advice)
+        assert "text-negative" in lab.pending._classes
+        assert not lab.apply_btn.enabled
+        lab.advanced.set_value(True)
+        assert '"Minimum green (s)"' in lab.pending.text and advice not in lab.pending.text
+        lab.advanced.set_value(False)
+        lab.revert()
+        assert "text-negative" not in lab.pending._classes
+        lab.inputs[("agent", "learning_rate_schedule")].set_value("visits")
+        lab.inputs[("agent", "learning_rate_min")].set_value(0.9)
+        assert '"Shrinking α: minimum" must be at most "Learning rate α"' in lab.pending.text
+        lab.revert()
+        lab.inputs[("train", "num_episodes")].set_value(None)  # a basic one
+        assert lab.pending.text == "Invalid: Training episodes: enter a value"
+
+
+async def test_advanced_settings_and_the_tour_are_remembered_and_forgotten(contexts, tmp_path):
+    settings = Settings(advanced=True, tour_seen=True)
+    session = LabSession(root=tmp_path, job_backend="thread", settings=settings)
+    async with user_simulation(root=lambda: app_module.build_page(session)) as user:
+        await user.open("/")
+        ctx = contexts[0]
+        learning_rate = ctx.lab.inputs[("agent", "learning_rate")]
+        assert ctx.lab.advanced.value and learning_rate.visible
+        await user.should_not_see("New here?")
+        ctx.forget()
+        assert not ctx.lab.advanced.value and not learning_rate.visible
+        await user.should_see("New here?")
+        assert settings == Settings()
+
+
+async def test_the_tour_can_be_declined(contexts, stored):
+    async with user_simulation(root=app_module.build_page) as user:
+        await user.open("/")
+        ctx = contexts[0]
+        await user.should_see("New here?")
+        user.find("No, thanks").click()
+        await user.should_not_see("New here?")
+        assert stored == ["tour_seen"] and ctx.session.settings.tour_seen
+        assert ctx.tour.index is None and ctx.tour.card._props["target"] == ""
+
+
+async def test_the_tour_opens_tabs_and_changes_nothing(contexts, stored):
+    async with user_simulation(root=app_module.build_page) as user:
+        await user.open("/")
+        ctx = contexts[0]
+        session, tour, card = ctx.session, ctx.tour, ctx.tour.card
+        config, agent, game = session.config, session.agent, ctx.game.game
+        ctx.lab.inputs[("traffic", "intensity")].set_value(0.3)
+        user.find("Show me around").click()
+        await asyncio.sleep(0.05)
+        await user.should_not_see("New here?")
+        for i, step in enumerate(STEPS):
+            assert tour.index == i and tour.count.text == f"Tour · {i + 1} of {len(STEPS)}"
+            assert (tour.title.text, tour.text.text) == (step.title, step.text)
+            assert ctx.tabs.value == step.tab and card._props["target"] == step.target
+            assert tour.back_btn.visible == (i > 0)
+            assert tour.next_btn.text == ("Done" if i == len(STEPS) - 1 else "Next")
+            tour.move(1)
+        assert tour.index is None and card._props["target"] == ""
+        tour.move(1)  # a late click
+        assert tour.index is None
+
+        user.find(kind=ui.button, content="help_outline").click()  # once more
+        await asyncio.sleep(0.05)
+        tour.move(1)
+        tour.move(-1)
+        assert tour.index == 0
+        tour.close()
+        await user.should_not_see("New here?")
+
+        assert session.config is config and session.agent is agent and ctx.game.game is game
+        assert session.live.time == 0 and agent.updates == 0 and session.job is None
+        assert not ctx.live.playing and not ctx.game.playing and not ctx.duel.playing
+        assert ctx.lab.draft["traffic"]["intensity"] == 0.3
+        assert stored == ["tour_seen"]
+
+
+async def test_every_step_points_at_something_on_its_tab(contexts):
+    async with user_simulation(root=app_module.build_page) as user:
+        await user.open("/")
+        marked = {}
+        for element in contexts[0].client.elements.values():
+            if "data-tour" in element._props:
+                assert element._props["data-tour"] not in marked  # only one each
+                marked[element._props["data-tour"]] = element
+        for step in STEPS:
+            parents = list(marked[step.target].ancestors())
+            panels = [e._props["name"] for e in parents if isinstance(e, ui.tab_panel)]
+            assert panels == [step.tab] or any(isinstance(e, ui.header) for e in parents)
+            assert 1 <= step.text.count(". ") + 1 <= 3
