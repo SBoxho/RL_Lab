@@ -46,7 +46,7 @@ class LivePanel:
         s = self.session
         with ui.element("div").classes("lab-grid lab-grid-side"):
             with ui.column().classes("gap-3 min-w-0"):
-                with card().classes("p-3"):
+                with card().classes("p-3").props("data-tour=junction"):
                     # Play and the other controls below stay visible on a laptop screen.
                     self.view = IntersectionView(s.config.sim, room_below_px=330)
                     with ui.row().classes("items-center gap-x-3 gap-y-0 w-full"):
@@ -123,7 +123,7 @@ class LivePanel:
                         self.kpi_second = kpi("At the second light")
                         self.kpi_through = kpi("Departed")
                         self.kpi_switch = kpi("Switches")
-                with card("Current decision"):
+                with card("Current decision").props("data-tour=decision"):
                     with ui.row().classes("items-center gap-2"):
                         self.action_badge = ui.badge("–").classes("text-sm px-3 py-1")
                         self.how_badge = ui.badge("").props("outline").classes("text-sm")

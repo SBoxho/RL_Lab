@@ -39,7 +39,15 @@ def test_settings_survive_the_way_through_the_browser():
     cfg = ExperimentConfig().with_updates(
         traffic={"scenario": "drawn", "main_curve": (0.5, 3.0, 1.0)}
     )
-    before = Settings(light=True, agent_name="Speedy", agent_color=4, config=cfg, games=[GAME])
+    before = Settings(
+        light=True,
+        agent_name="Speedy",
+        agent_color=4,
+        config=cfg,
+        advanced=True,
+        tour_seen=True,
+        games=[GAME],
+    )
     after = parse_settings(json.loads(before.model_dump_json()))
     assert after == before and after.config == cfg and after.games == [GAME]
     assert LabSession(settings=after).config == cfg
@@ -59,6 +67,8 @@ def test_damaged_parts_fall_back_and_the_rest_is_kept():
             "agent_color": 8,
             "config": {"sim": {"no_such_field": 1}},
             "game_speed": "fast",
+            "advanced": "perhaps",
+            "tour_seen": None,
             "games": [good, {"traffic": 1}, None, good],
         }
     )

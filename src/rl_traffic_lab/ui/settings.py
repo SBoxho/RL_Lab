@@ -52,6 +52,8 @@ class Settings(BaseModel):
     game_speed: int = Field(4, ge=1, le=8)
     game_length: int = Field(300, ge=0, le=7200)
     game_hidden: bool = False
+    advanced: bool = False  # show every setting in the Experiment Lab
+    tour_seen: bool = False  # taken or declined: do not offer it again
     games: list[GameResult] = Field(default_factory=list)
 
     @field_validator("agent_name")

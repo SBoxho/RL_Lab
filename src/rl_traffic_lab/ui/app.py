@@ -37,6 +37,7 @@ from rl_traffic_lab.ui.settings import (
 )
 from rl_traffic_lab.ui.store import SessionStore
 from rl_traffic_lab.ui.theme import CSS, KEEP_COLOR, PAGE, SERIES, SURFACE, SWITCH_COLOR, css
+from rl_traffic_lab.ui.tour import Tour
 from rl_traffic_lab.ui.tournament_panel import TournamentPanel
 from rl_traffic_lab.ui.training_panel import TrainingPanel
 
@@ -63,6 +64,8 @@ class PageContext:
         self.lab: LabPanel
         self.compare: ComparePanel
         self.look: LookDialog
+        self.tour: Tour
+        self.tabs: ui.tabs
         self.dark_mode: ui.dark_mode
 
     # ------------------------------------------------------------------ what is remembered
@@ -86,6 +89,8 @@ class PageContext:
         self.client.run_javascript(FORGET_JS)
         self._show_theme()
         self.game.refresh_games()
+        self.lab.sync_advanced()
+        self.tour.sync()
         self.restyle()
 
     # ------------------------------------------------------------------ looks
@@ -202,13 +207,18 @@ def build_page(
                 .props('flat round dense aria-label="Switch between light and dark"')
                 .tooltip("Switch between light and dark")
             )
+            ui.button(icon="help_outline", on_click=lambda: ctx.tour.start(), color=None).props(
+                'flat round dense aria-label="Take the guided tour" data-tour=help'
+            ).tooltip("Take the guided tour")
 
     with ui.column().classes("w-full px-3 sm:px-6 pb-8 gap-4"):
+        ctx.tour = Tour(ctx)
         with (
             ui.tabs()
             .classes("w-full")
             .props("align=left dense no-caps active-color=primary indicator-color=primary") as tabs
         ):
+            ctx.tabs = tabs
             ui.tab("live", label="Live Lab", icon="traffic")
             ui.tab("duel", label="Side by side", icon="splitscreen")
             ui.tab("tournament", label="Tournament", icon="emoji_events")

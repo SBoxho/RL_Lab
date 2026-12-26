@@ -101,6 +101,17 @@ PRESETS: dict[str, dict[str, dict[str, Any]]] = {
     "Large switch penalty (0.5)": {"reward": {"switch_penalty": 0.5}},
 }
 
+# What a newcomer needs. Every other field is an advanced setting.
+BASIC = {
+    ("sim", "junction"),
+    ("agent", "sees"),
+    ("train", "num_episodes"),
+    ("reward", "kind"),
+    ("traffic", "scenario"),
+    ("traffic", "intensity"),
+}
+DEFAULTS = ExperimentConfig().model_dump(mode="json")
+
 RESTART_NOTE = (
     "All of these settings define the experiment, so applying them resets the "
     "agent and its history. Playback speed and the live controller can be "
@@ -114,8 +125,11 @@ class LabPanel:
         self.session = ctx.session
         self.draft: dict = self.session.config.model_dump(mode="json")
         self.inputs: dict[tuple[str, str], Any] = {}
+        self.labels: dict[tuple[str, str], str] = {}
+        self.advanced_parts: list[ui.element] = []  # hidden as a whole
         self._shown_rows: list[dict] | None = None
         self._build()
+        self._show_fields()
         self.update_pending()
         self.refresh_results()
 
@@ -123,7 +137,7 @@ class LabPanel:
     def _build(self) -> None:
         with ui.element("div").classes("lab-grid lab-grid-half"):
             with ui.column().classes("gap-3 min-w-0"):
-                with card("Experiment configuration", RESTART_NOTE):
+                with card("Experiment configuration", RESTART_NOTE).props("data-tour=lab"):
                     with ui.row().classes("items-center gap-2 w-full"):
                         self.preset = ui.select(
                             list(PRESETS), label="Load a preset", on_change=self._on_preset
@@ -141,6 +155,12 @@ class LabPanel:
                         value=self.draft["name"],
                         on_change=lambda e: self._set("", "name", e.value),
                     ).classes("w-full")
+                    self.advanced = ui.switch(
+                        "Show advanced settings",
+                        value=self.session.settings.advanced,
+                        on_change=lambda e: self._on_advanced(e.value),
+                    )
+                    self.hidden_note = ui.label().classes("text-sm")
                 self._section_junction()
                 self._section_sight()
                 self._section_rl()
@@ -179,6 +199,7 @@ class LabPanel:
         if help_text:
             el.tooltip(help_text)
         self.inputs[(section, key)] = el
+        self.labels[(section, key)] = label
 
     def _select(self, section: str, key: str, label: str, options: dict) -> None:
         el = ui.select(
@@ -188,6 +209,7 @@ class LabPanel:
             on_change=lambda e: self._set(section, key, e.value),
         ).classes("w-full")
         self.inputs[(section, key)] = el
+        self.labels[(section, key)] = label
 
     def _grid(self):
         return (
@@ -221,7 +243,16 @@ class LabPanel:
             self._select("agent", "sees", "The agent counts", SIGHT_LABELS)
 
     def _section_rl(self) -> None:
-        with card("Reinforcement learning"), self._grid():
+        with card("Learning"), self._grid():
+            self._number(
+                "train",
+                "num_episodes",
+                "Training episodes",
+                step=10,
+                minimum=1,
+                maximum=100000,
+                integer=True,
+            )
             self._number(
                 "agent",
                 "learning_rate",
@@ -283,15 +314,6 @@ class LabPanel:
                 minimum=0.5,
                 maximum=1,
             )
-            self._number(
-                "train",
-                "num_episodes",
-                "Training episodes",
-                step=10,
-                minimum=1,
-                maximum=100000,
-                integer=True,
-            )
             self._number("train", "seed", "Random seed", step=1, minimum=0, integer=True)
             self._number(
                 "train",
@@ -317,7 +339,7 @@ class LabPanel:
             "Change what the agent is told to want, then watch what it actually learns.",
         ):
             self._select("reward", "kind", "Reward", {k.value: v for k, v in REWARD_LABELS.items()})
-            with self._grid():
+            with self._grid() as weights:
                 self._number("reward", "w_queue", "w_q · queue weight", minimum=0)
                 self._number("reward", "w_throughput", "w_d · throughput weight", minimum=0)
                 self._number("reward", "w_fairness", "w_f · fairness weight", minimum=0)
@@ -325,6 +347,7 @@ class LabPanel:
                 self._number("reward", "w_pedestrian", "w_p · a pedestrian, in cars", minimum=0)
                 self._number("reward", "queue_norm", "Q_N (queue normaliser)", step=1, minimum=1)
                 self._number("reward", "wait_norm", "W_N (wait normaliser, s)", step=5, minimum=1)
+            self.advanced_parts.append(weights)
             self.formula = ui.html("", sanitize=False).classes("lab-formula w-full")
             self.reward_note = ui.label().classes("lab-help")
 
@@ -439,13 +462,14 @@ class LabPanel:
                 "whichever controller is running. It keeps an agent from getting stuck on one "
                 "green in a traffic jam it hardly ever met in training. 45 s worked best "
                 "with left-turn lanes.",
-            ),
+            ) as timing,
             self._grid(),
         ):
+            self.advanced_parts.append(timing)
             for key, label in [
                 ("episode_duration", "Episode length (s)"),
                 ("min_green", "Minimum green (s)"),
-                ("max_green", "Maximum green (s), 0 = off"),
+                ("max_green", "Maximum green (s, 0 = off)"),
                 ("yellow", "Yellow (s)"),
                 ("all_red", "All-red (s)"),
                 ("decision_interval", "Decision interval (s)"),
@@ -486,6 +510,57 @@ class LabPanel:
             self.save_notes = ui.textarea("Notes (what did you try / observe?)").classes("w-full")
             ui.button("Save run", icon="save", on_click=self.save).props("unelevated no-caps")
 
+    # ------------------------------------------------------------------ basic and advanced
+    def _on_advanced(self, show: bool) -> None:
+        if show != self.session.settings.advanced:
+            self.ctx.remember(advanced=show)
+        self._show_fields()
+        self.update_pending()
+
+    def sync_advanced(self) -> None:
+        self.advanced.value = self.session.settings.advanced
+
+    def _show_fields(self) -> None:
+        show = self.session.settings.advanced
+        for field, el in self.inputs.items():
+            el.set_visibility(show or field in BASIC)
+        for part in self.advanced_parts:
+            part.set_visibility(show)
+
+    def _label(self, section: str, key: str) -> str:
+        if key in CURVES:
+            return "Traffic drawing"
+        return self.labels.get((section, key), key.replace("_", " "))
+
+    def _value_text(self, field: tuple[str, str], value: Any) -> str:
+        if value is None:
+            return "empty"
+        options = getattr(self.inputs.get(field), "options", None)
+        return str(options[value]) if options else str(value)
+
+    def _refresh_hidden_note(self) -> None:
+        """Name every setting that matters without being visible."""
+        hidden, no_field = [], []
+        for section, values in self.draft.items():
+            if not isinstance(values, dict):
+                continue
+            for key, value in values.items():
+                field, default = (section, key), DEFAULTS[section][key]
+                if value == default or field in BASIC or key in CURVES:
+                    continue
+                text = (
+                    f"{self._label(*field)}: {self._value_text(field, value)} "
+                    f"(default {self._value_text(field, default)})"
+                )
+                (hidden if field in self.inputs else no_field).append(text)
+        notes = []
+        if hidden and not self.session.settings.advanced:
+            notes.append("Hidden settings that differ from their default: " + "; ".join(hidden))
+        if no_field:
+            notes.append("Also changed, but without a field on this page: " + "; ".join(no_field))
+        self.hidden_note.text = ". ".join(notes) + ("." if notes else "")
+        self.hidden_note.set_visibility(bool(notes))
+
     # ------------------------------------------------------------------ draft handling
     def _set(self, section: str, key: str, value: Any) -> None:
         # A cleared field stays None: it is reported as invalid instead of silently
@@ -500,13 +575,30 @@ class LabPanel:
         try:
             return ExperimentConfig.model_validate(self.draft), ""
         except ValidationError as err:
-            first = err.errors()[0]
-            message = "enter a value" if first["input"] is None else first["msg"]
-            return None, f"{'.'.join(map(str, first['loc']))}: {message}"
+            return None, self._error_text(err.errors()[0])
+
+    def _error_text(self, error: dict) -> str:
+        """Name the fields as they are named on the page, and say so if they are hidden."""
+        section, *rest = error["loc"]
+        message = error["msg"].removeprefix("Value error, ").replace("<=", "at most")
+        if error["input"] is None:
+            message = "enter a value"
+        if rest:
+            keys = [str(rest[0])]
+            message = f"{self._label(section, keys[0])}: {message}"
+        else:  # a rule about several fields, which it calls by their names in the code
+            keys = [key for key in self.draft[section] if re.search(rf"\b{key}\b", message)]
+            for key in keys:
+                message = re.sub(rf"\b{key}\b", f'"{self._label(section, key)}"', message)
+        fields = {(section, key) for key in keys} & self.inputs.keys()
+        if fields <= BASIC or self.session.settings.advanced:
+            return message
+        return f'{message}. Switch on "Show advanced settings" to correct it.'
 
     def update_pending(self) -> None:
         cfg, error = self._validated()
         self._refresh_drawing(cfg)
+        self._refresh_hidden_note()
         active = self.session.config.model_dump(mode="json")
         changes = []
         for section, values in self.draft.items():
@@ -515,9 +607,14 @@ class LabPanel:
                     if active[section].get(key) != v and key in CURVES:
                         changes.append("a new traffic drawing")
                     elif active[section].get(key) != v:
-                        changes.append(f"{section}.{key}: {active[section].get(key)} → {v}")
+                        old, new = (
+                            self._value_text((section, key), value)
+                            for value in (active[section].get(key), v)
+                        )
+                        changes.append(f"{self._label(section, key)}: {old} → {new}")
             elif active.get(section) != values:
-                changes.append(f"{section}: {active.get(section)} → {values}")
+                changes.append(f"Experiment {section}: {active.get(section)} → {values}")
+        self.pending.classes(**{"add" if error else "remove": "text-negative"})
         if error:
             self.pending.text = f"Invalid: {error}"
             self.apply_btn.set_enabled(False)

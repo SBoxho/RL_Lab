@@ -32,7 +32,7 @@ class TrainingPanel:
             "Fast training",
             "Runs the remaining training episodes at full speed in a separate process. "
             "Curves update live; the Live Lab meanwhile shows the newest greedy policy.",
-        ):
+        ).props("data-tour=training"):
             with ui.row().classes("items-center gap-2"):
                 self.start_btn = ui.button(
                     "Start training", icon="bolt", on_click=self.start

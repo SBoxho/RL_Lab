@@ -126,7 +126,7 @@ class GamePanel:
                 ui.switch(
                     "Hide the opponent until the end", value=self._hidden, on_change=self._on_hide
                 )
-        with card().classes("lab-arena mt-4 p-3"):
+        with card().classes("lab-arena mt-4 p-3").props("data-tour=game"):
             with ui.row().classes("items-center gap-x-4 gap-y-1 w-full"):
                 self.play_btn = ui.button(
                     "Start", icon="play_arrow", on_click=self.toggle_play
