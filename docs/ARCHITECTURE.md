@@ -140,6 +140,11 @@ A purpose-built simulator is small, fully testable, and renders exactly what it 
   then. The all-red that follows lasts until the last of them has reached the other side. A
   pedestrian's wait runs from arriving at the kerb to stepping onto the crossing.
 
+**Drawn traffic.** In the `drawn` scenario, the arrival rate of each road follows a curve: evenly
+spaced points from the start to the end of the episode, as multiples of `intensity`, with straight
+lines between them. The curves are part of `TrafficConfig`, so a saved run reproduces them. Webster's
+plan still knows only the average. No results for this scenario are reported in RESULTS.md.
+
 ## Linked junctions
 
 `RoadNetwork` (`sim/network.py`) holds one `TrafficEnv` per site and moves them all forward by
@@ -329,6 +334,14 @@ does.
 The browser sends keys only while a game is running. The listener catches them before the page does,
 so that Space neither scrolls nor presses the focused button.
 
+**What is remembered** (`ui/settings.py`): the agent's name and colour, the theme, the applied
+configuration, the playback settings and the last 50 games. The browser keeps them in its
+localStorage, so the server stores nothing about its visitors. The page reads them once, before it
+is built. Each change writes only the fields that changed, and games are appended in the browser,
+so two open tabs do not undo each other. Whatever is damaged or no longer valid falls back to its
+default, field by field. A trained agent is not remembered: saving a run does that, and the run's
+`meta.json` then also holds the agent's name and colour.
+
 **Learning replay** (`replay.py`) needs earlier versions of the Q-table, which training
 overwrites. Learning live, fast training and the command line therefore all keep a copy at the
 same episodes: 0, 1, 2, 3, 5, 10 and 15, then at a round step (every 5th of 300 episodes, every
@@ -350,6 +363,16 @@ Streamlit's rerun model is the wrong fit for continuous animation and a backgrou
   only interpolates. Linked junctions are drawn next to each other, and a car on the link moves
   across both squares without a jump. Buttons choose which light the side cards describe.
 * **Charts.** `ui.echart` with the canvas renderer. Charts are updated in batches at ≤ 2 Hz.
+
+**Themes.** Python code always uses the dark colours. `theme.LIGHT` has a light counterpart for each
+one. HTML refers to them through CSS variables, so it follows the theme by itself. ECharts draws on a
+canvas and cannot use these, so `set_echart` translates the finished options. The junction view
+looks at the page's theme on every frame.
+
+**Colours belong to controllers.** If the agent gets the colour of a rule, the two swap, so no two
+controllers look the same in a chart. The light and dark palettes were both checked for
+colour-vision deficiency in their default order. The order that results from a swap was not, so the
+names always stand next to the colours.
 
 ## Reproducibility
 
@@ -399,6 +422,9 @@ of the mean, because the number of episodes or seeds is small.
   matched seeds, statistics, identical traffic side by side, and the save → load round trip.
 * **Tournament** (`test_tournament.py`): everybody gets the same cars, results equal `evaluate()`,
   shared places and wins, differences measured round by round, and careful wording.
+* **Settings** (`test_settings.py`): they survive the way through the browser, damaged parts fall
+  back, saved runs keep their look, no two controllers share a colour, and every chart colour has a
+  light counterpart.
 * **Game** (`test_game.py`): a person cannot switch earlier than a controller could, requests wait
   or are withdrawn, copying the opponent is an exact tie, and the score never hides who won.
 * **Learning replay** (`test_replay.py`): the copies equal the Q-tables of plain training, learning

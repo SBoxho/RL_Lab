@@ -4,13 +4,23 @@ from __future__ import annotations
 
 import html
 
-from nicegui import ui
+from nicegui import Client, ui
 
 from rl_traffic_lab.agents.base import DecisionRecord
 from rl_traffic_lab.config import Sight
 from rl_traffic_lab.junction import Junction
 from rl_traffic_lab.sim.signal import Stage
-from rl_traffic_lab.ui.theme import INK_2, KEEP_COLOR, LIGHT_COLORS, NEUTRAL, SWITCH_COLOR
+from rl_traffic_lab.ui.theme import (
+    INK_2,
+    INSET,
+    KEEP_COLOR,
+    LIGHT_COLORS,
+    MARK,
+    NEUTRAL,
+    SWITCH_COLOR,
+    css,
+    recolor,
+)
 
 
 def phase_text(junction: Junction, frame: dict) -> str:
@@ -22,7 +32,7 @@ def phase_text(junction: Junction, frame: dict) -> str:
 
 
 def card(title: str | None = None, help_text: str | None = None):
-    """A dark card with an optional title and a one-line explanation."""
+    """A card with an optional title and a one-line explanation."""
     c = ui.card().classes("lab-card w-full p-4 gap-2")
     with c:
         if title:
@@ -39,9 +49,25 @@ def kpi(label: str, value: str = "–") -> ui.label:
 
 
 def set_echart(chart: ui.echart, options: dict) -> None:
+    """Show ``options`` in the colours of the page's theme."""
+    chart.lab_options = options  # as built, for a change of theme
     chart.options.clear()
-    chart.options.update(options)
+    chart.options.update(recolor(options, chart.client.storage.get("light", False)))
     chart.update()
+
+
+def set_theme(client: Client, light: bool) -> None:
+    """Translate all charts of the page. Everything else follows by CSS."""
+    client.storage["light"] = light
+    for element in list(client.elements.values()):
+        if isinstance(element, ui.echart) and hasattr(element, "lab_options"):
+            set_echart(element, element.lab_options)
+
+
+def color_dot(color: str) -> ui.element:
+    """The small square that shows a controller's colour next to its name."""
+    dot = ui.element("span").style("width:12px;height:12px;border-radius:3px;flex:none")
+    return dot.style(f"background:{css(color)}")
 
 
 def q_bars_html(
@@ -55,9 +81,8 @@ def q_bars_html(
     rewards the worse action would get the longer bar.
     """
     if not q_values:
-        return (
-            f'<div style="color:{INK_2}">No Q-values: this controller follows a fixed rule.</div>'
-        )
+        note = "No Q-values: this controller follows a fixed rule."
+        return f'<div style="color:{css(INK_2)}">{note}</div>'
     keep, switch = q_values
     if keep == switch == 0:
         best, share = None, 0.0
@@ -67,13 +92,14 @@ def q_bars_html(
 
     cells = []
     for i, (name, v) in enumerate(zip(labels, q_values, strict=True)):
-        ring = "box-shadow:0 0 0 2px #fff;" if chosen == i else ""
+        ring = f"box-shadow:0 0 0 2px {css(MARK)};" if chosen == i else ""
         star = " ★" if i == best else ""
         cells.append(
-            f'<div style="flex:1;background:#111;border-radius:6px;padding:4px 8px;{ring}'
+            f'<div style="flex:1;background:{css(INSET)};border-radius:6px;padding:4px 8px;{ring}'
             f'text-align:{"left" if i == 0 else "right"}">'
-            f'<div style="font-size:12px;color:{INK_2}">'
-            f'<span style="color:{(KEEP_COLOR, SWITCH_COLOR)[i]}">■</span> Q({name}){star}</div>'
+            f'<div style="font-size:12px;color:{css(INK_2)}">'
+            f'<span style="color:{css((KEEP_COLOR, SWITCH_COLOR)[i])}">■</span> '
+            f"Q({name}){star}</div>"
             f'<div class="lab-mono">{v:+.3f}</div></div>'
         )
     bar = ""
@@ -81,13 +107,13 @@ def q_bars_html(
         side = "right:50%" if best == 0 else "left:50%"
         bar = (
             f'<span style="position:absolute;{side};top:0;bottom:0;'
-            f"width:{max(1.0, 50 * share):.1f}%;background:{(KEEP_COLOR, SWITCH_COLOR)[best]};"
+            f"width:{max(1.0, 50 * share):.1f}%;background:{css((KEEP_COLOR, SWITCH_COLOR)[best])};"
             f'border-radius:4px"></span>'
         )
     track = (
-        '<div style="position:relative;height:12px;background:#111;border-radius:4px;'
+        f'<div style="position:relative;height:12px;background:{css(INSET)};border-radius:4px;'
         f'margin:8px 0 4px">{bar}<span style="position:absolute;left:50%;top:-3px;bottom:-3px;'
-        f'width:1px;background:{INK_2}"></span></div>'
+        f'width:1px;background:{css(INK_2)}"></span></div>'
     )
     if keep == switch == 0:
         note = (
@@ -102,14 +128,14 @@ def q_bars_html(
         )
     return (
         f'<div style="display:flex;gap:8px;margin:4px 2px">{"".join(cells)}</div>{track}'
-        f'<div style="color:{INK_2};font-size:12px">{note}</div>'
+        f'<div style="color:{css(INK_2)};font-size:12px">{note}</div>'
     )
 
 
 def lights_html(names: tuple[str, ...], lights: list[str]) -> str:
     chips = []
     for name, state in zip(names, lights, strict=True):
-        color = LIGHT_COLORS.get(state, NEUTRAL)
+        color = LIGHT_COLORS.get(state, css(NEUTRAL))
         chips.append(
             f'<span style="display:inline-flex;align-items:center;gap:5px;margin-right:12px">'
             f'<span style="width:11px;height:11px;border-radius:50%;background:{color};'
@@ -125,10 +151,10 @@ def queues_html(names: tuple[str, ...], queues: list[int], scale: int = 15) -> s
         width = min(100.0, 100.0 * q / scale)
         rows.append(
             f'<div style="display:flex;align-items:center;gap:8px;margin:3px 0">'
-            f'<span style="min-width:max(16px,{chars}ch);color:{INK_2}">{name}</span>'
-            f'<span style="flex:1;background:#111;border-radius:5px;height:10px">'
+            f'<span style="min-width:max(16px,{chars}ch);color:{css(INK_2)}">{name}</span>'
+            f'<span style="flex:1;background:{css(INSET)};border-radius:5px;height:10px">'
             f'<span style="display:block;height:10px;width:{width:.0f}%;border-radius:5px;'
-            f'background:#e76624"></span></span>'
+            f'background:{css(SWITCH_COLOR)}"></span></span>'
             f'<span class="lab-mono" style="width:28px;text-align:right">{q}</span></div>'
         )
     return "".join(rows)

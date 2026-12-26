@@ -18,13 +18,17 @@ from rl_traffic_lab.config import (
     RewardKind,
     Scenario,
     Sight,
+    TrafficConfig,
 )
 from rl_traffic_lab.evaluation import METRIC_LABELS
 from rl_traffic_lab.experiments import comparison_summary, slug
 from rl_traffic_lab.junction import CROSSROADS, JUNCTIONS
 from rl_traffic_lab.rewards import REWARD_LABELS, RewardFunction
+from rl_traffic_lab.sim.arrivals import arrival_rates
 from rl_traffic_lab.ui import charts
 from rl_traffic_lab.ui.components import card, set_echart
+from rl_traffic_lab.ui.curve_editor import CurveEditor
+from rl_traffic_lab.ui.theme import controller_colors
 
 if TYPE_CHECKING:
     from rl_traffic_lab.ui.app import PageContext
@@ -92,6 +96,7 @@ PRESETS: dict[str, dict[str, dict[str, Any]]] = {
     },
     "Reward A · congestion on uneven traffic": {"traffic": {"scenario": "uneven"}},
     "Rush hour (time-varying demand)": {"traffic": {"scenario": "rush_hour"}},
+    "Drawn traffic, with two rush hours to start from": {"traffic": {"scenario": "drawn"}},
     "Heavy traffic (0.2 veh/s per approach)": {"traffic": {"intensity": 0.2}},
     "Large switch penalty (0.5)": {"reward": {"switch_penalty": 0.5}},
 }
@@ -324,12 +329,18 @@ class LabPanel:
             self.reward_note = ui.label().classes("lab-help")
 
     def _section_traffic(self) -> None:
-        with card("Traffic"), self._grid():
+        with card("Traffic"):
+            self._traffic_fields()
+            with ui.column().classes("w-full gap-2 mt-2") as self.drawing:
+                self._drawing()
+
+    def _traffic_fields(self) -> None:
+        with self._grid():
             self._select(
                 "traffic",
                 "scenario",
                 "Scenario",
-                {s.value: s.value.replace("_", " ") for s in Scenario},
+                SCENARIO_LABELS,
             )
             self._number(
                 "traffic",
@@ -372,6 +383,54 @@ class LabPanel:
                 maximum=0.5,
             )
 
+    def _drawing(self) -> None:
+        """Only shown for drawn traffic."""
+        ui.label("Draw your own rush hour").classes("lab-section-title")
+        ui.label(
+            "Drag across the picture to draw how many cars per minute arrive on each arm of a "
+            "road. When the light is green, about 30 cars a minute can pass on one lane."
+        ).classes("lab-help")
+        with ui.row().classes("items-center gap-2 w-full"):
+            self.road = ui.toggle(
+                {0: "Main road", 1: "Side road"}, value=0, on_change=lambda e: self._on_road()
+            ).props("dense unelevated no-caps toggle-color=primary")
+            ui.space()
+            for name, curve in SHAPES.items():
+                ui.button(name, on_click=lambda c=curve: self._on_draw(self.road.value, c)).props(
+                    "flat dense no-caps"
+                )
+        self.editor = CurveEditor(["main road", "side road"], self._on_draw)
+        self.drawing_note = ui.label().classes("lab-help")
+
+    def _on_road(self) -> None:
+        self.editor.choose(self.road.value)
+
+    def _on_draw(self, road: int, curve: list[float]) -> None:
+        self._set("traffic", CURVES[road], [float(v) for v in curve])
+
+    def _refresh_drawing(self, cfg: ExperimentConfig | None) -> None:
+        traffic = self.draft["traffic"]
+        self.drawing.set_visibility(traffic["scenario"] == Scenario.DRAWN.value)
+        junction = JUNCTIONS.get(self.draft["sim"].get("junction"), CROSSROADS)
+        side = any(not lane.main for lane in junction.lanes)
+        self.road.set_visibility(side)  # nothing to choose without a side road
+        if not side:
+            self.road.value = 0
+        self.editor.show(
+            [list(traffic[key]) for key in CURVES[: 2 if side else 1]],
+            60 * (traffic["intensity"] or 0.01),
+            self.draft["sim"]["episode_duration"] or 60,
+        )
+        if cfg is None:
+            self.drawing_note.text = ""
+            return
+        rates = arrival_rates(cfg.traffic, cfg.sim.episode_duration, cfg.sim.layout)
+        cars = rates[:, : len(cfg.sim.layout.lanes)].sum()
+        self.drawing_note.text = (
+            f"About {cars:.0f} cars arrive in an episode, at random moments around your curve. "
+            "They change from episode to episode."
+        )
+
     def _section_sim(self) -> None:
         with (
             card(
@@ -413,7 +472,7 @@ class LabPanel:
             self.chart_wait = ui.echart(charts._base("")).classes("w-full lab-chart-tall")
             self.table = (
                 ui.table(columns=[], rows=[], row_key="metric")
-                .props("dense flat dark wrap-cells")
+                .props("dense flat wrap-cells")
                 .classes("w-full")
             )
             self.results_note = ui.label().classes("lab-help")
@@ -446,13 +505,16 @@ class LabPanel:
             return None, f"{'.'.join(map(str, first['loc']))}: {message}"
 
     def update_pending(self) -> None:
-        _cfg, error = self._validated()
+        cfg, error = self._validated()
+        self._refresh_drawing(cfg)
         active = self.session.config.model_dump(mode="json")
         changes = []
         for section, values in self.draft.items():
             if isinstance(values, dict):
                 for key, v in values.items():
-                    if active[section].get(key) != v:
+                    if active[section].get(key) != v and key in CURVES:
+                        changes.append("a new traffic drawing")
+                    elif active[section].get(key) != v:
                         changes.append(f"{section}.{key}: {active[section].get(key)} → {v}")
             elif active.get(section) != values:
                 changes.append(f"{section}: {active.get(section)} → {values}")
@@ -477,6 +539,7 @@ class LabPanel:
 
     def _load_draft(self, data: dict) -> None:
         self.draft = copy.deepcopy(data)
+        self.road.value = 0
         for (section, key), el in self.inputs.items():
             el.set_value(self.draft[section][key])
         self.name.set_value(self.draft["name"])
@@ -552,6 +615,11 @@ class LabPanel:
             set_echart(self.chart_wait, charts.comparison_bars({}, [], "Seconds"))
             return
         summary = comparison_summary(pd.DataFrame(rows))
+        look = self.session.settings
+        colors = controller_colors(look.agent_color)
+        if look.agent_name:  # call the agent by its name
+            summary = summary.rename(index={"Q-learning": look.agent_name})
+            colors[look.agent_name] = colors["Q-learning"]
         controllers = list(summary.index)
         stats = {c: summary.loc[c].to_dict() for c in controllers}
         set_echart(
@@ -566,6 +634,7 @@ class LabPanel:
                     ("starvation", "Longest red w/ queue"),
                 ],
                 "Seconds",
+                colors,
             ),
         )
         columns = [{"name": "metric", "label": "Metric", "field": "metric", "align": "left"}]
@@ -605,6 +674,19 @@ class LabPanel:
         ui.notify(f"Saved to {path}", type="positive")
         self.ctx.compare.refresh_runs()
 
+
+SCENARIO_LABELS = {s.value: s.value.replace("_", " ") for s in Scenario} | {
+    Scenario.DRAWN.value: "drawn by you"
+}
+
+CURVES = ("main_curve", "side_curve")  # the curve of each road, as fields of TrafficConfig
+
+# Starting points for a drawing, for either road.
+SHAPES = {
+    "Flat": [1.0] * 13,
+    "One peak": [0.4, 0.4, 0.6, 1.0, 1.7, 2.3, 2.6, 2.3, 1.7, 1.0, 0.6, 0.4, 0.4],
+    "Two peaks": list(TrafficConfig().main_curve),
+}
 
 SIGHT_LABELS = {
     Sight.HALTED.value: "Halted cars only",

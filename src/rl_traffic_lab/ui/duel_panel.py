@@ -8,11 +8,17 @@ from nicegui import ui
 
 from rl_traffic_lab.paired import PairedEpisode
 from rl_traffic_lab.ui import charts
-from rl_traffic_lab.ui.components import card, kpi, set_echart
-from rl_traffic_lab.ui.contenders import AGENT, UNTRAINED, contender_options, make_contender
+from rl_traffic_lab.ui.components import card, color_dot, kpi, set_echart
+from rl_traffic_lab.ui.contenders import (
+    AGENT,
+    UNTRAINED,
+    contender_options,
+    make_contender,
+    relabel,
+)
 from rl_traffic_lab.ui.intersection_view import IntersectionView
 from rl_traffic_lab.ui.live_panel import FRAME_INTERVAL, MAX_TICKS_PER_FRAME, SPEEDS
-from rl_traffic_lab.ui.theme import SIDE_COLORS
+from rl_traffic_lab.ui.theme import css, side_colors
 
 if TYPE_CHECKING:
     from rl_traffic_lab.ui.app import PageContext
@@ -34,6 +40,8 @@ class DuelPanel:
         self._seen_decisions: list[list[int]] = [[], []]
         self.keys = [UNTRAINED, AGENT]
         self.views: list[IntersectionView] = []
+        self.colors = side_colors()
+        self.dots: list[ui.element] = []
         self.selects: list[ui.select] = []
         self.notes: list[ui.label] = []
         self.kpis: list[dict[str, ui.label]] = []
@@ -73,7 +81,7 @@ class DuelPanel:
                 )
             self.episode_label = ui.label().classes("lab-muted")
             self.progress = ui.linear_progress(value=0, show_value=False).props(
-                "rounded color=primary track-color=grey-9"
+                "rounded color=primary track-color=track"
             )
             self.verdict = ui.label().classes("text-base font-medium")
             self.hint = ui.label().classes("lab-help")
@@ -82,10 +90,7 @@ class DuelPanel:
             for i in range(2):
                 with card().classes("p-3 min-w-0"):
                     with ui.row().classes("items-center gap-2 w-full no-wrap"):
-                        ui.element("span").style(
-                            f"width:12px;height:12px;border-radius:3px;background:{SIDE_COLORS[i]};"
-                            "flex:none"
-                        )
+                        self.dots.append(color_dot(self.colors[i]))
                         self.selects.append(
                             ui.select(
                                 options,
@@ -166,6 +171,7 @@ class DuelPanel:
                 contenders.append(make_contender(self.session, fallback))
                 self.selects[i].set_value(fallback)
         self.contenders = contenders
+        self._refresh_colors()
         self._agent = self.session.agent
         self._agent_episodes = self._agent.episodes_trained
         left, right = contenders
@@ -179,16 +185,33 @@ class DuelPanel:
         self._refresh_sight()
         self.refresh_charts()
 
+    def restyle(self) -> None:
+        """Your agent has another name or colour. The episode goes on."""
+        self.contenders = [relabel(self.session, c) for c in self.contenders]
+        self._refresh_colors()
+        self._refresh_options()
+        self.show(reset=True)
+        self.refresh_charts()
+
+    def _refresh_colors(self) -> None:
+        left, right = self.contenders
+        self.colors = side_colors((left.color, right.color))
+        for dot, color in zip(self.dots, self.colors, strict=True):
+            dot.style(f"background:{css(color)}")
+
     def on_show(self) -> None:
         """The tab was opened: its canvases are new, and runs may have been saved meanwhile."""
+        self._refresh_options()
+        self.sync()
+        self.show(reset=True)
+
+    def _refresh_options(self) -> None:
         options = contender_options(self.session)
         for key, contender in zip(self.keys, self.contenders, strict=True):
             options.setdefault(key, contender.label)  # its folder is gone, the episode goes on
         for select in self.selects:
             if select.options != options:
                 select.set_options(options)
-        self.sync()
-        self.show(reset=True)
 
     def sync(self) -> None:
         """Follow the session's agent: a new one always, a better trained one before the start."""
@@ -253,16 +276,17 @@ class DuelPanel:
     def _refresh_hint(self) -> None:
         used = [c.episodes for c in self.contenders if c.key == AGENT]
         now = self.session.agent.episodes_trained
+        you = self.session.settings.agent_label
         if not used:
             text = ""
         elif now == 0:
             text = (
-                "Your agent has not been trained yet, so it also picks at random. Press Start "
+                f"{you} has not been trained yet, so it also picks at random. Press Start "
                 "training in the Training tab, then come back."
             )
         elif now != used[0]:
             text = (
-                f"Your agent was trained for {used[0]} episodes when this started and has "
+                f"{you} was trained for {used[0]} episodes when this started and has "
                 f"{now} now. Press Restart to use the newest version."
             )
         elif self.pair.done:
@@ -277,15 +301,21 @@ class DuelPanel:
     def refresh_charts(self) -> None:
         names = [f"{name}: {c.label}" for name, c in zip(SIDE_NAMES, self.contenders, strict=True)]
         left, right = self.pair.sides
-        dur = self.pair.duration
+        dur, colors = self.pair.duration, self.colors
         set_echart(
             self.c_waiting,
-            charts.paired_chart((left.waiting, right.waiting), names, dur, "Cars"),
+            charts.paired_chart((left.waiting, right.waiting), names, dur, "Cars", colors=colors),
         )
         set_echart(
             self.c_waited,
             charts.paired_chart(
-                (left.waited, right.waited), names, dur, "Minutes", scale=1 / 60, digits=1
+                (left.waited, right.waited),
+                names,
+                dur,
+                "Minutes",
+                colors=colors,
+                scale=1 / 60,
+                digits=1,
             ),
         )
 

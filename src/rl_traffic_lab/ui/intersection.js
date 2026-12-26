@@ -8,7 +8,8 @@
 // The frame then holds one frame per junction in `junctions`, and a car keeps its id when it
 // drives on to the next one.
 
-const COLORS = {
+// The scene follows the page: night in the dark theme, day in the light one.
+const NIGHT = {
   page: "#0b0b0b",
   ground: "#131313",
   block: "#171717",
@@ -29,6 +30,27 @@ const COLORS = {
   housing: "#0e0e0e",
   zebra: "#8a8a8a",
 };
+const DAY = {
+  ...NIGHT,
+  ground: "#eceee9",
+  block: "#d9e5cf",
+  road: "#666b72",
+  box: "#5d6269",
+  marking: "#b4b9bf",
+  stopLine: "#ffffff",
+  ink: "#191919",
+  ink2: "#4d5550",
+  moving: "#f4f7fa",
+  waitLow: [255, 138, 61],
+  waitHigh: [255, 92, 88],
+  brake: "#ffd0c8",
+  keep: "#257de0",
+  switch: "#d95a17",
+  lightOff: "#565b61",
+  housing: "#23272b",
+  zebra: "#e4e7ea",
+};
+let COLORS = NIGHT;
 
 // For each arm: the heading of cars that drive in (dx, dy) and the side to their right (rx, ry).
 // Traffic drives on the right, so cars from the North keep to the West half of their road.
@@ -264,6 +286,7 @@ export default {
     draw(now) {
       const canvas = this.$refs.canvas;
       if (!canvas || !this.size) return;
+      COLORS = document.body.classList.contains("body--light") ? DAY : NIGHT;
       const ctx = canvas.getContext("2d");
       ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
       const w = this.world();

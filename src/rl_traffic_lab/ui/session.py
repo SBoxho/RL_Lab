@@ -15,6 +15,7 @@ so the agent only ever keeps whole episodes and a run stays reproducible.
 from __future__ import annotations
 
 from collections import deque
+from contextlib import suppress
 from dataclasses import dataclass, field
 from enum import StrEnum
 from pathlib import Path
@@ -33,6 +34,7 @@ from rl_traffic_lab.sim.arrivals import Stream, make_rng
 from rl_traffic_lab.sim.env import ACTION_NAMES, Observation, StepResult
 from rl_traffic_lab.sim.network import NetworkTick, RoadNetwork
 from rl_traffic_lab.training import EpisodeSummary, make_agent
+from rl_traffic_lab.ui.settings import Settings
 from rl_traffic_lab.ui.worker import TrainingJob
 
 
@@ -349,8 +351,10 @@ class LabSession:
         *,
         root: str | Path = DEFAULT_ROOT,
         job_backend: str = "process",
+        settings: Settings | None = None,
     ) -> None:
-        self.config = config or ExperimentConfig()
+        self.settings = settings or Settings()
+        self.config = config or self.settings.config or ExperimentConfig()
         self.root = Path(root)
         self.job_backend = job_backend
         self.agent: QLearningAgent = make_agent(self.config)
@@ -361,13 +365,17 @@ class LabSession:
         self.comparison_rows: list[dict] | None = None
         self.comparison_outdated = False  # an evaluation was dropped: the agent has changed
         self.decisions: deque[LiveDecision] = deque(maxlen=400)
-        self.games: list[GameResult] = []  # kept when the agent changes: they name their opponent
         self.job: TrainingJob | None = None
         self.job_error: str | None = None
         self.agent_version = 0  # bumps whenever the Q-table changes
         self.history_version = 0  # bumps whenever history/evals change
         self._decision_seq = 0
         self.live = LiveRunner(self)
+
+    @property
+    def games(self) -> list[GameResult]:
+        """All finished games. They are kept when the agent changes, and name their opponent."""
+        return self.settings.games
 
     # ------------------------------------------------------------------ bookkeeping
     def next_decision_seq(self) -> int:
@@ -452,6 +460,10 @@ class LabSession:
     def load_run(self, run: LoadedRun) -> None:
         """Adopt a saved run and watch it. Greedy mode, so pressing Play never trains it."""
         self.apply_config(run.config)
+        if run.agent_name:  # it was saved with a look of its own
+            with suppress(ValueError):  # a name that somebody else has by now
+                self.settings.agent_name = run.agent_name
+                self.settings.agent_color = run.agent_color
         self.live.set_mode(Mode.GREEDY)
         self.agent.load_snapshot(run.load_agent().snapshot())
         self.history = [row | {"source": "saved"} for row in run.episodes.to_dict(orient="records")]
@@ -559,6 +571,9 @@ class LabSession:
             self.comparison_rows,
             root=self.root,
             notes=notes,
+            extra_meta={
+                "agent": {"name": self.settings.agent_name, "color": self.settings.agent_color}
+            },
             checkpoints=self.learning_stages(),
         )
 

@@ -26,10 +26,14 @@ from rl_traffic_lab.ui.theme import (
     INK,
     INK_2,
     KEEP_COLOR,
+    MARK,
     NEUTRAL,
     SERIES,
     SIDE_COLORS,
+    SURFACE,
     SWITCH_COLOR,
+    TOOLTIP,
+    TOOLTIP_BORDER,
 )
 
 MA_WINDOW = 20
@@ -58,8 +62,8 @@ def _base(y_name: str, x_name: str = "Episode") -> dict:
         "tooltip": {
             "trigger": "axis",
             "axisPointer": {"type": "line", "lineStyle": {"color": AXIS}},
-            "backgroundColor": "#222",
-            "borderColor": "#333",
+            "backgroundColor": TOOLTIP,
+            "borderColor": TOOLTIP_BORDER,
             "textStyle": {"color": INK},
         },
         "legend": {
@@ -127,7 +131,7 @@ def _points(name: str, xs, ys, color: str) -> dict:
         "type": "scatter",
         "symbolSize": 9,
         "data": [[x, round(float(y), 4)] for x, y in zip(xs, ys, strict=True)],
-        "itemStyle": {"color": color, "borderColor": "#191919", "borderWidth": 2},
+        "itemStyle": {"color": color, "borderColor": SURFACE, "borderWidth": 2},
         "z": 5,
     }
 
@@ -335,7 +339,7 @@ def policy_heatmap(
             if selected == (row, col):
                 border = {"borderColor": INK_2, "borderWidth": 3}
             if highlight == (row, col):
-                border = {"borderColor": "#ffffff", "borderWidth": 4}
+                border = {"borderColor": MARK, "borderWidth": 4}
             if border:
                 item.setdefault("itemStyle", {}).update(border)
             data.append(item)
@@ -395,12 +399,16 @@ def policy_heatmap(
             "inRange": {"color": BLUE_RAMP},
         }
 
+    label = {"show": True, "color": INK, "fontSize": 11, "lineHeight": 14}
+    if view not in ("policy", "advantage"):
+        # The ramp runs through light and dark blues: an outline keeps the numbers readable.
+        label |= {"textBorderColor": SURFACE, "textBorderWidth": 3}
     return {
         "backgroundColor": "transparent",
         "animation": False,
         "textStyle": {"fontFamily": FONT, "color": INK_2},
         "tooltip": {"show": False},
-        "grid": {"left": 70, "right": 16, "top": 16, "bottom": 70 if view != "policy" else 46},
+        "grid": {"left": 70, "right": 16, "top": 16, "bottom": 84 if view != "policy" else 46},
         "xAxis": {
             "type": "category",
             "data": labels,
@@ -425,9 +433,9 @@ def policy_heatmap(
             {
                 "type": "heatmap",
                 "data": data,
-                "label": {"show": True, "color": INK, "fontSize": 11, "lineHeight": 14},
-                "itemStyle": {"borderColor": "#191919", "borderWidth": 2, "borderRadius": 6},
-                "emphasis": {"itemStyle": {"borderColor": "#ffffff", "borderWidth": 2}},
+                "label": label,
+                "itemStyle": {"borderColor": SURFACE, "borderWidth": 2, "borderRadius": 6},
+                "emphasis": {"itemStyle": {"borderColor": MARK, "borderWidth": 2}},
             }
         ],
     }
@@ -435,7 +443,10 @@ def policy_heatmap(
 
 # --------------------------------------------------------------------------- comparisons
 def comparison_bars(
-    summary_rows: dict[str, dict[str, float]], metrics: list[tuple[str, str]], y_name: str
+    summary_rows: dict[str, dict[str, float]],
+    metrics: list[tuple[str, str]],
+    y_name: str,
+    colors: dict[str, str] = CONTROLLER_COLORS,
 ) -> dict:
     """Grouped bars: metric groups on x, one bar per controller (same unit only)."""
     opt = _base(y_name, x_name="")
@@ -456,12 +467,12 @@ def comparison_bars(
     opt["tooltip"] = {
         "trigger": "axis",
         "axisPointer": {"type": "shadow"},
-        "backgroundColor": "#222",
-        "borderColor": "#333",
+        "backgroundColor": TOOLTIP,
+        "borderColor": TOOLTIP_BORDER,
         "textStyle": {"color": INK},
     }
     for i, (controller, stats) in enumerate(summary_rows.items()):
-        color = CONTROLLER_COLORS.get(controller, SERIES[i % len(SERIES)])
+        color = colors.get(controller, SERIES[i % len(SERIES)])
         opt["series"].append(
             {
                 "name": controller,

@@ -10,7 +10,7 @@ from nicegui import run, ui
 from rl_traffic_lab.paired import Race
 from rl_traffic_lab.tournament import Championship, Standing
 from rl_traffic_lab.ui import charts
-from rl_traffic_lab.ui.components import card, set_echart
+from rl_traffic_lab.ui.components import card, color_dot, set_echart
 from rl_traffic_lab.ui.contenders import (
     AGENT,
     RULE,
@@ -19,10 +19,11 @@ from rl_traffic_lab.ui.contenders import (
     Contender,
     contender_options,
     make_contender,
+    relabel,
 )
 from rl_traffic_lab.ui.intersection_view import IntersectionView
 from rl_traffic_lab.ui.live_panel import FRAME_INTERVAL, MAX_TICKS_PER_FRAME, SPEEDS
-from rl_traffic_lab.ui.theme import CONTROLLER_COLORS, SERIES
+from rl_traffic_lab.ui.theme import SERIES, controller_colors, css
 
 if TYPE_CHECKING:
     from rl_traffic_lab.ui.app import PageContext
@@ -38,20 +39,27 @@ def default_field(options: dict[str, str]) -> list[str]:
     return [UNTRAINED, AGENT, *(key for key in options if key.startswith(RULE))]
 
 
-def assign_colors(keys: list[str], current: dict[str, str]) -> dict[str, str]:
+def assign_colors(
+    keys: list[str],
+    current: dict[str, str],
+    agent_slot: int | None = None,
+    own: dict[str, str] | None = None,
+) -> dict[str, str]:
     """A colour for each entrant. Whoever stays in the race keeps the colour it had.
 
     The agent and the rules have the same colours as everywhere else in the lab. Saved runs get
-    the two colours that no controller uses, then whatever is free.
+    their own colour (from ``own``) if it is free, or else one that no controller uses, or else
+    whatever is left.
     """
+    usual = controller_colors(agent_slot)
     colors = {key: current[key] for key in keys if key in current}
     for key in sorted(keys, key=lambda k: k.startswith(RUN)):  # saved runs choose last
         if key in colors:
             continue
         wanted = {
-            UNTRAINED: CONTROLLER_COLORS["Random"],
-            AGENT: CONTROLLER_COLORS["Q-learning"],
-        }.get(key) or CONTROLLER_COLORS.get(key.removeprefix(RULE))
+            UNTRAINED: usual["Random"],
+            AGENT: usual["Q-learning"],
+        }.get(key) or usual.get(key.removeprefix(RULE), (own or {}).get(key))
         if wanted is None or wanted in colors.values():
             wanted = next(c for c in (*SERIES[6:], *SERIES[:6]) if c not in colors.values())
         colors[key] = wanted
@@ -62,7 +70,7 @@ def short_labels(contenders: list[Contender]) -> list[str]:
     """Labels that fit in a narrow list: saved runs without their timestamp, if still unique."""
     full = [c.label for c in contenders]
     short = [
-        re.sub(r"^\d{8}-\d{6}_", "", c.label) if c.key.startswith(RUN) else c.label
+        c.short or re.sub(r"^\d{8}-\d{6}_", "", c.label) if c.key.startswith(RUN) else c.label
         for c in contenders
     ]
     return [
@@ -96,6 +104,7 @@ class TournamentPanel:
         self.views: list[IntersectionView] = []
         self.cup: Championship | None = None
         self._cup_field: list[tuple[str, str]] = []  # label and colour of each entrant
+        self._cup_contenders: list[Contender] = []
         self._cup_episodes: int | None = None  # training of "Your agent", if it took part
         self.cup_running = False
         self._build()
@@ -141,7 +150,7 @@ class TournamentPanel:
                 ui.switch("Show the junctions", value=True, on_change=self._on_show_junctions)
             self.race_label = ui.label().classes("lab-muted")
             self.progress = ui.linear_progress(value=0, show_value=False).props(
-                "rounded color=primary track-color=grey-9"
+                "rounded color=primary track-color=track"
             )
             self.verdict = ui.label().classes("text-base font-medium")
             self.hint = ui.label().classes("lab-help")
@@ -179,7 +188,7 @@ class TournamentPanel:
                 ).props("unelevated no-caps")
                 self.cup_label = ui.label().classes("lab-muted")
             self.cup_progress = ui.linear_progress(value=0, show_value=False).props(
-                "rounded color=primary track-color=grey-9"
+                "rounded color=primary track-color=track"
             )
             self.cup_verdict = ui.label().classes("text-base font-medium")
             self.cup_hint = ui.label().classes("lab-help")
@@ -187,7 +196,7 @@ class TournamentPanel:
                 with ui.column().classes("w-full min-w-0 gap-2"):
                     self.table = (
                         ui.table(columns=[], rows=[], row_key="name")
-                        .props("dense flat dark hide-pagination")
+                        .props("dense flat hide-pagination")
                         .classes("w-full")
                     )
                     self.table.add_slot(
@@ -233,7 +242,8 @@ class TournamentPanel:
                 with ui.element("div").classes("grow min-w-0"):
                     self.bars.append(
                         ui.element("div").style(
-                            f"height:16px;width:0;background:{color};border-radius:0 4px 4px 0;"
+                            f"height:16px;width:0;background:{css(color)};"
+                            "border-radius:0 4px 4px 0;"
                             "transition:width .5s linear"
                         )
                     )
@@ -243,13 +253,11 @@ class TournamentPanel:
             self.rows.append(row)
             with self.junctions, card().classes("p-2 min-w-0 gap-1"):
                 with ui.row().classes("items-center gap-2 w-full no-wrap"):
-                    ui.element("span").style(
-                        f"width:12px;height:12px;border-radius:3px;background:{color};flex:none"
-                    )
+                    color_dot(color)
                     ui.label(label).classes("truncate text-sm grow min-w-0").tooltip(
                         f"{contender.label}: {contender.note}"
                     )
-                    self.badges.append(ui.badge().props("color=grey-9"))
+                    self.badges.append(ui.badge().props("color=quiet"))
                 self.views.append(IntersectionView(self.session.config.sim))
                 self.stats.append(ui.label().classes("lab-help"))
 
@@ -318,7 +326,7 @@ class TournamentPanel:
             self.keys = keys
             self._drop_championship()
             self.select.set_value(list(keys))
-        self.colors = assign_colors(keys, self.colors)
+        self._assign_colors(self.colors)
         self._agent = self.session.agent
         self._agent_episodes = self._agent.episodes_trained
         self.race = Race(self.session.config, [c.controller for c in self.contenders], self.traffic)
@@ -332,15 +340,45 @@ class TournamentPanel:
         self.show(reset=True)
         self.refresh_standings()
 
+    def _assign_colors(self, current: dict[str, str]) -> None:
+        own = {c.key: c.color for c in self.contenders if c.color}
+        self.colors = assign_colors(
+            [c.key for c in self.contenders], current, self.session.settings.agent_color, own
+        )
+
+    def restyle(self) -> None:
+        """Your agent has another name or colour. The race and the championship go on."""
+        self.contenders = [relabel(self.session, c) for c in self.contenders]
+        self.labels = short_labels(self.contenders)
+        self._assign_colors({})
+        self._refresh_options()
+        self._build_field()
+        self.show(reset=True)
+        self.refresh_standings()
+        self._cup_contenders = [relabel(self.session, c) for c in self._cup_contenders]
+        self._name_cup_field()
+        self.refresh_championship()
+
+    def _name_cup_field(self) -> None:
+        self._cup_field = [
+            (label, self.colors[c.key])
+            for label, c in zip(
+                short_labels(self._cup_contenders), self._cup_contenders, strict=True
+            )
+        ]
+
     def on_show(self) -> None:
         """The tab was opened: its canvases are new, and runs may have been saved meanwhile."""
+        self._refresh_options()
+        self.sync()
+        self.show(reset=True)
+
+    def _refresh_options(self) -> None:
         options = contender_options(self.session)
         for contender in self.contenders:
             options.setdefault(contender.key, contender.label)  # its folder is gone, it goes on
         if options != self.select.options:
             self.select.set_options(options)
-        self.sync()
-        self.show(reset=True)
 
     def sync(self) -> None:
         """Follow the session's agent: a new one always, a better trained one before the start."""
@@ -414,7 +452,7 @@ class TournamentPanel:
             self.places[i].text = place
             self.values[i].text = f"{waited[i] / 60:.1f} min"
             self.badges[i].text = ordinal(places[i]) if race.time else "–"
-            self.badges[i].props(f"color={'primary' if race.time and places[i] == 1 else 'grey-9'}")
+            self.badges[i].props(f"color={'primary' if race.time and places[i] == 1 else 'quiet'}")
             m = race.sides[i].env.episode_metrics()
             self.stats[i].text = (
                 f"{race.sides[i].waiting[-1]} waiting · mean {m.mean_wait:.1f} s · "
@@ -437,24 +475,25 @@ class TournamentPanel:
 
     def _refresh_hints(self) -> None:
         now = self.session.agent.episodes_trained
+        you = self.session.settings.agent_label
         used = next((c.episodes for c in self.contenders if c.key == AGENT), None)
         if used is None:
             text = ""
         elif now == 0:
             text = (
-                "Your agent has not been trained yet, so it also picks at random. Press Start "
+                f"{you} has not been trained yet, so it also picks at random. Press Start "
                 "training in the Training tab, then come back."
             )
         elif now != used:
             text = (
-                f"Your agent was trained for {used} episodes when this race started and has "
+                f"{you} was trained for {used} episodes when this race started and has "
                 f"{now} now. Press Restart to use the newest version."
             )
         else:
             text = ""
         self.hint.text = text
         self.cup_hint.text = (
-            f"Your agent had {self._cup_episodes} episodes of training in this championship and "
+            f"{you} had {self._cup_episodes} episodes of training in this championship and "
             f"has {now} now. Run it again to use the newest version."
             if self.cup is not None and self._cup_episodes not in (None, now)
             else ""
@@ -483,10 +522,8 @@ class TournamentPanel:
         self.rounds.value = rounds
         cup = Championship(self.session.config, [c.controller for c in contenders], rounds)
         self.cup = cup
-        self._cup_field = [
-            (label, self.colors[c.key])
-            for label, c in zip(short_labels(contenders), contenders, strict=True)
-        ]
+        self._cup_contenders = contenders
+        self._name_cup_field()
         self._cup_episodes = next((c.episodes for c in contenders if c.key == AGENT), None)
         self.cup_running = True
         self.refresh_championship()
@@ -613,7 +650,7 @@ def _table_row(row: Standing, name: str, color: str) -> dict:
     return {
         "place": row.place,
         "name": name,
-        "color": color,
+        "color": css(color),
         "wait": f"{row.mean_wait:.1f} ± {row.mean_wait_ci:.1f}",
         "behind": behind,
         "wins": f"{row.wins} of {row.rounds}",
