@@ -9,20 +9,33 @@ training job or a history. A tab keeps its session when the page reloads (see st
 from __future__ import annotations
 
 from collections.abc import Callable
+from typing import Any
 
-from nicegui import app, ui
+from nicegui import Client, app, ui
 
 from rl_traffic_lab.config import Sight
+from rl_traffic_lab.game import GameResult
 from rl_traffic_lab.ui.compare_panel import ComparePanel
+from rl_traffic_lab.ui.components import color_dot, set_theme
 from rl_traffic_lab.ui.duel_panel import DuelPanel
 from rl_traffic_lab.ui.game_panel import GamePanel
 from rl_traffic_lab.ui.lab_panel import LabPanel
 from rl_traffic_lab.ui.live_panel import FRAME_INTERVAL, LivePanel
+from rl_traffic_lab.ui.look_dialog import LookDialog
 from rl_traffic_lab.ui.policy_panel import PolicyPanel
 from rl_traffic_lab.ui.replay_panel import ReplayPanel
 from rl_traffic_lab.ui.session import LabSession
+from rl_traffic_lab.ui.settings import (
+    FORGET_JS,
+    MAX_GAMES,
+    READ_JS,
+    Settings,
+    add_game_js,
+    parse_settings,
+    remember_js,
+)
 from rl_traffic_lab.ui.store import SessionStore
-from rl_traffic_lab.ui.theme import CSS, KEEP_COLOR, PAGE, SURFACE, SWITCH_COLOR
+from rl_traffic_lab.ui.theme import CSS, KEEP_COLOR, PAGE, SERIES, SURFACE, SWITCH_COLOR, css
 from rl_traffic_lab.ui.tournament_panel import TournamentPanel
 from rl_traffic_lab.ui.training_panel import TrainingPanel
 
@@ -37,6 +50,7 @@ class PageContext:
 
     def __init__(self, session: LabSession) -> None:
         self.session = session
+        self.client = ui.context.client
         self.live: LivePanel
         self.duel: DuelPanel
         self.tournament: TournamentPanel
@@ -46,6 +60,53 @@ class PageContext:
         self.policy: PolicyPanel
         self.lab: LabPanel
         self.compare: ComparePanel
+        self.look: LookDialog
+        self.dark_mode: ui.dark_mode
+
+    # ------------------------------------------------------------------ what is remembered
+    def remember(self, **changes: Any) -> None:
+        """Change some settings, here and in the browser."""
+        for key, value in changes.items():
+            setattr(self.session.settings, key, value)
+        self.client.run_javascript(remember_js(self.session.settings, changes))
+
+    def add_game(self, game: GameResult) -> None:
+        games = self.session.games
+        games.append(game)
+        del games[:-MAX_GAMES]
+        self.client.run_javascript(add_game_js(self.session.settings))
+
+    def forget(self) -> None:
+        """Back to the defaults. The running experiment and its agent stay."""
+        settings = self.session.settings
+        for key, value in Settings():
+            setattr(settings, key, value)
+        self.client.run_javascript(FORGET_JS)
+        self._show_theme()
+        self.game.refresh_games()
+        self.restyle()
+
+    # ------------------------------------------------------------------ looks
+    def set_light(self, light: bool) -> None:
+        if light != self.session.settings.light:
+            self.remember(light=light)
+            self._show_theme()
+
+    def _show_theme(self) -> None:
+        light = self.session.settings.light
+        self.dark_mode.value = not light
+        set_theme(self.client, light)
+        self.theme_btn.props(f"icon={'dark_mode' if light else 'light_mode'}")
+
+    def restyle(self) -> None:
+        """Your agent has another name or colour: show it everywhere."""
+        settings = self.session.settings
+        self.agent_name.text = settings.agent_label
+        self.agent_dot.style(f"background:{css(SERIES[settings.agent_color or 0])}")
+        self.duel.restyle()
+        self.tournament.restyle()
+        self.game.restyle()
+        self.lab.refresh_results()
 
     def refresh_all(self) -> None:
         self.training.refresh(force=True)
@@ -63,6 +124,11 @@ class PageContext:
         self.lab.sync_from_session()
         self.policy.sync_bins()
         self.refresh_all()
+        look = self.session.settings  # a loaded run brings its own name and colour
+        self.remember(
+            config=self.session.config, agent_name=look.agent_name, agent_color=look.agent_color
+        )
+        self.restyle()
 
     def on_live_episode_end(self) -> None:
         self.training.refresh()
@@ -94,30 +160,45 @@ def build_page(
     ``is_current`` turns False once another page has taken the session over.
     """
     ui.add_css(CSS)
-    ui.dark_mode(True)
     ui.colors(primary=KEEP_COLOR, accent=SWITCH_COLOR, dark=SURFACE, dark_page=PAGE)
-    ui.query("body").style(f"background:{PAGE}")
 
     if session is None:
         session = LabSession()
         ui.context.client.on_delete(session.close)
     ctx = PageContext(session)
+    light = session.settings.light
+    ctx.dark_mode = ui.dark_mode(not light)
+    set_theme(ctx.client, light)
 
-    with (
-        ui.header()
-        .classes("items-center px-4 sm:px-6 py-3 gap-4")
-        .style(f"background:{SURFACE};border-bottom:1px solid rgba(255,255,255,0.08)")
-    ):
+    with ui.header().classes("lab-header items-center px-4 sm:px-6 py-3 gap-4 sm:flex-nowrap"):
         ui.label("🚦").classes("text-2xl")
         with ui.column().classes("gap-0"):
             ui.label("RL Traffic Lab").classes("text-lg font-semibold")
             ui.label("Watch a tabular Q-learning agent learn to run a traffic light").classes(
-                "lab-help"
+                "lab-help max-sm:hidden"
             )
         ui.space()
-        with ui.row().classes("items-center gap-3 sm:flex-nowrap"):
-            ctx.header_info = ui.label().classes("lab-muted text-sm")
+        with ui.row().classes("items-center gap-3 sm:flex-nowrap min-w-0"):
+            ctx.header_info = ui.label().classes("lab-muted text-sm text-right max-sm:hidden")
             ctx.header_badge = ui.badge("idle").classes("text-sm px-3 py-1")
+        with ui.row().classes("items-center gap-1 no-wrap shrink-0"):
+            with (
+                ui.button(on_click=lambda: ctx.look.open(), color=None)
+                .props("flat no-caps dense no-wrap")
+                .classes("px-2")
+                .tooltip("Name, colour and theme")
+            ):
+                ctx.agent_dot = color_dot(SERIES[session.settings.agent_color or 0])
+                ctx.agent_name = ui.label(session.settings.agent_label).classes("ml-2")
+            ctx.theme_btn = (
+                ui.button(
+                    icon="dark_mode" if light else "light_mode",
+                    on_click=lambda: ctx.set_light(not session.settings.light),
+                    color=None,
+                )
+                .props('flat round dense aria-label="Switch between light and dark"')
+                .tooltip("Switch between light and dark")
+            )
 
     with ui.column().classes("w-full px-3 sm:px-6 pb-8 gap-4"):
         with (
@@ -154,6 +235,7 @@ def build_page(
                 ctx.lab = LabPanel(ctx)
             with ui.tab_panel("compare").classes("p-0"):
                 ctx.compare = ComparePanel(ctx)
+    ctx.look = LookDialog(ctx)
     ctx.refresh_header()
 
     def animate() -> None:
@@ -201,12 +283,25 @@ def build_page(
     ui.timer(POLL_INTERVAL, poll)
 
 
+async def read_browser(client: Client) -> dict | None:
+    """What the browser remembers. None if it keeps nothing or does not answer."""
+    try:
+        data = await client.run_javascript(READ_JS, timeout=5.0)
+    except TimeoutError:
+        return None
+    return data if isinstance(data, dict) else None
+
+
 @ui.page("/", title="RL Traffic Lab")
 async def index() -> None:
     client = ui.context.client
     await client.connected()  # the tab id is only known once the browser has connected
     tab, page = client.tab_id or client.id, client.id
-    session = SESSIONS.attach(tab, page, LabSession)
+    data = await read_browser(client)
+    settings = parse_settings(data)
+    session = SESSIONS.attach(tab, page, lambda: LabSession(settings=settings))
+    if data is not None:
+        session.settings = settings  # after a reload: another tab may have changed them
     client.on_delete(lambda: SESSIONS.release(tab, page))
     build_page(session, lambda: SESSIONS.owns(tab, page))
 

@@ -127,7 +127,7 @@ class ReplayPanel:
             with card(
                 "What it had learned",
                 "The preferred action for each pair of queues. Grey = never visited so far, faded "
-                "= few visits, white border = the state at the junction.",
+                "= few visits, thick border = the state at the junction.",
             ).classes("min-w-0"):
                 self.slice = PolicySlice(self.session.agent.encoder, self._on_slice)
                 self.map = ui.echart(charts._base("")).classes("w-full").style("height: 380px")

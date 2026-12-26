@@ -41,6 +41,10 @@ class Scenario(StrEnum):
     BALANCED = "balanced"  # same arrival rate on all four approaches
     UNEVEN = "uneven"  # the main road carries much more traffic
     RUSH_HOUR = "rush_hour"  # demand on the main road peaks in the middle of the episode
+    DRAWN = "drawn"  # demand on both roads follows curves drawn by hand
+
+
+MAX_DRAWN = 4.0  # the highest point of a drawn curve, as a multiple of intensity
 
 
 class TrafficConfig(_Frozen):
@@ -79,6 +83,34 @@ class TrafficConfig(_Frozen):
         description="RUSH_HOUR only: width (std. dev.) of the Gaussian peak as a fraction "
         "of the episode duration.",
     )
+    main_curve: tuple[float, ...] = Field(
+        (0.4, 0.6, 1.3, 2.4, 1.6, 0.8, 0.7, 0.8, 1.6, 2.4, 1.3, 0.6, 0.4),
+        min_length=2,
+        max_length=61,
+        description="DRAWN only: main-road rate over the episode, as multiples of intensity. "
+        "The points are evenly spaced from the start to the end, with straight lines between "
+        "them. The default has two rush hours.",
+    )
+    side_curve: tuple[float, ...] = Field(
+        (0.6,) * 13,
+        min_length=2,
+        max_length=61,
+        description="DRAWN only: the same for the side road.",
+    )
+
+    @field_validator("main_curve", "side_curve")
+    @classmethod
+    def _within_the_drawing(cls, curve: tuple[float, ...]) -> tuple[float, ...]:
+        if not all(0 <= y <= MAX_DRAWN for y in curve):  # also refuses NaN
+            raise ValueError(f"every point must be between 0 and {MAX_DRAWN:g}")
+        return curve
+
+    @field_validator("main_curve")
+    @classmethod
+    def _some_traffic(cls, curve: tuple[float, ...]) -> tuple[float, ...]:
+        if max(curve) == 0:
+            raise ValueError("the main road needs some cars")
+        return curve
 
 
 # --------------------------------------------------------------------------- #

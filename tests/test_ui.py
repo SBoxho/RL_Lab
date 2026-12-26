@@ -13,8 +13,11 @@ from nicegui import ui
 from nicegui.testing.user_simulation import user_simulation
 
 from rl_traffic_lab.config import ExperimentConfig
+from rl_traffic_lab.game import GameResult
 from rl_traffic_lab.ui import app as app_module
 from rl_traffic_lab.ui.session import LabSession
+from rl_traffic_lab.ui.settings import Settings
+from rl_traffic_lab.ui.theme import LIGHT, SERIES
 
 pytestmark = pytest.mark.ui
 
@@ -644,3 +647,120 @@ async def test_the_game_at_other_junctions(contexts, small_cfg):
             ctx.on_config_applied()
         assert not panel.playing and len(panel.buttons) == 1
         assert "not the pedestrians'" in panel.rules.text
+
+
+# ------------------------------------------------------------------ make it yours
+@pytest.fixture
+def stored(monkeypatch) -> list[str]:
+    """Which settings the page wrote to the browser, in order."""
+    keys: list[str] = []
+    real = app_module.remember_js
+
+    def record(settings, changes) -> str:
+        keys.extend(changes)
+        return real(settings, changes)
+
+    monkeypatch.setattr(app_module, "remember_js", record)
+    return keys
+
+
+async def test_name_and_colour_of_the_agent_show_up_everywhere(contexts, stored):
+    async with user_simulation(root=app_module.build_page) as user:
+        await user.open("/")
+        ctx = contexts[0]
+        settings = ctx.session.settings
+        ctx.tournament.race.tick()  # a race that is on its way must not start over
+        race, game = ctx.tournament.race, ctx.game.game
+        with ctx.look.name:
+            ctx.look.open()
+            ctx.look.name.value = "Max-pressure"  # somebody else's name
+            ctx.look._on_name()
+            assert settings.agent_name == "" and ctx.look.name.error
+            ctx.look.name.value = " Speedy "
+            ctx.look._on_name()
+            ctx.look._on_color(4)
+        assert (settings.agent_name, settings.agent_color) == ("Speedy", 4)
+        assert stored == ["agent_name", "agent_color"]
+        assert ctx.agent_name.text == "Speedy"
+        assert ctx.duel.contenders[1].label == "Speedy" and SERIES[4] in ctx.duel.colors
+        assert ctx.tournament.race is race and "Speedy" in ctx.tournament.labels
+        colors = ctx.tournament.colors
+        assert colors["agent"] == SERIES[4] and len(set(colors.values())) == len(colors)
+        assert ctx.game.game is game and ctx.game.names[1].text == "Speedy"
+        assert ctx.game.verdict.text == "Press Start to play against Speedy."
+        ctx.session.run_comparison(2)
+        ctx.lab.refresh_results()
+        assert ctx.lab.chart_wait.options["series"][0]["name"] == "Speedy"
+
+
+async def test_light_theme_translates_charts_and_back(contexts, stored):
+    async with user_simulation(root=app_module.build_page) as user:
+        await user.open("/")
+        ctx = contexts[0]
+        chart = ctx.game.chart
+
+        def tooltip() -> str:
+            return chart.options["tooltip"]["backgroundColor"]
+
+        dark = tooltip()
+        ctx.set_light(True)
+        assert ctx.dark_mode.value is False and tooltip() == LIGHT[dark]
+        ctx.game.refresh_chart()  # new data keeps the theme
+        assert tooltip() == LIGHT[dark]
+        ctx.set_light(False)
+        assert tooltip() == dark and stored == ["light", "light"]
+
+
+async def test_the_next_visit_starts_with_the_same_settings(contexts, tmp_path, small_cfg):
+    cfg = small_cfg.with_updates(traffic={"scenario": "drawn"})
+    settings = Settings(
+        light=True,
+        config=cfg,
+        live_speed=16,
+        game_opponent="run:gone",
+        game_speed=2,
+        game_length=120,
+        game_hidden=True,
+        games=[GameResult(0, "Speedy", "Crossroads", 120, 5.0, 4.0, 80)],
+    )
+    session = LabSession(root=tmp_path, job_backend="thread", settings=settings)
+    async with user_simulation(root=lambda: app_module.build_page(session)) as user:
+        await user.open("/")
+        ctx = contexts[0]
+        assert session.config == cfg and ctx.dark_mode.value is False
+        game = ctx.game
+        assert (game.speed, game.length, game._hidden) == (2, 120, True)
+        assert game.key == "agent"  # the saved run is gone
+        assert ctx.live.speed == 16 and game.table.rows[0]["score"] == 80
+
+        ctx.forget()
+        assert settings == Settings() and game.table.rows == []
+        assert session.config == cfg  # the running experiment stays
+        assert ctx.dark_mode.value is True
+
+
+async def test_drawing_traffic(contexts, stored):
+    async with user_simulation(root=app_module.build_page) as user:
+        await user.open("/")
+        ctx = contexts[0]
+        lab = ctx.lab
+        user.find("Experiment Lab").click()
+        await asyncio.sleep(0.05)
+        assert not lab.drawing.visible
+        lab.inputs[("traffic", "scenario")].set_value("drawn")
+        assert lab.drawing.visible
+        lab._on_draw(0, [0.0, 0.0])
+        assert "needs some cars" in lab.pending.text and not lab.apply_btn.enabled
+        curve = [0.5, 3.0, 0.5]
+        lab._on_draw(0, curve)
+        lab._on_draw(1, [0.0, 0.0])
+        assert "a new traffic drawing" in lab.pending.text
+        assert "About 50 cars" in lab.drawing_note.text  # 2 arms x 0.12/s x 120 s x 1.75
+        with lab.pending:
+            lab.apply()
+        traffic = ctx.session.config.traffic
+        assert traffic.main_curve == tuple(curve) and traffic.side_curve == (0.0, 0.0)
+        assert "config" in stored
+
+        lab.inputs[("sim", "junction")].set_value("pedestrian_crossing")
+        assert not lab.road.visible and len(lab.editor._props["values"]) == 1

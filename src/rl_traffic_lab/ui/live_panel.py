@@ -32,7 +32,7 @@ class LivePanel:
         self.ctx = ctx
         self.session = ctx.session
         self.playing = False
-        self.speed: float = 4
+        self.speed: float = min(SPEEDS, key=lambda x: abs(x - self.session.settings.live_speed))
         self.auto_continue = True
         self._acc = 0.0
         self._last_seq: list[int] = []
@@ -88,7 +88,7 @@ class LivePanel:
                         ui.toggle(
                             SPEEDS,
                             value=self.speed,
-                            on_change=lambda e: setattr(self, "speed", e.value),
+                            on_change=lambda e: self._on_speed(e.value),
                         ).props("dense unelevated toggle-color=primary")
                         ui.label("simulated seconds per real second").classes("lab-help")
                     with ui.row().classes("items-center gap-3 w-full"):
@@ -108,7 +108,7 @@ class LivePanel:
                 with card("Episode"):
                     self.episode_label = ui.label().classes("lab-muted")
                     self.progress = ui.linear_progress(value=0, show_value=False).props(
-                        "rounded color=primary track-color=grey-9"
+                        "rounded color=primary track-color=track"
                     )
                     self.site_toggle = ui.toggle(
                         self._site_options(), value=0, on_change=self._on_site
@@ -151,6 +151,10 @@ class LivePanel:
         self._acc = 0.0
         self.play_btn.props(f"icon={'pause' if self.playing else 'play_arrow'}")
         self.play_btn.text = "Pause" if self.playing else "Play"
+
+    def _on_speed(self, speed: float) -> None:
+        self.speed = speed
+        self.ctx.remember(live_speed=speed)
 
     def step_second(self) -> None:
         self._ensure_running_episode()
@@ -313,7 +317,7 @@ class LivePanel:
         d = live.current_decision
         if d is None:
             self.action_badge.text = "waiting for first decision"
-            self.action_badge.props("color=grey-8")
+            self.action_badge.props("color=quiet")
             self.how_badge.text = ""
             self.how_badge.set_visibility(False)
             self.state_label.text = ""

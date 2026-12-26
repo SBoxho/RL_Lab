@@ -29,8 +29,13 @@ agent learns, why it acts as it does, and how training choices change its behavi
 | **Training** | Fast training in a separate process, with pause, resume and stop. Live learning curve with moving average, greedy evaluations on held-out traffic, ε, explored decisions, TD error, policy changes and states visited. |
 | **Learning replay** | Go back through the training with a slider, from the untrained agent to the newest one, or play it like a film. The junction shows the same second with the same cars at every stage, next to the policy map of that time. |
 | **Policy & decisions** | Heat maps of the greedy action, Q(SWITCH) − Q(KEEP), each Q-value, and visit counts, for every queue combination, green phase and green age. A state inspector, and a decision inspector listing every decision with the arithmetic of its update. |
-| **Experiment Lab** | Choose the junction (plain crossroads, left-turn lanes with a green arrow, a T-junction, a pedestrian crossing, or two linked crossroads) and which cars the agent can see. Edit the hyperparameters, the reward function and its weights (its formula is displayed), the traffic scenario and the signal timing, or load a preset. Evaluate the agent against the baselines on matched seeds, and save the run. |
+| **Experiment Lab** | Choose the junction (plain crossroads, left-turn lanes with a green arrow, a T-junction, a pedestrian crossing, or two linked crossroads) and which cars the agent can see. Edit the hyperparameters, the reward function and its weights (its formula is displayed), the traffic scenario and the signal timing, or load a preset. Draw your own rush hour with the mouse, one curve per road. Evaluate the agent against the baselines on matched seeds, and save the run. |
 | **Compare runs** | Overlay the learning curves and the evaluation results of saved runs. |
+
+**Make it yours:** give your agent a name and a colour, which it keeps in every race and chart and
+in its saved runs. Switch between a dark and a light theme, where the junctions turn from night to
+day. Your choices, the experiment settings, your traffic drawing and your games are still there on
+your next visit. They are stored in your browser only, and one button forgets them all.
 
 ![Side by side: after 10 minutes of the same uneven traffic, 34 cars wait at the untrained agent's junction and 1 at the trained agent's](docs/images/side-by-side.jpg)
 
@@ -42,6 +47,10 @@ day for the untrained agent: on average it makes cars wait 13.7 s instead of 33.
 ![Championship: the ranking after 20 rounds, and how the averages settled](docs/images/championship.jpg)
 
 ![You vs. agent: the same cars at your junction (left) and at the agent's, with the score so far](docs/images/you-vs-agent.jpg)
+
+![Light theme: a game against an agent called Speedy, with its own colour](docs/images/light-theme.jpg)
+
+![Draw your own rush hour: one curve per road, in cars per minute](docs/images/draw-traffic.jpg)
 
 ![Training tab: learning curve with greedy evaluations](docs/images/training.jpg)
 
@@ -116,7 +125,8 @@ comparison and a reward-design experiment.
   * constant-time-gap car following, which gives a saturation flow of about one car every 2 s;
   * a yellow dilemma zone;
   * an all-red phase that lasts until the box (and the zebra crossing) is clear;
-  * reproducible Bernoulli arrivals for *balanced*, *uneven* and *rush-hour* scenarios.
+  * reproducible Bernoulli arrivals for *balanced*, *uneven* and *rush-hour* scenarios, and for
+    traffic that you draw.
 * **Safety first:** the agent can only ask to **KEEP** or **SWITCH**. The signal controller
   enforces the minimum green, yellow and all-red times, and two conflicting greens are
   impossible by construction. An optional maximum green time ends a green that lasts too long.

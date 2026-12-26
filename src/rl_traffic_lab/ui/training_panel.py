@@ -52,7 +52,7 @@ class TrainingPanel:
                 ui.space()
                 self.status = ui.label().classes("lab-muted")
             self.progress = ui.linear_progress(value=0, show_value=False).props(
-                "rounded color=primary track-color=grey-9 size=8px"
+                "rounded color=primary track-color=track size=8px"
             )
             with ui.row().classes("gap-8 mt-2"):
                 self.k_episodes = kpi("Episodes trained")

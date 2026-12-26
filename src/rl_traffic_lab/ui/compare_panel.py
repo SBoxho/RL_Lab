@@ -9,7 +9,7 @@ from nicegui import ui
 from rl_traffic_lab.experiments import comparison_summary, list_runs, load_run, run_overview
 from rl_traffic_lab.ui import charts
 from rl_traffic_lab.ui.components import card, set_echart
-from rl_traffic_lab.ui.theme import CONTROLLER_COLORS, SERIES
+from rl_traffic_lab.ui.theme import CONTROLLER_COLORS, INK_2, SERIES
 
 if TYPE_CHECKING:
     from rl_traffic_lab.ui.app import PageContext
@@ -41,6 +41,7 @@ class ComparePanel:
                 {"name": c, "label": label, "field": c, "align": "left", "sortable": True}
                 for c, label in [
                     ("run", "Run"),
+                    ("agent", "Agent's name"),
                     ("scenario", "Traffic"),
                     ("reward", "Reward"),
                     ("sees", "Agent sees"),
@@ -64,7 +65,7 @@ class ComparePanel:
                     pagination=10,
                     on_select=lambda _: self.refresh_charts(),
                 )
-                .props("dense flat dark")
+                .props("dense flat")
                 .classes("w-full")
             )
         with (
@@ -162,11 +163,11 @@ def _runs_bars(values: dict[str, dict[str, float]], y_name: str) -> dict:
     opt["xAxis"] = {
         "type": "category",
         "data": [n[16:] or n for n in run_names],
-        "axisLabel": {"color": "#9c9c9c", "interval": 0, "rotate": 12},
+        "axisLabel": {"color": INK_2, "interval": 0, "rotate": 12},
     }
     opt["yAxis"] |= {"scale": False, "min": 0}
     charts.make_room_for_controller_legend(opt)
-    opt["tooltip"] = {"trigger": "axis", "axisPointer": {"type": "shadow"}}
+    opt["tooltip"] |= {"axisPointer": {"type": "shadow"}}
     for i, (controller, per) in enumerate(values.items()):
         opt["series"].append(
             {

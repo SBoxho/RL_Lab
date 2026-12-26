@@ -10,6 +10,7 @@ from nicegui import ui
 from rl_traffic_lab.ui import charts
 from rl_traffic_lab.ui.components import card, q_bars_html, set_echart, td_update_text
 from rl_traffic_lab.ui.policy_slice import PolicySlice
+from rl_traffic_lab.ui.theme import KEEP_COLOR, NEUTRAL, SWITCH_COLOR, css
 
 if TYPE_CHECKING:
     from rl_traffic_lab.ui.app import PageContext
@@ -41,7 +42,7 @@ class PolicyPanel:
                 with self.slice.row:
                     self.follow_switch = ui.switch(
                         "Follow live state", value=True, on_change=self._on_follow
-                    ).tooltip("Show the phase/age of the state the live agent is in (white border)")
+                    ).tooltip("Show the phase/age of the state the live agent is in (thick border)")
                 self.view_toggle = ui.toggle(
                     charts.POLICY_VIEWS, value="policy", on_change=self._on_view
                 ).props("dense unelevated no-caps toggle-color=primary")
@@ -92,7 +93,7 @@ class PolicyPanel:
                         pagination=12,
                         on_select=self._on_select,
                     )
-                    .props("dense flat dark")
+                    .props("dense flat")
                     .classes("w-full")
                 )
                 with ui.column().classes("gap-2 min-w-0"):
@@ -260,10 +261,10 @@ class PolicyPanel:
 
 
 LEGENDS = {
-    "policy": '<span style="color:#338ced">■</span> KEEP &nbsp; '
-    '<span style="color:#e76624">■</span> SWITCH &nbsp; '
-    '<span style="color:#383838">■</span> never visited &nbsp;·&nbsp; '
-    "white border = the live agent's current state",
+    "policy": f'<span style="color:{css(KEEP_COLOR)}">■</span> KEEP &nbsp; '
+    f'<span style="color:{css(SWITCH_COLOR)}">■</span> SWITCH &nbsp; '
+    f'<span style="color:{css(NEUTRAL)}">■</span> never visited &nbsp;·&nbsp; '
+    "thick border = the live agent's current state",
     "advantage": "Blue: KEEP expected to be better · orange: SWITCH expected to be better · "
     "grey: indifferent. Numbers are Q(SWITCH) − Q(KEEP).",
     "q_keep": "Expected discounted reward if the agent keeps the current green.",

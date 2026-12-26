@@ -9,17 +9,19 @@ from nicegui import ui
 from rl_traffic_lab.config import Sight, SimConfig
 from rl_traffic_lab.game import Agreement, Game, GameResult
 from rl_traffic_lab.ui import charts
-from rl_traffic_lab.ui.components import card, kpi, set_echart
+from rl_traffic_lab.ui.components import card, color_dot, kpi, set_echart
 from rl_traffic_lab.ui.contenders import (
     AGENT,
     UNTRAINED,
     Contender,
     contender_options,
     make_contender,
+    relabel,
 )
 from rl_traffic_lab.ui.intersection_view import IntersectionView
 from rl_traffic_lab.ui.live_panel import FRAME_INTERVAL
-from rl_traffic_lab.ui.theme import SIDE_COLORS
+from rl_traffic_lab.ui.settings import DEFAULT_AGENT_NAME
+from rl_traffic_lab.ui.theme import css, side_colors
 
 if TYPE_CHECKING:
     from rl_traffic_lab.ui.app import PageContext
@@ -75,13 +77,16 @@ class GamePanel:
         self.ctx = ctx
         self.session = ctx.session
         self.playing = False
-        self.speed = 4
-        self.length = 300
+        settings = self.session.settings
+        self.speed = settings.game_speed if settings.game_speed in GAME_SPEEDS else 4
+        self.length = settings.game_length if settings.game_length in LENGTHS else 300
         self.traffic = 0
-        self.key = AGENT
+        self.key = settings.game_opponent  # a saved run may be gone since the last visit
+        if self.key not in contender_options(self.session):
+            self.key = AGENT
         self._acc = 0.0
         self._frames = 0
-        self._hidden = False  # the opponent's side, while the game is running
+        self._hidden = settings.game_hidden  # the opponent's side, while the game is running
         self._seen_decisions: list[list[int]] = [[], []]
         self._build()
         self.reset()
@@ -92,12 +97,13 @@ class GamePanel:
     # ------------------------------------------------------------------ layout
     def _build(self) -> None:
         sim = self.session.config.sim
+        options = contender_options(self.session)
         with card("You run the lights"):
             self.rules = ui.label().classes("lab-help")
             with ui.row().classes("items-center gap-3 w-full"):
                 self.select = (
                     ui.select(
-                        contender_options(self.session),
+                        options,
                         label="Your opponent",
                         value=self.key,
                         on_change=lambda e: self._on_select(e.value),
@@ -110,14 +116,16 @@ class GamePanel:
                     ui.toggle(
                         GAME_SPEEDS,
                         value=self.speed,
-                        on_change=lambda e: setattr(self, "speed", e.value),
+                        on_change=lambda e: self._on_speed(e.value),
                     ).props("dense unelevated toggle-color=primary")
                 with ui.row().classes("items-center gap-2"):
                     ui.label("Length").classes("lab-muted")
                     self.length_toggle = ui.toggle(
                         LENGTHS, value=self.length, on_change=lambda e: self._on_length(e.value)
                     ).props("dense unelevated no-caps toggle-color=primary")
-                ui.switch("Hide the opponent until the end", on_change=self._on_hide)
+                ui.switch(
+                    "Hide the opponent until the end", value=self._hidden, on_change=self._on_hide
+                )
         with card().classes("lab-arena mt-4 p-3"):
             with ui.row().classes("items-center gap-x-4 gap-y-1 w-full"):
                 self.play_btn = ui.button(
@@ -134,9 +142,11 @@ class GamePanel:
                     "flat no-caps"
                 ).tooltip("Start over with another set of cars")
             self.progress = ui.linear_progress(value=0, show_value=False).props(
-                "rounded color=primary track-color=grey-9"
+                "rounded color=primary track-color=track"
             )
         with ui.element("div").classes("lab-grid lab-grid-half mt-4"):
+            self.colors = side_colors()
+            self.dots: list[ui.element] = []
             self.names: list[ui.label] = []
             self.views: list[IntersectionView] = []
             self.kpis: list[dict[str, ui.label]] = []
@@ -144,10 +154,7 @@ class GamePanel:
             for i in range(2):
                 with card().classes("p-3 min-w-0"):
                     with ui.row().classes("items-center gap-2 w-full no-wrap"):
-                        ui.element("span").style(
-                            f"width:12px;height:12px;border-radius:3px;background:{SIDE_COLORS[i]};"
-                            "flex:none"
-                        )
+                        self.dots.append(color_dot(self.colors[i]))
                         self.names.append(ui.label().classes("text-sm truncate"))
                     if i == 1:
                         self.cover = ui.label(
@@ -180,7 +187,7 @@ class GamePanel:
             with card(
                 "Your games",
                 "100 points mean exactly as good as your opponent. With 200, your cars waited half "
-                "as long. The newest eight are listed.",
+                "as long. The newest eight are listed, also those from earlier visits.",
             ):
                 columns = [
                     ("score", "Score", "right"),
@@ -201,7 +208,7 @@ class GamePanel:
                         row_key="id",
                         pagination=8,
                     )
-                    .props("dense flat dark hide-pagination wrap-cells")
+                    .props("dense flat hide-pagination wrap-cells")
                     .classes("w-full")
                 )
 
@@ -273,14 +280,21 @@ class GamePanel:
     def _on_select(self, key: str) -> None:
         if key != self.key:
             self.key = key
+            self.ctx.remember(game_opponent=key)
             self.reset()
+
+    def _on_speed(self, speed: int) -> None:
+        self.speed = speed
+        self.ctx.remember(game_speed=speed)
 
     def _on_length(self, length: int) -> None:
         self.length = length
+        self.ctx.remember(game_length=length)
         self.reset()
 
     def _on_hide(self, e) -> None:
         self._hidden = bool(e.value)
+        self.ctx.remember(game_hidden=self._hidden)
         self._refresh_cover()
         self.refresh_chart()
 
@@ -303,7 +317,7 @@ class GamePanel:
         self.agreement: Agreement | None = None
         self._seen_decisions = [list(side.decisions) for side in self.game.sides]
         self.names[0].text = "You"
-        self.names[1].text = self.contender.label
+        self._refresh_look()
         self.note.text = self.contender.note
         self.rules.text = rules_text(cfg.sim, self.contender)
         self._build_controls()
@@ -311,14 +325,31 @@ class GamePanel:
         self.show(reset=True)
         self.refresh_chart()
 
+    def restyle(self) -> None:
+        """Your agent has another name or colour. The game goes on."""
+        self.contender = relabel(self.session, self.contender)
+        self._refresh_look()
+        self._refresh_options()
+        self.show(reset=True)
+        self.refresh_chart()
+
+    def _refresh_look(self) -> None:
+        self.names[1].text = self.contender.label
+        self.colors = side_colors((None, self.contender.color))
+        for dot, color in zip(self.dots, self.colors, strict=True):
+            dot.style(f"background:{css(color)}")
+
     def on_show(self) -> None:
         """The tab was opened: its canvases are new, and runs may have been saved meanwhile."""
+        self._refresh_options()
+        self.sync()
+        self.show(reset=True)
+
+    def _refresh_options(self) -> None:
         options = contender_options(self.session)
         options.setdefault(self.contender.key, self.contender.label)
         if options != self.select.options:
-            self.select.set_options(options)
-        self.sync()
-        self.show(reset=True)
+            self.select.set_options(options, value=self.key)
 
     def sync(self) -> None:
         """Follow the session's agent: a new one always, a better trained one before the start."""
@@ -352,7 +383,7 @@ class GamePanel:
             label += f" ({self.contender.episodes} episodes)"
         scenario = cfg.traffic.scenario.value.replace("_", " ")
         place = f"{cfg.sim.layout.title}, {scenario} traffic"
-        self.session.games.append(GameResult.of(self.game, label, place))
+        self.ctx.add_game(GameResult.of(self.game, label, place))
         self._set_playing(False)
         self.show(sim_seconds=1, duration_ms=250)
         self.refresh_chart()
@@ -410,8 +441,8 @@ class GamePanel:
             text = agreement_text(self.agreement, self.contender)
         elif self.contender.episodes == 0 and self.key != UNTRAINED:
             text = (
-                "Your agent has not been trained yet, so it switches at random. Train it in the "
-                "Training tab for a real opponent."
+                f"{self.contender.label} has not been trained yet, so it switches at random. "
+                "Train it in the Training tab for a real opponent."
             )
         else:
             text = f"Traffic #{game.traffic + 1} · t = {game.time} / {game.duration} s"
@@ -427,7 +458,7 @@ class GamePanel:
                 ["You", self.contender.label][:shown],
                 self.game.duration,
                 "Minutes",
-                colors=SIDE_COLORS[:shown],
+                colors=self.colors[:shown],
                 scale=1 / 60,
                 digits=1,
             ),
@@ -458,9 +489,8 @@ def wait_text(car_seconds: int) -> str:
 
 def opponent_name(contender: Contender) -> str:
     """The opponent in the middle of a sentence."""
-    return {AGENT: "your agent", UNTRAINED: "the untrained agent"}.get(
-        contender.key, contender.label
-    )
+    usual = {DEFAULT_AGENT_NAME: "your agent", "Untrained agent": "the untrained agent"}
+    return usual.get(contender.label, contender.label)
 
 
 def rules_text(sim: SimConfig, contender: Contender) -> str:

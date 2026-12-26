@@ -214,3 +214,32 @@ def test_zero_traffic_metrics(cfg):
         pass
     m = env.episode_metrics()
     assert m.throughput == 0 and m.mean_queue == 0 and m.total_reward == 0
+
+
+# ------------------------------------------------------------------ traffic drawn by hand
+def drawn(**curves) -> TrafficConfig:
+    return TrafficConfig(scenario=Scenario.DRAWN, intensity=0.1, **curves)
+
+
+def test_drawn_traffic_follows_both_curves():
+    rates = arrival_rates(drawn(main_curve=(0, 2, 1), side_curve=(1, 1)), 601, CROSSROADS)
+    main = [i for i, lane in enumerate(CROSSROADS.lanes) if lane.main]
+    side = [i for i, lane in enumerate(CROSSROADS.lanes) if not lane.main]
+    assert np.allclose(rates[[0, 150, 300, 450, 600]][:, main], [[0], [0.1], [0.2], [0.15], [0.1]])
+    assert np.allclose(rates[:, side], 0.1)
+
+
+@pytest.mark.parametrize(
+    "curves",
+    [
+        {"main_curve": (1,)},
+        {"main_curve": (0, 0, 0)},
+        {"main_curve": (1, 4.1)},
+        {"side_curve": (-0.1, 1)},
+        {"side_curve": (float("nan"), 1)},
+        {"side_curve": (1,) * 62},
+    ],
+)
+def test_impossible_drawings_are_refused(curves):
+    with pytest.raises(ValueError):
+        drawn(**curves)

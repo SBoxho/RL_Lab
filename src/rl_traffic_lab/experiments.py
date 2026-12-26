@@ -122,6 +122,15 @@ class LoadedRun:
     def name(self) -> str:
         return self.path.name
 
+    @property
+    def agent_name(self) -> str:
+        """The name its owner gave the agent ("" if it has none)."""
+        return agent_look(self.meta)[0]
+
+    @property
+    def agent_color(self) -> int | None:
+        return agent_look(self.meta)[1]
+
     def load_agent(self) -> QLearningAgent:
         return QLearningAgent.load(self.path / "agent.npz")
 
@@ -129,6 +138,26 @@ class LoadedRun:
         """Earlier stages of the agent. Empty for runs from before they were kept."""
         path = self.path / "checkpoints.npz"
         return load_checkpoints(path) if path.exists() else []
+
+
+def agent_look(meta: dict) -> tuple[str, int | None]:
+    """The agent's own name and colour slot (0 to 7) from meta.json. Older runs have neither."""
+    look = meta.get("agent")
+    look = look if isinstance(look, dict) else {}
+    name, color = look.get("name"), look.get("color")
+    return (
+        name if isinstance(name, str) else "",
+        color if type(color) is int and 0 <= color <= 7 else None,
+    )
+
+
+def read_meta(path: str | Path) -> dict:
+    """meta.json of a run folder, or {} if it cannot be read."""
+    try:
+        meta = json.loads((Path(path) / "meta.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return meta if isinstance(meta, dict) else {}
 
 
 def load_run(path: str | Path) -> LoadedRun:
@@ -190,6 +219,7 @@ def run_overview(run: LoadedRun) -> dict:
     row = {
         "run": run.name,
         "name": cfg.name,
+        "agent": run.agent_name,
         "scenario": str(cfg.traffic.scenario),
         "intensity": cfg.traffic.intensity,
         "reward": str(cfg.reward.kind),

@@ -53,6 +53,11 @@ def arrival_rates(traffic: TrafficConfig, duration: int, junction: Junction) -> 
         centre, width = duration / 2.0, traffic.rush_peak_width * duration
         peak = np.exp(-0.5 * ((t - centre) / width) ** 2)
         rates[:, main] = base * (1.0 + (traffic.rush_peak_multiplier - 1.0) * peak)[:, None]
+    elif traffic.scenario is Scenario.DRAWN:
+        t = np.linspace(0.0, 1.0, duration)
+        for lanes, curve in ((main, traffic.main_curve), (~main, traffic.side_curve)):
+            level = np.interp(t, np.linspace(0.0, 1.0, len(curve)), curve)
+            rates[:, lanes] = base * level[:, None]
     rates = np.clip(rates * share, 0.0, 1.0)
     if junction.crossings:
         walkers = np.full((duration, len(junction.crossings)), traffic.pedestrian_rate)
