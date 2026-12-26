@@ -503,3 +503,30 @@ def overlay_chart(
             series["symbolSize"] = 7
         opt["series"].append(series)
     return opt
+
+
+def race_chart(
+    curves: dict[str, tuple[list[int], list[float]]],
+    colors: dict[str, str],
+    rule: tuple[str, float, str],
+    episodes: int,
+    *,
+    ceiling: float,
+    markers: bool,
+) -> dict:
+    """The learning curves of a race on fixed axes, with a rule (name, wait, colour) as the goal.
+
+    One traffic jam can be twenty times as long as a normal wait. The axis therefore ends at
+    ``ceiling``, and a line that leaves the chart keeps its true values.
+    """
+    opt = overlay_chart(curves, "Seconds", colors, x_name="Training episodes", markers=markers)
+    name, wait, color = rule
+    opt["series"].append(_line(name, [0, episodes], [wait, wait], color, dashed=True))
+    opt["xAxis"] |= {"min": 0, "max": episodes}
+    too_high = any(y > ceiling for _, ys in curves.values() for y in ys)
+    # None and not left out: ECharts would keep the limit of the options before.
+    top = 5 * math.ceil(ceiling / 5) if too_high else None
+    opt["yAxis"] |= {"min": 0, "max": top, "scale": False}
+    opt["legend"] |= {"left": 8, "type": "scroll"}
+    opt["grid"]["top"] = 56
+    return opt

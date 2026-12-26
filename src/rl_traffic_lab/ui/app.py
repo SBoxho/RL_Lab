@@ -23,6 +23,7 @@ from rl_traffic_lab.ui.lab_panel import LabPanel
 from rl_traffic_lab.ui.live_panel import FRAME_INTERVAL, LivePanel
 from rl_traffic_lab.ui.look_dialog import LookDialog
 from rl_traffic_lab.ui.policy_panel import PolicyPanel
+from rl_traffic_lab.ui.race_panel import RacePanel
 from rl_traffic_lab.ui.replay_panel import ReplayPanel
 from rl_traffic_lab.ui.session import LabSession
 from rl_traffic_lab.ui.settings import (
@@ -56,6 +57,7 @@ class PageContext:
         self.tournament: TournamentPanel
         self.game: GamePanel
         self.training: TrainingPanel
+        self.race: RacePanel
         self.replay: ReplayPanel
         self.policy: PolicyPanel
         self.lab: LabPanel
@@ -123,6 +125,7 @@ class PageContext:
         self.live.sync_mode()
         self.lab.sync_from_session()
         self.policy.sync_bins()
+        self.race.sync()
         self.refresh_all()
         look = self.session.settings  # a loaded run brings its own name and colour
         self.remember(
@@ -211,6 +214,7 @@ def build_page(
             ui.tab("tournament", label="Tournament", icon="emoji_events")
             ui.tab("game", label="You vs. agent", icon="sports_esports")
             ui.tab("training", label="Training", icon="show_chart")
+            ui.tab("race", label="Learning race", icon="flag")
             ui.tab("replay", label="Learning replay", icon="history")
             ui.tab("policy", label="Policy & decisions", icon="grid_view")
             ui.tab("lab", label="Experiment Lab", icon="science")
@@ -226,6 +230,8 @@ def build_page(
                 ctx.game = GamePanel(ctx)
             with ui.tab_panel("training").classes("p-0"):
                 ctx.training = TrainingPanel(ctx)
+            with ui.tab_panel("race").classes("p-0"):
+                ctx.race = RacePanel(ctx)
             with ui.tab_panel("replay").classes("p-0"):
                 ctx.replay = ReplayPanel(ctx)
             with ui.tab_panel("policy").classes("p-0"):
@@ -254,6 +260,7 @@ def build_page(
         if not is_current():
             return
         ctx.training.on_poll()
+        ctx.race.on_poll(visible=tabs.value == "race")
         if tabs.value == "policy":
             ctx.policy.refresh()
         elif tabs.value == "duel":
@@ -275,6 +282,8 @@ def build_page(
             ctx.tournament.on_show()
         elif e.value == "game":
             ctx.game.on_show()
+        elif e.value == "race":
+            ctx.race.refresh()
         elif e.value == "replay":
             ctx.replay.on_show()
 

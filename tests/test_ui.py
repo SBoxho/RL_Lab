@@ -764,3 +764,104 @@ async def test_drawing_traffic(contexts, stored):
 
         lab.inputs[("sim", "junction")].set_value("pedestrian_crossing")
         assert not lab.road.visible and len(lab.editor._props["values"]) == 1
+
+
+# ------------------------------------------------------------------ learning race
+async def until(condition, seconds: float = 20) -> None:
+    for _ in range(int(seconds / 0.05)):
+        if condition():
+            return
+        await asyncio.sleep(0.05)
+    raise AssertionError("it did not happen in time")
+
+
+async def test_a_learning_race_from_start_to_adoption(contexts):
+    async with user_simulation(root=app_module.build_page) as user:
+        await user.open("/")
+        ctx = contexts[0]
+        panel, mine = ctx.race, ctx.session.agent
+        user.find("Learning race").click()
+        await until(lambda: panel.start_btn.visible)
+        assert not panel.track_card.visible and panel.episodes.value == 4
+        panel.slow_switch.set_value(False)
+        user.find("Start race").click()
+        await until(lambda: panel.race is not None and panel.race.exam is not None)
+        assert panel.episodes.value == 10 and ctx.session.agent is mine  # yours is not involved
+        await until(lambda: panel.final_card.visible and "best agent" in panel.final_verdict.text)
+        race = panel.race
+        assert "after 10 of 10 episodes" in panel.verdict.text
+        names = [s["name"] for s in panel.chart.options["series"]]
+        assert names == [*(e.racer.name for e in race.entries), "Max-pressure"]
+        assert not panel.stop_btn.visible and not panel.pause_btn.visible
+
+        panel.watch_again()  # nothing gives the end away before it is reached
+        assert panel.head == 0 and not panel.final_card.visible and panel.slow_switch.value
+        assert "equally" in panel.verdict.text
+        assert all(len(s["data"]) == 1 for s in panel.chart.options["series"][:-1])
+        panel.toggle_pause()
+        head = panel.head
+        await asyncio.sleep(0.6)
+        assert panel.head == head
+        panel.toggle_pause()
+        await until(lambda: panel.head > head)
+
+        with panel.setup:
+            panel.adopt(race.entries[0])
+        assert ctx.session.agent.episodes_trained == 10
+        assert ctx.session.config == race.entries[0].config
+        assert panel.race is race and panel.hint.text == ""
+
+
+async def test_a_race_can_be_changed_and_a_second_visit_finds_it(contexts, sessions):
+    async with user_simulation(root=app_module.build_page) as user:
+        await user.open("/")
+        panel = contexts[0].race
+        user.find("Learning race").click()
+        await until(lambda: panel.start_btn.visible)
+        with panel.setup:
+            panel.add()
+            assert len(panel.racers) == 4 and not panel.add_btn.enabled
+            assert panel.lineup.value == "Your own line-up" and len(set(panel.slots)) == 4
+            panel.remove(0)
+            panel.remove(0)
+            panel.remove(0)  # two always stay
+        assert len(panel.racers) == 2
+        await user.should_see("Change this agent")
+        slots = list(panel.slots)
+        user.find("Start race").click()
+        await until(lambda: panel.race is not None and panel.race.exam is not None)
+        panel.lineup.set_value("How much should an agent explore?")
+        assert len(panel.racers) == 3 and "next race" in panel.hint.text
+        assert [e.slot for e in panel.race.entries] == slots
+
+    session = sessions[0]
+    async with user_simulation(root=lambda: app_module.build_page(session)) as user:
+        await user.open("/")
+        again = contexts[1].race
+        assert again.race is session.learning_race and again.head == 10
+        assert again.slots == slots and again.lineup.value == "Your own line-up"
+
+
+async def test_impossible_settings_of_a_racer_are_explained(contexts):
+    async with user_simulation(root=app_module.build_page) as user:
+        await user.open("/")
+        panel = contexts[0].race
+        user.find("Learning race").click()
+        await until(lambda: panel.start_btn.visible)
+        with panel.setup:
+            panel.edit(0)
+        await user.should_see("Change this agent")
+        end = next(iter(user.find("Exploration at the end").elements))
+        start = next(iter(user.find("Exploration at the start").elements))
+        start.set_value(0.1)
+        end.set_value(0.5)
+        user.find(kind=ui.button, content="Use these settings").click()
+        await user.should_see("Exploration can only go down")
+        end.set_value(None)
+        user.find(kind=ui.button, content="Use these settings").click()
+        await user.should_see("Please fill in every number.")
+        end.set_value(0.05)
+        user.find(kind=ui.button, content="Use these settings").click()
+        await asyncio.sleep(0.1)
+        assert panel.racers[0].agent["epsilon_start"] == 0.1
+        assert panel.lineup.value == "Your own line-up"

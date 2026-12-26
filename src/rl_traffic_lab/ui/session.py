@@ -15,6 +15,7 @@ so the agent only ever keeps whole episodes and a run stays reproducible.
 from __future__ import annotations
 
 from collections import deque
+from collections.abc import Sequence
 from contextlib import suppress
 from dataclasses import dataclass, field
 from enum import StrEnum
@@ -34,6 +35,7 @@ from rl_traffic_lab.sim.arrivals import Stream, make_rng
 from rl_traffic_lab.sim.env import ACTION_NAMES, Observation, StepResult
 from rl_traffic_lab.sim.network import NetworkTick, RoadNetwork
 from rl_traffic_lab.training import EpisodeSummary, make_agent
+from rl_traffic_lab.ui.learning_race import Entry, LearningRace, Racer
 from rl_traffic_lab.ui.settings import Settings
 from rl_traffic_lab.ui.worker import TrainingJob
 
@@ -367,6 +369,7 @@ class LabSession:
         self.decisions: deque[LiveDecision] = deque(maxlen=400)
         self.job: TrainingJob | None = None
         self.job_error: str | None = None
+        self.learning_race: LearningRace | None = None  # it has agents of its own
         self.agent_version = 0  # bumps whenever the Q-table changes
         self.history_version = 0  # bumps whenever history/evals change
         self._decision_seq = 0
@@ -475,6 +478,43 @@ class LabSession:
         self.history_version += 1
         self.live.reset_episode()
 
+    # ------------------------------------------------------------------ learning race
+    def start_learning_race(
+        self, racers: Sequence[Racer], episodes: int, slots: Sequence[int] | None = None
+    ) -> LearningRace:
+        """A new race around the current configuration. Not started yet; the last one is gone."""
+        race = LearningRace(self.config, racers, episodes, slots=slots, backend=self.job_backend)
+        if self.learning_race is not None:
+            self.learning_race.close()
+        self.learning_race = race
+        return race
+
+    def adopt_racer(self, entry: Entry) -> None:
+        """A racer becomes your agent, with its settings and everything it has been through."""
+        self.apply_config(entry.config)
+        self.live.set_mode(Mode.GREEDY)
+        self.agent.load_snapshot(entry.agent.snapshot())
+        self.history = [row | {"source": "race"} for row in entry.history]
+        self.evals = list(entry.evals)
+        self.checkpoints = list(entry.checkpoints)
+        self.agent_version += 1
+        self.history_version += 1
+        self.live.reset_episode()
+
+    def save_racer(self, entry: Entry) -> Path:
+        """Save one racer as a run of its own. Your agent is not involved."""
+        luck = entry.racer.luck
+        return save_run(
+            entry.config,
+            entry.agent,
+            entry.history,
+            entry.evals,
+            root=self.root,
+            notes=f"Learning race. It explored with coin flips no. {luck}, not 0." if luck else "",
+            extra_meta={"agent": {"name": entry.racer.name, "color": entry.slot}},
+            checkpoints=entry.checkpoints,
+        )
+
     # ------------------------------------------------------------------ fast training
     @property
     def training(self) -> bool:
@@ -579,3 +619,5 @@ class LabSession:
 
     def close(self) -> None:
         self.stop_training()
+        if self.learning_race is not None:
+            self.learning_race.close()
