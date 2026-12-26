@@ -44,6 +44,13 @@ STEPS = [
         "training",
     ),
     Step(
+        "race",
+        "Learning race: who learns best?",
+        "Choose a question above, then press Start race. Several agents with different settings "
+        "learn at the same time, and you see whose cars wait less.",
+        "race",
+    ),
+    Step(
         "game",
         "You vs. agent: play yourself",
         "Run the lights with your own hands. You and the agent get exactly the same cars, and "
@@ -60,8 +67,8 @@ STEPS = [
     Step(
         "live",
         "That was the tour",
-        "The other tabs let controllers race, replay how the agent learned and compare saved "
-        "runs. This button starts the tour again.",
+        "The other tabs put controllers on the same cars, replay how the agent learned and "
+        "compare saved runs. This button starts the tour again.",
         "help",
     ),
 ]

@@ -317,6 +317,28 @@ one difference may look clear by chance. At a pedestrian crossing the places onl
 waits, so the pedestrians' wait is shown next to them. The rounds run in a thread, one at a time, so
 the ranking can be watched while it settles and stopped at any point.
 
+**Learning race** (`ui/learning_race.py`). Every racer is an ordinary training job in a process of its
+own, so an agent learns in a race exactly what it would learn alone. All racers share the training
+traffic, the junction and the number of episodes. A racer changes how it learns, its reward, or only
+the random stream it explores with (the "twins", which show how much is luck).
+
+* *What is compared.* Total rewards mean different things under different reward functions, and
+  training episodes punish whoever explores more. The race therefore goes by the mean wait in test
+  drives: 5 evaluation episodes, about 20 times during the training, without exploring. All agents
+  start from the same measured point, the untrained agent.
+* *Watching.* Processes do not run equally fast, and 300 episodes take only about 10 seconds. The page
+  shows everybody at the same episode, never beyond the slowest, and by default slowly enough to
+  follow. This only delays what is shown: nothing is interpolated, and the result stays hidden until
+  the picture has reached it.
+* *The final* is a championship (see above) of the trained agents and max-pressure over
+  `eval_episodes` rounds. The first five rounds are the traffic of the test drives. The agents never
+  learn from it, and no version is chosen by it. The verdict compares the other agents and the rule
+  with the best agent, round by round. The interval covers the luck of the traffic, but each setting
+  is trained only once, so one race does not prove that a setting is better. The page says so.
+
+The chart ends at 2.5 times the starting wait (rounded up), because one traffic jam would flatten all
+other lines. A line that leaves it keeps its true values, and the text below names the longest wait.
+
 **You vs. agent** (`game.py`) is a race of two in which a person is one of the controllers. The
 `ManualController` implements the same protocol as all others and is asked at the same decision
 points, so minimum green, yellow and all-red hold for a person too, and nobody can react faster than
@@ -335,7 +357,8 @@ The browser sends keys only while a game is running. The listener catches them b
 so that Space neither scrolls nor presses the focused button.
 
 **What is remembered** (`ui/settings.py`): the agent's name and colour, the theme, the applied
-configuration, the playback settings and the last 50 games. The browser keeps them in its
+configuration, the playback settings, whether advanced settings are shown, whether the tour was
+taken or declined, and the last 50 games. The browser keeps them in its
 localStorage, so the server stores nothing about its visitors. The page reads them once, before it
 is built. Each change writes only the fields that changed, and games are appended in the browser,
 so two open tabs do not undo each other. Whatever is damaged or no longer valid falls back to its
@@ -373,6 +396,16 @@ looks at the page's theme on every frame.
 controllers look the same in a chart. The light and dark palettes were both checked for
 colour-vision deficiency in their default order. The order that results from a swap was not, so the
 names always stand next to the colours.
+
+**Basic and advanced settings.** `lab_panel.BASIC` lists the fields that are always visible. The others
+are hidden, not removed, so the draft and its validation do not depend on the switch. A hidden setting
+never matters silently: the panel names each one that differs from its default, and an error in a
+hidden field says how to reach it.
+
+**Guided tour** (`ui/tour.py`, `ui/tour.js`). The steps are a list of tab, title, text and target.
+Python opens the tab and sets the text. The browser finds the element marked `data-tour=<target>`,
+frames it and puts the card where it covers least of it. The tour only opens tabs; it never trains,
+plays or changes the experiment.
 
 ## Reproducibility
 
@@ -427,6 +460,9 @@ of the mean, because the number of episodes or seeds is small.
   light counterpart.
 * **Game** (`test_game.py`): a person cannot switch earlier than a controller could, requests wait
   or are withdrawn, copying the opponent is an exact tie, and the score never hides who won.
+* **Learning race** (`test_learning_race.py`): a racer learns exactly what it would learn alone, test
+  drives and final equal `evaluate()`, twins differ only in their exploration, nobody is shown ahead
+  of the slowest, and stopping, failing or closing ends all processes.
 * **Learning replay** (`test_replay.py`): the copies equal the Q-tables of plain training, learning
   live and fast training keep the same ones, a replayed episode has the metrics of `evaluate()`,
   and replaying teaches nothing.

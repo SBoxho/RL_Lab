@@ -166,7 +166,7 @@ class RacePanel:
                     .classes("w-36")
                 )
             self.field = ui.element("div").classes("w-full grid gap-3")
-            with ui.row().classes("items-center gap-2 w-full"):
+            with ui.row().classes("items-center gap-2 w-full").props("data-tour=race"):
                 self.start_btn = ui.button("Start race", icon="flag", on_click=self.start).props(
                     "unelevated no-caps"
                 )
